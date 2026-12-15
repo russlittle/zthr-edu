@@ -50,6 +50,12 @@ test('REAL-01: Live HTTP /api/student/holds, /api/registrar/gpa, /api/purchasing
       body: JSON.stringify({ additional_evening_sim_sections: 4, seats_per_section: 12 }),
     }).then((r) => r.json()) as { projected_sim_seats: number; baseline_sim_seats: number };
     assert.equal(twin.projected_sim_seats, twin.baseline_sim_seats + 48);
+
+    const html = await fetch(`${base}/`).then((r) => r.text());
+    assert.ok(html.includes('Academic Plan (MAP)'));
+    assert.ok(html.includes('Course Catalog &amp; Registration'));
+    assert.ok(!html.includes('Test Ghostwrite'));
+    assert.ok(!html.includes('Test Canon Alignment'));
   } finally {
     srv.close();
   }
