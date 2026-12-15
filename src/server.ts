@@ -88,7 +88,7 @@ export function createEduServer(port = Number(process.env['PORT'] || 3080)) {
     if (url.pathname === '/api/advising/whatif') {
       return json(200, runWhatIfProgramAudit(core, url.searchParams.get('student') || 'stu:1001', url.searchParams.get('program') || 'AA-GENED'));
     }
-    if (url.pathname === '/api/advising/referrals') {
+    if (req.method === 'GET' && url.pathname === '/api/advising/referrals') {
       return json(200, { referrals: listStudentReferrals(core, url.searchParams.get('student') || 'stu:1001') });
     }
     if (url.pathname === '/api/bursar/1098t') {
