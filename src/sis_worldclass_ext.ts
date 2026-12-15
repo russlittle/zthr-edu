@@ -1,4 +1,5 @@
 import { randomUUID } from 'node:crypto';
+import { check as checkWorkflow } from '../blocks/workflow/index.ts';
 import type { CallerContext, ZthrEduCore } from './core.ts';
 import { seedRealisticSisData } from './sis_engine.ts';
 
@@ -182,6 +183,14 @@ export function submitAndApproveGradeChange(
   args: { attempt_id: string; new_grade: string; reason: string; dean_approved: boolean; registrar_approved: boolean }
 ) {
   initSisWorldclassTables(core);
+  const flowIssues = checkWorkflow({
+    name: 'grade_change',
+    start: 'SUBMITTED',
+    final: ['APPROVED', 'REJECTED'],
+    approvals: [{ state: 'SUBMITTED', approvers: 2, roles: ['dean', 'registrar'], onApproved: 'APPROVED', onRejected: 'REJECTED' }],
+    transitions: [],
+  });
+  if (flowIssues.length > 0) throw new Error(`Invalid grade-change workflow: ${flowIssues.join(', ')}`);
   if (!args.dean_approved || !args.registrar_approved) {
     throw new Error('Grade change requires dual electronic sign-off from both Dean and Registrar');
   }

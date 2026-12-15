@@ -1,4 +1,6 @@
 import { randomUUID } from 'node:crypto';
+import { add, money, times } from '../blocks/money/index.ts';
+import { check as checkWorkflow } from '../blocks/workflow/index.ts';
 import { manageStudentHold } from './admin_controls.ts';
 import type { CallerContext, ZthrEduCore } from './core.ts';
 import { initLedgerAndInfraTables, postDoubleEntry } from './ledger_infra.ts';
@@ -118,6 +120,13 @@ export function createWorkOrder(
   }
 ) {
   initCampusAuxTables(core);
+  const woFlowIssues = checkWorkflow({
+    name: 'cmms_work_order',
+    start: 'OPEN',
+    final: ['CLOSED'],
+    transitions: [{ from: 'OPEN', to: 'CLOSED', action: 'close', roles: ['faculty', 'canon_committee'] }],
+  });
+  if (woFlowIssues.length > 0) throw new Error(`Invalid CMMS workflow: ${woFlowIssues.join(', ')}`);
   const woId = `wo:${randomUUID().slice(0, 8)}`;
   const now = new Date().toISOString();
   core.gov
@@ -279,9 +288,10 @@ export function submitPrintJobAndChargeback(
 ) {
   initCampusAuxTables(core);
   if (args.pages <= 0 || args.copies <= 0) throw new Error('pages and copies must be positive');
-  const perPage = args.color ? 18 : 4; // 18c color, 4c B&W
-  const bindingCents = args.binding ? args.copies * 250 : 0;
-  const totalCents = args.pages * args.copies * perPage + bindingCents;
+  const perPage = money(args.color ? 18 : 4, 'USD');
+  const pageCost = times(perPage, BigInt(args.pages * args.copies), 1n);
+  const bindCost = args.binding ? times(money(250, 'USD'), BigInt(args.copies), 1n) : money(0, 'USD');
+  const totalCents = Number(add(pageCost, bindCost).minor);
   const jobId = `prt:${randomUUID().slice(0, 8)}`;
   const now = new Date().toISOString();
 

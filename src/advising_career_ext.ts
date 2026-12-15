@@ -1,4 +1,5 @@
 import { randomUUID } from 'node:crypto';
+import { render as renderNotifyTemplate } from '../blocks/notify/index.ts';
 import { require as rbacRequire, type Policy } from '../blocks/rbac/index.ts';
 import type { CallerContext, ZthrEduCore } from './core.ts';
 import { seedRealisticSisData } from './sis_engine.ts';
@@ -41,10 +42,11 @@ export function sendTwoWayStudentSmsNudge(
 ) {
   initAdvisingCareerTables(core);
   if (!args.opted_in) throw new Error(`SMS opt-in required before sending nudge to ${args.student_id}`);
+  const renderedBody = renderNotifyTemplate('[{{campaign}}] {{body}}', { campaign: args.campaign, body: args.message_body }, false);
   const smsId = `sms:${randomUUID().slice(0, 8)}`;
   core.gov
     .prepare(`INSERT INTO sms_nudge_log (sms_id, student_id, campaign, message_body, sent_at) VALUES (?, ?, ?, ?, ?)`)
-    .run(smsId, args.student_id, args.campaign, args.message_body, new Date().toISOString());
+    .run(smsId, args.student_id, args.campaign, renderedBody, new Date().toISOString());
   core.recordLedger(ctx, 'advising.sms_nudge_sent', 'FERPA', { sms_id: smsId, student_id: args.student_id, campaign: args.campaign });
   return { sms_id: smsId, status: 'DELIVERED' };
 }

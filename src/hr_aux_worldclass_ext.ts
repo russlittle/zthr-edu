@@ -1,4 +1,5 @@
 import { randomUUID } from 'node:crypto';
+import { money, sub, times } from '../blocks/money/index.ts';
 import type { CallerContext, ZthrEduCore } from './core.ts';
 import { createWorkOrder, registerOrAllocateLicenseSeat } from './campus_aux_ops.ts';
 
@@ -50,18 +51,19 @@ export function evaluateAca1095CLookback(args: { adjunct_id: string; avg_weekly_
 }
 
 export function computeStatePensionAndTaxWithholding(args: { gross_cents: number; pension_system: 'STRS' | 'PERS'; state_tax_rate?: number }) {
-  const empRate = args.pension_system === 'STRS' ? 0.14 : 0.1;
-  const erRate = 0.14;
-  const taxRate = args.state_tax_rate ?? 0.035;
-  const employeePensionCents = Math.round(args.gross_cents * empRate);
-  const employerPensionCents = Math.round(args.gross_cents * erRate);
-  const stateTaxCents = Math.round(args.gross_cents * taxRate);
+  const gross = money(args.gross_cents, 'USD');
+  const empBps = args.pension_system === 'STRS' ? 1400n : 1000n;
+  const taxBps = BigInt(Math.round((args.state_tax_rate ?? 0.035) * 10000));
+  const empPen = times(gross, empBps, 10000n);
+  const erPen = times(gross, 1400n, 10000n);
+  const stTax = times(gross, taxBps, 10000n);
+  const net = sub(sub(gross, empPen), stTax);
   return {
     pension_system: args.pension_system,
-    employee_pension_cents: employeePensionCents,
-    employer_pension_cents: employerPensionCents,
-    state_tax_cents: stateTaxCents,
-    net_pay_cents: args.gross_cents - employeePensionCents - stateTaxCents,
+    employee_pension_cents: Number(empPen.minor),
+    employer_pension_cents: Number(erPen.minor),
+    state_tax_cents: Number(stTax.minor),
+    net_pay_cents: Number(net.minor),
   };
 }
 
