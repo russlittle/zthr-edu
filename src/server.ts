@@ -80,6 +80,26 @@ import {
   validateFederalCreditHourRatio,
 } from './curriculum_cmt_ext.ts';
 import {
+  applyAdaQuizMultiplier,
+  checkWcagUploadAccessibility,
+  computeExamPsychometricsKr20,
+  propagateBlueprintShellUpdate,
+  registerLti13Tool,
+} from './lms_worldclass_ext.ts';
+import {
+  calculateFafsaSimplificationPell,
+  computeGasbFundTrialBalance,
+  generateCodXmlBatch,
+  processFwsPayrollSplit,
+  verifyVendorW9AndSamCompliance,
+} from './finaid_gasb_ext.ts';
+import {
+  findStopOutReengagementCandidates,
+  matchStudentToApprenticeship,
+  recordCompartmentedCaseNote,
+  sendTwoWayStudentSmsNudge,
+} from './advising_career_ext.ts';
+import {
   approveSapAppeal,
   computeStopOutRisk,
   get250FeatureManifest,
@@ -243,6 +263,12 @@ export function createEduServer(port = Number(process.env['PORT'] || 3080)) {
     }
     if (req.method === 'GET' && url.pathname === '/api/sis/reverse-transfer') {
       return json(200, runReverseTransferSweep(core, ADVISOR_CTX));
+    }
+    if (req.method === 'GET' && url.pathname === '/api/finance/gasb-trial-balance') {
+      return json(200, computeGasbFundTrialBalance(core));
+    }
+    if (req.method === 'GET' && url.pathname === '/api/advising/stop-outs') {
+      return json(200, { candidates: findStopOutReengagementCandidates(core) });
     }
 
     if (req.method === 'POST') {
@@ -1029,6 +1055,87 @@ export function createEduServer(port = Number(process.env['PORT'] || 3080)) {
           course_code: String(body['course_code'] || 'ENG-101'),
           ztc_oer: true,
           state_transfer_tag: 'OT36-TME001',
+        }));
+      }
+      if (url.pathname === '/api/lms/lti-register') {
+        return json(200, registerLti13Tool(core, FACULTY_CTX, {
+          tool_name: String(body['tool_name'] || 'ATI Nursing Virtual Lab'),
+          target_link_uri: String(body['target_link_uri'] || 'https://lti.atitesting.com/launch'),
+          course_id: String(body['course_id'] || 'NUR-201'),
+        }));
+      }
+      if (url.pathname === '/api/lms/wcag-check') {
+        return json(200, checkWcagUploadAccessibility({
+          asset_name: String(body['asset_name'] || 'Syllabus-NUR201.pdf'),
+          has_alt_text: body['has_alt_text'] !== false,
+          has_captions: body['has_captions'] !== false,
+          contrast_ratio: Number(body['contrast_ratio'] ?? 7.1),
+          tagged_pdf: body['tagged_pdf'] !== false,
+        }));
+      }
+      if (url.pathname === '/api/lms/ada-multiplier') {
+        return json(200, applyAdaQuizMultiplier(core, ADVISOR_CTX, {
+          student_id: String(body['student_id'] || 'stu:1001'),
+          multiplier: Number(body['multiplier'] ?? 1.5),
+          base_minutes: Number(body['base_minutes'] ?? 60),
+          approved_by_sas: 'SAS-Office',
+        }));
+      }
+      if (url.pathname === '/api/lms/blueprint-sync') {
+        return json(200, propagateBlueprintShellUpdate(core, COMMITTEE_CTX, {
+          master_course_id: 'NUR-201-MASTER',
+          target_sections: ['NUR-201-01', 'NUR-201-02'],
+          change_summary: 'Updated Fall 2026 ISMP high-alert med list',
+        }));
+      }
+      if (url.pathname === '/api/lms/kr20') {
+        return json(200, computeExamPsychometricsKr20([[1,1,1,0],[1,1,0,0],[1,0,0,0],[0,0,0,0]]));
+      }
+      if (url.pathname === '/api/finaid/pell-simplification') {
+        return json(200, calculateFafsaSimplificationPell({
+          max_pell_cents: 739500,
+          sai_cents: Number(body['sai_cents'] ?? 150000),
+          enrolled_credits: Number(body['enrolled_credits'] ?? 9),
+        }));
+      }
+      if (url.pathname === '/api/finaid/cod-batch') {
+        return json(200, generateCodXmlBatch(core, ADVISOR_CTX, { student_ids: ['stu:1001', 'stu:1002'] }));
+      }
+      if (url.pathname === '/api/finaid/fws-split') {
+        return json(200, processFwsPayrollSplit(core, ADVISOR_CTX, {
+          student_id: String(body['student_id'] || 'stu:1001'),
+          gross_cents: Number(body['gross_cents'] ?? 40000),
+          is_community_service: true,
+        }));
+      }
+      if (url.pathname === '/api/purchasing/w9-sam') {
+        return json(200, verifyVendorW9AndSamCompliance(core, COMMITTEE_CTX, {
+          vendor_id: String(body['vendor_id'] || 'VND-MEDTECH'),
+          tin_masked: '***-**-4821',
+          sam_excluded: false,
+        }));
+      }
+      if (url.pathname === '/api/advising/sms-nudge') {
+        return json(200, sendTwoWayStudentSmsNudge(core, ADVISOR_CTX, {
+          student_id: String(body['student_id'] || 'stu:1003'),
+          campaign: 'FAFSA-Priority-Nudge',
+          message_body: 'Hi Carlos, your advisor has drop-in hours today 2-4pm.',
+          opted_in: true,
+        }));
+      }
+      if (url.pathname === '/api/advising/case-note') {
+        return json(200, recordCompartmentedCaseNote(core, ADVISOR_CTX, {
+          student_id: String(body['student_id'] || 'stu:1003'),
+          compartment: 'ADVISING',
+          note_text: 'Reviewed corequisite math schedule and transit pass.',
+        }));
+      }
+      if (url.pathname === '/api/advising/apprenticeship-match') {
+        return json(200, matchStudentToApprenticeship(core, ADVISOR_CTX, {
+          student_id: String(body['student_id'] || 'stu:1001'),
+          program_code: 'AAS-NURS',
+          employer_name: 'Miami Valley Hospital',
+          wage_cents_hr: 2650,
         }));
       }
     }

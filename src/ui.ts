@@ -133,6 +133,7 @@ const APPS = {
       ['accounts', 'Student Subledger & Aid'],
       ['titleiv', 'Title IV SAP & R2T4'],
       ['purchasing', 'Purchasing & Three-Way Match'],
+      ['wave2', 'GASB Funds, COD/FWS & LMS/Advising'],
     ],
   },
   exec: {
@@ -589,6 +590,21 @@ async function render() {
       '<table style="margin-top:8px"><thead><tr><th>Event / Academy</th><th>Detail</th><th>QR / Hours</th></tr></thead><tbody>' +
       sp.boxOfficeTickets.map(t => '<tr><td>' + esc(t.event_name) + '</td><td>Seat ' + esc(t.seat_code) + ' · ' + fmt$(t.price_cents) + '</td><td><code>' + esc(t.qr_token) + '</code></td></tr>').join('') +
       sp.academyHours.map(h => '<tr><td>' + esc(h.academy_type) + '</td><td>' + esc(h.cadet_id) + ' · ' + esc(h.hour_category) + '</td><td><strong>' + h.hours + ' hrs</strong></td></tr>').join('') +
+      '</tbody></table></div></div>';
+  }
+
+  if (app === 'finance' && page === 'wave2') {
+    const [tb, sto] = await Promise.all([api('/api/finance/gasb-trial-balance'), api('/api/advising/stop-outs')]);
+    const fundRows = Object.entries(tb.funds || {}).map(([f, v]) => '<tr><td><span class="pill blue">' + esc(f) + '</span></td><td>' + fmt$(v.debits_cents) + '</td><td>' + fmt$(v.credits_cents) + '</td><td>' + (v.debits_cents===v.credits_cents?'<span class="pill">Balanced</span>':'<span class="pill red">Drift</span>') + '</td></tr>').join('');
+    el.innerHTML =
+      '<div class="page-head"><div><h1>Wave 2: GASB 34/35 Fund Trial Balance, COD/FWS, LMS &amp; Advising</h1><p>FAFSA Simplification, COD XML, FWS 75/25 Split, LTI 1.3/WCAG/ADA, SMS Nudges &amp; Stop-Out Re-Engagement</p></div><span class="pill blue">Factory Locked</span></div>' +
+      '<div class="grid2"><div class="card"><h3>GASB 34/35 Fund Trial Balance (' + tb.total_journals + ' Journals)</h3><table><thead><tr><th>Fund</th><th>Debits</th><th>Credits</th><th>Status</th></tr></thead><tbody>' + fundRows + '</tbody></table>' +
+      '<div class="row" style="margin-top:10px"><button class="btn primary" id="btn-w2-pell">Calc FAFSA Pell (9 Cr)</button><button class="btn" id="btn-w2-cod">Export COD XML</button><button class="btn" id="btn-w2-fws">Run FWS 75/25 Split</button><button class="btn" id="btn-w2-w9">Verify W-9/SAM</button></div><div id="w2-fin-msg" style="margin-top:8px"></div></div>' +
+      '<div class="card"><h3>Unit 3 LMS &amp; Unit 5 Advising/Career Controls</h3><div class="row">' +
+      '<button class="btn primary" id="btn-w2-lti">Register LTI 1.3</button><button class="btn" id="btn-w2-wcag">Check WCAG 2.1 AA</button><button class="btn" id="btn-w2-ada">Apply 1.5x ADA Timer</button><button class="btn" id="btn-w2-sms">Send SMS Nudge</button><button class="btn" id="btn-w2-job">Match Apprenticeship</button>' +
+      '</div><div id="w2-lms-msg" style="margin-top:8px"></div>' +
+      '<h4 style="margin-top:12px">Stop-Out &amp; Near-Completer Re-Engagement Queue (' + sto.candidates.length + ')</h4><table><thead><tr><th>Student</th><th>Standing</th><th>Earned Cr</th></tr></thead><tbody>' +
+      sto.candidates.map(c => '<tr><td>' + esc(c.full_name) + '</td><td>' + esc(c.academic_standing) + '</td><td>' + c.earned_cr + '</td></tr>').join('') +
       '</tbody></table></div></div>';
   }
 
@@ -1088,6 +1104,43 @@ document.addEventListener('click', async (e) => {
     if (e.target.id === 'btn-w1-art') {
       const r = await api('/api/curriculum/articulation', {});
       await refreshMeta(); const m = document.getElementById('w1-cmt-msg'); if (m) { m.className = 'notice ok'; m.textContent = 'Mapped 2+2 Pathway ' + r.pathway_id + ' (' + r.credits_transferred + ' cr -> ' + r.university_partner + ')'; }
+    }
+    if (e.target.id === 'btn-w2-pell') {
+      const r = await api('/api/finaid/pell-simplification', { sai_cents: 150000, enrolled_credits: 9 });
+      const m = document.getElementById('w2-fin-msg'); if (m) { m.className = 'notice ok'; m.textContent = 'Intensity ' + r.enrollment_intensity_pct + '% -> Term Pell ' + fmt$(r.term_disbursable_pell_cents); }
+    }
+    if (e.target.id === 'btn-w2-cod') {
+      const r = await api('/api/finaid/cod-batch', {});
+      await refreshMeta(); const m = document.getElementById('w2-fin-msg'); if (m) { m.className = 'notice ok'; m.textContent = 'Exported COD XML Batch ' + r.batch_id + ' (' + r.award_count + ' students)'; }
+    }
+    if (e.target.id === 'btn-w2-fws') {
+      const r = await api('/api/finaid/fws-split', { student_id: stuId(), gross_cents: 40000 });
+      await refreshMeta(); await render();
+      const m = document.getElementById('w2-fin-msg'); if (m) { m.className = 'notice ok'; m.textContent = 'FWS 75/25 posted: Fed ' + fmt$(r.federal_share_cents) + ' / Inst ' + fmt$(r.inst_share_cents); }
+    }
+    if (e.target.id === 'btn-w2-w9') {
+      const r = await api('/api/purchasing/w9-sam', { vendor_id: 'VND-MEDTECH' });
+      await refreshMeta(); const m = document.getElementById('w2-fin-msg'); if (m) { m.className = 'notice ok'; m.textContent = 'Vendor ' + r.vendor_id + ' W-9 & SAM.gov cleared: ' + r.cleared_for_ap; }
+    }
+    if (e.target.id === 'btn-w2-lti') {
+      const r = await api('/api/lms/lti-register', {});
+      await refreshMeta(); const m = document.getElementById('w2-lms-msg'); if (m) { m.className = 'notice ok'; m.textContent = 'Registered LTI 1.3 ' + r.deployment_id + ' (' + r.tool_name + ')'; }
+    }
+    if (e.target.id === 'btn-w2-wcag') {
+      const r = await api('/api/lms/wcag-check', {});
+      const m = document.getElementById('w2-lms-msg'); if (m) { m.className = r.wcag_21_aa_passed ? 'notice ok' : 'notice warn'; m.textContent = 'WCAG 2.1 AA (' + r.asset_name + '): ' + (r.wcag_21_aa_passed ? 'PASS' : r.issues.join(', ')); }
+    }
+    if (e.target.id === 'btn-w2-ada') {
+      const r = await api('/api/lms/ada-multiplier', { student_id: stuId(), multiplier: 1.5, base_minutes: 60 });
+      await refreshMeta(); const m = document.getElementById('w2-lms-msg'); if (m) { m.className = 'notice ok'; m.textContent = 'ADA 1.5x applied -> ' + r.effective_minutes + ' min effective timer'; }
+    }
+    if (e.target.id === 'btn-w2-sms') {
+      const r = await api('/api/advising/sms-nudge', { student_id: stuId() });
+      await refreshMeta(); const m = document.getElementById('w2-lms-msg'); if (m) { m.className = 'notice ok'; m.textContent = 'SMS Nudge ' + r.sms_id + ': ' + r.status; }
+    }
+    if (e.target.id === 'btn-w2-job') {
+      const r = await api('/api/advising/apprenticeship-match', { student_id: stuId() });
+      await refreshMeta(); const m = document.getElementById('w2-lms-msg'); if (m) { m.className = 'notice ok'; m.textContent = 'Matched ' + r.match_id + ' -> ' + r.employer_name + ' ($' + (r.wage_cents_hr/100).toFixed(2) + '/hr)'; }
     }
   } catch (err) {
     alert(err.message || 'Operation failed');
