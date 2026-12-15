@@ -139,6 +139,9 @@ const APPS = {
     label: 'Operations & Board',
     pages: [
       ['clinical', 'Clinical & Lab Scheduling'],
+      ['facilities', 'Facilities CMMS & Rooms'],
+      ['campusaux', 'Campus Aux: Bookstore, Print & Library'],
+      ['specialized', 'Clinics, Childcare, ABE & Box Office'],
       ['census', 'Census, Conferral & NSC'],
       ['workforce', 'Workforce & Apprenticeships'],
       ['board', 'Executive, BoardDocs & ROI'],
@@ -151,8 +154,10 @@ const APPS = {
       ['sections', 'Schedule & CRN Builder'],
       ['holds', 'Holds & Student Records'],
       ['poqueue', 'PO Receiving & AP Queue'],
+      ['licenses', 'Software Licenses & Directory'],
       ['auditlog', 'Security & Audit Ledger'],
       ['parity250', '250-Feature Intent Matrix'],
+      ['uncovered500', '10-Area 500-Feature Catalog'],
     ],
   },
 };
@@ -504,6 +509,87 @@ async function render() {
       '</tbody></table></div>';
   }
 
+  if (app === 'exec' && page === 'facilities') {
+    const aux = await api('/api/campus-aux/snapshot');
+    el.innerHTML =
+      '<div class="page-head"><div><h1>Facilities CMMS, Room Capabilities &amp; Satellite Campuses</h1><p>Track physical lab attributes, equipment lockouts, and CMMS work orders across Main &amp; North Regional Center</p></div><span class="pill blue">' + aux.rooms.length + ' Rooms · ' + aux.workOrders.length + ' Work Orders</span></div>' +
+      '<div class="grid2"><div class="card"><h3>Open Facilities Work Order</h3><div class="row">' +
+      '<select id="wo-room">' + aux.rooms.map(r => '<option value="' + esc(r.room_id) + '">' + esc(r.campus_id + ' · ' + r.room_code + ' (' + r.room_type + ')') + '</option>').join('') + '</select>' +
+      '<input id="wo-asset" value="HVAC-SIM-02" placeholder="Asset tag"><select id="wo-pri"><option value="HIGH">HIGH</option><option value="SAFETY_CRITICAL">SAFETY_CRITICAL</option><option value="NORMAL">NORMAL</option></select>' +
+      '<input id="wo-sum" value="Autoclave pressure seal inspection" placeholder="Summary"><button class="btn primary" id="btn-wo-open">Create Work Order</button></div><div id="wo-msg" style="margin-top:8px"></div></div>' +
+      '<div class="card"><h3>Campus Rooms &amp; Lab Capabilities</h3><table><thead><tr><th>Campus</th><th>Room</th><th>Type</th><th>Capabilities</th><th>Cap</th></tr></thead><tbody>' +
+      aux.rooms.map(r => '<tr><td><span class="pill">' + esc(r.campus_id) + '</span></td><td><strong>' + esc(r.building + ' ' + r.room_code) + '</strong></td><td>' + esc(r.room_type) + '</td><td style="font-size:0.78rem">' + esc(JSON.parse(r.capabilities_json || '[]').join(', ')) + '</td><td>' + r.station_capacity + '</td></tr>').join('') +
+      '</tbody></table></div></div>' +
+      '<div class="card"><h3>CMMS Work Orders</h3><table><thead><tr><th>ID</th><th>Room</th><th>Asset</th><th>Priority</th><th>Summary</th><th>Status</th><th>Action</th></tr></thead><tbody>' +
+      aux.workOrders.map(w => '<tr><td><code>' + esc(w.wo_id) + '</code></td><td>' + esc(w.room_id) + '</td><td>' + esc(w.asset_tag) + '</td><td><span class="pill ' + (w.priority==='HIGH'||w.priority==='SAFETY_CRITICAL'?'red':'blue') + '">' + esc(w.priority) + '</span></td><td>' + esc(w.summary) + '</td><td><span class="pill ' + (w.status==='CLOSED'?'':'amber') + '">' + esc(w.status) + '</span></td><td>' + (w.status==='OPEN' ? '<button class="btn" data-wo-close="' + esc(w.wo_id) + '">Close &amp; Post $45 GL</button>' : fmt$(w.cost_cents)) + '</td></tr>').join('') +
+      '</tbody></table></div>';
+  }
+
+  if (app === 'exec' && page === 'campusaux') {
+    const aux = await api('/api/campus-aux/snapshot');
+    el.innerHTML =
+      '<div class="page-head"><div><h1>Bookstore (HEOA), Duplicating Print Shop &amp; Library</h1><p>Unified auxiliary services with double-entry GL chargebacks, HEOA opt-out credits, and Bursar fine holds</p></div></div>' +
+      '<div class="grid2"><div class="card"><h3>HEOA Textbook Adoptions &amp; Opt-Out</h3><div id="bk-msg" style="margin-bottom:8px"></div><table><thead><tr><th>Course</th><th>ISBN / Title</th><th>Price</th><th>Action</th></tr></thead><tbody>' +
+      aux.adoptions.map(a => '<tr><td><strong>' + esc(a.course_id) + '</strong></td><td>' + esc(a.title) + '<div style="font-size:0.76rem;color:var(--muted)">' + esc(a.isbn) + '</div></td><td>' + (a.oer_free ? '<span class="pill">OER $0</span>' : fmt$(a.unit_price_cents)) + '</td><td>' + (a.oer_free ? 'Open Access' : '<button class="btn" data-bk-act="VOUCHER" data-bk-id="' + esc(a.adoption_id) + '">Aid Voucher</button> <button class="btn" data-bk-act="OPT_OUT" data-bk-id="' + esc(a.adoption_id) + '">Opt-Out Credit</button>') + '</td></tr>').join('') +
+      '</tbody></table></div>' +
+      '<div class="card"><h3>Duplicating / Print Shop Queue</h3><div class="row"><input id="prt-dept" value="NURSING" style="width:90px"><input id="prt-title" value="Midterm Exam Packets" style="flex:1"><input id="prt-pages" type="number" value="12" style="width:70px"><input id="prt-copies" type="number" value="25" style="width:70px"><button class="btn primary" id="btn-prt-go">Submit &amp; Chargeback GL</button></div><div id="prt-msg" style="margin-top:8px"></div>' +
+      '<table style="margin-top:10px"><thead><tr><th>Job</th><th>Dept</th><th>Title</th><th>GL Charge</th></tr></thead><tbody>' +
+      aux.printJobs.map(j => '<tr><td><code>' + esc(j.job_id) + '</code></td><td>' + esc(j.dept_code) + '</td><td>' + esc(j.job_title) + '</td><td>' + fmt$(j.total_cents) + '</td></tr>').join('') +
+      '</tbody></table></div></div>' +
+      '<div class="card"><h3>Library Circulation, Reserves &amp; Bursar Hold Sync</h3><div class="row"><input id="lib-bc" value="LIB-RES-501"><input id="lib-ttl" value="NCLEX Anatomy Atlas Reserve" style="flex:1"><button class="btn primary" id="btn-lib-out">Checkout to Selected Student</button></div><div id="lib-msg" style="margin-top:8px"></div>' +
+      '<table style="margin-top:10px"><thead><tr><th>Loan</th><th>Barcode</th><th>Title</th><th>Borrower</th><th>Status</th><th>Action</th></tr></thead><tbody>' +
+      aux.libraryLoans.map(l => '<tr><td><code>' + esc(l.loan_id) + '</code></td><td>' + esc(l.barcode) + '</td><td>' + esc(l.title) + '</td><td>' + esc(l.borrower_id) + '</td><td><span class="pill ' + (l.status==='RETURNED'?'':l.status==='FINED_BURSAR'?'red':'amber') + '">' + esc(l.status) + '</span></td><td>' + (l.status==='CHECKED_OUT' ? '<button class="btn" data-lib-ret="' + esc(l.loan_id) + '">Return</button> <button class="btn" data-lib-fine="' + esc(l.loan_id) + '">Lost ($45 Hold)</button>' : (l.fine_cents ? fmt$(l.fine_cents) : 'Cleared')) + '</td></tr>').join('') +
+      '</tbody></table></div>';
+  }
+
+  if (app === 'exec' && page === 'specialized') {
+    const sp = await api('/api/specialized-ops/snapshot');
+    el.innerHTML =
+      '<div class="page-head"><div><h1>Instructional Clinics, Academies, Childcare (CCAMPIS), ABE/NRS &amp; Box Office</h1><p>Real operational workflows across specialized community college service lines</p></div></div>' +
+      '<div class="grid2"><div class="card"><h3>Public Instructional Clinic POS (HIPAA-Compartmented)</h3><div class="row"><select id="cln-type"><option value="DENTAL_HYGIENE">Dental Hygiene</option><option value="COSMETOLOGY">Cosmetology</option><option value="AUTO_LAB">Auto Lab</option></select><input id="cln-pat" value="Public Patient #P-512"><input id="cln-fee" type="number" value="25" style="width:70px"><button class="btn primary" id="btn-cln-go">Settle Clinic Visit</button></div><div id="cln-msg" style="margin-top:8px"></div>' +
+      '<table style="margin-top:8px"><thead><tr><th>Appt</th><th>Clinic</th><th>Patient</th><th>Procedure</th><th>Fee</th></tr></thead><tbody>' +
+      sp.clinics.map(c => '<tr><td><code>' + esc(c.appt_id) + '</code></td><td>' + esc(c.clinic_type) + '</td><td>' + esc(c.patient_alias) + '</td><td>' + esc(c.procedure_code) + '</td><td>' + fmt$(c.fee_cents) + '</td></tr>').join('') +
+      '</tbody></table></div>' +
+      '<div class="card"><h3>CCAMPIS Childcare Lab School (State Ratio Guard)</h3><div class="row"><input id="cc-room" value="CCAMPIS-Toddler-A"><input id="cc-child" value="Child #C-31"><button class="btn primary" id="btn-cc-in">Check-In (1:4 Ratio Guard)</button></div><div id="cc-msg" style="margin-top:8px"></div>' +
+      '<table style="margin-top:8px"><thead><tr><th>Room</th><th>Child</th><th>Student-Parent</th><th>CCAMPIS</th><th>Status</th></tr></thead><tbody>' +
+      sp.childcare.map(c => '<tr><td>' + esc(c.room_name) + '</td><td>' + esc(c.child_alias) + '</td><td>' + esc(c.parent_student_id) + '</td><td>' + (c.ccampis_eligible ? '<span class="pill">Eligible</span>' : 'Copay') + '</td><td>' + esc(c.status) + '</td></tr>').join('') +
+      '</tbody></table></div></div>' +
+      '<div class="grid2"><div class="card"><h3>ABE / ESL / GED NRS Measurable Skill Gains (MSG)</h3><div class="row"><input id="abe-id" value="abe:901" style="width:90px"><select id="abe-dom"><option value="MATH">MATH</option><option value="READING">READING</option><option value="ESL_SPEAKING">ESL_SPEAKING</option></select><input id="abe-sc" type="number" value="582" style="width:80px"><button class="btn primary" id="btn-abe-go">Record Post-Test</button></div><div id="abe-msg" style="margin-top:8px"></div>' +
+      '<table style="margin-top:8px"><thead><tr><th>Learner</th><th>Stage</th><th>Score</th><th>EFL</th><th>MSG</th></tr></thead><tbody>' +
+      sp.abeAssessments.map(a => '<tr><td>' + esc(a.learner_id) + '</td><td>' + esc(a.test_stage) + '</td><td>' + a.scale_score + '</td><td>EFL ' + a.efl_level + '</td><td>' + (a.msg_earned ? '<span class="pill">MSG Earned</span>' : 'Baseline') + '</td></tr>').join('') +
+      '</tbody></table></div>' +
+      '<div class="card"><h3>Performing Arts Box Office &amp; CDL/Academy Hours</h3><div class="row"><input id="box-seat" value="ORCH-D12" style="width:100px"><input id="box-pat" value="Community Patron"><button class="btn primary" id="btn-box-go">Issue $15 Ticket</button><button class="btn" id="btn-acd-go">Log +4h CDL Road</button></div><div id="box-msg" style="margin-top:8px"></div>' +
+      '<table style="margin-top:8px"><thead><tr><th>Event / Academy</th><th>Detail</th><th>QR / Hours</th></tr></thead><tbody>' +
+      sp.boxOfficeTickets.map(t => '<tr><td>' + esc(t.event_name) + '</td><td>Seat ' + esc(t.seat_code) + ' · ' + fmt$(t.price_cents) + '</td><td><code>' + esc(t.qr_token) + '</code></td></tr>').join('') +
+      sp.academyHours.map(h => '<tr><td>' + esc(h.academy_type) + '</td><td>' + esc(h.cadet_id) + ' · ' + esc(h.hour_category) + '</td><td><strong>' + h.hours + ' hrs</strong></td></tr>').join('') +
+      '</tbody></table></div></div>';
+  }
+
+  if (app === 'admin' && page === 'licenses') {
+    const [aux, sp] = await Promise.all([api('/api/campus-aux/snapshot'), api('/api/specialized-ops/snapshot')]);
+    el.innerHTML =
+      '<div class="page-head"><div><h1>Software License Inventory, Campus Directory &amp; Legal/FOIA</h1><p>Track campus seat allocations, org directory, and FOIA/Clery compliance logs</p></div></div>' +
+      '<div class="grid2"><div class="card"><h3>Software License Seat Pool</h3><div id="lic-msg" style="margin-bottom:8px"></div><table><thead><tr><th>Software</th><th>Campus</th><th>Seats</th><th>Action</th></tr></thead><tbody>' +
+      aux.licenses.map(l => '<tr><td><strong>' + esc(l.software_name) + '</strong></td><td>' + esc(l.campus_id) + '</td><td>' + l.assigned_seats + ' / ' + l.total_seats + '</td><td><button class="btn" data-lic-add="' + esc(l.license_id) + '">+1 Seat</button></td></tr>').join('') +
+      '</tbody></table></div>' +
+      '<div class="card"><h3>Legal FOIA &amp; Clery Compliance Log</h3><div class="row"><input id="cmp-ttl" value="FOIA #2026-15: Facilities Vendor Bid Tabulation" style="flex:1"><button class="btn primary" id="btn-cmp-go">Log FOIA Request</button></div><div id="cmp-msg" style="margin-top:8px"></div>' +
+      '<table style="margin-top:8px"><thead><tr><th>Category</th><th>Title</th><th>Compartment</th></tr></thead><tbody>' +
+      sp.complianceLogs.map(c => '<tr><td><span class="pill blue">' + esc(c.category) + '</span></td><td>' + esc(c.title) + '</td><td><code>' + esc(c.compartment) + '</code></td></tr>').join('') +
+      '</tbody></table></div></div>' +
+      '<div class="card"><h3>Campus Intranet Directory</h3><table><thead><tr><th>Name</th><th>Title</th><th>Department</th><th>Campus</th><th>Contact</th></tr></thead><tbody>' +
+      sp.directory.map(d => '<tr><td><strong>' + esc(d.full_name) + '</strong></td><td>' + esc(d.title) + '</td><td>' + esc(d.department) + '</td><td><span class="pill">' + esc(d.campus_id) + '</span></td><td>' + esc(d.email + ' · ' + d.phone) + '</td></tr>').join('') +
+      '</tbody></table></div>';
+  }
+
+  if (app === 'admin' && page === 'uncovered500') {
+    const u = await api('/api/uncovered/500');
+    el.innerHTML =
+      '<div class="page-head"><div><h1>10-Area 500-Feature Operational Catalog (#1501–#2000)</h1><p>' + u.total + ' features across ' + u.areas + ' specialized college operational areas locked via zthr-factory spec ' + esc(u.spec) + '</p></div><span class="pill blue">500 Features</span></div>' +
+      '<div class="card"><table><thead><tr><th>#</th><th>Operational Area</th><th>Feature</th><th>Description</th></tr></thead><tbody>' +
+      u.features.slice(0, 120).map(f => '<tr><td>' + f.id + '</td><td><span class="pill">' + esc(f.area) + '</span></td><td><strong>' + esc(f.title) + '</strong></td><td style="font-size:0.79rem;color:var(--muted)">' + esc(f.description) + '</td></tr>').join('') +
+      '</tbody></table><div class="notice" style="margin-top:10px">Showing first 120 of ' + u.total + ' cataloged features (#1501–#2000). Full manifest available at <code>/api/uncovered/500</code>.</div></div>';
+  }
+
   if (app === 'admin' && page === 'parity250') {
     const p = await api('/api/parity/250');
     el.innerHTML =
@@ -829,6 +915,80 @@ document.addEventListener('click', async (e) => {
       const el = document.getElementById('dl-msg');
       el.className = r.originated ? 'notice ok' : 'notice warn';
       el.textContent = r.reason;
+    }
+    if (e.target.id === 'btn-wo-open') {
+      const r = await api('/api/campus-aux/work-order', { room_id: document.getElementById('wo-room').value, asset_tag: document.getElementById('wo-asset').value, priority: document.getElementById('wo-pri').value, summary: document.getElementById('wo-sum').value });
+      await refreshMeta(); await render();
+      const el = document.getElementById('wo-msg'); if (el) { el.className = 'notice ok'; el.textContent = 'Opened work order ' + r.wo_id; }
+    }
+    const woc = e.target.closest('[data-wo-close]');
+    if (woc) {
+      const r = await api('/api/campus-aux/work-order/close', { wo_id: woc.dataset.woClose, cost_cents: 4500 });
+      await refreshMeta(); await render();
+      const el = document.getElementById('wo-msg'); if (el) { el.className = 'notice ok'; el.textContent = 'Closed ' + r.wo_id + ' · GL ' + r.journal_id; }
+    }
+    const bka = e.target.closest('[data-bk-act]');
+    if (bka) {
+      const r = await api('/api/campus-aux/bookstore', { student_id: stuId(), adoption_id: bka.dataset.bkId, action: bka.dataset.bkAct });
+      await refreshMeta(); await render();
+      const el = document.getElementById('bk-msg'); if (el) { el.className = 'notice ok'; el.textContent = 'Bookstore ' + r.action + ' posted (' + fmt$(r.amount_cents) + ')'; }
+    }
+    if (e.target.id === 'btn-prt-go') {
+      const r = await api('/api/campus-aux/print-job', { dept_code: document.getElementById('prt-dept').value, job_title: document.getElementById('prt-title').value, pages: Number(document.getElementById('prt-pages').value), copies: Number(document.getElementById('prt-copies').value), binding: true });
+      await refreshMeta(); await render();
+      const el = document.getElementById('prt-msg'); if (el) { el.className = 'notice ok'; el.textContent = 'Print job ' + r.job_id + ' charged ' + fmt$(r.total_cents) + ' (' + r.journal_id + ')'; }
+    }
+    if (e.target.id === 'btn-lib-out') {
+      const r = await api('/api/campus-aux/library/checkout', { barcode: document.getElementById('lib-bc').value, title: document.getElementById('lib-ttl').value, borrower_id: stuId(), item_type: 'RESERVE' });
+      await refreshMeta(); await render();
+      const el = document.getElementById('lib-msg'); if (el) { el.className = 'notice ok'; el.textContent = 'Checked out ' + r.loan_id; }
+    }
+    const libRet = e.target.closest('[data-lib-ret]');
+    if (libRet) {
+      await api('/api/campus-aux/library/resolve', { loan_id: libRet.dataset.libRet, damaged_or_lost: false });
+      await refreshMeta(); await render();
+    }
+    const libFine = e.target.closest('[data-lib-fine]');
+    if (libFine) {
+      const r = await api('/api/campus-aux/library/resolve', { loan_id: libFine.dataset.libFine, damaged_or_lost: true, fine_cents: 4500 });
+      await refreshMeta(); await render();
+      const el = document.getElementById('lib-msg'); if (el) { el.className = 'notice warn'; el.textContent = 'Posted ' + fmt$(r.fine_cents) + ' Bursar hold & GL ' + r.journal_id; }
+    }
+    if (e.target.id === 'btn-cln-go') {
+      const r = await api('/api/specialized-ops/clinic', { clinic_type: document.getElementById('cln-type').value, patient_alias: document.getElementById('cln-pat').value, fee_cents: Math.round(Number(document.getElementById('cln-fee').value)*100) });
+      await refreshMeta(); await render();
+      const el = document.getElementById('cln-msg'); if (el) { el.className = 'notice ok'; el.textContent = 'Settled clinic visit ' + r.appt_id; }
+    }
+    if (e.target.id === 'btn-cc-in') {
+      const r = await api('/api/specialized-ops/childcare', { room_name: document.getElementById('cc-room').value, child_alias: document.getElementById('cc-child').value, parent_student_id: stuId() });
+      await refreshMeta(); await render();
+      const el = document.getElementById('cc-msg'); if (el) { el.className = 'notice ok'; el.textContent = 'Checked in (' + r.occupancy + '/' + r.capacity + ')'; }
+    }
+    if (e.target.id === 'btn-abe-go') {
+      const r = await api('/api/specialized-ops/abe', { learner_id: document.getElementById('abe-id').value, domain: document.getElementById('abe-dom').value, scale_score: Number(document.getElementById('abe-sc').value), test_stage: 'POST_TEST', instructional_hours: 40 });
+      await refreshMeta(); await render();
+      const el = document.getElementById('abe-msg'); if (el) { el.className = 'notice ok'; el.textContent = 'Recorded EFL ' + r.efl_level + (r.msg_earned ? ' · MSG Earned!' : ''); }
+    }
+    if (e.target.id === 'btn-box-go') {
+      const r = await api('/api/specialized-ops/box-office', { seat_code: document.getElementById('box-seat').value, patron_name: document.getElementById('box-pat').value, price_cents: 1500 });
+      await refreshMeta(); await render();
+      const el = document.getElementById('box-msg'); if (el) { el.className = 'notice ok'; el.textContent = 'Issued ticket ' + r.qr_token; }
+    }
+    if (e.target.id === 'btn-acd-go') {
+      const r = await api('/api/specialized-ops/academy', { academy_type: 'CDL_ELDT', cadet_id: 'stu:1006', hour_category: 'Range Backing', hours: 4, medical_clearance_valid: true });
+      await refreshMeta(); await render();
+      const el = document.getElementById('box-msg'); if (el) { el.className = 'notice ok'; el.textContent = 'Logged CDL hours · Total: ' + r.total_hours + ' hrs'; }
+    }
+    const licAdd = e.target.closest('[data-lic-add]');
+    if (licAdd) {
+      const r = await api('/api/campus-aux/license', { license_id: licAdd.dataset.licAdd, allocate_delta: 1 });
+      await refreshMeta(); await render();
+      const el = document.getElementById('lic-msg'); if (el) { el.className = 'notice ok'; el.textContent = 'Allocated seat (' + r.assigned_seats + '/' + r.total_seats + ')'; }
+    }
+    if (e.target.id === 'btn-cmp-go') {
+      const r = await api('/api/specialized-ops/compliance', { category: 'FOIA_REQUEST', title: document.getElementById('cmp-ttl').value, redaction_reason: 'FERPA / Trade Secret Review' });
+      await refreshMeta(); await render();
+      const el = document.getElementById('cmp-msg'); if (el) { el.className = 'notice ok'; el.textContent = 'Logged ' + r.record_id + ' in ' + r.compartment; }
     }
   } catch (err) {
     alert(err.message || 'Operation failed');

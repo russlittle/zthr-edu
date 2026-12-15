@@ -1,0 +1,3008 @@
+{
+  "spec": "spec:zthr-edu:uncovered-10areas-500-v1",
+  "range": "1501-2000",
+  "total": 500,
+  "areas": 10,
+  "features": [
+    {
+      "id": 1501,
+      "area": "Area 1: Public-Facing Instructional Clinics & Revenue Labs",
+      "title": "Public Clinic Online Appointment Portal",
+      "description": "Public booking for dental hygiene, cosmetology, massage, and auto lab services without requiring student SIS credentials."
+    },
+    {
+      "id": 1502,
+      "area": "Area 1: Public-Facing Instructional Clinics & Revenue Labs",
+      "title": "Clinic Chair / Bay / Lift Resource Scheduler",
+      "description": "Assign physical chairs, salon stations, massage tables, and auto service bays with sanitization buffer times."
+    },
+    {
+      "id": 1503,
+      "area": "Area 1: Public-Facing Instructional Clinics & Revenue Labs",
+      "title": "Informed Consent & Student-Provider Disclosure",
+      "description": "Digital e-signature acknowledging care is performed by supervised students at reduced clinic rates."
+    },
+    {
+      "id": 1504,
+      "area": "Area 1: Public-Facing Instructional Clinics & Revenue Labs",
+      "title": "HIPAA / Clinical Intake Isolation Compartment",
+      "description": "Separate clinical patient PHI from FERPA academic records with strict role-based access control."
+    },
+    {
+      "id": 1505,
+      "area": "Area 1: Public-Facing Instructional Clinics & Revenue Labs",
+      "title": "Faculty Start-Check & Milestone Sign-Off",
+      "description": "Digital chairside gate preventing students from advancing treatment steps without instructor approval."
+    },
+    {
+      "id": 1506,
+      "area": "Area 1: Public-Facing Instructional Clinics & Revenue Labs",
+      "title": "Smart Patient-to-Student Competency Matching",
+      "description": "Match screened public patients (e.g., periodontal scaling, crown prep, brake job) to students needing specific graduation competencies."
+    },
+    {
+      "id": 1507,
+      "area": "Area 1: Public-Facing Instructional Clinics & Revenue Labs",
+      "title": "Clinic Procedure & CDT/Service Code Catalog",
+      "description": "Standardized clinic fee schedule with discounted teaching-clinic rates and supply surcharges."
+    },
+    {
+      "id": 1508,
+      "area": "Area 1: Public-Facing Instructional Clinics & Revenue Labs",
+      "title": "Point-of-Sale & Split Insurance/Patient Ledger",
+      "description": "Collect copays, cash, card, or third-party vouchers at checkout with automated Bursar GL posting."
+    },
+    {
+      "id": 1509,
+      "area": "Area 1: Public-Facing Instructional Clinics & Revenue Labs",
+      "title": "Role-Segmented Financial Lock",
+      "description": "Prevent students from editing clinic fees, discounts, or write-offs while allowing them to chart treatment plans."
+    },
+    {
+      "id": 1510,
+      "area": "Area 1: Public-Facing Instructional Clinics & Revenue Labs",
+      "title": "Live Chairside Competency Rubric Grading",
+      "description": "Real-time faculty rubric evaluation linked directly to course clinical outcomes."
+    },
+    {
+      "id": 1511,
+      "area": "Area 1: Public-Facing Instructional Clinics & Revenue Labs",
+      "title": "Dental / Medical Radiograph & Intraoral Media Vault",
+      "description": "Immutable clinical imaging attachment tied to patient episode and student case log."
+    },
+    {
+      "id": 1512,
+      "area": "Area 1: Public-Facing Instructional Clinics & Revenue Labs",
+      "title": "Sterilization & Autoclave Spore-Test Compliance Log",
+      "description": "Daily biological indicator logs tied to chair readiness and OSHA infection control."
+    },
+    {
+      "id": 1513,
+      "area": "Area 1: Public-Facing Instructional Clinics & Revenue Labs",
+      "title": "Cosmetology & Esthetics State Board Clock-Hour Ledger",
+      "description": "Track exact client-service hours vs. mannequin hours required by state cosmetology boards."
+    },
+    {
+      "id": 1514,
+      "area": "Area 1: Public-Facing Instructional Clinics & Revenue Labs",
+      "title": "Chemical Formulation & Patch-Test History",
+      "description": "Record hair color formulas, perm solutions, and allergy patch tests across repeat public visits."
+    },
+    {
+      "id": 1515,
+      "area": "Area 1: Public-Facing Instructional Clinics & Revenue Labs",
+      "title": "Automotive Lab Repair Order (RO) & VIN Decoder",
+      "description": "Generate customer-approved repair estimates, parts requests, and liability waivers for teaching garages."
+    },
+    {
+      "id": 1516,
+      "area": "Area 1: Public-Facing Instructional Clinics & Revenue Labs",
+      "title": "Parts & Clinic Consumables Inventory Drawdown",
+      "description": "Deduct composite resin, color tubes, or brake pads from instructional lab stock on procedure completion."
+    },
+    {
+      "id": 1517,
+      "area": "Area 1: Public-Facing Instructional Clinics & Revenue Labs",
+      "title": "Culinary & Hospitality Public Dining POS",
+      "description": "Manage student-run restaurant reservations, allergen disclosures, menu costing, and tips/revenue accounting."
+    },
+    {
+      "id": 1518,
+      "area": "Area 1: Public-Facing Instructional Clinics & Revenue Labs",
+      "title": "Veterinary Tech Clinic Vaccination & Rabies Registry",
+      "description": "Track animal patient intake, anesthesia logs, and public wellness clinic billing."
+    },
+    {
+      "id": 1519,
+      "area": "Area 1: Public-Facing Instructional Clinics & Revenue Labs",
+      "title": "Screening Clinic Queue & Triage Waitlist",
+      "description": "Manage high-demand public screening days (dental cleanings, tax prep VITA, health fairs)."
+    },
+    {
+      "id": 1520,
+      "area": "Area 1: Public-Facing Instructional Clinics & Revenue Labs",
+      "title": "No-Show & Late-Cancellation Fee Policy Engine",
+      "description": "Automated SMS/email reminders and repeat no-show blocklists for community patients."
+    },
+    {
+      "id": 1521,
+      "area": "Area 1: Public-Facing Instructional Clinics & Revenue Labs",
+      "title": "Prescription & Lab Case Tracking (External Dental Labs)",
+      "description": "Track crowns, dentures, and appliances sent to external labs with due-back alerts before patient visits."
+    },
+    {
+      "id": 1522,
+      "area": "Area 1: Public-Facing Instructional Clinics & Revenue Labs",
+      "title": "HIPAA Breach & Exposure Incident Workflow",
+      "description": "Structured needle-stick, bloodborne pathogen, and privacy incident reporting with post-exposure protocol."
+    },
+    {
+      "id": 1523,
+      "area": "Area 1: Public-Facing Instructional Clinics & Revenue Labs",
+      "title": "Patient Satisfaction & Learning-Clinic Survey",
+      "description": "Post-visit community feedback tied to clinic quality improvement without exposing student PII."
+    },
+    {
+      "id": 1524,
+      "area": "Area 1: Public-Facing Instructional Clinics & Revenue Labs",
+      "title": "Clinic Revenue vs. Instructional Supply Cost-Recovery Dashboard",
+      "description": "Real-time P&L per teaching lab showing public revenue offsetting instructional consumables."
+    },
+    {
+      "id": 1525,
+      "area": "Area 1: Public-Facing Instructional Clinics & Revenue Labs",
+      "title": "CODA / State Board Clinical Audit Export",
+      "description": "One-click accreditation packet showing student procedure counts, faculty sign-offs, and patient safety metrics."
+    },
+    {
+      "id": 1526,
+      "area": "Area 1: Public-Facing Instructional Clinics & Revenue Labs",
+      "title": "Recurring Recall & Hygiene Maintenance Scheduling",
+      "description": "Automated 6-month recall outreach for returning community dental patients."
+    },
+    {
+      "id": 1527,
+      "area": "Area 1: Public-Facing Instructional Clinics & Revenue Labs",
+      "title": "Sliding-Scale / Indigent Care Voucher Support",
+      "description": "Apply community foundation or grant vouchers to waive clinic fees for low-income patients."
+    },
+    {
+      "id": 1528,
+      "area": "Area 1: Public-Facing Instructional Clinics & Revenue Labs",
+      "title": "Multi-Chair Faculty Supervision Ratio Guard",
+      "description": "Enforce accreditor-mandated faculty-to-student chair ratios (e.g., 1:5 dental hygiene) before opening slots."
+    },
+    {
+      "id": 1529,
+      "area": "Area 1: Public-Facing Instructional Clinics & Revenue Labs",
+      "title": "Clinic Cashier Closeout & Till Reconciliation",
+      "description": "End-of-day drawer balancing and Bursar deposit batch export."
+    },
+    {
+      "id": 1530,
+      "area": "Area 1: Public-Facing Instructional Clinics & Revenue Labs",
+      "title": "Patient Portal for Visit Summaries & Care Instructions",
+      "description": "Secure post-visit discharge instructions and receipt download for community clients."
+    },
+    {
+      "id": 1531,
+      "area": "Area 1: Public-Facing Instructional Clinics & Revenue Labs",
+      "title": "Medical History & Medication Interaction Alerting",
+      "description": "Flag contraindications (e.g., anticoagulant use, latex allergy) on chairside screen."
+    },
+    {
+      "id": 1532,
+      "area": "Area 1: Public-Facing Instructional Clinics & Revenue Labs",
+      "title": "Student Clinical Portfolio & Case Presentation Export",
+      "description": "Anonymized case documentation exported for licensure board portfolios."
+    },
+    {
+      "id": 1533,
+      "area": "Area 1: Public-Facing Instructional Clinics & Revenue Labs",
+      "title": "Equipment Calibration & Preventative Maintenance Tie-In",
+      "description": "Auto-block chairs/lifts with overdue Facilities CMMS safety inspection."
+    },
+    {
+      "id": 1534,
+      "area": "Area 1: Public-Facing Instructional Clinics & Revenue Labs",
+      "title": "Community Tax Clinic (VITA) Intake & Quality Review",
+      "description": "IRS-compliant two-tier preparer/reviewer sign-off for accounting student clinics."
+    },
+    {
+      "id": 1535,
+      "area": "Area 1: Public-Facing Instructional Clinics & Revenue Labs",
+      "title": "Physical Therapy / PTA Clinic Exercise Prescription Log",
+      "description": "Supervised rehab session tracking and functional outcome scoring."
+    },
+    {
+      "id": 1536,
+      "area": "Area 1: Public-Facing Instructional Clinics & Revenue Labs",
+      "title": "Pharmacy Tech Compounding & Dispensing Sim-Lab Log",
+      "description": "Non-dispensing sterile/non-sterile compounding accuracy and lot verification."
+    },
+    {
+      "id": 1537,
+      "area": "Area 1: Public-Facing Instructional Clinics & Revenue Labs",
+      "title": "Massage Clinic SOAP Note & Contraindication Gate",
+      "description": "Digital SOAP charting with mandatory instructor review before next session."
+    },
+    {
+      "id": 1538,
+      "area": "Area 1: Public-Facing Instructional Clinics & Revenue Labs",
+      "title": "Clinic Gift Card & Package Bundle Management",
+      "description": "Sell seasonal salon/spa packages compliant with state escheatment and deferred revenue GL rules."
+    },
+    {
+      "id": 1539,
+      "area": "Area 1: Public-Facing Instructional Clinics & Revenue Labs",
+      "title": "Walk-In Kiosk Check-In for Public Visitors",
+      "description": "Lobby tablet check-in with parking validation and chair-ready SMS ping."
+    },
+    {
+      "id": 1540,
+      "area": "Area 1: Public-Facing Instructional Clinics & Revenue Labs",
+      "title": "Bilingual Public Clinic Intake Forms",
+      "description": "English/Spanish (and configurable locale) consent and medical history forms."
+    },
+    {
+      "id": 1541,
+      "area": "Area 1: Public-Facing Instructional Clinics & Revenue Labs",
+      "title": "Emergency Protocol & Crash-Cart Inspection Log",
+      "description": "Daily AED, oxygen tank, and emergency kit expiration verification."
+    },
+    {
+      "id": 1542,
+      "area": "Area 1: Public-Facing Instructional Clinics & Revenue Labs",
+      "title": "Student Remediation & Probationary Chair Hold",
+      "description": "Restrict independent procedures for students flagged for clinical remediation."
+    },
+    {
+      "id": 1543,
+      "area": "Area 1: Public-Facing Instructional Clinics & Revenue Labs",
+      "title": "Third-Party Warranty & Re-Do Tracking",
+      "description": "Track zero-fee corrective visits when a student repair or service requires rework."
+    },
+    {
+      "id": 1544,
+      "area": "Area 1: Public-Facing Instructional Clinics & Revenue Labs",
+      "title": "Public Health Referral Network Bridge",
+      "description": "Refer complex patients needing care beyond teaching-clinic scope to partner FQHCs."
+    },
+    {
+      "id": 1545,
+      "area": "Area 1: Public-Facing Instructional Clinics & Revenue Labs",
+      "title": "Clinic Laundry & Linen Vendor Tracking",
+      "description": "Track gown/towel par levels and biohazard laundry pickups."
+    },
+    {
+      "id": 1546,
+      "area": "Area 1: Public-Facing Instructional Clinics & Revenue Labs",
+      "title": "Student Absence / Late Substitution Reassignment",
+      "description": "Auto-reassign scheduled public patients to standby students if assigned student is absent."
+    },
+    {
+      "id": 1547,
+      "area": "Area 1: Public-Facing Instructional Clinics & Revenue Labs",
+      "title": "Clinic Revenue Restricted-Fund Rollforward",
+      "description": "Segregate clinic fee revenue into instructional equipment replacement reserves."
+    },
+    {
+      "id": 1548,
+      "area": "Area 1: Public-Facing Instructional Clinics & Revenue Labs",
+      "title": "Insurance EDI 837D / CMS-1500 Claim Batching",
+      "description": "Generate standard dental/medical claims for Medicaid and commercial payers where applicable."
+    },
+    {
+      "id": 1549,
+      "area": "Area 1: Public-Facing Instructional Clinics & Revenue Labs",
+      "title": "De-Identified Clinical Outcome Analytics",
+      "description": "Aggregate procedure volume and patient demographics for community benefit reporting."
+    },
+    {
+      "id": 1550,
+      "area": "Area 1: Public-Facing Instructional Clinics & Revenue Labs",
+      "title": "Unified Clinic-to-Facilities CMMS Dispatch",
+      "description": "One-click broken handpiece, compressor, or hydraulic lift work order from the chairside UI."
+    },
+    {
+      "id": 1551,
+      "area": "Area 2: CDL, Aviation Part 147, Fire & Police Academies",
+      "title": "FMCSA Training Provider Registry (TPR) ELDT Export",
+      "description": "Automated completion upload to federal TPR for Class A/B CDL theory and behind-the-wheel skills."
+    },
+    {
+      "id": 1552,
+      "area": "Area 2: CDL, Aviation Part 147, Fire & Police Academies",
+      "title": "Behind-the-Wheel Range vs. Public Road Hour Split",
+      "description": "Enforce strict federal separation of yard backing hours vs. public highway driving hours."
+    },
+    {
+      "id": 1553,
+      "area": "Area 2: CDL, Aviation Part 147, Fire & Police Academies",
+      "title": "DOT Medical Card, CLP & Drug/Alcohol Clearinghouse Gate",
+      "description": "Block range scheduling if Commercial Learner's Permit, DOT physical, or Clearinghouse query is expired."
+    },
+    {
+      "id": 1554,
+      "area": "Area 2: CDL, Aviation Part 147, Fire & Police Academies",
+      "title": "Pre-Trip Vehicle Inspection (DVIR) Digital Sign-Off",
+      "description": "Student-logged pre/post-trip truck and trailer safety checks linked to fleet CMMS."
+    },
+    {
+      "id": 1555,
+      "area": "Area 2: CDL, Aviation Part 147, Fire & Police Academies",
+      "title": "Fleet Asset, Tractor-Trailer & Fuel/Mileage Ledger",
+      "description": "Track truck VINs, preventative maintenance intervals, fuel cards, and per-mile instructional cost."
+    },
+    {
+      "id": 1556,
+      "area": "Area 2: CDL, Aviation Part 147, Fire & Police Academies",
+      "title": "FAA Part 147 Airframe & Powerplant (A&P) Project Sign-Off",
+      "description": "Track mandatory practical projects, tool control, and FAA-compliant grading rubrics."
+    },
+    {
+      "id": 1557,
+      "area": "Area 2: CDL, Aviation Part 147, Fire & Police Academies",
+      "title": "Aviation Flight-Hour, Simulator & Dual/Solo Logbook",
+      "description": "Track dual instruction, solo cross-country, instrument, and FAA Part 141 stage checks."
+    },
+    {
+      "id": 1558,
+      "area": "Area 2: CDL, Aviation Part 147, Fire & Police Academies",
+      "title": "FAA Aircraft Squawk & Airworthiness Release Gate",
+      "description": "Ground training aircraft immediately upon open discrepancy until A&P IA signs return-to-service."
+    },
+    {
+      "id": 1559,
+      "area": "Area 2: CDL, Aviation Part 147, Fire & Police Academies",
+      "title": "Weather Minimums & Dispatch Go/No-Go Check",
+      "description": "Automated METAR/TAF check against student solo/dual weather minimums at flight dispatch."
+    },
+    {
+      "id": 1560,
+      "area": "Area 2: CDL, Aviation Part 147, Fire & Police Academies",
+      "title": "Police Academy (POST / OPOTA) Statutory Hour Tracker",
+      "description": "Enforce 100% attendance on mandatory state peace-officer curriculum blocks with zero unexcused drift."
+    },
+    {
+      "id": 1561,
+      "area": "Area 2: CDL, Aviation Part 147, Fire & Police Academies",
+      "title": "Firearms Qualification, Range Safety & Brass/Ammo Log",
+      "description": "Track live-fire scores, weapon serial numbers, round counts, and remedial range sessions."
+    },
+    {
+      "id": 1562,
+      "area": "Area 2: CDL, Aviation Part 147, Fire & Police Academies",
+      "title": "EVOC (Emergency Vehicle Operations) & Defensive Tactics Sign-Off",
+      "description": "Pass/fail physical skill proficiency tracking with instructor body-cam/video evidence links."
+    },
+    {
+      "id": 1563,
+      "area": "Area 2: CDL, Aviation Part 147, Fire & Police Academies",
+      "title": "Cadet Background Check, Fingerprint & Psychological Clearance Gate",
+      "description": "Hold academy enrollment until state peace-officer suitability clearance is verified."
+    },
+    {
+      "id": 1564,
+      "area": "Area 2: CDL, Aviation Part 147, Fire & Police Academies",
+      "title": "Fire Academy (NFPA 1001 / IFSAC / ProBoard) Skill Sheets",
+      "description": "Digital evaluation of SCBA donning, live-burn evolutions, and extrication skills."
+    },
+    {
+      "id": 1565,
+      "area": "Area 2: CDL, Aviation Part 147, Fire & Police Academies",
+      "title": "Live-Burn & Hazmat Exposure Health Surveillance Log",
+      "description": "Mandatory NFPA 1582 rehab vitals, thermal exposure, and incident accountability logs."
+    },
+    {
+      "id": 1566,
+      "area": "Area 2: CDL, Aviation Part 147, Fire & Police Academies",
+      "title": "Bunker Gear (PPE) Sizing, Inspection & Decontamination Tracker",
+      "description": "Track NFPA 1851 turnout gear issue, advanced cleaning, and 10-year retirement dates."
+    },
+    {
+      "id": 1567,
+      "area": "Area 2: CDL, Aviation Part 147, Fire & Police Academies",
+      "title": "EMS / Paramedic Field & Hospital Preceptor Sign-Off",
+      "description": "Mobile QR sign-off by ER nurses and ambulance preceptors for patient-contact competencies."
+    },
+    {
+      "id": 1568,
+      "area": "Area 2: CDL, Aviation Part 147, Fire & Police Academies",
+      "title": "Controlled Substance & ALS Drug-Box Sim/Live Audit",
+      "description": "Dual-signature tracking of paramedic lab training vials and expiration dates."
+    },
+    {
+      "id": 1569,
+      "area": "Area 2: CDL, Aviation Part 147, Fire & Police Academies",
+      "title": "Employer Sponsor & Municipal Tuition Reimbursement Billing",
+      "description": "Direct invoice municipal police/fire departments or trucking carriers sponsoring cadets."
+    },
+    {
+      "id": 1570,
+      "area": "Area 2: CDL, Aviation Part 147, Fire & Police Academies",
+      "title": "WIOA / Workforce Grant Eligibility & Placement Tracking",
+      "description": "Track commercial carrier job offers and starting wage verification for workforce grants."
+    },
+    {
+      "id": 1571,
+      "area": "Area 2: CDL, Aviation Part 147, Fire & Police Academies",
+      "title": "State Exam & Third-Party Examiner Scheduling",
+      "description": "Book state CDL skills tests, FAA written/oral/practical exams, and NREMT psychomotor tests."
+    },
+    {
+      "id": 1572,
+      "area": "Area 2: CDL, Aviation Part 147, Fire & Police Academies",
+      "title": "Remedial Make-Up Hour & Skill Retest Workflow",
+      "description": "Auto-schedule missed statutory hours before state certification eligibility unlocks."
+    },
+    {
+      "id": 1573,
+      "area": "Area 2: CDL, Aviation Part 147, Fire & Police Academies",
+      "title": "Instructor Credential & Examiner Currency Alert",
+      "description": "Alert when CDL instructor CDL/medical or FAA CFI/AGI or POST instructor cert approaches expiration."
+    },
+    {
+      "id": 1574,
+      "area": "Area 2: CDL, Aviation Part 147, Fire & Police Academies",
+      "title": "Academy Cohort Uniform, Boot & Kit Issuance Ledger",
+      "description": "Track issued academy kits, sizing, and return/chargeback on withdrawal."
+    },
+    {
+      "id": 1575,
+      "area": "Area 2: CDL, Aviation Part 147, Fire & Police Academies",
+      "title": "Physical Agility (CPAT / OPOTA PT) Baseline & Exit Scoring",
+      "description": "Track push-ups, sit-ups, 1.5-mile run, and timed obstacle course progression."
+    },
+    {
+      "id": 1576,
+      "area": "Area 2: CDL, Aviation Part 147, Fire & Police Academies",
+      "title": "Range & Burn-Tower Scheduling with Noise/Smoke Advisories",
+      "description": "Coordinate burn building, skid pad, and driving range slots with local dispatch notifications."
+    },
+    {
+      "id": 1577,
+      "area": "Area 2: CDL, Aviation Part 147, Fire & Police Academies",
+      "title": "Hazmat, Tanker & Doubles/Triples Endorsement Modules",
+      "description": "Modular tracking for specialized CDL endorsements and TSA ELDT Hazmat verification."
+    },
+    {
+      "id": 1578,
+      "area": "Area 2: CDL, Aviation Part 147, Fire & Police Academies",
+      "title": "Drone / UAS Part 107 Flight & Airspace LAANC Log",
+      "description": "Track student UAS flights, battery cycles, and FAA airspace authorizations."
+    },
+    {
+      "id": 1579,
+      "area": "Area 2: CDL, Aviation Part 147, Fire & Police Academies",
+      "title": "Welding / Maritime / Heavy Equipment OSHA 10 & 30 Card Ledger",
+      "description": "Issue and verify OSHA safety cards and crane/forklift operator certifications."
+    },
+    {
+      "id": 1580,
+      "area": "Area 2: CDL, Aviation Part 147, Fire & Police Academies",
+      "title": "Chain-of-Custody Evidence & Mock-Crime-Scene Inventory",
+      "description": "Manage criminal justice academy lab evidence kits without mixing with real Campus Police property."
+    },
+    {
+      "id": 1581,
+      "area": "Area 2: CDL, Aviation Part 147, Fire & Police Academies",
+      "title": "Academy Demerit, Conduct & Honor Code Board",
+      "description": "Track cadet inspection demerits and formal review board dispositions."
+    },
+    {
+      "id": 1582,
+      "area": "Area 2: CDL, Aviation Part 147, Fire & Police Academies",
+      "title": "Multi-Agency Mutual-Aid & In-Service Training Portal",
+      "description": "Allow regional police/fire departments to enroll active officers in continuing-education CEUs."
+    },
+    {
+      "id": 1583,
+      "area": "Area 2: CDL, Aviation Part 147, Fire & Police Academies",
+      "title": "Vehicle & Aircraft Accident / Incident Root-Cause Investigation",
+      "description": "Structured safety investigation workflow tied to risk management and insurance."
+    },
+    {
+      "id": 1584,
+      "area": "Area 2: CDL, Aviation Part 147, Fire & Police Academies",
+      "title": "CDL Simulator vs. Live-Truck Ratio Enforcement",
+      "description": "Cap simulator credit against live-vehicle minimums per FMCSA/state rules."
+    },
+    {
+      "id": 1585,
+      "area": "Area 2: CDL, Aviation Part 147, Fire & Police Academies",
+      "title": "Credit-for-Prior-Learning (CPL) Academy-to-AAS Bridge",
+      "description": "Auto-award college credit toward Criminal Justice or Fire Science AAS upon academy graduation."
+    },
+    {
+      "id": 1586,
+      "area": "Area 2: CDL, Aviation Part 147, Fire & Police Academies",
+      "title": "Fuel Surcharge & Consumable Fee Adjustment Engine",
+      "description": "Dynamic diesel/AvGas/ammunition lab fee tracking tied to actual academy consumption."
+    },
+    {
+      "id": 1587,
+      "area": "Area 2: CDL, Aviation Part 147, Fire & Police Academies",
+      "title": "DOT Random Drug/Alcohol Pool Selection & MRO Status",
+      "description": "Automated randomized testing pool management for enrolled CDL students."
+    },
+    {
+      "id": 1588,
+      "area": "Area 2: CDL, Aviation Part 147, Fire & Police Academies",
+      "title": "FAA Part 147 Makeup Time & Curriculum Parity Ledger",
+      "description": "Track exact missed instruction minutes and approved make-up assignments for FAA audits."
+    },
+    {
+      "id": 1589,
+      "area": "Area 2: CDL, Aviation Part 147, Fire & Police Academies",
+      "title": "Alumni Licensure Pass-Rate & First-Attempt Analytics",
+      "description": "Track state CDL, NREMT, FAA, and POST pass rates by cohort and instructor."
+    },
+    {
+      "id": 1590,
+      "area": "Area 2: CDL, Aviation Part 147, Fire & Police Academies",
+      "title": "Safety Officer Stop-Work Authority Override",
+      "description": "Instant mobile emergency halt for live-burn, range, or driving track operations."
+    },
+    {
+      "id": 1591,
+      "area": "Area 2: CDL, Aviation Part 147, Fire & Police Academies",
+      "title": "Ammunition & Pyrotechnic Bunker Inventory Compliance",
+      "description": "ATF/fire-marshal compliant magazine logs for academy consumables."
+    },
+    {
+      "id": 1592,
+      "area": "Area 2: CDL, Aviation Part 147, Fire & Police Academies",
+      "title": "Aviation Tool-Control Shadowboard & FOD Check",
+      "description": "Mandatory post-lab tool accountability sign-off preventing Foreign Object Damage."
+    },
+    {
+      "id": 1593,
+      "area": "Area 2: CDL, Aviation Part 147, Fire & Police Academies",
+      "title": "CDL Backing Pad & Cone Configuration Templates",
+      "description": "Standardize alley-dock, parallel, and offset backing lane bookings."
+    },
+    {
+      "id": 1594,
+      "area": "Area 2: CDL, Aviation Part 147, Fire & Police Academies",
+      "title": "Police Scenario & Use-of-Force De-Escalation Debrief Log",
+      "description": "Structured after-action review tied to state de-escalation mandates."
+    },
+    {
+      "id": 1595,
+      "area": "Area 2: CDL, Aviation Part 147, Fire & Police Academies",
+      "title": "Paramedic Ride-Along & Clinical Affiliation Agreement Tracker",
+      "description": "Enforce active hospital/EMS agency MOUs before scheduling shifts."
+    },
+    {
+      "id": 1596,
+      "area": "Area 2: CDL, Aviation Part 147, Fire & Police Academies",
+      "title": "Veteran GI Bill / VR&E Clock-Hour & Non-College Degree (NCD) Export",
+      "description": "Generate VA-compliant attendance certifications for clock-hour academies."
+    },
+    {
+      "id": 1597,
+      "area": "Area 2: CDL, Aviation Part 147, Fire & Police Academies",
+      "title": "Fleet Insurance & Driver MVR Verification Log",
+      "description": "Track student and instructor Motor Vehicle Records prior to public road driving."
+    },
+    {
+      "id": 1598,
+      "area": "Area 2: CDL, Aviation Part 147, Fire & Police Academies",
+      "title": "Academy Graduation & Pinning Ceremony Logistics",
+      "description": "Manage family guest passes, badge/pinning orders, and agency recruiter tables."
+    },
+    {
+      "id": 1599,
+      "area": "Area 2: CDL, Aviation Part 147, Fire & Police Academies",
+      "title": "State Inspection Packet Generator (POST / FAA / DOT)",
+      "description": "One-click archival bundle of rosters, attendance, instructor certs, and equipment logs."
+    },
+    {
+      "id": 1600,
+      "area": "Area 2: CDL, Aviation Part 147, Fire & Police Academies",
+      "title": "Academy-to-Workforce Employer Placement Portal",
+      "description": "Connect graduating cadets/drivers directly with vetted regional municipal and carrier recruiters."
+    },
+    {
+      "id": 1601,
+      "area": "Area 3: Campus Childcare & Early Learning Lab School",
+      "title": "CCAMPIS Federal Grant Eligibility & Pell Sync",
+      "description": "Automatically verify student-parent Pell Grant eligibility and active credit enrollment from SIS."
+    },
+    {
+      "id": 1602,
+      "area": "Area 3: Campus Childcare & Early Learning Lab School",
+      "title": "Real-Time Classroom Staff-to-Child Ratio Engine",
+      "description": "Live ratio monitoring by age group (infant, toddler, preschool, school-age) blocking over-capacity check-in."
+    },
+    {
+      "id": 1603,
+      "area": "Area 3: Campus Childcare & Early Learning Lab School",
+      "title": "Contactless Kiosk / Mobile QR Drop-Off & Pick-Up",
+      "description": "Capture exact timestamps and authorized-pickup photo ID verification."
+    },
+    {
+      "id": 1604,
+      "area": "Area 3: Campus Childcare & Early Learning Lab School",
+      "title": "Authorized Pickup & Custody-Order Alerting",
+      "description": "Immediate front-desk and classroom alert for restricted persons or court custody orders."
+    },
+    {
+      "id": 1605,
+      "area": "Area 3: Campus Childcare & Early Learning Lab School",
+      "title": "Split-Ledger Billing (CCAMPIS + State CCDF + Parent Copay)",
+      "description": "Split tuition invoices cleanly across federal grant, state voucher, and student-parent copay."
+    },
+    {
+      "id": 1606,
+      "area": "Area 3: Campus Childcare & Early Learning Lab School",
+      "title": "Attendance-Based Grant & Voucher Billing",
+      "description": "Compute exact reimbursable hours from audited check-in/check-out logs for state subsidies."
+    },
+    {
+      "id": 1607,
+      "area": "Area 3: Campus Childcare & Early Learning Lab School",
+      "title": "Student-Parent Class-Schedule Drop-In Matching",
+      "description": "Align childcare reservations directly with student-parent registered class and clinical hours."
+    },
+    {
+      "id": 1608,
+      "area": "Area 3: Campus Childcare & Early Learning Lab School",
+      "title": "CACFP (Child and Adult Care Food Program) Meal & Allergy Tracker",
+      "description": "Log daily breakfast/lunch/snack counts by income tier for USDA reimbursement."
+    },
+    {
+      "id": 1609,
+      "area": "Area 3: Campus Childcare & Early Learning Lab School",
+      "title": "Allergy, EpiPen & Medication Administration Log",
+      "description": "Dual-verified dosage, expiration alerts, and parent e-consent for classroom medications."
+    },
+    {
+      "id": 1610,
+      "area": "Area 3: Campus Childcare & Early Learning Lab School",
+      "title": "Immunization & State Health Physical Compliance Gate",
+      "description": "Track state-mandated vaccine schedules and exclude/alert on overdue medical forms."
+    },
+    {
+      "id": 1611,
+      "area": "Area 3: Campus Childcare & Early Learning Lab School",
+      "title": "Daily Parent Feed (Naps, Meals, Diapers, Milestones)",
+      "description": "Real-time classroom updates pushed to student-parents between classes."
+    },
+    {
+      "id": 1612,
+      "area": "Area 3: Campus Childcare & Early Learning Lab School",
+      "title": "ECE (Early Childhood Education) Lab Student Observation Scheduler",
+      "description": "Schedule college ECE practicum students into classrooms without exceeding adult headcounts."
+    },
+    {
+      "id": 1613,
+      "area": "Area 3: Campus Childcare & Early Learning Lab School",
+      "title": "ECE Student Background Check & TB/Fingerprint Gate",
+      "description": "Verify state childcare clearance before allowing college lab students into classrooms."
+    },
+    {
+      "id": 1614,
+      "area": "Area 3: Campus Childcare & Early Learning Lab School",
+      "title": "Incident / Biting / Boo-Boo Report & Parent E-Signature",
+      "description": "Digital injury/incident log with mandatory parent acknowledgement and director review."
+    },
+    {
+      "id": 1615,
+      "area": "Area 3: Campus Childcare & Early Learning Lab School",
+      "title": "Emergency Evac & Classroom Headcount Roll-Call",
+      "description": "Mobile offline-capable roster for fire drills and emergency reunification."
+    },
+    {
+      "id": 1616,
+      "area": "Area 3: Campus Childcare & Early Learning Lab School",
+      "title": "Developmental Screening (ASQ-3 / Teaching Strategies GOLD)",
+      "description": "Track early childhood milestones and referral workflows for early intervention."
+    },
+    {
+      "id": 1617,
+      "area": "Area 3: Campus Childcare & Early Learning Lab School",
+      "title": "Nap-Room Cribs & Safe-Sleep 15-Minute Check Timer",
+      "description": "Infant classroom sleep-check compliance log with timestamped staff initials."
+    },
+    {
+      "id": 1618,
+      "area": "Area 3: Campus Childcare & Early Learning Lab School",
+      "title": "Waitlist Priority Queue (Student-Parent > Faculty/Staff > Community)",
+      "description": "Automated tiered waitlist respecting CCAMPIS priority rules."
+    },
+    {
+      "id": 1619,
+      "area": "Area 3: Campus Childcare & Early Learning Lab School",
+      "title": "Student-Parent Retention & Persistence Correlation Analytics",
+      "description": "Measure semester-to-semester retention of CCAMPIS-supported parents vs. campus baseline (anonymized)."
+    },
+    {
+      "id": 1620,
+      "area": "Area 3: Campus Childcare & Early Learning Lab School",
+      "title": "CCAMPIS Annual Performance Report (APR) Generator",
+      "description": "One-click US Dept of Education APR tables for grant renewal and compliance."
+    },
+    {
+      "id": 1621,
+      "area": "Area 3: Campus Childcare & Early Learning Lab School",
+      "title": "Sliding-Scale Tuition Calculator (FPL % Based)",
+      "description": "Automated fee tier calculation from FAFSA/SAI and household size."
+    },
+    {
+      "id": 1622,
+      "area": "Area 3: Campus Childcare & Early Learning Lab School",
+      "title": "Late Pick-Up Fee & Class-Overrun Grace Engine",
+      "description": "Distinguish excused campus lab delays from unexcused late pickups."
+    },
+    {
+      "id": 1623,
+      "area": "Area 3: Campus Childcare & Early Learning Lab School",
+      "title": "Substitute Teacher & Floater Dispatch Board",
+      "description": "Reallocate qualified floaters across rooms when staff breaks or ratios tighten."
+    },
+    {
+      "id": 1624,
+      "area": "Area 3: Campus Childcare & Early Learning Lab School",
+      "title": "Staff Continuing Education & Pediatric CPR/First Aid Tracker",
+      "description": "Track annual licensing training hours (e.g., 20 hrs/yr) and CPR expiration."
+    },
+    {
+      "id": 1625,
+      "area": "Area 3: Campus Childcare & Early Learning Lab School",
+      "title": "Classroom Supply & Diaper/Formula Inventory Alerts",
+      "description": "Notify parents when child's personal supplies run low."
+    },
+    {
+      "id": 1626,
+      "area": "Area 3: Campus Childcare & Early Learning Lab School",
+      "title": "Field Trip & Campus Walk Permission Slips",
+      "description": "Digital permission and emergency medical release for campus walks or library visits."
+    },
+    {
+      "id": 1627,
+      "area": "Area 3: Campus Childcare & Early Learning Lab School",
+      "title": "Sibling Discount & Multi-Child Household Linking",
+      "description": "Link children to unified student-parent household accounts."
+    },
+    {
+      "id": 1628,
+      "area": "Area 3: Campus Childcare & Early Learning Lab School",
+      "title": "Summer Camp & Intersession Break Care Registration",
+      "description": "Separate enrollment for school-age breaks while student-parents attend accelerated terms."
+    },
+    {
+      "id": 1629,
+      "area": "Area 3: Campus Childcare & Early Learning Lab School",
+      "title": "Evening & Weekend Childcare Shift Support",
+      "description": "Support non-traditional night/Saturday class schedules for working student-parents."
+    },
+    {
+      "id": 1630,
+      "area": "Area 3: Campus Childcare & Early Learning Lab School",
+      "title": "Visitor & Licensing Inspector Sign-In Log",
+      "description": "Track state licensing inspectors, therapists, and maintenance entry/exit."
+    },
+    {
+      "id": 1631,
+      "area": "Area 3: Campus Childcare & Early Learning Lab School",
+      "title": "Classroom Sanitization & Toy-Wash Checklist",
+      "description": "Daily/weekly public health cleaning verification logs."
+    },
+    {
+      "id": 1632,
+      "area": "Area 3: Campus Childcare & Early Learning Lab School",
+      "title": "Bilingual Family Communication & Translation",
+      "description": "Auto-translate daily reports and notices into family's preferred language."
+    },
+    {
+      "id": 1633,
+      "area": "Area 3: Campus Childcare & Early Learning Lab School",
+      "title": "Parent Advisory Council & Family Engagement Log",
+      "description": "Track required CCAMPIS parent workshops and advisory meetings."
+    },
+    {
+      "id": 1634,
+      "area": "Area 3: Campus Childcare & Early Learning Lab School",
+      "title": "Child Withdrawal & Graduating Kindergarten Transition Packet",
+      "description": "Export portfolio, immunization record, and final ledger balance."
+    },
+    {
+      "id": 1635,
+      "area": "Area 3: Campus Childcare & Early Learning Lab School",
+      "title": "Bursar Student-Account Hold Exemption for Grant-Covered Balances",
+      "description": "Prevent automated Bursar holds on student-parents awaiting delayed state voucher payouts."
+    },
+    {
+      "id": 1636,
+      "area": "Area 3: Campus Childcare & Early Learning Lab School",
+      "title": "Playground & Facility Safety Inspection Tie-In",
+      "description": "Daily playground hazard check linked directly to Facilities CMMS."
+    },
+    {
+      "id": 1637,
+      "area": "Area 3: Campus Childcare & Early Learning Lab School",
+      "title": "Special Needs / IEP / IFSP Accommodation Plan Storage",
+      "description": "Securely store therapy schedules and classroom accommodations under strict access control."
+    },
+    {
+      "id": 1638,
+      "area": "Area 3: Campus Childcare & Early Learning Lab School",
+      "title": "Breastfeeding / Lactation & Milk Storage Inventory Log",
+      "description": "Track labeled breastmilk bottles, FIFO expiration, and feeding times."
+    },
+    {
+      "id": 1639,
+      "area": "Area 3: Campus Childcare & Early Learning Lab School",
+      "title": "Photography & Lab-Observation Consent Matrix",
+      "description": "Granular opt-in/opt-out for ECE student observation vs. campus marketing photos."
+    },
+    {
+      "id": 1640,
+      "area": "Area 3: Campus Childcare & Early Learning Lab School",
+      "title": "State QRIS (Quality Rating & Improvement System) Evidence Binder",
+      "description": "Maintain continuous accreditation/star-rating evidence artifacts."
+    },
+    {
+      "id": 1641,
+      "area": "Area 3: Campus Childcare & Early Learning Lab School",
+      "title": "Grant Drawdown & Indirect Cost Reconciliation",
+      "description": "Reconcile CCAMPIS grant G5 drawdowns against general ledger expense lines."
+    },
+    {
+      "id": 1642,
+      "area": "Area 3: Campus Childcare & Early Learning Lab School",
+      "title": "Drop-In Emergency Backup Care Slot Reservation",
+      "description": "Reserve designated emergency slots for student-parents facing sudden caregiver breakdown."
+    },
+    {
+      "id": 1643,
+      "area": "Area 3: Campus Childcare & Early Learning Lab School",
+      "title": "Staff-to-Child Ratio Forecasting by Academic Term",
+      "description": "Predict needed classroom staffing from upcoming semester student-parent registration peaks."
+    },
+    {
+      "id": 1644,
+      "area": "Area 3: Campus Childcare & Early Learning Lab School",
+      "title": "Parent-Teacher Conference Scheduler",
+      "description": "Book 15-minute conferences aligned around student-parent class breaks."
+    },
+    {
+      "id": 1645,
+      "area": "Area 3: Campus Childcare & Early Learning Lab School",
+      "title": "Car-Seat & Transportation Safety Verification",
+      "description": "Log car-seat checks for campus-affiliated transport or field trips."
+    },
+    {
+      "id": 1646,
+      "area": "Area 3: Campus Childcare & Early Learning Lab School",
+      "title": "Lead/Water & Radon Testing Compliance Archive",
+      "description": "Maintain state-required environmental safety test certificates for child-occupied buildings."
+    },
+    {
+      "id": 1647,
+      "area": "Area 3: Campus Childcare & Early Learning Lab School",
+      "title": "Behavioral Support & Positive Guidance Plan Tracker",
+      "description": "Document collaborative behavior support plans before any dismissal consideration."
+    },
+    {
+      "id": 1648,
+      "area": "Area 3: Campus Childcare & Early Learning Lab School",
+      "title": "End-of-Year Tax Statement (Form W-10 / Dependent Care)",
+      "description": "Automated annual paid-copay tax summary for student-parents."
+    },
+    {
+      "id": 1649,
+      "area": "Area 3: Campus Childcare & Early Learning Lab School",
+      "title": "Multi-Campus Lab School Consolidated Dashboard",
+      "description": "Unified oversight if college operates childcare centers at multiple satellite campuses."
+    },
+    {
+      "id": 1650,
+      "area": "Area 3: Campus Childcare & Early Learning Lab School",
+      "title": "One-Click State Licensing Unannounced Audit Packet",
+      "description": "Instant export of current-day ratios, staff clearances, child immunizations, and fire drills."
+    },
+    {
+      "id": 1651,
+      "area": "Area 4: Adult Basic Education, ESL, GED/HSE & WIOA Title II",
+      "title": "Zero-Tuition Open-Entry / Open-Exit Enrollment",
+      "description": "Fast-track intake for ABE/ESL/GED students without standard credit admissions barriers or SSN mandates."
+    },
+    {
+      "id": 1652,
+      "area": "Area 4: Adult Basic Education, ESL, GED/HSE & WIOA Title II",
+      "title": "NRS-Approved Assessment Manager (TABE, CASAS, BEST)",
+      "description": "Record scale scores and map automatically to OCTAE Educational Functioning Levels (EFLs)."
+    },
+    {
+      "id": 1653,
+      "area": "Area 4: Adult Basic Education, ESL, GED/HSE & WIOA Title II",
+      "title": "12-Hour Reportable-to-Participant Threshold Tracker",
+      "description": "Track instructional hours to distinguish reportable individuals from official NRS participants."
+    },
+    {
+      "id": 1654,
+      "area": "Area 4: Adult Basic Education, ESL, GED/HSE & WIOA Title II",
+      "title": "Pre-Test / Post-Test Pairing & Minimum-Hour Gate",
+      "description": "Enforce publisher-mandated hours between pre- and post-tests (e.g., 40–60 instructional hours) before post-testing."
+    },
+    {
+      "id": 1655,
+      "area": "Area 4: Adult Basic Education, ESL, GED/HSE & WIOA Title II",
+      "title": "Automated EFL Gain (MSG Type 1) Calculator",
+      "description": "Compare valid pre/post scores to calculate Measurable Skill Gains across ABE and ESL domains."
+    },
+    {
+      "id": 1656,
+      "area": "Area 4: Adult Basic Education, ESL, GED/HSE & WIOA Title II",
+      "title": "Secondary Credential (GED / HiSET) Subtest & MSG Tracker",
+      "description": "Track individual RLA, Math, Science, and Social Studies subtest passes and HSE diploma attainment."
+    },
+    {
+      "id": 1657,
+      "area": "Area 4: Adult Basic Education, ESL, GED/HSE & WIOA Title II",
+      "title": "IET (Integrated Education and Training) Bridge Co-Enrollment",
+      "description": "Pair adult literacy instruction concurrently with workforce certificate labs (e.g., CNA, Welding, Logistics)."
+    },
+    {
+      "id": 1658,
+      "area": "Area 4: Adult Basic Education, ESL, GED/HSE & WIOA Title II",
+      "title": "Periods of Participation (PoP) & 90-Day Exit Engine",
+      "description": "Automatically segment student enrollment into federal PoPs and trigger 90-day no-service exits."
+    },
+    {
+      "id": 1659,
+      "area": "Area 4: Adult Basic Education, ESL, GED/HSE & WIOA Title II",
+      "title": "WIOA Title II NRS Table 4, 4b & 5 Generator",
+      "description": "Automated generation of federal accountability tables by entering EFL and demographic cohort."
+    },
+    {
+      "id": 1660,
+      "area": "Area 4: Adult Basic Education, ESL, GED/HSE & WIOA Title II",
+      "title": "LACES-Style Diagnostic & Data-Integrity Edit Checks",
+      "description": "Flag missing baseline tests at 12+ hours, invalid test pairs, and upcoming fiscal-year post-test deadlines."
+    },
+    {
+      "id": 1661,
+      "area": "Area 4: Adult Basic Education, ESL, GED/HSE & WIOA Title II",
+      "title": "Post-Secondary & Employment Follow-Up Survey Queue",
+      "description": "Track Q2/Q4 post-exit employment, median earnings, and postsecondary transition outcomes."
+    },
+    {
+      "id": 1662,
+      "area": "Area 4: Adult Basic Education, ESL, GED/HSE & WIOA Title II",
+      "title": "Community Off-Site & Correctional Facility Classrooms",
+      "description": "Support attendance and offline-sync capture at libraries, churches, factories, and county jails."
+    },
+    {
+      "id": 1663,
+      "area": "Area 4: Adult Basic Education, ESL, GED/HSE & WIOA Title II",
+      "title": "Distance Learning / Proxy-Hour Tracking",
+      "description": "Track approved asynchronous software hours (e.g., Burlington English, Aztec, Essential Ed) alongside live seat time."
+    },
+    {
+      "id": 1664,
+      "area": "Area 4: Adult Basic Education, ESL, GED/HSE & WIOA Title II",
+      "title": "Volunteer Literacy Tutor Matching & Hour Logging",
+      "description": "Pair community volunteers with low-level readers and log federally reportable tutor hours."
+    },
+    {
+      "id": 1665,
+      "area": "Area 4: Adult Basic Education, ESL, GED/HSE & WIOA Title II",
+      "title": "Workplace ESL / Employer-Site Literacy Cohorts",
+      "description": "Manage contracted on-site ESL classes for regional manufacturing, hospitality, and healthcare employers."
+    },
+    {
+      "id": 1666,
+      "area": "Area 4: Adult Basic Education, ESL, GED/HSE & WIOA Title II",
+      "title": "Citizenship & Civics (IELCE) Milestone Tracking",
+      "description": "Track US naturalization prep, civics curriculum completion, and community integration milestones."
+    },
+    {
+      "id": 1667,
+      "area": "Area 4: Adult Basic Education, ESL, GED/HSE & WIOA Title II",
+      "title": "Barrier & Supportive Services Referral (SNAP, Transit, Childcare)",
+      "description": "Connect ABE/ESL learners to campus food pantry, bus passes, and Title I/CCAMPIS funds."
+    },
+    {
+      "id": 1668,
+      "area": "Area 4: Adult Basic Education, ESL, GED/HSE & WIOA Title II",
+      "title": "GED Voucher & Testing Fee Waiver Ledger",
+      "description": "Issue and reconcile state/institutional test vouchers so cost never blocks HSE testing."
+    },
+    {
+      "id": 1669,
+      "area": "Area 4: Adult Basic Education, ESL, GED/HSE & WIOA Title II",
+      "title": "Lowest-EFL Entering Subject Rule Engine",
+      "description": "Automatically assign federal entering EFL using lowest valid subject domain per OCTAE rules."
+    },
+    {
+      "id": 1670,
+      "area": "Area 4: Adult Basic Education, ESL, GED/HSE & WIOA Title II",
+      "title": "Digital Literacy & Northstar Assessment Tracking",
+      "description": "Track foundational computer/internet skills alongside reading and math gains."
+    },
+    {
+      "id": 1671,
+      "area": "Area 4: Adult Basic Education, ESL, GED/HSE & WIOA Title II",
+      "title": "Transition-to-College Bridge Advising Handoff",
+      "description": "Warm handoff of GED graduates into credit financial aid (FAFSA) and guided pathways onboarding."
+    },
+    {
+      "id": 1672,
+      "area": "Area 4: Adult Basic Education, ESL, GED/HSE & WIOA Title II",
+      "title": "Rolling Weekly Intake & Orientation Scheduler",
+      "description": "Automated placement into next available orientation without waiting 16 weeks for semester start."
+    },
+    {
+      "id": 1673,
+      "area": "Area 4: Adult Basic Education, ESL, GED/HSE & WIOA Title II",
+      "title": "Multi-Language Registration & Intake Portal",
+      "description": "Native support for Spanish, Arabic, Nepali, Somali, French, Ukrainian, and configurable community languages."
+    },
+    {
+      "id": 1674,
+      "area": "Area 4: Adult Basic Education, ESL, GED/HSE & WIOA Title II",
+      "title": "Instructor Daily Attendance Grid (Mobile-First)",
+      "description": "Fast 15-minute increment attendance capture for drop-in evening classes."
+    },
+    {
+      "id": 1675,
+      "area": "Area 4: Adult Basic Education, ESL, GED/HSE & WIOA Title II",
+      "title": "Waitlist & Seat-Utilization Rebalancing",
+      "description": "Reassign inactive evening ESL seats after consecutive absences to waiting community learners."
+    },
+    {
+      "id": 1676,
+      "area": "Area 4: Adult Basic Education, ESL, GED/HSE & WIOA Title II",
+      "title": "Career Pathway & Contextualized Curriculum Tagging",
+      "description": "Tag ABE lessons with healthcare, manufacturing, or IT contextual standards."
+    },
+    {
+      "id": 1677,
+      "area": "Area 4: Adult Basic Education, ESL, GED/HSE & WIOA Title II",
+      "title": "Co-Enrolled High School / Youth Re-Engagement (16–24) Consent",
+      "description": "Track underage withdrawal waivers and parent/district sign-off for HSE prep."
+    },
+    {
+      "id": 1678,
+      "area": "Area 4: Adult Basic Education, ESL, GED/HSE & WIOA Title II",
+      "title": "State Grant Cost-Per-Participant & Performance Funding Model",
+      "description": "Forecast state Title II reimbursement tied to MSG attainment and post-test rates."
+    },
+    {
+      "id": 1679,
+      "area": "Area 4: Adult Basic Education, ESL, GED/HSE & WIOA Title II",
+      "title": "Student Retention Nudge (SMS/WhatsApp-Style Outreach)",
+      "description": "Automated encouragement nudges after 2 missed classes before the 90-day exit clock expires."
+    },
+    {
+      "id": 1680,
+      "area": "Area 4: Adult Basic Education, ESL, GED/HSE & WIOA Title II",
+      "title": "Learning Disability & HSE Testing Accommodation Request Log",
+      "description": "Manage documentation for extended time or assistive tech on GED/HiSET exams."
+    },
+    {
+      "id": 1681,
+      "area": "Area 4: Adult Basic Education, ESL, GED/HSE & WIOA Title II",
+      "title": "Assessment Proctor Certification & Test-Booklet Inventory",
+      "description": "Track secure paper/online test forms, proctor expirations, and publisher seat licenses."
+    },
+    {
+      "id": 1682,
+      "area": "Area 4: Adult Basic Education, ESL, GED/HSE & WIOA Title II",
+      "title": "Student Goal-Setting & Career Interest Inventory",
+      "description": "Capture non-academic personal goals (read to children, job promotion, citizenship)."
+    },
+    {
+      "id": 1683,
+      "area": "Area 4: Adult Basic Education, ESL, GED/HSE & WIOA Title II",
+      "title": "Regional Workforce Board (WIOA Title I / III / IV) Co-Case Referral",
+      "description": "Bidirectional referral tracking with local American Job Centers."
+    },
+    {
+      "id": 1684,
+      "area": "Area 4: Adult Basic Education, ESL, GED/HSE & WIOA Title II",
+      "title": "IET Single-Set-of-Learning-Objectives (SSLO) Mapper",
+      "description": "Link adult ed standards directly to occupational skill competencies in one syllabus."
+    },
+    {
+      "id": 1685,
+      "area": "Area 4: Adult Basic Education, ESL, GED/HSE & WIOA Title II",
+      "title": "Instructor Professional Development & Credential Log",
+      "description": "Track state-required adult education PD hours and ESL/ABE endorsements."
+    },
+    {
+      "id": 1686,
+      "area": "Area 4: Adult Basic Education, ESL, GED/HSE & WIOA Title II",
+      "title": "Classroom Laptop/Hotspot Loaner Integration",
+      "description": "Lend Chromebooks/hotspots to ABE learners via Library circulation without credit-hold friction."
+    },
+    {
+      "id": 1687,
+      "area": "Area 4: Adult Basic Education, ESL, GED/HSE & WIOA Title II",
+      "title": "Graduation & HSE Recognition Ceremony Roster",
+      "description": "Track HSE completers eligible for college commencement and transition scholarships."
+    },
+    {
+      "id": 1688,
+      "area": "Area 4: Adult Basic Education, ESL, GED/HSE & WIOA Title II",
+      "title": "Longitudinal Wage & Postsecondary Match Export",
+      "description": "Privacy-preserving export for state Unemployment Insurance (UI) wage record matching."
+    },
+    {
+      "id": 1689,
+      "area": "Area 4: Adult Basic Education, ESL, GED/HSE & WIOA Title II",
+      "title": "Correctional Education Contraband-Free Offline Packet Export",
+      "description": "Print/offline curriculum and assessment sync for restricted correctional labs."
+    },
+    {
+      "id": 1690,
+      "area": "Area 4: Adult Basic Education, ESL, GED/HSE & WIOA Title II",
+      "title": "Employer Satisfaction & Workplace Literacy ROI Survey",
+      "description": "Measure supervisor-reported safety, quality, and retention gains from on-site ESL."
+    },
+    {
+      "id": 1691,
+      "area": "Area 4: Adult Basic Education, ESL, GED/HSE & WIOA Title II",
+      "title": "Childcare & Evening Transit Coordination Flag",
+      "description": "Coordinate evening ABE classes with evening campus childcare or transit schedules."
+    },
+    {
+      "id": 1692,
+      "area": "Area 4: Adult Basic Education, ESL, GED/HSE & WIOA Title II",
+      "title": "Test-Score Anomaly & Retest Audit Trail",
+      "description": "Flag unusually rapid gains or out-of-window retests for assessment integrity."
+    },
+    {
+      "id": 1693,
+      "area": "Area 4: Adult Basic Education, ESL, GED/HSE & WIOA Title II",
+      "title": "Micro-Credential / Digital Badge Issuance for Adult Ed",
+      "description": "Issue verifiable badges for Workplace Readiness, Digital Literacy, and Pre-Apprenticeship."
+    },
+    {
+      "id": 1694,
+      "area": "Area 4: Adult Basic Education, ESL, GED/HSE & WIOA Title II",
+      "title": "Refugee & Newcomer Resettlement Agency Intake Bridge",
+      "description": "Bulk-friendly intake pipeline for local refugee resettlement partner referrals."
+    },
+    {
+      "id": 1695,
+      "area": "Area 4: Adult Basic Education, ESL, GED/HSE & WIOA Title II",
+      "title": "Grant Indirect & Match (In-Kind Classroom Space) Ledger",
+      "description": "Document donated community classroom space and volunteer hours as federal grant match."
+    },
+    {
+      "id": 1696,
+      "area": "Area 4: Adult Basic Education, ESL, GED/HSE & WIOA Title II",
+      "title": "Student Persistence Milestone Celebrations",
+      "description": "Automated certificate generation at 40 hours, EFL gain, and first GED subtest pass."
+    },
+    {
+      "id": 1697,
+      "area": "Area 4: Adult Basic Education, ESL, GED/HSE & WIOA Title II",
+      "title": "Cohort-Level MSG Conversion Funnel Dashboard",
+      "description": "Visualize Enrolled -> 12+ Hours -> Post-Tested -> MSG Earned -> Transitioned."
+    },
+    {
+      "id": 1698,
+      "area": "Area 4: Adult Basic Education, ESL, GED/HSE & WIOA Title II",
+      "title": "State Data Submission Validator (Dry-Run Schema Check)",
+      "description": "Pre-validate state/NRS XML/CSV files before uploading to state portal."
+    },
+    {
+      "id": 1699,
+      "area": "Area 4: Adult Basic Education, ESL, GED/HSE & WIOA Title II",
+      "title": "Bilingual Tutor & Peer Mentor Scheduling",
+      "description": "Book 1-on-1 tutoring sessions aligned to evening adult learner work shifts."
+    },
+    {
+      "id": 1700,
+      "area": "Area 4: Adult Basic Education, ESL, GED/HSE & WIOA Title II",
+      "title": "Unified Title II Annual Federal Audit & Monitoring Binder",
+      "description": "Export complete sample student files, test protocols, and MSG evidence for state monitors."
+    },
+    {
+      "id": 1701,
+      "area": "Area 5: SBDC, Entrepreneurship & Regional Business Incubator",
+      "title": "Public Entrepreneur Intake & Digital SBA Form 641",
+      "description": "Online registration with e-signed federal counseling request and demographic disclosure."
+    },
+    {
+      "id": 1702,
+      "area": "Area 5: SBDC, Entrepreneurship & Regional Business Incubator",
+      "title": "Counseling Session Time Ledger (Prep + Contact Hours)",
+      "description": "Track counselor preparation, face-to-face/virtual contact hours, and topic codes for SBA credit."
+    },
+    {
+      "id": 1703,
+      "area": "Area 5: SBDC, Entrepreneurship & Regional Business Incubator",
+      "title": "Reportable vs. Non-Reportable Counseling Segmentation",
+      "description": "Separate SBA-reportable advisory sessions from internal notes or non-qualifying inquiries."
+    },
+    {
+      "id": 1704,
+      "area": "Area 5: SBDC, Entrepreneurship & Regional Business Incubator",
+      "title": "Business Lifecycle Tracking (Pre-Venture -> In-Business -> Scaled)",
+      "description": "Track venture progression and business start-date verification."
+    },
+    {
+      "id": 1705,
+      "area": "Area 5: SBDC, Entrepreneurship & Regional Business Incubator",
+      "title": "Capital Formation & Infusion Tracker",
+      "description": "Segregate SBA 7(a)/504/Microloans, commercial loans, equity/angel investment, and SBIR/STTR grants."
+    },
+    {
+      "id": 1706,
+      "area": "Area 5: SBDC, Entrepreneurship & Regional Business Incubator",
+      "title": "Capital Attribution & Counseling-Link Audit",
+      "description": "Link each capital infusion event to documented SBDC counseling sessions for defensible impact claims."
+    },
+    {
+      "id": 1707,
+      "area": "Area 5: SBDC, Entrepreneurship & Regional Business Incubator",
+      "title": "Jobs Created & Jobs Retained Impact Ledger",
+      "description": "Record verified FTEs added or saved with employer attestation."
+    },
+    {
+      "id": 1708,
+      "area": "Area 5: SBDC, Entrepreneurship & Regional Business Incubator",
+      "title": "Entrepreneurial Training Workshop & Attendee CRM",
+      "description": "Manage Lean Canvas, QuickBooks, GovCon, and tax workshops with automatic contact-hour rollup."
+    },
+    {
+      "id": 1709,
+      "area": "Area 5: SBDC, Entrepreneurship & Regional Business Incubator",
+      "title": "Incubator Desk, Office & Wet-Lab Lease Management",
+      "description": "Manage tenant leases, graduated rent escalations, mailbox services, and utility sub-billing."
+    },
+    {
+      "id": 1710,
+      "area": "Area 5: SBDC, Entrepreneurship & Regional Business Incubator",
+      "title": "Makerspace / FabLab Equipment Certification & Access Gate",
+      "description": "Require safety badge completion before unlocking CNC, laser cutter, or 3D printer reservations."
+    },
+    {
+      "id": 1711,
+      "area": "Area 5: SBDC, Entrepreneurship & Regional Business Incubator",
+      "title": "GovCon / APEX Accelerator (PTAC) Bid-Match & Award Tracker",
+      "description": "Track CAGE codes, SAM.gov status, NAICS codes, and federal/state contract wins."
+    },
+    {
+      "id": 1712,
+      "area": "Area 5: SBDC, Entrepreneurship & Regional Business Incubator",
+      "title": "Minority / Women / Veteran / HUBZone Certification Pipeline",
+      "description": "Guide businesses through 8(a), WOSB, VOSB, and state DBE certification milestones."
+    },
+    {
+      "id": 1713,
+      "area": "Area 5: SBDC, Entrepreneurship & Regional Business Incubator",
+      "title": "SBA EDMIS / Nexus XML & Scorecard Export",
+      "description": "Generate compliant federal scorecards and electronic impact uploads."
+    },
+    {
+      "id": 1714,
+      "area": "Area 5: SBDC, Entrepreneurship & Regional Business Incubator",
+      "title": "Confidentiality & Non-Disclosure Conflict Check",
+      "description": "Prevent advisor conflicts of interest and enforce strict NDA barriers between competing startups."
+    },
+    {
+      "id": 1715,
+      "area": "Area 5: SBDC, Entrepreneurship & Regional Business Incubator",
+      "title": "Client Milestone Sign-Off & Economic Impact Attestation",
+      "description": "Capture digital client signature verifying reported revenue growth, start, or loan closing."
+    },
+    {
+      "id": 1716,
+      "area": "Area 5: SBDC, Entrepreneurship & Regional Business Incubator",
+      "title": "Financial Projection & Cash-Flow Workbook Builder",
+      "description": "Integrated 3-year P&L, break-even, and loan-readiness template for pre-venture clients."
+    },
+    {
+      "id": 1717,
+      "area": "Area 5: SBDC, Entrepreneurship & Regional Business Incubator",
+      "title": "Lender Match & Bankability Readiness Score",
+      "description": "Match loan-ready clients to regional CDFI, credit union, and SBA lenders."
+    },
+    {
+      "id": 1718,
+      "area": "Area 5: SBDC, Entrepreneurship & Regional Business Incubator",
+      "title": "Export / International Trade Assistance Log",
+      "description": "Track new-to-export clients, harmonized tariff readiness, and export sales volume."
+    },
+    {
+      "id": 1719,
+      "area": "Area 5: SBDC, Entrepreneurship & Regional Business Incubator",
+      "title": "Student Intern & Faculty Fellow Consulting Match",
+      "description": "Pair college business/marketing students with incubator startups for capstone projects."
+    },
+    {
+      "id": 1720,
+      "area": "Area 5: SBDC, Entrepreneurship & Regional Business Incubator",
+      "title": "Pitch Competition & Seed-Grant Application Portal",
+      "description": "Manage regional pitch contests, judge scoring rubrics, and non-dilutive micro-grant awards."
+    },
+    {
+      "id": 1721,
+      "area": "Area 5: SBDC, Entrepreneurship & Regional Business Incubator",
+      "title": "Rural, LMI & Underserved Community Penetration Analytics",
+      "description": "Track geographic and demographic reach across the college's service district."
+    },
+    {
+      "id": 1722,
+      "area": "Area 5: SBDC, Entrepreneurship & Regional Business Incubator",
+      "title": "Incubator Graduation & Anchor-Tenant Transition Rules",
+      "description": "Track 24–36 month residency limits and off-boarding into regional commercial real estate."
+    },
+    {
+      "id": 1723,
+      "area": "Area 5: SBDC, Entrepreneurship & Regional Business Incubator",
+      "title": "Intellectual Property & Legal Clinic Referral Queue",
+      "description": "Coordinate pro-bono patent/trademark office hours with partner law clinics."
+    },
+    {
+      "id": 1724,
+      "area": "Area 5: SBDC, Entrepreneurship & Regional Business Incubator",
+      "title": "Shared Conference Room & Podcast Studio Booking",
+      "description": "Tenant self-service booking with monthly free-hour quotas and overage billing."
+    },
+    {
+      "id": 1725,
+      "area": "Area 5: SBDC, Entrepreneurship & Regional Business Incubator",
+      "title": "Commercial Kitchen / Food-Business Incubator Compliance",
+      "description": "Track ServSafe certs, health department permits, and cold-storage shelf leases."
+    },
+    {
+      "id": 1726,
+      "area": "Area 5: SBDC, Entrepreneurship & Regional Business Incubator",
+      "title": "Annual Client Impact Survey Automation",
+      "description": "Automated annual economic-impact outreach to every active/past client for longitudinal ROI."
+    },
+    {
+      "id": 1727,
+      "area": "Area 5: SBDC, Entrepreneurship & Regional Business Incubator",
+      "title": "Advisor Caseload & Specialty Directory",
+      "description": "Route clients automatically by industry (retail, tech, agriculture, manufacturing, childcare)."
+    },
+    {
+      "id": 1728,
+      "area": "Area 5: SBDC, Entrepreneurship & Regional Business Incubator",
+      "title": "Grant-Funded Match & Non-Federal Leverage Tracker",
+      "description": "Track local chamber, bank sponsorship, and college in-kind space match for SBA renewal."
+    },
+    {
+      "id": 1729,
+      "area": "Area 5: SBDC, Entrepreneurship & Regional Business Incubator",
+      "title": "Cybersecurity Readiness (CMMC / NIST) Self-Assessment",
+      "description": "Help regional small defense suppliers prepare for federal cyber compliance."
+    },
+    {
+      "id": 1730,
+      "area": "Area 5: SBDC, Entrepreneurship & Regional Business Incubator",
+      "title": "Succession Planning & Business Acquisition Advisory Track",
+      "description": "Support retiring local business owners transferring firms to employees or alumni."
+    },
+    {
+      "id": 1731,
+      "area": "Area 5: SBDC, Entrepreneurship & Regional Business Incubator",
+      "title": "Co-Counseling & Multi-Center Referral Handoff",
+      "description": "Transfer or co-counsel specialized clients across state SBDC network centers cleanly."
+    },
+    {
+      "id": 1732,
+      "area": "Area 5: SBDC, Entrepreneurship & Regional Business Incubator",
+      "title": "Disaster Recovery (EIDL / Continuity) Rapid Response Intake",
+      "description": "Spin up emergency business triage workflows during regional floods, storms, or closures."
+    },
+    {
+      "id": 1733,
+      "area": "Area 5: SBDC, Entrepreneurship & Regional Business Incubator",
+      "title": "Startup Mentor Network & Office-Hours Booking",
+      "description": "Manage vetted volunteer entrepreneurs-in-residence (EIRs) and session feedback."
+    },
+    {
+      "id": 1734,
+      "area": "Area 5: SBDC, Entrepreneurship & Regional Business Incubator",
+      "title": "Lab / Makerspace Material Billing & Waste Tracking",
+      "description": "Charge tenants for acrylic, filament, metal stock, or bio-consumables at cost-recovery rates."
+    },
+    {
+      "id": 1735,
+      "area": "Area 5: SBDC, Entrepreneurship & Regional Business Incubator",
+      "title": "Sales Revenue Increase & Tax-Base Impact Estimator",
+      "description": "Aggregate verified revenue gains into regional economic multiplier reports for trustees."
+    },
+    {
+      "id": 1736,
+      "area": "Area 5: SBDC, Entrepreneurship & Regional Business Incubator",
+      "title": "Custom Client Action-Plan & Accountability Checklist",
+      "description": "Assign concrete pre-loan tasks (EIN, zoning, insurance, operating agreement) with due dates."
+    },
+    {
+      "id": 1737,
+      "area": "Area 5: SBDC, Entrepreneurship & Regional Business Incubator",
+      "title": "Event Sponsorship & Partner Co-Host Attribution",
+      "description": "Track co-hosted workshops with Chambers of Commerce, banks, and municipalities."
+    },
+    {
+      "id": 1738,
+      "area": "Area 5: SBDC, Entrepreneurship & Regional Business Incubator",
+      "title": "Document Vault for Business Plans & Pitch Decks",
+      "description": "Versioned, NDA-protected client document storage separate from student academic records."
+    },
+    {
+      "id": 1739,
+      "area": "Area 5: SBDC, Entrepreneurship & Regional Business Incubator",
+      "title": "Bilingual Small-Business Intake & Counseling Matching",
+      "description": "Match non-English-speaking founders with bilingual advisors and translated templates."
+    },
+    {
+      "id": 1740,
+      "area": "Area 5: SBDC, Entrepreneurship & Regional Business Incubator",
+      "title": "Client Satisfaction (NPS) & Counselor Quality Review",
+      "description": "Trigger post-session feedback and SBA quality assurance metrics."
+    },
+    {
+      "id": 1741,
+      "area": "Area 5: SBDC, Entrepreneurship & Regional Business Incubator",
+      "title": "High-Growth / SBIR Commercialization Readiness Tracker",
+      "description": "Track R&D commercialization milestones, NSF I-Corps, and phase I/II submissions."
+    },
+    {
+      "id": 1742,
+      "area": "Area 5: SBDC, Entrepreneurship & Regional Business Incubator",
+      "title": "Incubator Access Badge & After-Hours Keycard Sync",
+      "description": "Provision 24/7 tenant door access tied to active lease and safety orientation."
+    },
+    {
+      "id": 1743,
+      "area": "Area 5: SBDC, Entrepreneurship & Regional Business Incubator",
+      "title": "Vendor & Procurement Onboarding Fair Manager",
+      "description": "Connect local small businesses directly with college and regional anchor-institution buyers."
+    },
+    {
+      "id": 1744,
+      "area": "Area 5: SBDC, Entrepreneurship & Regional Business Incubator",
+      "title": "Social Enterprise & Nonprofit Formation Track",
+      "description": "Specialized 501(c)(3), board governance, and grant-readiness checklists."
+    },
+    {
+      "id": 1745,
+      "area": "Area 5: SBDC, Entrepreneurship & Regional Business Incubator",
+      "title": "E-Commerce & Digital Marketing Audit Checklist",
+      "description": "Structured diagnostic for Main Street retail SEO, POS, and online sales readiness."
+    },
+    {
+      "id": 1746,
+      "area": "Area 5: SBDC, Entrepreneurship & Regional Business Incubator",
+      "title": "Childcare Business Accelerator Cohort Tools",
+      "description": "Specialized licensing, pro-forma, and subsidy-readiness templates for regional home/center providers."
+    },
+    {
+      "id": 1747,
+      "area": "Area 5: SBDC, Entrepreneurship & Regional Business Incubator",
+      "title": "Duplicate Client & EIN De-Duplication Engine",
+      "description": "Prevent double-counting businesses across multiple founders or DBA name changes."
+    },
+    {
+      "id": 1748,
+      "area": "Area 5: SBDC, Entrepreneurship & Regional Business Incubator",
+      "title": "State Legislative & Board Economic Impact One-Pager",
+      "description": "Real-time county-by-county summary of jobs, businesses started, and capital raised."
+    },
+    {
+      "id": 1749,
+      "area": "Area 5: SBDC, Entrepreneurship & Regional Business Incubator",
+      "title": "Alumni Entrepreneur Directory & Showcase",
+      "description": "Public-facing directory promoting locally launched incubator and student businesses."
+    },
+    {
+      "id": 1750,
+      "area": "Area 5: SBDC, Entrepreneurship & Regional Business Incubator",
+      "title": "SBA Annual Financial & Programmatic Audit Binder",
+      "description": "One-click export of time logs, 641 forms, capital backup docs, and training rosters."
+    },
+    {
+      "id": 1751,
+      "area": "Area 6: Performing Arts, Planetarium, Athletics Box Office & Conferences",
+      "title": "Reserved-Seat Interactive Venue Map Builder",
+      "description": "Custom SVG/grid seating charts for auditoriums, black-box theaters, bleachers, and planetarium domes."
+    },
+    {
+      "id": 1752,
+      "area": "Area 6: Performing Arts, Planetarium, Athletics Box Office & Conferences",
+      "title": "Tiered Pricing, Hold Codes & ADA Accessible Seating",
+      "description": "Manage orchestra/balcony tiers, house/VIP holds, and wheelchair + companion seat pairing."
+    },
+    {
+      "id": 1753,
+      "area": "Area 6: Performing Arts, Planetarium, Athletics Box Office & Conferences",
+      "title": "Season Subscriptions & Choose-Your-Own (CYO) Flex Packs",
+      "description": "Support fixed-seat season renewals and multi-show flexible ticket bundles."
+    },
+    {
+      "id": 1754,
+      "area": "Area 6: Performing Arts, Planetarium, Athletics Box Office & Conferences",
+      "title": "Patron & Household Unified CRM",
+      "description": "Consolidate ticket purchases, season subscriptions, donations, and conference attendance into one patron record."
+    },
+    {
+      "id": 1755,
+      "area": "Area 6: Performing Arts, Planetarium, Athletics Box Office & Conferences",
+      "title": "Student Free / Discounted Ticket Validation",
+      "description": "Verify active term enrollment via SIS ID for free/discounted student rush tickets."
+    },
+    {
+      "id": 1756,
+      "area": "Area 6: Performing Arts, Planetarium, Athletics Box Office & Conferences",
+      "title": "Mobile Wallet / QR Ticket Delivery & Gate Scanning",
+      "description": "Instant Apple/Google Wallet or QR ticket generation with offline-tolerant door check-in."
+    },
+    {
+      "id": 1757,
+      "area": "Area 6: Performing Arts, Planetarium, Athletics Box Office & Conferences",
+      "title": "Walk-Up Box Office POS & Will-Call Window",
+      "description": "Fast cash/card box office checkout, seat swaps, and physical ticket printing."
+    },
+    {
+      "id": 1758,
+      "area": "Area 6: Performing Arts, Planetarium, Athletics Box Office & Conferences",
+      "title": "Post-Purchase Donor Conversion & Recurring Giving",
+      "description": "Prompt ticket buyers at checkout to add a Friends-of-Arts or Athletic Booster gift."
+    },
+    {
+      "id": 1759,
+      "area": "Area 6: Performing Arts, Planetarium, Athletics Box Office & Conferences",
+      "title": "K-12 School Matinee & Planetarium Field-Trip Booking",
+      "description": "Group reservations, bus parking instructions, teacher chaperone ratios, and school PO invoicing."
+    },
+    {
+      "id": 1760,
+      "area": "Area 6: Performing Arts, Planetarium, Athletics Box Office & Conferences",
+      "title": "External Conference & Facility Rental Contract Engine",
+      "description": "Quote, book, and contract auditoriums, gyms, and conference centers to community organizations."
+    },
+    {
+      "id": 1761,
+      "area": "Area 6: Performing Arts, Planetarium, Athletics Box Office & Conferences",
+      "title": "Certificate of Insurance (COI) & Alcohol/Security Gate",
+      "description": "Block external rental confirmation until COI and Campus Police staffing approval are uploaded."
+    },
+    {
+      "id": 1762,
+      "area": "Area 6: Performing Arts, Planetarium, Athletics Box Office & Conferences",
+      "title": "AV, Stage-Crew & Catering Work-Order Dispatch",
+      "description": "Auto-generate setup sheets for Facilities, Custodial, IT/AV, and Dining from event bookings."
+    },
+    {
+      "id": 1763,
+      "area": "Area 6: Performing Arts, Planetarium, Athletics Box Office & Conferences",
+      "title": "ASCAP / BMI / Royalties & Box-Office Settlement Report",
+      "description": "Track gross/net box office splits and per-performance licensing fee calculations."
+    },
+    {
+      "id": 1764,
+      "area": "Area 6: Performing Arts, Planetarium, Athletics Box Office & Conferences",
+      "title": "Dynamic Pricing & Early-Bird / Promo Code Engine",
+      "description": "Time-boxed promo codes, group discounts, and alumni presale windows."
+    },
+    {
+      "id": 1765,
+      "area": "Area 6: Performing Arts, Planetarium, Athletics Box Office & Conferences",
+      "title": "Self-Serve Subscriber Ticket Exchanges & Returns",
+      "description": "Allow season subscribers to swap performance dates online without calling the box office."
+    },
+    {
+      "id": 1766,
+      "area": "Area 6: Performing Arts, Planetarium, Athletics Box Office & Conferences",
+      "title": "Conference Multi-Track Agenda & CEU Session Check-In",
+      "description": "Manage breakout room capacities, speaker bios, and continuing education certificates."
+    },
+    {
+      "id": 1767,
+      "area": "Area 6: Performing Arts, Planetarium, Athletics Box Office & Conferences",
+      "title": "Exhibitor Booth & Event Sponsorship Portal",
+      "description": "Sell conference vendor tables, electrical drops, and program ad placements."
+    },
+    {
+      "id": 1768,
+      "area": "Area 6: Performing Arts, Planetarium, Athletics Box Office & Conferences",
+      "title": "Gallery & Museum Timed-Entry Admission",
+      "description": "Free or paid timed-slot capacity control for campus art galleries and special exhibits."
+    },
+    {
+      "id": 1769,
+      "area": "Area 6: Performing Arts, Planetarium, Athletics Box Office & Conferences",
+      "title": "Athletics Gate Receipts, Booster Passes & Conference Pass",
+      "description": "Season passes, digital punch-cards, and visiting-team pass lists."
+    },
+    {
+      "id": 1770,
+      "area": "Area 6: Performing Arts, Planetarium, Athletics Box Office & Conferences",
+      "title": "Usher, Docent & Student Work-Study Shift Scheduling",
+      "description": "Schedule front-of-house volunteers and student stagehands with check-in tracking."
+    },
+    {
+      "id": 1771,
+      "area": "Area 6: Performing Arts, Planetarium, Athletics Box Office & Conferences",
+      "title": "Deferred Ticket Revenue & Post-Show GL Recognition",
+      "description": "Hold advance ticket cash in deferred liability and recognize revenue cleanly upon curtain rise."
+    },
+    {
+      "id": 1772,
+      "area": "Area 6: Performing Arts, Planetarium, Athletics Box Office & Conferences",
+      "title": "Show Cancellation & Mass Refund / Credit Voucher Engine",
+      "description": "One-click performance cancellation issuing refunds or patron account credits."
+    },
+    {
+      "id": 1773,
+      "area": "Area 6: Performing Arts, Planetarium, Athletics Box Office & Conferences",
+      "title": "Patron Tax-Deductible Receipt Generator",
+      "description": "Separate fair-market ticket benefit from charitable contribution portion per IRS rules."
+    },
+    {
+      "id": 1774,
+      "area": "Area 6: Performing Arts, Planetarium, Athletics Box Office & Conferences",
+      "title": "Waitlist & Sold-Out Ticket Release Notification",
+      "description": "Automatically notify waitlisted patrons when hold seats are released."
+    },
+    {
+      "id": 1775,
+      "area": "Area 6: Performing Arts, Planetarium, Athletics Box Office & Conferences",
+      "title": "Concessions & Merchandise (Playbills/Spirit Wear) POS",
+      "description": "Lobby concession and program sales tied to inventory and event P&L."
+    },
+    {
+      "id": 1776,
+      "area": "Area 6: Performing Arts, Planetarium, Athletics Box Office & Conferences",
+      "title": "Backstage Green-Room & Visiting-Artist Rider Checklist",
+      "description": "Track hospitality, piano tuning, lighting plots, and W-9/1099 artist payouts."
+    },
+    {
+      "id": 1777,
+      "area": "Area 6: Performing Arts, Planetarium, Athletics Box Office & Conferences",
+      "title": "Pre-Show & Post-Show Patron Automated Emails",
+      "description": "Send parking, door-open, runtime, and post-show survey emails automatically."
+    },
+    {
+      "id": 1778,
+      "area": "Area 6: Performing Arts, Planetarium, Athletics Box Office & Conferences",
+      "title": "Accessibility Request Tracking (ASL, Captioning, Sensory Kits)",
+      "description": "Capture patron ADA accommodations at checkout and alert house management."
+    },
+    {
+      "id": 1779,
+      "area": "Area 6: Performing Arts, Planetarium, Athletics Box Office & Conferences",
+      "title": "Complimentary Ticket Allocation & Trustee/VIP Tracking",
+      "description": "Enforce comp-ticket caps and audit trail for institutional compliance."
+    },
+    {
+      "id": 1780,
+      "area": "Area 6: Performing Arts, Planetarium, Athletics Box Office & Conferences",
+      "title": "Multi-Campus Venue Master Calendar",
+      "description": "Prevent conflicting concerts, graduations, and community rentals across all campus halls."
+    },
+    {
+      "id": 1781,
+      "area": "Area 6: Performing Arts, Planetarium, Athletics Box Office & Conferences",
+      "title": "Ticket Scalping / Bot Rate-Limiting & Order Caps",
+      "description": "Enforce per-household limits on high-demand graduations or touring shows."
+    },
+    {
+      "id": 1782,
+      "area": "Area 6: Performing Arts, Planetarium, Athletics Box Office & Conferences",
+      "title": "Real-Time Box Office Settlement & Show P&L Dashboard",
+      "description": "Live ticket velocity, comp ratio, and net margin vs. production budget."
+    },
+    {
+      "id": 1783,
+      "area": "Area 6: Performing Arts, Planetarium, Athletics Box Office & Conferences",
+      "title": "Planetarium Show & Dome License Catalog",
+      "description": "Track show runtimes, grade-level alignment, and dome licensing expirations."
+    },
+    {
+      "id": 1784,
+      "area": "Area 6: Performing Arts, Planetarium, Athletics Box Office & Conferences",
+      "title": "Athletic Tournament Bracket & Multi-Day Pass Support",
+      "description": "Manage regional NJCAA tournament passes and multi-game day admissions."
+    },
+    {
+      "id": 1785,
+      "area": "Area 6: Performing Arts, Planetarium, Athletics Box Office & Conferences",
+      "title": "Digital Playbill & Program QR Generator",
+      "description": "Mobile-friendly cast bios and sponsor ads replacing costly print runs (or linking to Print Shop)."
+    },
+    {
+      "id": 1786,
+      "area": "Area 6: Performing Arts, Planetarium, Athletics Box Office & Conferences",
+      "title": "Donor Presale Tiers & Loyalty Priority Windows",
+      "description": "Open seats 48 hours early to major donors and season subscribers."
+    },
+    {
+      "id": 1787,
+      "area": "Area 6: Performing Arts, Planetarium, Athletics Box Office & Conferences",
+      "title": "Third-Party Promoter Split Settlement",
+      "description": "Compute promoter splits, facility fees, and credit card processing deductions cleanly."
+    },
+    {
+      "id": 1788,
+      "area": "Area 6: Performing Arts, Planetarium, Athletics Box Office & Conferences",
+      "title": "Box Office Cash Drawer & Daily Deposit Reconciliation",
+      "description": "Multi-clerk drawer counts matching Bursar treasury deposits."
+    },
+    {
+      "id": 1789,
+      "area": "Area 6: Performing Arts, Planetarium, Athletics Box Office & Conferences",
+      "title": "Conference Badge Printing & On-Site Kiosk",
+      "description": "Print attendee name badges with QR codes for session tracking."
+    },
+    {
+      "id": 1790,
+      "area": "Area 6: Performing Arts, Planetarium, Athletics Box Office & Conferences",
+      "title": "Parking Permit & Event Shuttle Integration",
+      "description": "Bundle event parking passes or link Campus Police traffic control orders."
+    },
+    {
+      "id": 1791,
+      "area": "Area 6: Performing Arts, Planetarium, Athletics Box Office & Conferences",
+      "title": "Weather-Delay & Outdoor Amphitheater Contingency Alert",
+      "description": "Bulk SMS blast for rain-location moves or delayed kickoffs."
+    },
+    {
+      "id": 1792,
+      "area": "Area 6: Performing Arts, Planetarium, Athletics Box Office & Conferences",
+      "title": "Patron Privacy & Opt-In Marketing Preferences",
+      "description": "Enforce CAN-SPAM / GDPR communication consent and opt-out rules."
+    },
+    {
+      "id": 1793,
+      "area": "Area 6: Performing Arts, Planetarium, Athletics Box Office & Conferences",
+      "title": "Alumni & Community Arts Outreach Metrics",
+      "description": "Report annual public attendance and K-12 matinee reach to state arts councils and trustees."
+    },
+    {
+      "id": 1794,
+      "area": "Area 6: Performing Arts, Planetarium, Athletics Box Office & Conferences",
+      "title": "Gift Certificate & Patron Wallet Credits",
+      "description": "Issue redeemable gift vouchers usable across theater, music, and planetarium events."
+    },
+    {
+      "id": 1795,
+      "area": "Area 6: Performing Arts, Planetarium, Athletics Box Office & Conferences",
+      "title": "Box Office Agent Override & Audit Log",
+      "description": "Require manager PIN and reason code for manual price overrides or fee waivers."
+    },
+    {
+      "id": 1796,
+      "area": "Area 6: Performing Arts, Planetarium, Athletics Box Office & Conferences",
+      "title": "Sound/Lighting Inventory & Rigging Inspection Tie-In",
+      "description": "Link theatrical fly-system and dimmer inspections to Facilities CMMS."
+    },
+    {
+      "id": 1797,
+      "area": "Area 6: Performing Arts, Planetarium, Athletics Box Office & Conferences",
+      "title": "Student Ensemble Audition & Performance Credit Sync",
+      "description": "Track cast/crew participation for performing arts scholarship compliance."
+    },
+    {
+      "id": 1798,
+      "area": "Area 6: Performing Arts, Planetarium, Athletics Box Office & Conferences",
+      "title": "Conference Lodging & Local Hotel Block Links",
+      "description": "Track negotiated hotel room blocks and shuttle headcounts for regional conferences."
+    },
+    {
+      "id": 1799,
+      "area": "Area 6: Performing Arts, Planetarium, Athletics Box Office & Conferences",
+      "title": "Real-Time Door Count vs. Fire-Marshal Capacity Guard",
+      "description": "Live occupancy counter warning ushers before venue fire code limit."
+    },
+    {
+      "id": 1800,
+      "area": "Area 6: Performing Arts, Planetarium, Athletics Box Office & Conferences",
+      "title": "Annual Performing Arts & Venue Economic Impact Report",
+      "description": "Board-ready summary of public engagement, rental revenue, and subsidy offset."
+    },
+    {
+      "id": 1801,
+      "area": "Area 7: Campus Police, Clery Compliance, CAD/RMS & Emergency Ops",
+      "title": "Campus CAD (Computer-Aided Dispatch) Call & Unit Board",
+      "description": "Log incoming 911/non-emergency calls, dispatch patrol units, and timestamp arrival/clear status."
+    },
+    {
+      "id": 1802,
+      "area": "Area 7: Campus Police, Clery Compliance, CAD/RMS & Emergency Ops",
+      "title": "Clery Act Geography & Campus/Non-Campus Parcel Map",
+      "description": "Tag every incident automatically as On-Campus, Non-Campus Building, or Public Property."
+    },
+    {
+      "id": 1803,
+      "area": "Area 7: Campus Police, Clery Compliance, CAD/RMS & Emergency Ops",
+      "title": "Clery Crime Classification & Hierarchy Rule Engine",
+      "description": "Classify criminal homicide, sex offenses, robbery, burglary, VAWA, and arrests per federal Clery handbook."
+    },
+    {
+      "id": 1804,
+      "area": "Area 7: Campus Police, Clery Compliance, CAD/RMS & Emergency Ops",
+      "title": "Automated Daily Crime Log (60-Day Public View)",
+      "description": "Publish compliant public crime log within 2 business days while redacting victim PII."
+    },
+    {
+      "id": 1805,
+      "area": "Area 7: Campus Police, Clery Compliance, CAD/RMS & Emergency Ops",
+      "title": "Timely Warning & Emergency Notification (Rave-Style Blast)",
+      "description": "Multi-channel SMS, email, desktop, and digital signage alerts with delivery audit trail."
+    },
+    {
+      "id": 1806,
+      "area": "Area 7: Campus Police, Clery Compliance, CAD/RMS & Emergency Ops",
+      "title": "Campus Security Authority (CSA) Confidential Reporting Portal",
+      "description": "Easy mobile form for coaches, advisors, and club sponsors to submit Clery-reportable crimes."
+    },
+    {
+      "id": 1807,
+      "area": "Area 7: Campus Police, Clery Compliance, CAD/RMS & Emergency Ops",
+      "title": "Annual Security Report (ASR) & Fire Safety Data Compiler",
+      "description": "Generate federal Clery statistical tables across all campuses and satellite centers."
+    },
+    {
+      "id": 1808,
+      "area": "Area 7: Campus Police, Clery Compliance, CAD/RMS & Emergency Ops",
+      "title": "Police RMS Case Management & Supervisor Approval",
+      "description": "Structured incident narratives, supplementals, and sergeant review sign-off."
+    },
+    {
+      "id": 1809,
+      "area": "Area 7: Campus Police, Clery Compliance, CAD/RMS & Emergency Ops",
+      "title": "Property & Evidence Chain-of-Custody Vault",
+      "description": "Barcode intake, locker assignment, transfer logs, and court/destruction disposition."
+    },
+    {
+      "id": 1810,
+      "area": "Area 7: Campus Police, Clery Compliance, CAD/RMS & Emergency Ops",
+      "title": "Behavioral Intervention Team (BIT) / Threat Assessment Case File",
+      "description": "Cross-functional threat intake separating police criminal files from student affairs care notes."
+    },
+    {
+      "id": 1811,
+      "area": "Area 7: Campus Police, Clery Compliance, CAD/RMS & Emergency Ops",
+      "title": "Title IX / VAWA Confidentiality & Mandatory Referral Bridge",
+      "description": "Secure handoff to Title IX Coordinator with victim-privacy compartmentalization."
+    },
+    {
+      "id": 1812,
+      "area": "Area 7: Campus Police, Clery Compliance, CAD/RMS & Emergency Ops",
+      "title": "Parking Permits, Citation Issuance & Bursar Hold Sync",
+      "description": "Digital permits, LPR/plate lookup, citations, appeals queue, and Bursar fine posting."
+    },
+    {
+      "id": 1813,
+      "area": "Area 7: Campus Police, Clery Compliance, CAD/RMS & Emergency Ops",
+      "title": "Physical Access Control & Keycard Audit Integration",
+      "description": "Emergency lockdown trigger and card-swipe audit trails during investigations."
+    },
+    {
+      "id": 1814,
+      "area": "Area 7: Campus Police, Clery Compliance, CAD/RMS & Emergency Ops",
+      "title": "Blue-Light Emergency Phone & AED Inspection Schedule",
+      "description": "Recurring patrol checkoffs for call boxes, AED pads/batteries, and eyewash stations."
+    },
+    {
+      "id": 1815,
+      "area": "Area 7: Campus Police, Clery Compliance, CAD/RMS & Emergency Ops",
+      "title": "Patrol Shift Roster, Beat Assignment & Overtime Ledger",
+      "description": "Schedule sworn officers, dispatchers, and unarmed security guards with fatigue/overtime alerts."
+    },
+    {
+      "id": 1816,
+      "area": "Area 7: Campus Police, Clery Compliance, CAD/RMS & Emergency Ops",
+      "title": "Officer Firearms, Taser, Body-Cam & POST Training Currency",
+      "description": "Track annual qualifications, de-escalation hours, and equipment serials."
+    },
+    {
+      "id": 1817,
+      "area": "Area 7: Campus Police, Clery Compliance, CAD/RMS & Emergency Ops",
+      "title": "Mutual-Aid & Local 911 CAD Handoff Log",
+      "description": "Record municipal police/fire/EMS responses and joint jurisdiction handoffs."
+    },
+    {
+      "id": 1818,
+      "area": "Area 7: Campus Police, Clery Compliance, CAD/RMS & Emergency Ops",
+      "title": "Persona Non Grata (Trespass Warning) Registry",
+      "description": "Track active campus trespass notices, photos, expiration dates, and service proof."
+    },
+    {
+      "id": 1819,
+      "area": "Area 7: Campus Police, Clery Compliance, CAD/RMS & Emergency Ops",
+      "title": "Lost & Found Public Intake & Claim Ledger",
+      "description": "Track found IDs, laptops, keys, and statutory holding periods before auction/disposal."
+    },
+    {
+      "id": 1820,
+      "area": "Area 7: Campus Police, Clery Compliance, CAD/RMS & Emergency Ops",
+      "title": "Emergency Operations Center (ICS / NIMS) Incident Board",
+      "description": "Activate Incident Command roles, situation reports, and resource requests during crises."
+    },
+    {
+      "id": 1821,
+      "area": "Area 7: Campus Police, Clery Compliance, CAD/RMS & Emergency Ops",
+      "title": "Campus Safety Escort & Motorist Assist Dispatch",
+      "description": "Log student/staff after-hours walking escorts, jump-starts, and lockouts."
+    },
+    {
+      "id": 1822,
+      "area": "Area 7: Campus Police, Clery Compliance, CAD/RMS & Emergency Ops",
+      "title": "Missing Student & Welfare Check Protocol",
+      "description": "Structured escalation workflow for residential or vulnerable missing students."
+    },
+    {
+      "id": 1823,
+      "area": "Area 7: Campus Police, Clery Compliance, CAD/RMS & Emergency Ops",
+      "title": "NIBRS / State Crime Reporting Export",
+      "description": "Generate FBI NIBRS-compliant incident files for state police submission."
+    },
+    {
+      "id": 1824,
+      "area": "Area 7: Campus Police, Clery Compliance, CAD/RMS & Emergency Ops",
+      "title": "Body-Worn Camera (BWC) & CCTV Retention Policy Engine",
+      "description": "Enforce evidentiary hold locks vs. automated 30/90-day purge schedules."
+    },
+    {
+      "id": 1825,
+      "area": "Area 7: Campus Police, Clery Compliance, CAD/RMS & Emergency Ops",
+      "title": "Active Shooter / Fire / Severe Weather Drill After-Action Log",
+      "description": "Track mandatory drills per building, evacuation times, and corrective actions."
+    },
+    {
+      "id": 1826,
+      "area": "Area 7: Campus Police, Clery Compliance, CAD/RMS & Emergency Ops",
+      "title": "Campus Fleet Patrol Vehicle Mileage & Equipment Check",
+      "description": "Pre-shift cruiser inspection (lights, siren, radar, trauma kit) linked to Facilities/Fleet."
+    },
+    {
+      "id": 1827,
+      "area": "Area 7: Campus Police, Clery Compliance, CAD/RMS & Emergency Ops",
+      "title": "Special Event Security & Crowd-Management Staffing",
+      "description": "Assign extra-duty officers to graduations, concerts, and controversial speaker events."
+    },
+    {
+      "id": 1828,
+      "area": "Area 7: Campus Police, Clery Compliance, CAD/RMS & Emergency Ops",
+      "title": "Protection Order / Restraining Order Alert Flag",
+      "description": "Securely flag active court protective orders to dispatchers and Title IX/Advising leads."
+    },
+    {
+      "id": 1829,
+      "area": "Area 7: Campus Police, Clery Compliance, CAD/RMS & Emergency Ops",
+      "title": "Hate Crime & Bias Incident Tracking",
+      "description": "Dedicated Clery hate-crime bias category tagging and campus climate notification workflow."
+    },
+    {
+      "id": 1830,
+      "area": "Area 7: Campus Police, Clery Compliance, CAD/RMS & Emergency Ops",
+      "title": "Alcohol, Drug & Weapons Policy Violation Dual-Routing",
+      "description": "Route criminal citations to RMS and student conduct referrals to Dean of Students."
+    },
+    {
+      "id": 1831,
+      "area": "Area 7: Campus Police, Clery Compliance, CAD/RMS & Emergency Ops",
+      "title": "Contractor & Vendor Visitor Badge Screening",
+      "description": "Issue temporary visitor badges with host verification and after-hours escort tracking."
+    },
+    {
+      "id": 1832,
+      "area": "Area 7: Campus Police, Clery Compliance, CAD/RMS & Emergency Ops",
+      "title": "Hazard & Facility Safety Ticket Escalation",
+      "description": "Patrol officers log broken exterior lighting or propped fire doors directly into Facilities CMMS."
+    },
+    {
+      "id": 1833,
+      "area": "Area 7: Campus Police, Clery Compliance, CAD/RMS & Emergency Ops",
+      "title": "Use-of-Force & Pursuit Mandatory Review Workflow",
+      "description": "Immediate supervisor notification and internal affairs audit log."
+    },
+    {
+      "id": 1834,
+      "area": "Area 7: Campus Police, Clery Compliance, CAD/RMS & Emergency Ops",
+      "title": "Subpoena & Court Appearance Calendar",
+      "description": "Track officer court dates, prosecutor discovery requests, and case outcomes."
+    },
+    {
+      "id": 1835,
+      "area": "Area 7: Campus Police, Clery Compliance, CAD/RMS & Emergency Ops",
+      "title": "Satellite Campus & Shared High-School SRO Coordination",
+      "description": "Separate Clery boundaries cleanly for dual-enrollment high school or leased storefront centers."
+    },
+    {
+      "id": 1836,
+      "area": "Area 7: Campus Police, Clery Compliance, CAD/RMS & Emergency Ops",
+      "title": "Public Records (FOIA) Police Video/Report Redaction Bridge",
+      "description": "Export redacted police reports to Legal Counsel FOIA portal while sealing juvenile/victim info."
+    },
+    {
+      "id": 1837,
+      "area": "Area 7: Campus Police, Clery Compliance, CAD/RMS & Emergency Ops",
+      "title": "Mental Health Co-Responder & Crisis Intervention (CIT) Log",
+      "description": "Track non-criminal crisis interventions and warm handoffs to campus counseling."
+    },
+    {
+      "id": 1838,
+      "area": "Area 7: Campus Police, Clery Compliance, CAD/RMS & Emergency Ops",
+      "title": "Chemical & Radiological Lab Emergency Pre-Plan Binder",
+      "description": "Quick-access SDS and hazmat shutoff maps for first responders by room number."
+    },
+    {
+      "id": 1839,
+      "area": "Area 7: Campus Police, Clery Compliance, CAD/RMS & Emergency Ops",
+      "title": "Parking Appeals Board & Student Reduction Waiver",
+      "description": "Online student citation appeal workflow with photo evidence and first-time warning options."
+    },
+    {
+      "id": 1840,
+      "area": "Area 7: Campus Police, Clery Compliance, CAD/RMS & Emergency Ops",
+      "title": "Traffic Accident & Campus Property Damage Report",
+      "description": "Diagramming, insurance exchange, and Facilities repair cost recovery."
+    },
+    {
+      "id": 1841,
+      "area": "Area 7: Campus Police, Clery Compliance, CAD/RMS & Emergency Ops",
+      "title": "Anonymous Crime Tip Line (Two-Way Encrypted)",
+      "description": "Allow students/staff to report safety concerns anonymously with two-way dispatcher follow-up."
+    },
+    {
+      "id": 1842,
+      "area": "Area 7: Campus Police, Clery Compliance, CAD/RMS & Emergency Ops",
+      "title": "Naloxone (Narcan) Deployment & Replenishment Log",
+      "description": "Track opioid overdose responses and restock campus emergency cabinets."
+    },
+    {
+      "id": 1843,
+      "area": "Area 7: Campus Police, Clery Compliance, CAD/RMS & Emergency Ops",
+      "title": "Campus Building Master-Key Control & Re-Key Audit",
+      "description": "Track physical brass keys issued to staff and trigger re-key alerts on lost keys."
+    },
+    {
+      "id": 1844,
+      "area": "Area 7: Campus Police, Clery Compliance, CAD/RMS & Emergency Ops",
+      "title": "Unmanned Aerial / Drone Campus Policy Permit",
+      "description": "Approve or deny educational/media drone flights over campus airspace."
+    },
+    {
+      "id": 1845,
+      "area": "Area 7: Campus Police, Clery Compliance, CAD/RMS & Emergency Ops",
+      "title": "Fire Marshal Inspection & Extinguisher Tagging Tracker",
+      "description": "Track monthly extinguisher checks and annual sprinkler/alarm certifications."
+    },
+    {
+      "id": 1846,
+      "area": "Area 7: Campus Police, Clery Compliance, CAD/RMS & Emergency Ops",
+      "title": "Severe Weather Shelter-in-Place & All-Clear Audit",
+      "description": "Track building warden check-ins during tornado or hazmat shelter events."
+    },
+    {
+      "id": 1847,
+      "area": "Area 7: Campus Police, Clery Compliance, CAD/RMS & Emergency Ops",
+      "title": "Annual Clery Geography Boundary Review Checklist",
+      "description": "Yearly audit of new leases, clinical sites, and adjacent streets with local police."
+    },
+    {
+      "id": 1848,
+      "area": "Area 7: Campus Police, Clery Compliance, CAD/RMS & Emergency Ops",
+      "title": "Victim Advocate Resource & Rights Packet Log",
+      "description": "Document delivery of VAWA rights and local shelter/counseling resources."
+    },
+    {
+      "id": 1849,
+      "area": "Area 7: Campus Police, Clery Compliance, CAD/RMS & Emergency Ops",
+      "title": "Patrol Heat-Map & Time-of-Day Staffing Analytics",
+      "description": "Optimize patrol coverage across parking lots and evening classes without exposing PII."
+    },
+    {
+      "id": 1850,
+      "area": "Area 7: Campus Police, Clery Compliance, CAD/RMS & Emergency Ops",
+      "title": "Clery Compliance & Police Accreditation Self-Assessment Binder",
+      "description": "Export complete ASR, Daily Crime Log, CSA roster, and timely warnings for Dept of Ed audits."
+    },
+    {
+      "id": 1851,
+      "area": "Area 8: Legal Counsel, FOIA / Public Records, Contracts & Compliance",
+      "title": "Public Records / FOIA Intake & Statutory Clock Engine",
+      "description": "Public request portal automatically computing state business-day response deadlines and extensions."
+    },
+    {
+      "id": 1852,
+      "area": "Area 8: Legal Counsel, FOIA / Public Records, Contracts & Compliance",
+      "title": "RapidReview Draft Redaction & Exemption Reason Codes",
+      "description": "Apply draft redactions with statutory exemption overlays (FERPA, attorney-client, SSN, trade secret)."
+    },
+    {
+      "id": 1853,
+      "area": "Area 8: Legal Counsel, FOIA / Public Records, Contracts & Compliance",
+      "title": "Automated Exemption & Redaction Log Generator",
+      "description": "Auto-produce the legal redaction log explaining every withheld page or blacked-out field."
+    },
+    {
+      "id": 1854,
+      "area": "Area 8: Legal Counsel, FOIA / Public Records, Contracts & Compliance",
+      "title": "PII Pattern Scanner (SSN, DOB, Bank, Student ID)",
+      "description": "Automated regex/OCR scan flagging sensitive fields across uploaded PDFs and emails before release."
+    },
+    {
+      "id": 1855,
+      "area": "Area 8: Legal Counsel, FOIA / Public Records, Contracts & Compliance",
+      "title": "Source vs. Public Release File Isolation",
+      "description": "Cryptographically separate original unredacted records from finalized public release bundles."
+    },
+    {
+      "id": 1856,
+      "area": "Area 8: Legal Counsel, FOIA / Public Records, Contracts & Compliance",
+      "title": "Multi-Department FOIA Task Routing & Sign-Off",
+      "description": "Route records requests simultaneously to HR, Procurement, IT, and Police with individual due dates."
+    },
+    {
+      "id": 1857,
+      "area": "Area 8: Legal Counsel, FOIA / Public Records, Contracts & Compliance",
+      "title": "FOIA Fee Estimation & Prepayment Invoice",
+      "description": "Calculate statutory search/copy/redaction fees and hold large commercial requests pending deposit."
+    },
+    {
+      "id": 1858,
+      "area": "Area 8: Legal Counsel, FOIA / Public Records, Contracts & Compliance",
+      "title": "Litigation Hold & Legal Preservation Lock",
+      "description": "Freeze automated email/document/ledger purge rules across named custodians and date ranges."
+    },
+    {
+      "id": 1859,
+      "area": "Area 8: Legal Counsel, FOIA / Public Records, Contracts & Compliance",
+      "title": "Contract Lifecycle Management (CLM) & Clause Redline",
+      "description": "Centralize vendor, clinical affiliation, articulation, and MOU contracts from draft to execution."
+    },
+    {
+      "id": 1860,
+      "area": "Area 8: Legal Counsel, FOIA / Public Records, Contracts & Compliance",
+      "title": "Auto-Renewal & Termination-Notice Alert Engine",
+      "description": "Alert contract owners 90/60/30 days before evergreen auto-renewal lock-in windows close."
+    },
+    {
+      "id": 1861,
+      "area": "Area 8: Legal Counsel, FOIA / Public Records, Contracts & Compliance",
+      "title": "Board Policy & Administrative Procedure Version Control",
+      "description": "Canonical policy manual with redline diff history, effective dates, and board approval link."
+    },
+    {
+      "id": 1862,
+      "area": "Area 8: Legal Counsel, FOIA / Public Records, Contracts & Compliance",
+      "title": "Mandatory Policy Attestation & Annual Ethics Sign-Off",
+      "description": "Track annual employee sign-off on FERPA, Cybersecurity, Conflict of Interest, and Title IX policies."
+    },
+    {
+      "id": 1863,
+      "area": "Area 8: Legal Counsel, FOIA / Public Records, Contracts & Compliance",
+      "title": "Vendor Certificate of Insurance (COI) & Indemnification Gate",
+      "description": "Verify active GL/Cyber/Malpractice coverage limits before PO or facility contract activation."
+    },
+    {
+      "id": 1864,
+      "area": "Area 8: Legal Counsel, FOIA / Public Records, Contracts & Compliance",
+      "title": "Data Processing Addendum (DPA) & FERPA/GDPR Vendor Audit",
+      "description": "Require signed student-data privacy addenda and SOC2/HECVAT review for all EdTech/Software purchases."
+    },
+    {
+      "id": 1865,
+      "area": "Area 8: Legal Counsel, FOIA / Public Records, Contracts & Compliance",
+      "title": "Clinical & Apprenticeship Affiliation Agreement Registry",
+      "description": "Track expiration dates and liability limits across all hospital, clinic, and employer training MOUs."
+    },
+    {
+      "id": 1866,
+      "area": "Area 8: Legal Counsel, FOIA / Public Records, Contracts & Compliance",
+      "title": "Subpoena, Garnishment & Legal Process Intake Log",
+      "description": "Track service date, response deadline, FERPA student-notice window, and HR/Payroll routing."
+    },
+    {
+      "id": 1867,
+      "area": "Area 8: Legal Counsel, FOIA / Public Records, Contracts & Compliance",
+      "title": "FERPA Subpoena Notification & Waiting-Period Guard",
+      "description": "Enforce mandatory advance notice to students before releasing subpoenaed education records."
+    },
+    {
+      "id": 1868,
+      "area": "Area 8: Legal Counsel, FOIA / Public Records, Contracts & Compliance",
+      "title": "Records Retention & Legal Disposition Schedule",
+      "description": "Map every record type to state retention schedules and require Counsel sign-off before destruction."
+    },
+    {
+      "id": 1869,
+      "area": "Area 8: Legal Counsel, FOIA / Public Records, Contracts & Compliance",
+      "title": "Conflict of Interest (COI) & Outside Employment Disclosure",
+      "description": "Annual faculty/trustee/procurement disclosure review with mitigation plan tracking."
+    },
+    {
+      "id": 1870,
+      "area": "Area 8: Legal Counsel, FOIA / Public Records, Contracts & Compliance",
+      "title": "Whistleblower & Anonymous Ethics Hotline Intake",
+      "description": "Protected intake and non-retaliation audit log routed to General Counsel / Internal Audit."
+    },
+    {
+      "id": 1871,
+      "area": "Area 8: Legal Counsel, FOIA / Public Records, Contracts & Compliance",
+      "title": "Collective Bargaining / Union Contract Obligation Tracker",
+      "description": "Track CBA grievance deadlines, step-increase rules, and faculty workload limits."
+    },
+    {
+      "id": 1872,
+      "area": "Area 8: Legal Counsel, FOIA / Public Records, Contracts & Compliance",
+      "title": "Faculty & Staff Grievance / Arbitration / Ombudsman Case Log",
+      "description": "Confidential case management tracking timelines, mediation, and arbitration outcomes."
+    },
+    {
+      "id": 1873,
+      "area": "Area 8: Legal Counsel, FOIA / Public Records, Contracts & Compliance",
+      "title": "Title IX Formal Complaint, Advisor & Hearing Tracker",
+      "description": "Enforce federal Title IX timelines, live-hearing/cross-exam records, and appeal windows."
+    },
+    {
+      "id": 1874,
+      "area": "Area 8: Legal Counsel, FOIA / Public Records, Contracts & Compliance",
+      "title": "ADA / Section 504 Digital & Physical Compliance Audit Log",
+      "description": "Track OCR complaints, VPAT accessibility reviews, and accommodation appeals."
+    },
+    {
+      "id": 1875,
+      "area": "Area 8: Legal Counsel, FOIA / Public Records, Contracts & Compliance",
+      "title": "Copyright, DMCA Takedown & OER Licensing Clearance",
+      "description": "Track textbook copyright permissions, DMCA notices, and Apache/CC-BY open licensing."
+    },
+    {
+      "id": 1876,
+      "area": "Area 8: Legal Counsel, FOIA / Public Records, Contracts & Compliance",
+      "title": "Intellectual Property & Faculty Patent/Royalty Split Tracker",
+      "description": "Manage college vs. faculty invention disclosures and commercialization revenue sharing."
+    },
+    {
+      "id": 1877,
+      "area": "Area 8: Legal Counsel, FOIA / Public Records, Contracts & Compliance",
+      "title": "Regulatory Change & Legislative Impact Tracker",
+      "description": "Map new federal/state rules (Gainful Employment, Title IV, State AI/Privacy laws) to affected college owners."
+    },
+    {
+      "id": 1878,
+      "area": "Area 8: Legal Counsel, FOIA / Public Records, Contracts & Compliance",
+      "title": "Outside Legal Counsel Spend & Matter Budget Tracker",
+      "description": "Track external law firm retainers, hourly bills, and matter caps against legal budget."
+    },
+    {
+      "id": 1879,
+      "area": "Area 8: Legal Counsel, FOIA / Public Records, Contracts & Compliance",
+      "title": "Tort Claim, Auto & Slip-and-Fall Insurance Claim Ledger",
+      "description": "Coordinate incident evidence with risk pool/insurer and track deductibles/subrogation."
+    },
+    {
+      "id": 1880,
+      "area": "Area 8: Legal Counsel, FOIA / Public Records, Contracts & Compliance",
+      "title": "Articulation & Transfer Agreement Renewal Tracker",
+      "description": "Alert Academic Affairs 180 days before 2+2 university transfer agreements expire."
+    },
+    {
+      "id": 1881,
+      "area": "Area 8: Legal Counsel, FOIA / Public Records, Contracts & Compliance",
+      "title": "Dual-Credit / High School MOU Compliance Matrix",
+      "description": "Track state-mandated high school teacher credentialing, tuition waivers, and textbook splits."
+    },
+    {
+      "id": 1882,
+      "area": "Area 8: Legal Counsel, FOIA / Public Records, Contracts & Compliance",
+      "title": "Public Reading Room (Previously Released FOIA Archive)",
+      "description": "Publish fulfilled public records online to deflect duplicate requests automatically."
+    },
+    {
+      "id": 1883,
+      "area": "Area 8: Legal Counsel, FOIA / Public Records, Contracts & Compliance",
+      "title": "Contract Signature Authority Matrix",
+      "description": "Enforce Board-delegated dollar thresholds so unauthorized staff cannot sign binding agreements."
+    },
+    {
+      "id": 1884,
+      "area": "Area 8: Legal Counsel, FOIA / Public Records, Contracts & Compliance",
+      "title": "Gift Acceptance & Donor Restriction Legal Review",
+      "description": "Screen major non-cash gifts, naming rights, and endowment restrictions before Foundation acceptance."
+    },
+    {
+      "id": 1885,
+      "area": "Area 8: Legal Counsel, FOIA / Public Records, Contracts & Compliance",
+      "title": "Export Control & Foreign-Gift (Section 117) Disclosure Log",
+      "description": "Track international partnerships and foreign grant/contract reporting thresholds."
+    },
+    {
+      "id": 1886,
+      "area": "Area 8: Legal Counsel, FOIA / Public Records, Contracts & Compliance",
+      "title": "Background Check & Adverse-Action Fair Credit (FCRA) Workflow",
+      "description": "Enforce pre-adverse and final adverse-action notice timelines for HR hiring."
+    },
+    {
+      "id": 1887,
+      "area": "Area 8: Legal Counsel, FOIA / Public Records, Contracts & Compliance",
+      "title": "Institutional Accreditation Substantive Change Gate",
+      "description": "Flag new campuses, modality shifts, or >25% program changes requiring accreditor pre-approval."
+    },
+    {
+      "id": 1888,
+      "area": "Area 8: Legal Counsel, FOIA / Public Records, Contracts & Compliance",
+      "title": "Emergency Executive Authority & Continuity Delegation",
+      "description": "Document succession of signature and legal authority during declared emergencies."
+    },
+    {
+      "id": 1889,
+      "area": "Area 8: Legal Counsel, FOIA / Public Records, Contracts & Compliance",
+      "title": "Public Meeting Open-Meetings Act (Sunshine) Notice Audit",
+      "description": "Verify 24/48/72-hour public agenda posting compliance for Board of Trustees meetings."
+    },
+    {
+      "id": 1890,
+      "area": "Area 8: Legal Counsel, FOIA / Public Records, Contracts & Compliance",
+      "title": "Board Executive Session Justification & Minutes Vault",
+      "description": "Enforce statutory reason codes and sealed minutes access for closed executive sessions."
+    },
+    {
+      "id": 1891,
+      "area": "Area 8: Legal Counsel, FOIA / Public Records, Contracts & Compliance",
+      "title": "Student Conduct Expulsion / Appeal Legal Record Binder",
+      "description": "Compile complete due-process record for legal review or state administrative appeals."
+    },
+    {
+      "id": 1892,
+      "area": "Area 8: Legal Counsel, FOIA / Public Records, Contracts & Compliance",
+      "title": "Equal Employment Opportunity (EEO) & Affirmative Action Log",
+      "description": "Track hiring applicant flow and annual EEO-1/IPEDS HR compliance metrics."
+    },
+    {
+      "id": 1893,
+      "area": "Area 8: Legal Counsel, FOIA / Public Records, Contracts & Compliance",
+      "title": "Real Estate Lease, Easement & Cell-Tower Revenue Tracker",
+      "description": "Track campus land leases, renewal escalators, and right-of-way agreements."
+    },
+    {
+      "id": 1894,
+      "area": "Area 8: Legal Counsel, FOIA / Public Records, Contracts & Compliance",
+      "title": "Grant Subaward Monitoring & Single-Audit (2 CFR 200) Checklist",
+      "description": "Track subrecipient risk assessments and federal compliance clauses."
+    },
+    {
+      "id": 1895,
+      "area": "Area 8: Legal Counsel, FOIA / Public Records, Contracts & Compliance",
+      "title": "PCI-DSS Merchant Compliance & SAQ Attestation Tracker",
+      "description": "Track annual credit-card terminal and e-commerce compliance across Bursar, Bookstore, and Box Office."
+    },
+    {
+      "id": 1896,
+      "area": "Area 8: Legal Counsel, FOIA / Public Records, Contracts & Compliance",
+      "title": "Vendor Debarment (SAM.gov) Pre-Contract Screen",
+      "description": "Verify federal grant contractors are not suspended or debarred before award."
+    },
+    {
+      "id": 1897,
+      "area": "Area 8: Legal Counsel, FOIA / Public Records, Contracts & Compliance",
+      "title": "Attorney-Client Privileged Communication Compartment",
+      "description": "Strict cryptographic/RBAC wall preventing FOIA export or unauthorized admin access to privileged advice."
+    },
+    {
+      "id": 1898,
+      "area": "Area 8: Legal Counsel, FOIA / Public Records, Contracts & Compliance",
+      "title": "State Ethics & Lobbying Activity Disclosure Log",
+      "description": "Track reportable institutional advocacy expenses and trustee financial disclosures."
+    },
+    {
+      "id": 1899,
+      "area": "Area 8: Legal Counsel, FOIA / Public Records, Contracts & Compliance",
+      "title": "Contract Obligation & SLA Breach Tracker",
+      "description": "Flag missed vendor uptime SLAs or deliverable penalties for credit recovery."
+    },
+    {
+      "id": 1900,
+      "area": "Area 8: Legal Counsel, FOIA / Public Records, Contracts & Compliance",
+      "title": "Annual Legal Risk, Claims & Compliance Board Report",
+      "description": "Executive summary of open litigation holds, FOIA volume, contract savings, and audit readiness."
+    },
+    {
+      "id": 1901,
+      "area": "Area 9: Campus Broadcast Media, Athletics Streaming & Accessibility Captioning",
+      "title": "Campus TV / Radio / Podcast Broadcast Schedule Grid",
+      "description": "Manage 24/7 PEG cable/streaming playlists, live board meetings, and student radio blocks."
+    },
+    {
+      "id": 1902,
+      "area": "Area 9: Campus Broadcast Media, Athletics Streaming & Accessibility Captioning",
+      "title": "FCC EAS (Emergency Alert System) & Public Inspection File",
+      "description": "Maintain mandatory FCC public file logs, quarterly issues/programs lists, and EAS tests."
+    },
+    {
+      "id": 1903,
+      "area": "Area 9: Campus Broadcast Media, Athletics Streaming & Accessibility Captioning",
+      "title": "Live Athletics & Commencement Multi-Cam Stream Hub",
+      "description": "Orchestrate live streams for NJCAA sports, graduations, and Board meetings with adaptive bitrate."
+    },
+    {
+      "id": 1904,
+      "area": "Area 9: Campus Broadcast Media, Athletics Streaming & Accessibility Captioning",
+      "title": "Automated WCAG 2.1 AA / ADA Title II Captioning Queue",
+      "description": "Generate, review, and publish synchronized WebVTT/SRT captions for all campus video."
+    },
+    {
+      "id": 1905,
+      "area": "Area 9: Campus Broadcast Media, Athletics Streaming & Accessibility Captioning",
+      "title": "Audio Description (AD) & Transcript Accessibility Compliance",
+      "description": "Attach screen-reader transcripts and audio descriptions to public and instructional videos."
+    },
+    {
+      "id": 1906,
+      "area": "Area 9: Campus Broadcast Media, Athletics Streaming & Accessibility Captioning",
+      "title": "Media Gear Checkout & Student Crew Assignment",
+      "description": "Track cameras, wireless mics, switchers, and drone batteries integrated with student crew rosters."
+    },
+    {
+      "id": 1907,
+      "area": "Area 9: Campus Broadcast Media, Athletics Streaming & Accessibility Captioning",
+      "title": "Digital Signage Fleet Controller (Campus-Wide Screens)",
+      "description": "Push lobby schedules, wayfinding, dining menus, and emergency overrides to campus displays."
+    },
+    {
+      "id": 1908,
+      "area": "Area 9: Campus Broadcast Media, Athletics Streaming & Accessibility Captioning",
+      "title": "Talent Release & Minor Photo/Video Consent Registry",
+      "description": "Link signed media releases to footage assets; block publication of unconsented minors."
+    },
+    {
+      "id": 1909,
+      "area": "Area 9: Campus Broadcast Media, Athletics Streaming & Accessibility Captioning",
+      "title": "Royalty-Free Music & Stock Media License Ledger",
+      "description": "Track production music licenses and cue sheets for broadcast compliance."
+    },
+    {
+      "id": 1910,
+      "area": "Area 9: Campus Broadcast Media, Athletics Streaming & Accessibility Captioning",
+      "title": "Instructional Video Asset Vault & LMS Embed Player",
+      "description": "Host faculty lecture captures and lab demos with chapter markers and quiz pause-points."
+    },
+    {
+      "id": 1911,
+      "area": "Area 9: Campus Broadcast Media, Athletics Streaming & Accessibility Captioning",
+      "title": "Closed-Caption Turnaround SLA Tracker (Accommodations)",
+      "description": "Prioritize captioning within 24–48 hours for courses with enrolled deaf/hard-of-hearing students."
+    },
+    {
+      "id": 1912,
+      "area": "Area 9: Campus Broadcast Media, Athletics Streaming & Accessibility Captioning",
+      "title": "Student Media Portfolio & Reel Exporter",
+      "description": "Allow broadcasting/film students to export verified production credits and reels upon graduation."
+    },
+    {
+      "id": 1913,
+      "area": "Area 9: Campus Broadcast Media, Athletics Streaming & Accessibility Captioning",
+      "title": "Board of Trustees Livestream & Timestamped Agenda Index",
+      "description": "Sync BoardDocs agenda items directly to livestream video timestamps for public transparency."
+    },
+    {
+      "id": 1914,
+      "area": "Area 9: Campus Broadcast Media, Athletics Streaming & Accessibility Captioning",
+      "title": "Athletics Highlight Clipping & Recruiting Reel Builder",
+      "description": "Tag game film by player/play for student-athlete transfer recruiting packages."
+    },
+    {
+      "id": 1915,
+      "area": "Area 9: Campus Broadcast Media, Athletics Streaming & Accessibility Captioning",
+      "title": "Campus Newspaper / Literary Magazine Editorial Workflow",
+      "description": "Pitch, copy-edit, advisor-check (non-censorship), and publish digital student journalism."
+    },
+    {
+      "id": 1916,
+      "area": "Area 9: Campus Broadcast Media, Athletics Streaming & Accessibility Captioning",
+      "title": "Broadcast Studio & Foley/Edit-Suite Reservation",
+      "description": "Book green-screen studios, podcast booths, and edit bays with prerequisite course gates."
+    },
+    {
+      "id": 1917,
+      "area": "Area 9: Campus Broadcast Media, Athletics Streaming & Accessibility Captioning",
+      "title": "Live-Event Stream Health & Failover Telemetry",
+      "description": "Monitor encoder bitrate, dropped frames, and CDN viewer counts in real time."
+    },
+    {
+      "id": 1918,
+      "area": "Area 9: Campus Broadcast Media, Athletics Streaming & Accessibility Captioning",
+      "title": "Underwriting & Athletics Scoreboard Sponsor Billing",
+      "description": "Manage local business sponsorships and ad-impression proof-of-performance reports."
+    },
+    {
+      "id": 1919,
+      "area": "Area 9: Campus Broadcast Media, Athletics Streaming & Accessibility Captioning",
+      "title": "Archival Digitization & Institutional History Vault",
+      "description": "Preserve legacy VHS/U-matic campus commencement and oral-history archives with metadata."
+    },
+    {
+      "id": 1920,
+      "area": "Area 9: Campus Broadcast Media, Athletics Streaming & Accessibility Captioning",
+      "title": "Multi-Language Caption & Dubbing Pipeline",
+      "description": "Auto-generate Spanish/ESL captions for community outreach and recruitment videos."
+    },
+    {
+      "id": 1921,
+      "area": "Area 9: Campus Broadcast Media, Athletics Streaming & Accessibility Captioning",
+      "title": "Streaming Pay-Per-View / Tournament Pass Integration",
+      "description": "Optional paid tournament streams linked to Box Office checkout and Bursar GL."
+    },
+    {
+      "id": 1922,
+      "area": "Area 9: Campus Broadcast Media, Athletics Streaming & Accessibility Captioning",
+      "title": "Classroom Lecture-Capture Auto-Start Scheduler",
+      "description": "Trigger room cameras/mics automatically from the SIS Section Schedule."
+    },
+    {
+      "id": 1923,
+      "area": "Area 9: Campus Broadcast Media, Athletics Streaming & Accessibility Captioning",
+      "title": "Faculty Opt-In / Retention Policy for Lecture Recordings",
+      "description": "Enforce CBA intellectual-property rules and term-end archive/purge preferences."
+    },
+    {
+      "id": 1924,
+      "area": "Area 9: Campus Broadcast Media, Athletics Streaming & Accessibility Captioning",
+      "title": "Emergency Signage Override (Campus Police Integration)",
+      "description": "Instant full-screen takeover of every campus TV and digital sign during Rave alerts."
+    },
+    {
+      "id": 1925,
+      "area": "Area 9: Campus Broadcast Media, Athletics Streaming & Accessibility Captioning",
+      "title": "Student Radio DJ Shift & SoundExchange Music Reporting",
+      "description": "Log spun tracks for statutory webcasting royalty compliance."
+    },
+    {
+      "id": 1926,
+      "area": "Area 9: Campus Broadcast Media, Athletics Streaming & Accessibility Captioning",
+      "title": "ASL Interpreter Scheduling for Live Campus Events",
+      "description": "Book and dispatch ASL/CART captioners for commencements, town halls, and public lectures."
+    },
+    {
+      "id": 1927,
+      "area": "Area 9: Campus Broadcast Media, Athletics Streaming & Accessibility Captioning",
+      "title": "Brand Asset, Logo & Video Lower-Third Kit",
+      "description": "Enforce institutional brand colors, accessible font contrast, and approved intro/outro bumpers."
+    },
+    {
+      "id": 1928,
+      "area": "Area 9: Campus Broadcast Media, Athletics Streaming & Accessibility Captioning",
+      "title": "Storage Tiering & Cold-Archive Lifecycle Policy",
+      "description": "Automatically move unaccessed raw 4K footage to low-cost cold object storage after 90 days."
+    },
+    {
+      "id": 1929,
+      "area": "Area 9: Campus Broadcast Media, Athletics Streaming & Accessibility Captioning",
+      "title": "Video Engagement Heatmap Analytics",
+      "description": "Show faculty where students pause, replay, or drop off in instructional videos."
+    },
+    {
+      "id": 1930,
+      "area": "Area 9: Campus Broadcast Media, Athletics Streaming & Accessibility Captioning",
+      "title": "Community Access (PEG) Program Submission Portal",
+      "description": "Allow local city councils and nonprofits to upload compliant community programming."
+    },
+    {
+      "id": 1931,
+      "area": "Area 9: Campus Broadcast Media, Athletics Streaming & Accessibility Captioning",
+      "title": "Field-Kit Damage & Insurance Replacement Ledger",
+      "description": "Log broken tripods, lenses, or lavalier mics against student/department responsibility."
+    },
+    {
+      "id": 1932,
+      "area": "Area 9: Campus Broadcast Media, Athletics Streaming & Accessibility Captioning",
+      "title": "Podcast RSS Feed & Apple/Spotify Syndication",
+      "description": "Publish college presidential, career, and student podcasts from a unified media workspace."
+    },
+    {
+      "id": 1933,
+      "area": "Area 9: Campus Broadcast Media, Athletics Streaming & Accessibility Captioning",
+      "title": "Live Scoreboard Graphics Overlay (NDI / OBS Feed)",
+      "description": "Push real-time athletics scores and player stats directly into broadcast streams."
+    },
+    {
+      "id": 1934,
+      "area": "Area 9: Campus Broadcast Media, Athletics Streaming & Accessibility Captioning",
+      "title": "Accessibility Spot-Check & WCAG Audit Dashboard",
+      "description": "Track % of public web videos with human-verified >99% caption accuracy."
+    },
+    {
+      "id": 1935,
+      "area": "Area 9: Campus Broadcast Media, Athletics Streaming & Accessibility Captioning",
+      "title": "Drone Footage FAA Part 107 & Campus Permit Tagging",
+      "description": "Attach flight authorization numbers to aerial campus marketing footage."
+    },
+    {
+      "id": 1936,
+      "area": "Area 9: Campus Broadcast Media, Athletics Streaming & Accessibility Captioning",
+      "title": "Event Photography Request & Assignment Queue",
+      "description": "Route campus photo requests from Marketing, Foundation, and Athletics to staff/student photographers."
+    },
+    {
+      "id": 1937,
+      "area": "Area 9: Campus Broadcast Media, Athletics Streaming & Accessibility Captioning",
+      "title": "Press Kit & Crisis Media Statement Vault",
+      "description": "Rapidly distribute approved campus B-roll and official statements to regional news outlets."
+    },
+    {
+      "id": 1938,
+      "area": "Area 9: Campus Broadcast Media, Athletics Streaming & Accessibility Captioning",
+      "title": "Remote Guest / Zoom-to-Broadcast Bridge",
+      "description": "Bring remote alumni or industry panelists cleanly into campus studio productions."
+    },
+    {
+      "id": 1939,
+      "area": "Area 9: Campus Broadcast Media, Athletics Streaming & Accessibility Captioning",
+      "title": "Audio Loudness (CALM Act / -24 LKFS) Automated Normalization",
+      "description": "Normalize broadcast audio levels automatically before cable/stream playout."
+    },
+    {
+      "id": 1940,
+      "area": "Area 9: Campus Broadcast Media, Athletics Streaming & Accessibility Captioning",
+      "title": "Duplicating / Print Shop Poster & QR-Link Sync",
+      "description": "Auto-generate QR codes on campus posters linking directly to accessible event livestreams."
+    },
+    {
+      "id": 1941,
+      "area": "Area 9: Campus Broadcast Media, Athletics Streaming & Accessibility Captioning",
+      "title": "Student Crew Timecard & Stipend Sync",
+      "description": "Feed verified live-event production hours to Payroll/Work-Study."
+    },
+    {
+      "id": 1942,
+      "area": "Area 9: Campus Broadcast Media, Athletics Streaming & Accessibility Captioning",
+      "title": "Content Takedown & Privacy Redaction Trim Tool",
+      "description": "Non-destructive blur/mute/trim for published videos needing post-release redaction."
+    },
+    {
+      "id": 1943,
+      "area": "Area 9: Campus Broadcast Media, Athletics Streaming & Accessibility Captioning",
+      "title": "Alumni & Donor Impact Video Storytelling Queue",
+      "description": "Track short student-scholarship thank-you videos for Foundation campaigns."
+    },
+    {
+      "id": 1944,
+      "area": "Area 9: Campus Broadcast Media, Athletics Streaming & Accessibility Captioning",
+      "title": "Cross-Campus Broadcast Fiber / SRT Routing Matrix",
+      "description": "Route live feeds from satellite campus auditoriums back to main campus master control."
+    },
+    {
+      "id": 1945,
+      "area": "Area 9: Campus Broadcast Media, Athletics Streaming & Accessibility Captioning",
+      "title": "Annual Media Reach, Accessibility & Engagement Scorecard",
+      "description": "Report total views, caption compliance %, and student production hours to Board."
+    },
+    {
+      "id": 1946,
+      "area": "Area 9: Campus Broadcast Media, Athletics Streaming & Accessibility Captioning",
+      "title": "Interactive Video Branching for Lab Safety Orientation",
+      "description": "Require students to pass embedded safety checkpoints before unlocking lab access."
+    },
+    {
+      "id": 1947,
+      "area": "Area 9: Campus Broadcast Media, Athletics Streaming & Accessibility Captioning",
+      "title": "Copyright Content-ID Pre-Flight Check",
+      "description": "Warn student producers about copyrighted background audio before YouTube/social takedowns."
+    },
+    {
+      "id": 1948,
+      "area": "Area 9: Campus Broadcast Media, Athletics Streaming & Accessibility Captioning",
+      "title": "Equipment Firmware & Calibration Maintenance Queue",
+      "description": "Track studio projector bulbs, camera firmware, and wireless frequency coordination."
+    },
+    {
+      "id": 1949,
+      "area": "Area 9: Campus Broadcast Media, Athletics Streaming & Accessibility Captioning",
+      "title": "Public Record Archive of All Open Board Meetings",
+      "description": "Permanent, captioned, searchable archive of every public trustee meeting."
+    },
+    {
+      "id": 1950,
+      "area": "Area 9: Campus Broadcast Media, Athletics Streaming & Accessibility Captioning",
+      "title": "Unified Media-to-Facilities Room AV Support Dispatch",
+      "description": "Escalate classroom projector or podium audio failures straight to AV/Facilities tech queue."
+    },
+    {
+      "id": 1951,
+      "area": "Area 10: State-System Multi-College Chancellor & Consortium Hub",
+      "title": "Multi-College Tenant Federation & Unified Chancellor Cockpit",
+      "description": "Aggregate live enrollment, retention, completion, and financial health across N member colleges."
+    },
+    {
+      "id": 1952,
+      "area": "Area 10: State-System Multi-College Chancellor & Consortium Hub",
+      "title": "Common Course Numbering & Statewide Credit Equivalency",
+      "description": "Maintain canonical state course transfer matrix so credits transfer seamlessly across every member college."
+    },
+    {
+      "id": 1953,
+      "area": "Area 10: State-System Multi-College Chancellor & Consortium Hub",
+      "title": "Cross-Campus Concurrent Enrollment (Home + Host College)",
+      "description": "Allow a student at College A to take an online course at College B with unified financial aid aggregation."
+    },
+    {
+      "id": 1954,
+      "area": "Area 10: State-System Multi-College Chancellor & Consortium Hub",
+      "title": "Financial Aid Consortium Agreement Engine",
+      "description": "Automatically exchange enrollment verification and cost-of-attendance between home and host colleges without manual faxes."
+    },
+    {
+      "id": 1955,
+      "area": "Area 10: State-System Multi-College Chancellor & Consortium Hub",
+      "title": "Statewide Reverse-Transfer & Auto-Conferral Pool",
+      "description": "Match university-bound transfer students back to their community college to award earned associate degrees automatically."
+    },
+    {
+      "id": 1956,
+      "area": "Area 10: State-System Multi-College Chancellor & Consortium Hub",
+      "title": "Shared Low-Enrollment Specialty Course Exchange",
+      "description": "Pool niche courses (e.g., Robotics, ASL IV, Nuclear Tech) across 5+ rural colleges to reach minimum class viability."
+    },
+    {
+      "id": 1957,
+      "area": "Area 10: State-System Multi-College Chancellor & Consortium Hub",
+      "title": "System-Wide Master Purchasing & Cooperative RFP Pool",
+      "description": "Aggregate software, IT, lab supplies, and textbook demand across colleges for state-level volume pricing."
+    },
+    {
+      "id": 1958,
+      "area": "Area 10: State-System Multi-College Chancellor & Consortium Hub",
+      "title": "Shared Enterprise Software License Pool & True-Up",
+      "description": "Reallocate unused Adobe, MATLAB, or CAD floating seats across member campuses dynamically."
+    },
+    {
+      "id": 1959,
+      "area": "Area 10: State-System Multi-College Chancellor & Consortium Hub",
+      "title": "Standardized State Higher-Ed Data Submission Engine",
+      "description": "Generate uniform state reporting files (HEI, CBM, MIS, IPEDS) from a single canonical schema."
+    },
+    {
+      "id": 1960,
+      "area": "Area 10: State-System Multi-College Chancellor & Consortium Hub",
+      "title": "Performance-Based Funding (PBF) Formula Simulator",
+      "description": "Model state funding allocations in real time based on course completions, credentials, and equity weights."
+    },
+    {
+      "id": 1961,
+      "area": "Area 10: State-System Multi-College Chancellor & Consortium Hub",
+      "title": "System-Wide Faculty Credential & Adjunct Pool Directory",
+      "description": "Allow credentialed adjuncts vetted at one college to teach online sections for sister rural colleges."
+    },
+    {
+      "id": 1962,
+      "area": "Area 10: State-System Multi-College Chancellor & Consortium Hub",
+      "title": "Regional Workforce & Labor-Market Supply-Demand Heat Map",
+      "description": "Map collective system program completions against regional job openings and wage outcomes."
+    },
+    {
+      "id": 1963,
+      "area": "Area 10: State-System Multi-College Chancellor & Consortium Hub",
+      "title": "Unified System Intranet & Peer-Role Working Groups",
+      "description": "Connect all Registrars, Bursars, Deans, and IR Directors across colleges in shared governance channels."
+    },
+    {
+      "id": 1964,
+      "area": "Area 10: State-System Multi-College Chancellor & Consortium Hub",
+      "title": "Shared IT Security (SOC) & Vulnerability Alert Broadcast",
+      "description": "Propagate zero-day alerts, phishing indicators, and HECVAT vendor approvals across all member campuses."
+    },
+    {
+      "id": 1965,
+      "area": "Area 10: State-System Multi-College Chancellor & Consortium Hub",
+      "title": "Cross-College Library Interlibrary Loan (ILL) & Shared E-Reserves",
+      "description": "Seamless physical courier and shared digital database lending across consortium campuses."
+    },
+    {
+      "id": 1966,
+      "area": "Area 10: State-System Multi-College Chancellor & Consortium Hub",
+      "title": "System-Level Capital Request & Deferred Maintenance Ranking",
+      "description": "Score and prioritize state capital bond requests objectively using Facilities CMMS condition indexes."
+    },
+    {
+      "id": 1967,
+      "area": "Area 10: State-System Multi-College Chancellor & Consortium Hub",
+      "title": "Statewide Guided Pathways & Meta-Major Alignment",
+      "description": "Ensure consistent meta-major taxonomy and transfer maps across all two-year and four-year partners."
+    },
+    {
+      "id": 1968,
+      "area": "Area 10: State-System Multi-College Chancellor & Consortium Hub",
+      "title": "System-Wide OER (Open Educational Resources) Repository",
+      "description": "Share faculty-vetted, accessible OER courses and assessments across every college at zero textbook cost."
+    },
+    {
+      "id": 1969,
+      "area": "Area 10: State-System Multi-College Chancellor & Consortium Hub",
+      "title": "Cross-Campus Student Hold & Financial Aid Overaward Guard",
+      "description": "Prevent Pell/Direct Loan lifetime limit errors when students enroll across two consortium colleges."
+    },
+    {
+      "id": 1970,
+      "area": "Area 10: State-System Multi-College Chancellor & Consortium Hub",
+      "title": "Multi-College Collective Bargaining & Salary Benchmark",
+      "description": "Anonymized comparison of faculty load, adjunct pay rates, and benefit ratios across member institutions."
+    },
+    {
+      "id": 1971,
+      "area": "Area 10: State-System Multi-College Chancellor & Consortium Hub",
+      "title": "Satellite Campus & Regional Center Autonomy Controls",
+      "description": "Support both independent accreditation (multi-college) and branch-campus (multi-site) governance modes."
+    },
+    {
+      "id": 1972,
+      "area": "Area 10: State-System Multi-College Chancellor & Consortium Hub",
+      "title": "Shared Continuing-Education & Apprenticeship Curriculum Catalog",
+      "description": "Deploy state-approved apprenticeship standards instantly to any regional college."
+    },
+    {
+      "id": 1973,
+      "area": "Area 10: State-System Multi-College Chancellor & Consortium Hub",
+      "title": "System Emergency Mutual-Aid & Continuity Failover",
+      "description": "Route displaced students or host backup classes at sister campuses during natural disasters."
+    },
+    {
+      "id": 1974,
+      "area": "Area 10: State-System Multi-College Chancellor & Consortium Hub",
+      "title": "Consolidated System Audit Trail & Fraud Anomaly Detector",
+      "description": "Detect cross-campus financial aid ghost-student rings using privacy-preserving risk signals."
+    },
+    {
+      "id": 1975,
+      "area": "Area 10: State-System Multi-College Chancellor & Consortium Hub",
+      "title": "State Legislature & Governor ROI Impact Portal",
+      "description": "Public-facing real-time dashboard of degrees awarded, workforce placements, and taxpayer ROI by legislative district."
+    },
+    {
+      "id": 1976,
+      "area": "Area 10: State-System Multi-College Chancellor & Consortium Hub",
+      "title": "Shared Accessibility, Legal & Title IX Investigator Pool",
+      "description": "Allow small rural colleges to tap a shared consortium pool of neutral Title IX investigators and FOIA specialists."
+    },
+    {
+      "id": 1977,
+      "area": "Area 10: State-System Multi-College Chancellor & Consortium Hub",
+      "title": "Unified Student Single-Sign-On (SSO) & Lifelong Transcript Wallet",
+      "description": "Portable verified credential and transcript wallet across all state system institutions."
+    },
+    {
+      "id": 1978,
+      "area": "Area 10: State-System Multi-College Chancellor & Consortium Hub",
+      "title": "Cross-Campus Clinical & Lab Seat Clearinghouse",
+      "description": "Share unfilled nursing clinical rotations or welding booths with neighboring system colleges."
+    },
+    {
+      "id": 1979,
+      "area": "Area 10: State-System Multi-College Chancellor & Consortium Hub",
+      "title": "Standardized Accreditation Evidence Repository (HLC / SACSCOC / ACCJC)",
+      "description": "Share reusable policy/assessment evidence templates across sister campuses."
+    },
+    {
+      "id": 1980,
+      "area": "Area 10: State-System Multi-College Chancellor & Consortium Hub",
+      "title": "Consortium Grant Application & Multi-Campus Subaward Manager",
+      "description": "Coordinate multi-college NSF ATE, DOL, and Title III grants with automated sub-budget rollups."
+    },
+    {
+      "id": 1981,
+      "area": "Area 10: State-System Multi-College Chancellor & Consortium Hub",
+      "title": "State Dual-Enrollment / High School Clearinghouse",
+      "description": "Centralize high school student eligibility and funding claims across overlapping college service districts."
+    },
+    {
+      "id": 1982,
+      "area": "Area 10: State-System Multi-College Chancellor & Consortium Hub",
+      "title": "System-Wide Bookstore Textbook Consortium Negotiator",
+      "description": "Aggregate HEOA ISBN adoptions across colleges to negotiate publisher inclusive-access discounts."
+    },
+    {
+      "id": 1983,
+      "area": "Area 10: State-System Multi-College Chancellor & Consortium Hub",
+      "title": "Peer-College Benchmarking & Equity-Gap Comparator",
+      "description": "Compare retention, gateway Math/English pass rates, and Pell gaps across peer-sized colleges."
+    },
+    {
+      "id": 1984,
+      "area": "Area 10: State-System Multi-College Chancellor & Consortium Hub",
+      "title": "Shared Print / Duplicating Regional Production Hub",
+      "description": "Route bulk exam, mailer, and commencement printing from small campuses to a regional print center."
+    },
+    {
+      "id": 1985,
+      "area": "Area 10: State-System Multi-College Chancellor & Consortium Hub",
+      "title": "Cross-Campus Alumni & Employer CRM Federation",
+      "description": "Allow statewide employers to post apprenticeships once and reach career centers at all colleges."
+    },
+    {
+      "id": 1986,
+      "area": "Area 10: State-System Multi-College Chancellor & Consortium Hub",
+      "title": "System-Wide Policy & Legal Template Distribution",
+      "description": "Push updated federal regulatory policy updates (e.g., FAFSA Simplification, Title IX) to all college boards."
+    },
+    {
+      "id": 1987,
+      "area": "Area 10: State-System Multi-College Chancellor & Consortium Hub",
+      "title": "Shared Institutional Research (IR) Data Lakehouse (De-Identified)",
+      "description": "Run longitudinal state-level student mobility research without exposing individual campus PII."
+    },
+    {
+      "id": 1988,
+      "area": "Area 10: State-System Multi-College Chancellor & Consortium Hub",
+      "title": "Multi-College Fleet & Facilities Cooperative Maintenance",
+      "description": "Share specialized HVAC, elevator, and calibration technicians across nearby campuses."
+    },
+    {
+      "id": 1989,
+      "area": "Area 10: State-System Multi-College Chancellor & Consortium Hub",
+      "title": "System-Wide Prior Learning Assessment (CPL) Equivalency Engine",
+      "description": "Certify military JST, AP, CLEP, and industry certs once at state level for instant adoption everywhere."
+    },
+    {
+      "id": 1990,
+      "area": "Area 10: State-System Multi-College Chancellor & Consortium Hub",
+      "title": "Chancellor Board-of-Regents Agenda & Consent Packet Builder",
+      "description": "Compile multi-college academic program approvals and capital budgets into unified state board packets."
+    },
+    {
+      "id": 1991,
+      "area": "Area 10: State-System Multi-College Chancellor & Consortium Hub",
+      "title": "Cross-Campus ESL / ABE / Workforce Warm-Handoff",
+      "description": "Transfer mobile adult learners seamlessly when relocating between regions in the state."
+    },
+    {
+      "id": 1992,
+      "area": "Area 10: State-System Multi-College Chancellor & Consortium Hub",
+      "title": "System-Wide Cyber Insurance & Disaster Recovery Drill Log",
+      "description": "Track annual tabletop exercises and immutable backup verification across every member college."
+    },
+    {
+      "id": 1993,
+      "area": "Area 10: State-System Multi-College Chancellor & Consortium Hub",
+      "title": "Shared Box Office & Touring Performing Arts Circuit",
+      "description": "Block-book touring speakers and cultural performances across multiple college theaters at lower cost."
+    },
+    {
+      "id": 1994,
+      "area": "Area 10: State-System Multi-College Chancellor & Consortium Hub",
+      "title": "State Longitudinal Workforce Wage Linkage (Privacy-Preserving)",
+      "description": "Compute 1-, 3-, and 5-year post-graduation earnings by CIP code via state UI match."
+    },
+    {
+      "id": 1995,
+      "area": "Area 10: State-System Multi-College Chancellor & Consortium Hub",
+      "title": "System-Wide Duplicated Program Elimination / Consolidation Alert",
+      "description": "Flag redundant low-enrollment programs across adjacent districts for collaborative sharing."
+    },
+    {
+      "id": 1996,
+      "area": "Area 10: State-System Multi-College Chancellor & Consortium Hub",
+      "title": "Consortium Student Government & Trustee Representative Portal",
+      "description": "Connect student trustees across the state system for shared advocacy and feedback."
+    },
+    {
+      "id": 1997,
+      "area": "Area 10: State-System Multi-College Chancellor & Consortium Hub",
+      "title": "Automated State-Aid & Scholarship Reconciliation",
+      "description": "Reconcile state need-based grants and promise scholarships across all participating campuses."
+    },
+    {
+      "id": 1998,
+      "area": "Area 10: State-System Multi-College Chancellor & Consortium Hub",
+      "title": "Multi-Campus Carbon, Energy & Utility Benchmarking",
+      "description": "Compare kWh/sq-ft and solar/sustainability metrics across every college facility."
+    },
+    {
+      "id": 1999,
+      "area": "Area 10: State-System Multi-College Chancellor & Consortium Hub",
+      "title": "Turnkey \"College-in-a-Box\" New Campus Provisioning",
+      "description": "Spin up a new satellite center or consortium member tenant with canonical governance, GL, and curriculum defaults in minutes."
+    },
+    {
+      "id": 2000,
+      "area": "Area 10: State-System Multi-College Chancellor & Consortium Hub",
+      "title": "Sovereign Open-Source Ecosystem Stewardship & Upstream Sync",
+      "description": "Package Apache-2 community improvements cleanly back to all consortium colleges with zero vendor lock-in."
+    }
+  ]
+}

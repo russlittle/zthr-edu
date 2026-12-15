@@ -8,6 +8,22 @@ import { billEmployerSponsor, logApprenticeshipProgress, registerWorkforceTrack 
 import { initGovernanceAndOrgTables } from './governance_purchasing_exec.ts';
 import { initLedgerAndInfraTables, postDoubleEntry } from './ledger_infra.ts';
 import { createWorkTask } from './work_engine.ts';
+import {
+  adoptCourseText,
+  checkoutLibraryItem,
+  createWorkOrder,
+  processBookstorePurchaseOrOptOut,
+  registerOrAllocateLicenseSeat,
+  submitPrintJobAndChargeback,
+} from './campus_aux_ops.ts';
+import {
+  bookAndSettleClinicAppointment,
+  checkInChildcareWithRatioGuard,
+  issueBoxOfficeTicket,
+  logAcademySkillHours,
+  logFoiaOrCleryEvent,
+  recordAbeNrsAssessment,
+} from './specialized_college_ops.ts';
 
 export const COMMITTEE_CTX: CallerContext = { user_id: 'chair:nursing', role: 'canon_committee', campus_id: 'MAIN' };
 export const FACULTY_CTX: CallerContext = { user_id: 'fac:keller', role: 'faculty', campus_id: 'MAIN', section_ids: ['NUR-201-01'] };
@@ -243,6 +259,116 @@ export function createSeededNursingCollege(govPath = ':memory:', workPath = ':me
   awardCeuCompletion(core, ADVISOR_CTX, ceuSeed.enrollment_id);
   applyPaymentOrAid(core, ADVISOR_CTX, { student_id: 'stu:1001', source: 'pell_title_iv', amount_cents: 50000 });
   applyPaymentOrAid(core, ADVISOR_CTX, { student_id: 'stu:1001', source: 'workforce_sponsor', amount_cents: 25000 });
+
+  // Seed Campus Auxiliary Ops (CMMS, Bookstore HEOA, Print Shop, Library, Software Licenses)
+  createWorkOrder(core, FACULTY_CTX, {
+    campus_id: 'MAIN',
+    room_id: 'rm-main-sim1',
+    asset_tag: 'SIM-MAN-04',
+    priority: 'HIGH',
+    summary: 'IV smart-pump calibration drift flagged before NUR-201 clinical block',
+  });
+  const adp1 = adoptCourseText(core, COMMITTEE_CTX, {
+    course_id: 'NUR-201',
+    isbn: '978-0-323-81234-5',
+    title: 'Clinical Pharmacology & Safe Dosage (Inclusive Access)',
+    author: 'Kee, Hayes & McCuistion',
+    unit_price_cents: 8400,
+    inclusive_access: true,
+  });
+  adoptCourseText(core, COMMITTEE_CTX, {
+    course_id: 'ENG-101',
+    isbn: 'OER-OPENSTAX-WRIT',
+    title: 'Writing Guide with Handbook (Zero-Cost OER)',
+    author: 'OpenStax / Rice University',
+    unit_price_cents: 0,
+    oer_free: true,
+  });
+  processBookstorePurchaseOrOptOut(core, ADVISOR_CTX, { student_id: 'stu:1001', adoption_id: adp1.adoption_id, action: 'VOUCHER' });
+  submitPrintJobAndChargeback(core, FACULTY_CTX, {
+    dept_code: 'NURSING',
+    requester_id: 'fac:keller',
+    job_title: 'NUR-201 Clinical Competency Checklists (Bound)',
+    pages: 24,
+    copies: 30,
+    color: false,
+    binding: true,
+  });
+  checkoutLibraryItem(core, ADVISOR_CTX, {
+    barcode: 'LIB-LAP-104',
+    title: 'Nursing Simulation Laptop + LTE Hotspot Kit',
+    borrower_id: 'stu:1002',
+    item_type: 'LAPTOP_HOTSPOT',
+    due_days: 30,
+  });
+  registerOrAllocateLicenseSeat(core, COMMITTEE_CTX, {
+    software_name: 'ATI Dosage & NCLEX Sim Suite',
+    campus_id: 'MAIN',
+    room_type: 'SIM_LAB',
+    total_seats: 120,
+    allocate_delta: 86,
+  });
+  registerOrAllocateLicenseSeat(core, COMMITTEE_CTX, {
+    software_name: 'AutoCAD & SolidWorks Edu',
+    campus_id: 'SAT-NORTH',
+    room_type: 'CAD_LAB',
+    total_seats: 60,
+    allocate_delta: 42,
+  });
+
+  // Seed Specialized College Operations (Clinics, CDL/Aviation, CCAMPIS, ABE/NRS, Box Office, FOIA/Clery)
+  bookAndSettleClinicAppointment(core, FACULTY_CTX, {
+    clinic_type: 'DENTAL_HYGIENE',
+    patient_alias: 'Public Patient #P-408',
+    student_id: 'stu:1004',
+    procedure_code: 'D1110-PROPHY',
+    fee_cents: 2500,
+    consent_signed: true,
+    faculty_signoff: 'fac:keller',
+  });
+  logAcademySkillHours(core, FACULTY_CTX, {
+    academy_type: 'CDL_ELDT',
+    cadet_id: 'stu:1006',
+    hour_category: 'Behind-the-Wheel Public Road',
+    hours: 6.5,
+    medical_clearance_valid: true,
+  });
+  checkInChildcareWithRatioGuard(core, ADVISOR_CTX, {
+    room_name: 'CCAMPIS-Toddler-A',
+    child_alias: 'Child #C-19',
+    parent_student_id: 'stu:1003',
+    ccampis_eligible: true,
+    staff_on_duty: 2,
+    max_ratio_per_staff: 4,
+  });
+  recordAbeNrsAssessment(core, ADVISOR_CTX, {
+    learner_id: 'abe:901',
+    instrument: 'TABE_11_12',
+    domain: 'MATH',
+    test_stage: 'PRE_TEST',
+    scale_score: 495,
+    instructional_hours: 0,
+  });
+  recordAbeNrsAssessment(core, ADVISOR_CTX, {
+    learner_id: 'abe:901',
+    instrument: 'TABE_11_12',
+    domain: 'MATH',
+    test_stage: 'POST_TEST',
+    scale_score: 542,
+    instructional_hours: 48,
+  });
+  issueBoxOfficeTicket(core, ADVISOR_CTX, {
+    event_name: 'Fall Nursing Pinning & Civic Symphony',
+    venue: 'Founders Auditorium',
+    seat_code: 'ORCH-C14',
+    patron_name: 'Community Patron #882',
+    price_cents: 1500,
+  });
+  logFoiaOrCleryEvent(core, COMMITTEE_CTX, {
+    category: 'FOIA_REQUEST',
+    title: 'FOIA #2026-14: Campus Solar RFP Contract & Redacted Vendor Rates',
+    redaction_reason: 'ORC 149.43 Trade Secret Pricing',
+  });
 
   return core;
 }

@@ -42,6 +42,25 @@ import { listCurriculumProposals, proposeCurriculumAction, ratifyCurriculumPropo
 import { evaluateCposEligibility, ingestIsirRecord, originateDirectLoanAndCheckG5 } from './finaid_engine_ext.ts';
 import { recordQrAttendanceAndSyncLda, scoreDosageQuizAndAdaptivePath } from './lms_engine_ext.ts';
 import {
+  assignAndCloseWorkOrder,
+  checkoutLibraryItem,
+  createWorkOrder,
+  getCampusAuxSnapshot,
+  processBookstorePurchaseOrOptOut,
+  registerOrAllocateLicenseSeat,
+  returnOrFineToBursar,
+  submitPrintJobAndChargeback,
+} from './campus_aux_ops.ts';
+import {
+  bookAndSettleClinicAppointment,
+  checkInChildcareWithRatioGuard,
+  getSpecializedOpsSnapshot,
+  issueBoxOfficeTicket,
+  logAcademySkillHours,
+  logFoiaOrCleryEvent,
+  recordAbeNrsAssessment,
+} from './specialized_college_ops.ts';
+import {
   approveSapAppeal,
   computeStopOutRisk,
   get250FeatureManifest,
@@ -182,9 +201,19 @@ export function createEduServer(port = Number(process.env['PORT'] || 3080)) {
     }
     if (url.pathname === '/api/community/portal') return json(200, getPublicCommunityAndVoterPortal(core));
     if (url.pathname === '/api/workforce') return json(200, getWorkforceSummary(core));
-    if (url.pathname === '/api/hooks/verify') {
+    if (req.method === 'GET' && url.pathname === '/api/hooks/verify') {
       const hook = generateHookedDocsAndTraining('canon-nursing', 'NUR-201 Evaluate dosage safety', 'generator');
       return json(200, verifyHookFreshness(hook, 'NUR-201 Evaluate dosage safety'));
+    }
+    if (req.method === 'GET' && url.pathname === '/api/campus-aux/snapshot') {
+      return json(200, getCampusAuxSnapshot(core));
+    }
+    if (req.method === 'GET' && url.pathname === '/api/specialized-ops/snapshot') {
+      return json(200, getSpecializedOpsSnapshot(core));
+    }
+    if (req.method === 'GET' && url.pathname === '/api/uncovered/500') {
+      const raw = readFileSync(new URL('../intent/UNCOVERED_500_MANIFEST.json', import.meta.url), 'utf8');
+      return json(200, JSON.parse(raw));
     }
 
     if (req.method === 'POST') {
@@ -691,6 +720,160 @@ export function createEduServer(port = Number(process.env['PORT'] || 3080)) {
             student_id: String(body['student_id'] || 'stu:1001'),
             session_date: String(body['session_date'] || new Date().toISOString().slice(0, 10)),
             present: body['present'] !== false,
+          })
+        );
+      }
+      if (url.pathname === '/api/campus-aux/work-order') {
+        return json(
+          200,
+          createWorkOrder(core, FACULTY_CTX, {
+            campus_id: String(body['campus_id'] || 'MAIN'),
+            room_id: String(body['room_id'] || 'rm-main-sim1'),
+            asset_tag: String(body['asset_tag'] || 'HVAC-BLDG-A'),
+            priority: (String(body['priority'] || 'HIGH') as 'LOW' | 'NORMAL' | 'HIGH' | 'SAFETY_CRITICAL'),
+            summary: String(body['summary'] || 'Lab safety valve check'),
+          })
+        );
+      }
+      if (url.pathname === '/api/campus-aux/work-order/close') {
+        return json(
+          200,
+          assignAndCloseWorkOrder(core, COMMITTEE_CTX, {
+            wo_id: String(body['wo_id'] || ''),
+            assigned_to: String(body['assigned_to'] || 'tech:morales'),
+            resolution_notes: String(body['resolution_notes'] || 'Calibrated and verified'),
+            cost_cents: Number(body['cost_cents'] ?? 4500),
+          })
+        );
+      }
+      if (url.pathname === '/api/campus-aux/bookstore') {
+        return json(
+          200,
+          processBookstorePurchaseOrOptOut(core, ADVISOR_CTX, {
+            student_id: String(body['student_id'] || 'stu:1001'),
+            adoption_id: String(body['adoption_id'] || 'bk:NUR-201:978-0-323-81234-5'),
+            action: (String(body['action'] || 'OPT_OUT') as 'PURCHASE' | 'OPT_OUT' | 'VOUCHER'),
+          })
+        );
+      }
+      if (url.pathname === '/api/campus-aux/print-job') {
+        return json(
+          200,
+          submitPrintJobAndChargeback(core, FACULTY_CTX, {
+            dept_code: String(body['dept_code'] || 'NURSING'),
+            requester_id: String(body['requester_id'] || 'fac:keller'),
+            job_title: String(body['job_title'] || 'Clinical Packet'),
+            pages: Number(body['pages'] ?? 10),
+            copies: Number(body['copies'] ?? 20),
+            color: Boolean(body['color']),
+            binding: Boolean(body['binding']),
+          })
+        );
+      }
+      if (url.pathname === '/api/campus-aux/library/checkout') {
+        return json(
+          200,
+          checkoutLibraryItem(core, ADVISOR_CTX, {
+            barcode: String(body['barcode'] || 'LIB-BK-204'),
+            title: String(body['title'] || 'NCLEX-RN Clinical Prep Reserve'),
+            borrower_id: String(body['borrower_id'] || 'stu:1001'),
+            item_type: (String(body['item_type'] || 'RESERVE') as 'BOOK' | 'RESERVE' | 'LAPTOP_HOTSPOT'),
+          })
+        );
+      }
+      if (url.pathname === '/api/campus-aux/library/resolve') {
+        return json(
+          200,
+          returnOrFineToBursar(core, ADVISOR_CTX, {
+            loan_id: String(body['loan_id'] || ''),
+            damaged_or_lost: Boolean(body['damaged_or_lost']),
+            fine_cents: body['fine_cents'] !== undefined ? Number(body['fine_cents']) : undefined,
+          })
+        );
+      }
+      if (url.pathname === '/api/campus-aux/license') {
+        return json(
+          200,
+          registerOrAllocateLicenseSeat(core, COMMITTEE_CTX, {
+            license_id: body['license_id'] ? String(body['license_id']) : undefined,
+            software_name: String(body['software_name'] || 'ATI Dosage & NCLEX Sim Suite'),
+            campus_id: String(body['campus_id'] || 'MAIN'),
+            room_type: String(body['room_type'] || 'SIM_LAB'),
+            allocate_delta: Number(body['allocate_delta'] ?? 1),
+          })
+        );
+      }
+      if (url.pathname === '/api/specialized-ops/clinic') {
+        return json(
+          200,
+          bookAndSettleClinicAppointment(core, FACULTY_CTX, {
+            clinic_type: (String(body['clinic_type'] || 'DENTAL_HYGIENE') as 'DENTAL_HYGIENE' | 'COSMETOLOGY' | 'AUTO_LAB' | 'MASSAGE'),
+            patient_alias: String(body['patient_alias'] || 'Walk-In Patient'),
+            student_id: String(body['student_id'] || 'stu:1004'),
+            procedure_code: String(body['procedure_code'] || 'D1110-PROPHY'),
+            fee_cents: Number(body['fee_cents'] ?? 2500),
+            consent_signed: body['consent_signed'] !== false,
+            faculty_signoff: String(body['faculty_signoff'] || 'fac:keller'),
+          })
+        );
+      }
+      if (url.pathname === '/api/specialized-ops/academy') {
+        return json(
+          200,
+          logAcademySkillHours(core, FACULTY_CTX, {
+            academy_type: (String(body['academy_type'] || 'CDL_ELDT') as 'CDL_ELDT' | 'AVIATION_PART147' | 'POLICE_POST' | 'FIRE_NFPA'),
+            cadet_id: String(body['cadet_id'] || 'stu:1006'),
+            hour_category: String(body['hour_category'] || 'Range Backing'),
+            hours: Number(body['hours'] ?? 4),
+            medical_clearance_valid: body['medical_clearance_valid'] !== false,
+          })
+        );
+      }
+      if (url.pathname === '/api/specialized-ops/childcare') {
+        return json(
+          200,
+          checkInChildcareWithRatioGuard(core, ADVISOR_CTX, {
+            room_name: String(body['room_name'] || 'CCAMPIS-Toddler-A'),
+            child_alias: String(body['child_alias'] || 'Child #C-22'),
+            parent_student_id: String(body['parent_student_id'] || 'stu:1003'),
+            ccampis_eligible: body['ccampis_eligible'] !== false,
+            staff_on_duty: Number(body['staff_on_duty'] ?? 2),
+            max_ratio_per_staff: Number(body['max_ratio_per_staff'] ?? 4),
+          })
+        );
+      }
+      if (url.pathname === '/api/specialized-ops/abe') {
+        return json(
+          200,
+          recordAbeNrsAssessment(core, ADVISOR_CTX, {
+            learner_id: String(body['learner_id'] || 'abe:901'),
+            instrument: (String(body['instrument'] || 'TABE_11_12') as 'TABE_11_12' | 'CASAS_GOALS' | 'BEST_PLUS'),
+            domain: (String(body['domain'] || 'READING') as 'READING' | 'MATH' | 'ESL_SPEAKING'),
+            test_stage: (String(body['test_stage'] || 'POST_TEST') as 'PRE_TEST' | 'POST_TEST'),
+            scale_score: Number(body['scale_score'] ?? 580),
+            instructional_hours: Number(body['instructional_hours'] ?? 40),
+          })
+        );
+      }
+      if (url.pathname === '/api/specialized-ops/box-office') {
+        return json(
+          200,
+          issueBoxOfficeTicket(core, ADVISOR_CTX, {
+            event_name: String(body['event_name'] || 'Fall Nursing Pinning & Civic Symphony'),
+            venue: String(body['venue'] || 'Founders Auditorium'),
+            seat_code: String(body['seat_code'] || 'BALC-A' + Math.floor(Math.random() * 90 + 10)),
+            patron_name: String(body['patron_name'] || 'Community Guest'),
+            price_cents: Number(body['price_cents'] ?? 1500),
+          })
+        );
+      }
+      if (url.pathname === '/api/specialized-ops/compliance') {
+        return json(
+          200,
+          logFoiaOrCleryEvent(core, COMMITTEE_CTX, {
+            category: (String(body['category'] || 'FOIA_REQUEST') as 'FOIA_REQUEST' | 'CLERY_CRIME_LOG' | 'SBDC_IMPACT'),
+            title: String(body['title'] || 'FOIA Request Logged'),
+            redaction_reason: body['redaction_reason'] ? String(body['redaction_reason']) : undefined,
           })
         );
       }
