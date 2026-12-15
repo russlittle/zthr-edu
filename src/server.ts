@@ -29,7 +29,11 @@ import {
   getSisStudents,
   postSectionGrade,
   registerStudentByCrn,
+  type ResidencyCode,
 } from './sis_engine.ts';
+import { evaluateTransferEquivalency, processDualEnrollmentConsent, submitAdmissionApplication } from './admissions_transfer.ts';
+import { advanceReferralStatus, approveCourseSubstitution, createClosedLoopReferral, listStudentReferrals, runWhatIfProgramAudit } from './advising_whatif.ts';
+import { createInstallmentPaymentPlan, generate1098TStatement, packageFinancialAidFromIsir } from './finaid_packaging_1098t.ts';
 import { HTML } from './ui.ts';
 
 const core = createSeededNursingCollege(
@@ -78,6 +82,15 @@ export function createEduServer(port = Number(process.env['PORT'] || 3080)) {
     }
     if (url.pathname === '/api/sis/roster') {
       return json(200, getSectionRoster(core, url.searchParams.get('crn') || '41201'));
+    }
+    if (url.pathname === '/api/advising/whatif') {
+      return json(200, runWhatIfProgramAudit(core, url.searchParams.get('student') || 'stu:1001', url.searchParams.get('program') || 'AA-GENED'));
+    }
+    if (url.pathname === '/api/advising/referrals') {
+      return json(200, { referrals: listStudentReferrals(core, url.searchParams.get('student') || 'stu:1001') });
+    }
+    if (url.pathname === '/api/bursar/1098t') {
+      return json(200, generate1098TStatement(core, url.searchParams.get('student') || 'stu:1001'));
     }
     if (url.pathname === '/api/work/portfolio') return json(200, getPortfolioSummary(core));
     if (url.pathname === '/api/canon/catalog') return json(200, generateCatalogFromCanon(core));
@@ -402,6 +415,73 @@ export function createEduServer(port = Number(process.env['PORT'] || 3080)) {
       }
       if (url.pathname === '/api/sis/aid/disburse') {
         return json(200, disburseStudentAidAward(core, ADVISOR_CTX, String(body['award_id'] || '')));
+      }
+      if (url.pathname === '/api/admissions/apply') {
+        return json(
+          200,
+          submitAdmissionApplication(core, ADVISOR_CTX, {
+            full_name: String(body['full_name'] || 'New Applicant'),
+            residency: (String(body['residency'] || 'in_district') as ResidencyCode),
+            program_code: String(body['program_code'] || 'AAS-NURS'),
+            hs_gpa: Number(body['hs_gpa'] ?? 3.2),
+          })
+        );
+      }
+      if (url.pathname === '/api/admissions/transfer') {
+        return json(
+          200,
+          evaluateTransferEquivalency(core, ADVISOR_CTX, {
+            student_id: String(body['student_id'] || 'stu:1001'),
+            source_institution: String(body['source_institution'] || 'Regional State Univ'),
+            source_course: String(body['source_course'] || 'BIOL-1113'),
+            source_grade: String(body['source_grade'] || 'B'),
+          })
+        );
+      }
+      if (url.pathname === '/api/admissions/dual-enroll') {
+        return json(
+          200,
+          processDualEnrollmentConsent(core, ADVISOR_CTX, {
+            student_id: String(body['student_id'] || 'stu:1001'),
+            high_school: String(body['high_school'] || 'Centerville High School'),
+            course_id: String(body['course_id'] || 'ENG-101'),
+            credits: Number(body['credits'] ?? 3),
+            student_signed: body['student_signed'] !== false,
+            parent_signed: body['parent_signed'] !== false,
+            counselor_signed: body['counselor_signed'] !== false,
+            college_signed: body['college_signed'] !== false,
+          })
+        );
+      }
+      if (url.pathname === '/api/advising/substitute') {
+        return json(
+          200,
+          approveCourseSubstitution(core, ADVISOR_CTX, {
+            student_id: String(body['student_id'] || 'stu:1001'),
+            required_course_id: String(body['required_course_id'] || 'PSY-110'),
+            substitute_course_id: String(body['substitute_course_id'] || 'BIO-151'),
+            rationale: String(body['rationale'] || 'Advisor approved equivalent'),
+          })
+        );
+      }
+      if (url.pathname === '/api/advising/referrals') {
+        return json(200, createClosedLoopReferral(core, ADVISOR_CTX, String(body['student_id'] || 'stu:1001'), String(body['resource_name'] || 'Campus Food Pantry'), String(body['notes'] || 'Initial outreach')));
+      }
+      if (url.pathname === '/api/advising/referrals/advance') {
+        return json(200, advanceReferralStatus(core, ADVISOR_CTX, String(body['referral_id'] || ''), (String(body['status'] || 'resolved') as 'contacted' | 'resolved')));
+      }
+      if (url.pathname === '/api/finaid/package') {
+        return json(
+          200,
+          packageFinancialAidFromIsir(core, ADVISOR_CTX, {
+            student_id: String(body['student_id'] || 'stu:1001'),
+            sai_cents: Number(body['sai_cents'] ?? 150000),
+            residency: (String(body['residency'] || 'in_district') as ResidencyCode),
+          })
+        );
+      }
+      if (url.pathname === '/api/bursar/payment-plan') {
+        return json(200, createInstallmentPaymentPlan(core, ADVISOR_CTX, String(body['student_id'] || 'stu:1001'), (Number(body['installments'] ?? 4) as 3 | 4 | 5)));
       }
     }
     json(404, { error: 'Not found' });

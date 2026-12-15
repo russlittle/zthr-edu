@@ -69,7 +69,7 @@ export const HTML = `<!doctype html>
   <div class="brand"><div class="brand-mark">Z</div><span>ZTHR EDU · College SIS &amp; ERP</span></div>
   <nav class="app-tabs" aria-label="College Applications">
     <button class="app-tab" aria-selected="true" data-app="student">Student</button>
-    <button class="app-tab" data-app="advising">Advising (SSP)</button>
+    <button class="app-tab" data-app="advising">Advising</button>
     <button class="app-tab" data-app="faculty">Faculty</button>
     <button class="app-tab" data-app="finance">Bursar</button>
     <button class="app-tab" data-app="exec">Operations</button>
@@ -109,9 +109,11 @@ const APPS = {
     ],
   },
   advising: {
-    label: 'Advising & Success (SSP)',
+    label: 'Advising & Student Success',
     pages: [
       ['caseload', 'Caseload & Early Alerts'],
+      ['admissions', 'Admissions, Transfer & Dual-Enroll'],
+      ['whatif', 'What-If Audit & Substitutions'],
       ['leave', 'Protected Student Leave'],
     ],
   },
@@ -148,6 +150,7 @@ let page = 'overview';
 let catFilter = 'all';
 let catQuery = '';
 let activeCrn = '41201';
+let whatIfProg = 'AA-GENED';
 const stuId = () => document.getElementById('stu-picker').value;
 const esc = (s) => String(s ?? '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
 const fmt$ = (c) => '$' + ((Number(c) || 0) / 100).toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 });
@@ -262,11 +265,45 @@ async function render() {
       api('/api/rings/observatory'),
     ]);
     el.innerHTML =
-      '<div class="page-head"><div><h1>Advising Caseload &amp; Early Alerts (SSP)</h1><p>Active Case: ' + esc(rec.student.full_name) + ' (' + esc(rec.student.banner_id) + ')</p></div><span class="pill blue">' + obs.total_interventions + ' interventions logged</span></div>' +
+      '<div class="page-head"><div><h1>Advising Caseload &amp; Early Alerts</h1><p>Active Case: ' + esc(rec.student.full_name) + ' (' + esc(rec.student.banner_id) + ')</p></div><span class="pill blue">' + obs.total_interventions + ' interventions logged</span></div>' +
       '<div class="grid2"><div class="card"><h2>Assigned Students</h2><table><thead><tr><th>Banner ID</th><th>Name</th><th>Residency</th><th>Standing</th><th>SAP</th></tr></thead><tbody>' +
       stus.students.map(s => '<tr data-pick-stu="' + esc(s.student_id) + '" style="cursor:pointer;background:' + (s.student_id===sid?'var(--primary-soft)':'transparent') + '"><td><code>' + esc(s.banner_id) + '</code></td><td><strong>' + esc(s.full_name) + '</strong></td><td>' + esc(s.residency.replace(/_/g,' ')) + '</td><td>' + esc(s.academic_standing) + '</td><td><span class="pill ' + (s.sap_status==='GOOD'?'':'amber') + '">' + esc(s.sap_status) + '</span></td></tr>').join('') +
       '</tbody></table></div>' +
       '<div class="card"><h2>Dispatch Support Action Plan</h2><div style="display:flex;flex-direction:column;gap:10px"><select id="bcn-bar"><option value="childcare shift change">Childcare or Work Shift Conflict</option><option value="dosage math coreq">Dosage Math Corequisite Support</option><option value="car transport emergency">Transportation / Emergency Aid</option></select><button class="btn" id="btn-bcn">Match Resource &amp; Dispatch</button></div><div id="bcn-msg" class="notice"></div></div></div>';
+  }
+
+  if (app === 'advising' && page === 'admissions') {
+    el.innerHTML =
+      '<div class="page-head"><div><h1>Admissions, Transfer Equivalency &amp; Dual-Enrollment</h1><p>Open-access &amp; selective admissions, transfer articulation, and 4-party high school CCP consent</p></div></div>' +
+      '<div class="grid3">' +
+      '<div class="card"><h2>Admit Applicant</h2><div style="display:flex;flex-direction:column;gap:8px">' +
+      '<input id="adm-name" placeholder="Applicant Full Name" value="Avery Brooks"><select id="adm-res"><option value="in_district">In-District</option><option value="out_of_district">Out-of-District</option></select>' +
+      '<select id="adm-prog"><option value="AAS-NURS">A.A.S. Registered Nursing (Selective)</option><option value="AA-GENED">A.A. General Studies (Open)</option></select>' +
+      '<input id="adm-gpa" type="number" step="0.1" value="3.4"><button class="btn" id="btn-adm">Process Application</button></div><div id="adm-msg" class="notice"></div></div>' +
+      '<div class="card"><h2>Transfer Credit Equivalency</h2><div style="display:flex;flex-direction:column;gap:8px">' +
+      '<select id="tr-inst"><option value="Regional State Univ">Regional State Univ</option><option value="Metro Tech College">Metro Tech College</option></select>' +
+      '<select id="tr-crs"><option value="BIOL-1113">BIOL-1113 → BIO-151 (4 cr)</option><option value="ENGL-1110">ENGL-1110 → ENG-101 (3 cr)</option><option value="MATH-1200">MATH-1200 → MTH-118 (3 cr)</option><option value="PSYC-1010">PSYC-1010 → PSY-110 (3 cr)</option></select>' +
+      '<select id="tr-grd"><option value="A">Grade A</option><option value="B">Grade B</option><option value="C">Grade C</option><option value="D">Grade D (Ineligible)</option></select>' +
+      '<button class="btn" id="btn-tr">Post Transfer Credit</button></div><div id="tr-msg" class="notice"></div></div>' +
+      '<div class="card"><h2>Dual-Enrollment 4-Party Consent</h2><div style="display:flex;flex-direction:column;gap:8px">' +
+      '<input id="ccp-hs" value="Centerville High School"><input id="ccp-crs" value="ENG-101">' +
+      '<label style="font-size:0.82rem"><input type="checkbox" id="ccp-all" checked> Student, Parent, HS Counselor &amp; College Signed</label>' +
+      '<button class="btn" id="btn-ccp">Verify &amp; Route District Billing</button></div><div id="ccp-msg" class="notice"></div></div></div>';
+  }
+
+  if (app === 'advising' && page === 'whatif') {
+    const [wi, refs] = await Promise.all([
+      api('/api/advising/whatif?student=' + encodeURIComponent(sid) + '&program=' + encodeURIComponent(whatIfProg)),
+      api('/api/advising/referrals?student=' + encodeURIComponent(sid)),
+    ]);
+    el.innerHTML =
+      '<div class="page-head"><div><h1>What-If Degree Audit, Substitutions &amp; Referrals</h1><p>' + wi.completion_pct + '% complete (' + wi.satisfied + '/' + wi.total_required + ') for ' + esc(wi.target_program) + '</p></div>' +
+      '<select id="wi-prog"><option value="AA-GENED" ' + (whatIfProg==='AA-GENED'?'selected':'') + '>What-If: A.A. General Studies</option><option value="AAS-NURS" ' + (whatIfProg==='AAS-NURS'?'selected':'') + '>What-If: A.A.S. Nursing</option><option value="CERT-WORKFORCE" ' + (whatIfProg==='CERT-WORKFORCE'?'selected':'') + '>What-If: Allied Health Cert</option></select></div>' +
+      '<div class="grid2">' +
+      wi.blocks.map(b => '<div class="card"><h2>' + esc(b.block_name) + '</h2>' + b.items.map(i => '<div class="row" style="justify-content:space-between;padding:5px 0;border-bottom:1px solid var(--border)"><strong>' + esc(i.course_id) + '</strong><span class="pill ' + (i.status==='Satisfied'?'':i.status==='In Progress'?'blue':'gray') + '">' + esc(i.status) + '</span></div>').join('') + '</div>').join('') + '</div>' +
+      '<div class="grid2"><div class="card"><h2>Course Substitution Petition</h2><div class="row"><input id="sub-req" value="PSY-110" style="width:90px"><span>←</span><input id="sub-alt" value="BIO-151" style="width:90px"><button class="btn" id="btn-sub">Approve Substitution</button></div><div id="sub-msg" class="notice"></div></div>' +
+      '<div class="card"><h2>Closed-Loop Referrals</h2><div class="row" style="margin-bottom:8px"><input id="ref-res" value="Campus Food & Emergency Aid" style="flex:1"><button class="btn" id="btn-ref">Create Referral</button></div>' +
+      (refs.referrals.length ? '<table><thead><tr><th>Resource</th><th>Status</th><th></th></tr></thead><tbody>' + refs.referrals.map(r => '<tr><td>' + esc(r.resource_name) + '</td><td><span class="pill blue">' + esc(r.status) + '</span></td><td>' + (r.status!=='resolved'?'<button class="btn sec sm" data-adv-ref="' + esc(r.referral_id) + '">Mark Resolved</button>':'') + '</td></tr>').join('') + '</tbody></table>' : '<p style="font-size:0.82rem;color:var(--muted)">No referrals yet.</p>') + '</div></div>';
   }
 
   if (app === 'advising' && page === 'leave') {
@@ -313,10 +350,16 @@ async function render() {
   }
 
   if (app === 'finance' && page === 'accounts') {
-    const rec = await api('/api/sis/student?student=' + encodeURIComponent(sid));
+    const [rec, f1098] = await Promise.all([
+      api('/api/sis/student?student=' + encodeURIComponent(sid)),
+      api('/api/bursar/1098t?student=' + encodeURIComponent(sid)),
+    ]);
     el.innerHTML =
-      '<div class="page-head"><div><h1>Student Subledger · ' + esc(rec.student.full_name) + '</h1><p>Balance: ' + fmt$(rec.bursar.balance_cents) + '</p></div></div>' +
-      '<div class="card"><table><thead><tr><th>Date</th><th>Type</th><th>Source</th><th>Amount</th></tr></thead><tbody>' +
+      '<div class="page-head"><div><h1>Student Subledger, Aid Packaging &amp; 1098-T · ' + esc(rec.student.full_name) + '</h1><p>Balance: ' + fmt$(rec.bursar.balance_cents) + ' · 1098-T Box 1 (Paid): ' + fmt$(f1098.box1_payments_received_cents) + ' · Box 5 (Aid): ' + fmt$(f1098.box5_scholarships_grants_cents) + '</p></div></div>' +
+      '<div class="grid2">' +
+      '<div class="card"><h2>ISIR / SAI Financial Aid Packaging</h2><div class="row"><label style="font-size:0.8rem">SAI ($) <input id="pkg-sai" type="number" value="1500" style="width:90px"></label><button class="btn" id="btn-pkg">Generate Aid Package</button></div><div id="pkg-msg" class="notice"></div></div>' +
+      '<div class="card"><h2>Installment Payment Plan</h2><div class="row"><select id="pp-n"><option value="3">3 Monthly Installments</option><option value="4" selected>4 Monthly Installments</option><option value="5">5 Monthly Installments</option></select><button class="btn" id="btn-pp">Create Plan</button></div><div id="pp-msg" class="notice"></div></div></div>' +
+      '<div class="card"><h2>Subledger Transactions</h2><table><thead><tr><th>Date</th><th>Type</th><th>Source</th><th>Amount</th></tr></thead><tbody>' +
       rec.bursar.transactions.map(t => '<tr><td>' + esc(String(t.created_at).slice(0,10)) + '</td><td>' + esc(t.tx_type) + '</td><td>' + esc(t.source.replace(/_/g,' ')) + '</td><td>' + fmt$(t.amount_cents) + '</td></tr>').join('') +
       '</tbody></table></div>';
   }
@@ -378,6 +421,7 @@ document.addEventListener('input', (e) => { if (e.target.id === 'cat-q') { catQu
 document.addEventListener('change', (e) => {
   if (e.target.id === 'cat-f') { catFilter = e.target.value; render(); }
   if (e.target.id === 'crn-pick') { activeCrn = e.target.value; render(); }
+  if (e.target.id === 'wi-prog') { whatIfProg = e.target.value; render(); }
 });
 document.addEventListener('click', async (e) => {
   const tab = e.target.closest('[data-app]');
@@ -521,6 +565,61 @@ document.addEventListener('click', async (e) => {
       if (!title) return;
       await api('/api/work/create', { title, owner_id: 'chair:nursing' });
       await render();
+    }
+    if (e.target.id === 'btn-adm') {
+      const r = await api('/api/admissions/apply', { full_name: document.getElementById('adm-name').value, residency: document.getElementById('adm-res').value, program_code: document.getElementById('adm-prog').value, hs_gpa: Number(document.getElementById('adm-gpa').value) });
+      await refreshMeta();
+      const el = document.getElementById('adm-msg');
+      el.className = r.decision === 'admitted' ? 'notice ok' : 'notice warn';
+      el.textContent = 'Decision: ' + r.decision + ' · Banner ID ' + r.banner_id;
+    }
+    if (e.target.id === 'btn-tr') {
+      const r = await api('/api/admissions/transfer', { student_id: stuId(), source_institution: document.getElementById('tr-inst').value, source_course: document.getElementById('tr-crs').value, source_grade: document.getElementById('tr-grd').value });
+      await refreshMeta();
+      const el = document.getElementById('tr-msg');
+      el.className = r.accepted ? 'notice ok' : 'notice warn';
+      el.textContent = r.reason;
+    }
+    if (e.target.id === 'btn-ccp') {
+      const signed = document.getElementById('ccp-all').checked;
+      const r = await api('/api/admissions/dual-enroll', { student_id: stuId(), high_school: document.getElementById('ccp-hs').value, course_id: document.getElementById('ccp-crs').value, credits: 3, student_signed: signed, parent_signed: signed, counselor_signed: signed, college_signed: signed });
+      await refreshMeta();
+      const el = document.getElementById('ccp-msg');
+      el.className = r.approved ? 'notice ok' : 'notice warn';
+      el.textContent = r.reason;
+    }
+    if (e.target.id === 'btn-sub') {
+      const r = await api('/api/advising/substitute', { student_id: stuId(), required_course_id: document.getElementById('sub-req').value, substitute_course_id: document.getElementById('sub-alt').value, rationale: 'Advisor approved substitution' });
+      await refreshMeta();
+      await render();
+      const el = document.getElementById('sub-msg');
+      el.className = 'notice ok';
+      el.textContent = r.reason;
+    }
+    if (e.target.id === 'btn-ref') {
+      await api('/api/advising/referrals', { student_id: stuId(), resource_name: document.getElementById('ref-res').value, notes: 'Advisor closed-loop referral' });
+      await refreshMeta();
+      await render();
+    }
+    const advRef = e.target.closest('[data-adv-ref]');
+    if (advRef) {
+      await api('/api/advising/referrals/advance', { referral_id: advRef.dataset.advRef, status: 'resolved' });
+      await refreshMeta();
+      await render();
+    }
+    if (e.target.id === 'btn-pkg') {
+      const r = await api('/api/finaid/package', { student_id: stuId(), sai_cents: Math.round(Number(document.getElementById('pkg-sai').value)*100), residency: 'in_district' });
+      await refreshMeta();
+      const el = document.getElementById('pkg-msg');
+      el.className = 'notice ok';
+      el.textContent = 'Packaged Pell ' + fmt$(r.pell_offered_cents) + ' + State ' + fmt$(r.state_grant_cents) + ' (Total Need ' + fmt$(r.financial_need_cents) + ').';
+    }
+    if (e.target.id === 'btn-pp') {
+      const r = await api('/api/bursar/payment-plan', { student_id: stuId(), installments: Number(document.getElementById('pp-n').value) });
+      await refreshMeta();
+      const el = document.getElementById('pp-msg');
+      el.className = r.created ? 'notice ok' : 'notice warn';
+      el.textContent = r.created ? 'Plan ' + r.plan_id + ' created (' + r.schedule.length + ' installments of ~' + fmt$(r.schedule[0].amount_cents) + ').' : r.reason;
     }
   } catch (err) {
     alert(err.message || 'Operation failed');
