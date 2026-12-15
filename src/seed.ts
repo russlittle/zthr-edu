@@ -2,6 +2,7 @@ import { saveFacultyShell } from './bench.ts';
 import { seedNursingCanon } from './canon.ts';
 import { initBoardAndAdvisoryTables, submitAdvisoryRecommendation } from './boards_community.ts';
 import { ZthrEduCore, type CallerContext } from './core.ts';
+import { recordBlindRaterVerdict, submitLearningArtifact } from './evidence_defense.ts';
 import { billEmployerSponsor, logApprenticeshipProgress, registerWorkforceTrack } from './workforce.ts';
 import { initGovernanceAndOrgTables } from './governance_purchasing_exec.ts';
 import { initLedgerAndInfraTables, postDoubleEntry } from './ledger_infra.ts';
@@ -176,6 +177,37 @@ export function createSeededNursingCollege(govPath = ':memory:', workPath = ':me
     track_id: 'WF-MED-TECH-1',
     learner_count: 5,
     fee_per_learner_cents: 120000,
+  });
+
+  // Seed verified NUR-201 Clinical Artifact + 3 Blind Rater Verdicts for Maya Lin (stu:1001)
+  const art = submitLearningArtifact(core, FACULTY_CTX, {
+    student_id: 'stu:1001',
+    course_id: 'NUR-201',
+    outcome_id: 'OUT-NUR201-1',
+    artifact_title: 'Weight-Based IV Heparin Titration & Contraindication Audit',
+    artifact_text: 'Patient 72kg: 80 units/kg bolus = 5,760 units; 18 units/kg/hr = 1,296 units/hr. Checked aPTT baseline, platelets, and renal function before infusion.',
+    authorship_provenance: 'sim_lab_observed',
+  });
+  recordBlindRaterVerdict(core, FACULTY_CTX, {
+    artifact_id: art.artifact_id,
+    rater_id: 'peer:nurse_faculty_2',
+    rater_family: 'human_faculty',
+    criterion_scores: [4, 4],
+    rationale: 'Exact weight-based math and complete lab contraindication check.',
+  });
+  recordBlindRaterVerdict(core, COMMITTEE_CTX, {
+    artifact_id: art.artifact_id,
+    rater_id: 'blind:deepseek',
+    rater_family: 'ai_deepseek',
+    criterion_scores: [4, 3],
+    rationale: 'Dosage calculation 100% accurate; monitoring intervals clearly stated.',
+  });
+  recordBlindRaterVerdict(core, COMMITTEE_CTX, {
+    artifact_id: art.artifact_id,
+    rater_id: 'blind:gemini',
+    rater_family: 'ai_gemini',
+    criterion_scores: [4, 4],
+    rationale: 'Verified bolus/infusion rates and lab safety gates.',
   });
 
   return core;

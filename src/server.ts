@@ -1,8 +1,9 @@
 import { createServer } from 'node:http';
 import { computeKrippendorffAlpha, evaluateGenericCpl, getThreeCourseVariants, runStudentCompanion } from './bench.ts';
-import { generateCatalogFromCanon } from './canon.ts';
+import { generateCatalogFromCanon, getCanonCourses, validateConstructiveAlignment, type BloomCognitive } from './canon.ts';
 import { getPublicCommunityAndVoterPortal } from './boards_community.ts';
-import { getExecutiveBoardPacket, getOrgChartAndDirectory } from './governance_purchasing_exec.ts';
+import { buildCredentialDefenseDossier, recordBlindRaterVerdict, submitLearningArtifact } from './evidence_defense.ts';
+import { getExecutiveBoardPacket, getOrgChartAndDirectory, submitPurchaseOrder } from './governance_purchasing_exec.ts';
 import { generateHookedDocsAndTraining, verifyHookFreshness } from './hooks_and_flow.ts';
 import { auditPathwayPlan, scheduleSectionToFacility, triggerSupportEarlyAlert } from './pathway_beacon.ts';
 import { generateAccreditationAndStatutoryPacket } from './pulse.ts';
@@ -13,7 +14,10 @@ import { evaluateFacultyUnionLoad } from './union_flac.ts';
 import { getPortfolioSummary, transitionWorkTask, type WorkStatus } from './work_engine.ts';
 import { getWorkforceSummary } from './workforce.ts';
 
-const core = createSeededNursingCollege();
+const core = createSeededNursingCollege(
+  process.env['ZTHR_EDU_DATA_DIR'] ? `${process.env['ZTHR_EDU_DATA_DIR']}/governing.db` : ':memory:',
+  process.env['ZTHR_EDU_DATA_DIR'] ? `${process.env['ZTHR_EDU_DATA_DIR']}/working.db` : ':memory:'
+);
 const SAMPLE_IRR_MATRIX = [
   [4, 4, 4],
   [3, 3, 3],
@@ -163,10 +167,20 @@ document.addEventListener('click', async (e) => {
     document.querySelectorAll('.navbtn').forEach(b => b.setAttribute('aria-current', b === nav ? 'page' : 'false'));
     ['work','canon','beacon','exec','union','community','workforce'].forEach(p => { document.getElementById('panel-' + p).hidden = (p !== v); });
     if (v === 'canon') {
-      const vars = await fetch('/api/bench/variants?course=NUR-201').then(r => r.json());
-      document.getElementById('panel-canon').innerHTML = '<h2>NUR-201 · 3 Mobile-First Course Variants (Locked Canon Outcomes)</h2>' +
-        vars.map(x => '<div class="card" style="margin-bottom:8px"><strong>' + esc(x.label) + '</strong><div style="font-size:0.83rem;color:#4b5c54">' + esc(x.target_audience) + '</div></div>').join('') +
-        '<div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn" id="run-adv">Test Syllabus Advocate</button><button class="btn sec" id="run-ghost">Test Anti-Ghostwriting</button></div><p id="comp-msg" style="font-size:0.88rem;margin-top:8px"></p>';
+      const [vars, def] = await Promise.all([
+        fetch('/api/bench/variants?course=NUR-201').then(r => r.json()),
+        fetch('/api/evidence/defense?student=stu:1001&course=NUR-201').then(r => r.json()),
+      ]);
+      document.getElementById('panel-canon').innerHTML = '<h2>NUR-201 · Credential Defense ("How You Know") &amp; 3 Course Variants</h2>' +
+        '<div class="card" style="background:#f8faf9;margin-bottom:10px"><div><span class="badge">' + (def.defensible_credential_earned ? 'CREDENTIAL DEFENSIBLE' : 'HOLD') + '</span> <strong>' + esc(def.outcome_id) + ' (' + esc(def.bloom_standard) + ')</strong> · Krippendorff α = <strong>' + def.rater_triangulation.krippendorff_alpha + '</strong></div>' +
+        '<div style="font-size:0.82rem;color:#4b5c54;margin-top:4px">Artifact SHA-256: <code>' + esc(def.artifact.sha256.slice(0, 24)) + '…</code> · Rater Families: ' + esc(def.rater_triangulation.distinct_families.join(', ')) + '</div>' +
+        '<table style="margin-top:8px"><thead><tr><th>Criterion</th><th>Required</th><th>Blind Scores</th><th>Met?</th></tr></thead><tbody>' +
+        def.non_compensatory_criteria.map(c => '<tr><td>' + esc(c.criterion_id + ': ' + c.description) + '</td><td>≥ ' + c.required_milestone + '</td><td>' + esc(c.rater_scores.join(', ')) + ' (avg ' + c.avg_score + ')</td><td>' + (c.criterion_met ? 'YES' : 'NO') + '</td></tr>').join('') +
+        '</tbody></table></div>' +
+        '<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:8px;margin-bottom:10px">' +
+        vars.map(x => '<div class="card" style="margin-bottom:0"><strong>' + esc(x.label) + '</strong><div style="font-size:0.81rem;color:#4b5c54">' + esc(x.target_audience) + '</div></div>').join('') +
+        '</div>' +
+        '<div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn" id="run-adv">Test Syllabus Advocate</button><button class="btn sec" id="run-ghost">Test Anti-Ghostwriting</button><button class="btn sec" id="run-align">Test Anti-Shortcut Alignment</button></div><p id="comp-msg" style="font-size:0.88rem;margin-top:8px"></p>';
     }
     if (v === 'beacon') {
       const [aud, obs] = await Promise.all([
@@ -237,6 +251,10 @@ document.addEventListener('click', async (e) => {
     const r = await fetch('/api/bench/companion', { method:'POST', headers:{'content-type':'application/json'}, body: JSON.stringify({ course_id:'NUR-201', section_id:'NUR-201-01', prompt }) }).then(x => x.json());
     document.getElementById('comp-msg').textContent = r.mode + ': ' + r.message;
   }
+  if (e.target.id === 'run-align') {
+    const r = await fetch('/api/canon/alignment-check', { method:'POST', headers:{'content-type':'application/json'}, body: JSON.stringify({ course_id:'NUR-201', cognitive_level:'Remember', title:'Easy Recall Quiz' }) }).then(x => x.json());
+    document.getElementById('comp-msg').textContent = (r.aligned ? 'ALIGNED: ' : 'BLOCKED: ') + r.reason;
+  }
 });
 
 refreshAll();
@@ -257,6 +275,9 @@ export function createEduServer(port = Number(process.env['PORT'] || 3080)) {
     if (url.pathname === '/health') return json(200, { status: 'ok', ledger: core.verifyLedgerIntegrity() });
     if (url.pathname === '/api/work/portfolio') return json(200, getPortfolioSummary(core));
     if (url.pathname === '/api/canon/catalog') return json(200, generateCatalogFromCanon(core));
+    if (url.pathname === '/api/evidence/defense') {
+      return json(200, buildCredentialDefenseDossier(core, url.searchParams.get('student') || 'stu:1001', url.searchParams.get('course') || 'NUR-201'));
+    }
     if (url.pathname === '/api/bench/variants') return json(200, getThreeCourseVariants(core, url.searchParams.get('course') || 'NUR-201'));
     if (url.pathname === '/api/bench/irr') return json(200, computeKrippendorffAlpha(SAMPLE_IRR_MATRIX));
     if (url.pathname === '/api/pathway/audit') {
@@ -315,6 +336,49 @@ export function createEduServer(port = Number(process.env['PORT'] || 3080)) {
       }
       if (url.pathname === '/api/work/transition') {
         return json(200, transitionWorkTask(core, FACULTY_CTX, String(body['task_id'] || ''), String(body['status'] || 'verified') as WorkStatus));
+      }
+      if (url.pathname === '/api/canon/alignment-check') {
+        const course = getCanonCourses(core).find((c) => c.course_id === String(body['course_id'] || 'NUR-201'));
+        if (!course?.outcomes[0]) return json(404, { error: 'Unknown course' });
+        return json(
+          200,
+          validateConstructiveAlignment(course.outcomes[0], {
+            assessment_id: 'live-check',
+            outcome_id: course.outcomes[0].outcome_id,
+            title: String(body['title'] || 'Proposed Assessment'),
+            cognitive_level: String(body['cognitive_level'] || 'Remember') as BloomCognitive,
+            mode: 'recall_quiz',
+            high_stakes: true,
+          })
+        );
+      }
+      if (url.pathname === '/api/evidence/submit') {
+        const art = submitLearningArtifact(core, FACULTY_CTX, {
+          student_id: String(body['student_id'] || 'stu:1001'),
+          course_id: String(body['course_id'] || 'NUR-201'),
+          outcome_id: String(body['outcome_id'] || 'OUT-NUR201-1'),
+          artifact_title: String(body['artifact_title'] || 'Submitted Evidence'),
+          artifact_text: String(body['artifact_text'] || ''),
+          authorship_provenance: 'sim_lab_observed',
+        });
+        if (Array.isArray(body['verdicts'])) {
+          for (const v of body['verdicts'] as { rater_id: string; rater_family: 'human_faculty' | 'ai_deepseek' | 'ai_gemini' | 'ai_openai'; criterion_scores: number[]; rationale: string }[]) {
+            recordBlindRaterVerdict(core, FACULTY_CTX, { artifact_id: art.artifact_id, ...v });
+          }
+        }
+        return json(200, buildCredentialDefenseDossier(core, String(body['student_id'] || 'stu:1001'), String(body['course_id'] || 'NUR-201')));
+      }
+      if (url.pathname === '/api/purchasing/po') {
+        return json(
+          200,
+          submitPurchaseOrder(core, FACULTY_CTX, {
+            budget_id: String(body['budget_id'] || 'BUD-NUR-FY27'),
+            unit_id: String(body['unit_id'] || 'DEPT-NURSING'),
+            vendor: String(body['vendor'] || 'Vendor'),
+            description: String(body['description'] || 'PO'),
+            amount_cents: Number(body['amount_cents'] || 0),
+          })
+        );
       }
       if (url.pathname === '/api/bench/companion') {
         return json(
