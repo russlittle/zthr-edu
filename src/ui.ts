@@ -138,6 +138,7 @@ const APPS = {
     label: 'Operations & Board',
     pages: [
       ['clinical', 'Clinical & Lab Scheduling'],
+      ['census', 'Census, Conferral & NSC'],
       ['workforce', 'Workforce & Apprenticeships'],
       ['board', 'Executive, BoardDocs & ROI'],
       ['projects', 'Accreditation Milestones'],
@@ -345,8 +346,10 @@ async function render() {
   if (app === 'faculty' && page === 'flac') {
     const u = await api('/api/union/load');
     el.innerHTML =
-      '<div class="page-head"><div><h1>Faculty Workload (FLAC) &amp; CBA Leave</h1><p>Total Load: ' + u.total_load_hours + ' hrs · ' + fmt$(u.overload_pay_cents) + ' overload</p></div><span class="pill">' + esc(u.compliance_status.replace(/_/g,' ')) + '</span></div>' +
-      '<div class="card"><h2>Request Leave or Sabbatical</h2><div class="row"><select id="lv-type"><option value="sabbatical">Sabbatical (≥6 yrs FT)</option><option value="sick">Sick Leave (120h)</option><option value="vacation">Vacation (80h)</option><option value="fmla">FMLA (480h)</option><option value="military_userra">Military (USERRA)</option><option value="union_release">Union Release</option></select><input id="lv-hrs" type="number" value="40" style="width:78px"><button class="btn" id="btn-emp-lv">Submit Request</button></div><div id="lv-msg" class="notice"></div></div>';
+      '<div class="page-head"><div><h1>Faculty Workload (FLAC), Credentialing, Leave &amp; Payroll</h1><p>Total Load: ' + u.total_load_hours + ' hrs · ' + fmt$(u.overload_pay_cents) + ' overload</p></div><span class="pill">' + esc(u.compliance_status.replace(/_/g,' ')) + '</span></div>' +
+      '<div class="grid2">' +
+      '<div class="card"><h2>Request Leave or Sabbatical</h2><div class="row"><select id="lv-type"><option value="sabbatical">Sabbatical (≥6 yrs FT)</option><option value="sick">Sick Leave (120h)</option><option value="vacation">Vacation (80h)</option><option value="fmla">FMLA (480h)</option><option value="military_userra">Military (USERRA)</option><option value="union_release">Union Release</option></select><input id="lv-hrs" type="number" value="40" style="width:78px"><button class="btn" id="btn-emp-lv">Submit Request</button></div><div id="lv-msg" class="notice"></div></div>' +
+      '<div class="card"><h2>HLC Credentialing &amp; Biweekly Payroll</h2><div class="row" style="margin-bottom:8px"><button class="btn sec" id="btn-hlc">Verify MSN/24-Cr HLC Qualification</button><button class="btn" id="btn-payroll">Run Biweekly Payroll (80h)</button></div><div id="hr-msg" class="notice"></div></div></div>';
   }
 
   if (app === 'finance' && page === 'accounts') {
@@ -386,6 +389,17 @@ async function render() {
       '<div class="page-head"><div><h1>Clinical &amp; Lab Scheduling</h1><p>MOU dates, CPR/immunization clearance, and 1:8 state board ratios</p></div></div>' +
       '<div class="grid2"><div class="card"><h2>Clinical Site Gate</h2><div class="row"><input id="clin-site" value="Miami Valley Hospital ICU" style="flex:1"><input id="clin-mou" value="2027-06-30" style="width:115px"><button class="btn" id="btn-clin">Verify</button></div><div id="clin-msg" class="notice"></div></div>' +
       '<div class="card"><h2>Lab Assignment</h2><div class="row"><input id="ops-cnt" type="number" value="10" style="width:76px"><button class="btn" id="btn-ops">Assign Bay</button></div><div id="ops-msg" class="notice"></div></div></div>';
+  }
+
+  if (app === 'exec' && page === 'census') {
+    const nsc = await api('/api/registrar/nsc?term=2026FA');
+    el.innerHTML =
+      '<div class="page-head"><div><h1>Census Purge, Degree Conferral &amp; NSC Export</h1><p>14th-day non-attendance purge, graduation conferral, and National Student Clearinghouse enrollment status</p></div></div>' +
+      '<div class="grid2">' +
+      '<div class="card"><h2>Term Census &amp; Conferral</h2><div class="row"><button class="btn" id="btn-census">Run 2026FA Census Snapshot</button><button class="btn sec" id="btn-confer">Evaluate Graduation Conferral</button></div><div id="cen-msg" class="notice"></div></div>' +
+      '<div class="card"><h2>NSC Enrollment Verification (2026FA)</h2><table><thead><tr><th>Banner ID</th><th>Student</th><th>Credits</th><th>NSC Status</th></tr></thead><tbody>' +
+      nsc.records.map(r => '<tr><td><code>' + esc(r.banner_id) + '</code></td><td>' + esc(r.full_name) + '</td><td>' + r.term_credits + '</td><td><span class="pill blue">' + esc(r.nsc_status) + '</span></td></tr>').join('') +
+      '</tbody></table></div></div>';
   }
 
   if (app === 'exec' && page === 'workforce') {
@@ -620,6 +634,33 @@ document.addEventListener('click', async (e) => {
       const el = document.getElementById('pp-msg');
       el.className = r.created ? 'notice ok' : 'notice warn';
       el.textContent = r.created ? 'Plan ' + r.plan_id + ' created (' + r.schedule.length + ' installments of ~' + fmt$(r.schedule[0].amount_cents) + ').' : r.reason;
+    }
+    if (e.target.id === 'btn-hlc') {
+      const r = await api('/api/hr/credential-check', { faculty_id:'fac:keller', discipline:'Nursing', highest_degree:'MSN', grad_discipline_credits:24, tested_experience_years:8 });
+      const el = document.getElementById('hr-msg');
+      el.className = r.qualified ? 'notice ok' : 'notice warn';
+      el.textContent = r.reason;
+    }
+    if (e.target.id === 'btn-payroll') {
+      const r = await api('/api/hr/payroll', { employee_id:'fac:keller', pay_period:'2026-PP24', hours_worked:80, hourly_rate_cents:5200, unit_id:'DEPT-NURSING' });
+      await refreshMeta();
+      const el = document.getElementById('hr-msg');
+      el.className = 'notice ok';
+      el.textContent = 'Payroll ' + r.pay_id + ': Gross ' + fmt$(r.gross_cents) + ' · Tax ' + fmt$(r.tax_withheld_cents) + ' · Retirement ' + fmt$(r.retirement_cents) + ' · Net ' + fmt$(r.net_cents);
+    }
+    if (e.target.id === 'btn-census') {
+      const r = await api('/api/registrar/census-purge', { term:'2026FA' });
+      await refreshMeta();
+      const el = document.getElementById('cen-msg');
+      el.className = 'notice ok';
+      el.textContent = 'Snapshot ' + r.snapshot_id + ': ' + r.headcount + ' headcount · ' + r.fte_15 + ' FTE · ' + r.purged_count + ' purged.';
+    }
+    if (e.target.id === 'btn-confer') {
+      const r = await api('/api/registrar/confer', { student_id: stuId(), min_credits: 20 });
+      await refreshMeta();
+      const el = document.getElementById('cen-msg');
+      el.className = r.conferred ? 'notice ok' : 'notice warn';
+      el.textContent = r.conferred ? 'Conferred ' + r.diploma_id + ' (' + r.honors + ', GPA ' + r.gpa.toFixed(2) + ')' : r.reason;
     }
   } catch (err) {
     alert(err.message || 'Operation failed');

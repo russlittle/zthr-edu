@@ -34,6 +34,8 @@ import {
 import { evaluateTransferEquivalency, processDualEnrollmentConsent, submitAdmissionApplication } from './admissions_transfer.ts';
 import { advanceReferralStatus, approveCourseSubstitution, createClosedLoopReferral, listStudentReferrals, runWhatIfProgramAudit } from './advising_whatif.ts';
 import { createInstallmentPaymentPlan, generate1098TStatement, packageFinancialAidFromIsir } from './finaid_packaging_1098t.ts';
+import { runBiweeklyPayroll, verifyHlcFacultyCredential, type FacultyCredentialCheck } from './hr_credentialing_payroll.ts';
+import { evaluateStandingAndConferral, generateNscVerificationExport, postDepartmentalChargeback, runCensusNonAttendancePurge } from './registrar_census_graduation.ts';
 import { HTML } from './ui.ts';
 
 const core = createSeededNursingCollege(
@@ -91,6 +93,9 @@ export function createEduServer(port = Number(process.env['PORT'] || 3080)) {
     }
     if (url.pathname === '/api/bursar/1098t') {
       return json(200, generate1098TStatement(core, url.searchParams.get('student') || 'stu:1001'));
+    }
+    if (url.pathname === '/api/registrar/nsc') {
+      return json(200, { records: generateNscVerificationExport(core, url.searchParams.get('term') || '2026FA') });
     }
     if (url.pathname === '/api/work/portfolio') return json(200, getPortfolioSummary(core));
     if (url.pathname === '/api/canon/catalog') return json(200, generateCatalogFromCanon(core));
@@ -482,6 +487,48 @@ export function createEduServer(port = Number(process.env['PORT'] || 3080)) {
       }
       if (url.pathname === '/api/bursar/payment-plan') {
         return json(200, createInstallmentPaymentPlan(core, ADVISOR_CTX, String(body['student_id'] || 'stu:1001'), (Number(body['installments'] ?? 4) as 3 | 4 | 5)));
+      }
+      if (url.pathname === '/api/registrar/census-purge') {
+        return json(200, runCensusNonAttendancePurge(core, ADVISOR_CTX, String(body['term'] || '2026FA')));
+      }
+      if (url.pathname === '/api/registrar/confer') {
+        return json(200, evaluateStandingAndConferral(core, ADVISOR_CTX, String(body['student_id'] || 'stu:1001'), Number(body['min_credits'] ?? 20)));
+      }
+      if (url.pathname === '/api/finance/chargeback') {
+        return json(
+          200,
+          postDepartmentalChargeback(core, FACULTY_CTX, {
+            from_budget_id: String(body['from_budget_id'] || 'BUD-NUR-FY27'),
+            from_unit_id: String(body['from_unit_id'] || 'DEPT-NURSING'),
+            to_unit_id: String(body['to_unit_id'] || 'DEPT-IT'),
+            service: String(body['service'] || 'Sim-Lab Network & Duplicating'),
+            amount_cents: Number(body['amount_cents'] ?? 25000),
+          })
+        );
+      }
+      if (url.pathname === '/api/hr/credential-check') {
+        return json(
+          200,
+          verifyHlcFacultyCredential({
+            faculty_id: String(body['faculty_id'] || 'fac:keller'),
+            discipline: String(body['discipline'] || 'Nursing'),
+            highest_degree: (String(body['highest_degree'] || 'MSN') as FacultyCredentialCheck['highest_degree']),
+            grad_discipline_credits: Number(body['grad_discipline_credits'] ?? 24),
+            tested_experience_years: Number(body['tested_experience_years'] ?? 8),
+          })
+        );
+      }
+      if (url.pathname === '/api/hr/payroll') {
+        return json(
+          200,
+          runBiweeklyPayroll(core, FACULTY_CTX, {
+            employee_id: String(body['employee_id'] || 'fac:keller'),
+            pay_period: String(body['pay_period'] || '2026-PP24'),
+            hours_worked: Number(body['hours_worked'] ?? 80),
+            hourly_rate_cents: Number(body['hourly_rate_cents'] ?? 5200),
+            unit_id: String(body['unit_id'] || 'DEPT-NURSING'),
+          })
+        );
       }
     }
     json(404, { error: 'Not found' });
