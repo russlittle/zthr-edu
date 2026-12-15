@@ -101,7 +101,7 @@ const APPS = {
   home: {
     label: 'College Launchpad',
     pages: [
-      ['launchpad', 'Banner / Workday Front Door'],
+      ['launchpad', 'College Launchpad Front Door'],
     ],
   },
   student: {
@@ -154,7 +154,7 @@ const APPS = {
       ['clinical', 'Clinical & Lab Scheduling'],
       ['census', 'Census, Conferral & NSC'],
       ['workforce', 'Workforce & Apprenticeships'],
-      ['board', 'Executive, BoardDocs & ROI'],
+      ['board', 'Executive, Board Agenda & ROI'],
       ['projects', 'Accreditation Milestones'],
       ['sections', 'Schedule & CRN Builder'],
       ['holds', 'Holds & Student Records'],
@@ -337,7 +337,7 @@ async function render() {
     ]);
     el.innerHTML =
       '<div class="page-head"><div><h1>Advising Caseload &amp; Early Alerts</h1><p>Active Case: ' + esc(rec.student.full_name) + ' (' + esc(rec.student.banner_id) + ')</p></div><span class="pill blue">' + obs.total_interventions + ' interventions logged</span></div>' +
-      '<div class="grid2"><div class="card"><h2>Assigned Students</h2><table><thead><tr><th>Banner ID</th><th>Name</th><th>Residency</th><th>Standing</th><th>SAP</th></tr></thead><tbody>' +
+      '<div class="grid2"><div class="card"><h2>Assigned Students</h2><table><thead><tr><th>College ID</th><th>Name</th><th>Residency</th><th>Standing</th><th>SAP</th></tr></thead><tbody>' +
       stus.students.map(s => '<tr data-pick-stu="' + esc(s.student_id) + '" style="cursor:pointer;background:' + (s.student_id===sid?'var(--primary-soft)':'transparent') + '"><td><code>' + esc(s.banner_id) + '</code></td><td><strong>' + esc(s.full_name) + '</strong></td><td>' + esc(s.residency.replace(/_/g,' ')) + '</td><td>' + esc(s.academic_standing) + '</td><td><span class="pill ' + (s.sap_status==='GOOD'?'':'amber') + '">' + esc(s.sap_status) + '</span></td></tr>').join('') +
       '</tbody></table></div>' +
       '<div class="card"><h2>Dispatch Support Action Plan</h2><div style="display:flex;flex-direction:column;gap:10px"><select id="bcn-bar"><option value="childcare shift change">Childcare or Work Shift Conflict</option><option value="dosage math coreq">Dosage Math Corequisite Support</option><option value="car transport emergency">Transportation / Emergency Aid</option></select><button class="btn" id="btn-bcn">Match Resource &amp; Dispatch</button></div><div id="bcn-msg" class="notice"></div></div></div>';
@@ -392,7 +392,7 @@ async function render() {
       '<div class="page-head"><div><h1>Section Roster &amp; Final Grade Entry</h1><p>Post official grades and Last Date of Attendance (LDA) directly to student transcripts</p></div>' +
       '<select id="crn-pick">' + sched.sections.map(s => '<option value="' + esc(s.crn) + '" ' + (s.crn===activeCrn?'selected':'') + '>CRN ' + esc(s.crn + ' · ' + s.course_code + '-' + s.section_no + ' (' + s.title + ')') + '</option>').join('') + '</select></div>' +
       '<div class="card"><h2>' + esc(rost.section ? rost.section.course_code + '-' + rost.section.section_no + ' · ' + rost.section.title : 'Roster') + '</h2>' +
-      '<table><thead><tr><th>Banner ID</th><th>Student</th><th>Program</th><th>LDA</th><th>Grade</th><th>Post Grade</th></tr></thead><tbody>' +
+      '<table><thead><tr><th>College ID</th><th>Student</th><th>Program</th><th>LDA</th><th>Grade</th><th>Post Grade</th></tr></thead><tbody>' +
       (rost.roster.length ? rost.roster.map(r => '<tr><td><code>' + esc(r.banner_id) + '</code></td><td><strong>' + esc(r.full_name) + '</strong></td><td>' + esc(r.program_code) + '</td><td>' + esc(r.lda_iso || '—') + '</td><td><span class="pill blue">' + esc(r.grade) + '</span></td><td><div class="row"><select data-grd-sel="' + esc(r.attempt_id) + '">' + ['A','A-','B+','B','C','D','F','W','I'].map(g => '<option ' + (r.grade===g?'selected':'') + '>' + g + '</option>').join('') + '</select><button class="btn sm" data-post-grade="' + esc(r.attempt_id) + '">Post</button></div></td></tr>').join('') : '<tr><td colspan="6" style="color:var(--muted)">No students currently registered in this CRN.</td></tr>') +
       '</tbody></table><div id="rost-msg" class="notice"></div></div>';
   }
@@ -484,7 +484,7 @@ async function render() {
       '<div class="page-head"><div><h1>Census Purge, Degree Conferral &amp; NSC Export</h1><p>14th-day non-attendance purge, graduation conferral, and National Student Clearinghouse enrollment status</p></div></div>' +
       '<div class="grid2">' +
       '<div class="card"><h2>Term Census &amp; Conferral</h2><div class="row"><button class="btn" id="btn-census">Run 2026FA Census Snapshot</button><button class="btn sec" id="btn-confer">Evaluate Graduation Conferral</button></div><div id="cen-msg" class="notice"></div></div>' +
-      '<div class="card"><h2>NSC Enrollment Verification (2026FA)</h2><table><thead><tr><th>Banner ID</th><th>Student</th><th>Credits</th><th>NSC Status</th></tr></thead><tbody>' +
+      '<div class="card"><h2>NSC Enrollment Verification (2026FA)</h2><table><thead><tr><th>College ID</th><th>Student</th><th>Credits</th><th>NSC Status</th></tr></thead><tbody>' +
       nsc.records.map(r => '<tr><td><code>' + esc(r.banner_id) + '</code></td><td>' + esc(r.full_name) + '</td><td>' + r.term_credits + '</td><td><span class="pill blue">' + esc(r.nsc_status) + '</span></td></tr>').join('') +
       '</tbody></table></div></div>';
   }
@@ -501,7 +501,7 @@ async function render() {
   if (app === 'exec' && page === 'board') {
     const [msr, comm, twin] = await Promise.all([api('/api/measure'), api('/api/community/portal'), api('/api/rings/twin')]);
     el.innerHTML =
-      '<div class="page-head"><div><h1>Executive, BoardDocs &amp; Taxpayer ROI</h1></div><span class="pill">' + (msr.double_entry_gl.balanced ? 'GL Reconciled' : 'Check GL') + '</span></div>' +
+      '<div class="page-head"><div><h1>Executive, Board Agenda &amp; Taxpayer ROI</h1></div><span class="pill">' + (msr.double_entry_gl.balanced ? 'GL Reconciled' : 'Check GL') + '</span></div>' +
       '<div class="grid4"><div class="card stat"><div class="lbl">Double-Entry GL</div><div class="val">' + fmt$(msr.double_entry_gl.total_debits_cents) + '</div></div><div class="card stat"><div class="lbl">IRR (α)</div><div class="val">' + msr.metrology_irr.alpha + '</div></div><div class="card stat"><div class="lbl">Payback</div><div class="val">' + comm.taxpayer_roi.tuition_payback_years + ' yrs</div></div><div class="card stat"><div class="lbl">Sim Seats</div><div class="val" id="twin-out">' + twin.baseline_sim_seats + ' → ' + twin.projected_sim_seats + '</div></div></div>' +
       '<div class="card"><h2>Sim-Lab Capacity Modeler</h2><div class="row"><input id="tw-sec" type="number" value="4" style="width:68px"><button class="btn" id="btn-twin">Update Projection</button></div></div>';
   }
@@ -535,7 +535,7 @@ async function render() {
       '<div class="page-head"><div><h1>Admin · Holds &amp; Student Records</h1><p>Place or clear registration &amp; transcript holds with immutable audit logging</p></div></div>' +
       '<div class="card"><h2>Manage Hold for Active Student</h2><div class="row"><select id="hld-code"><option value="HOLD_ADV_SAP">HOLD_ADV_SAP (Advising/SAP)</option><option value="HOLD_BURSAR_BAL">HOLD_BURSAR_BAL (Bursar)</option><option value="HOLD_CLINICAL_HIPAA">HOLD_CLINICAL_HIPAA</option><option value="HOLD_TRANSCRIPT">HOLD_TRANSCRIPT</option></select>' +
       '<input id="hld-rsn" value="Verified by Registrar/Advisor" style="flex:1"><button class="btn sec" id="btn-hld-place">Place Hold</button><button class="btn" id="btn-hld-clear">Clear Hold</button></div><div id="hld-msg" class="notice"></div></div>' +
-      '<div class="card"><h2>Student Directory</h2><table><thead><tr><th>Banner ID</th><th>Name</th><th>Program</th><th>Residency</th><th>Active Holds</th></tr></thead><tbody>' +
+      '<div class="card"><h2>Student Directory</h2><table><thead><tr><th>College ID</th><th>Name</th><th>Program</th><th>Residency</th><th>Active Holds</th></tr></thead><tbody>' +
       stus.students.map(s => '<tr><td><code>' + esc(s.banner_id) + '</code></td><td><strong>' + esc(s.full_name) + '</strong></td><td>' + esc(s.program_code) + '</td><td>' + esc(s.residency) + '</td><td><code>' + esc(s.holds_json) + '</code></td></tr>').join('') +
       '</tbody></table></div>';
   }
@@ -754,7 +754,7 @@ async function render() {
   if ((app === 'admin' || app === 'exec') && page === 'parity250') {
     const p = await api('/api/parity/250');
     el.innerHTML =
-      '<div class="page-head"><div><h1>250-Feature Factory-Locked SIS &amp; Admin Matrix</h1><p>' + p.total_features + ' features locked in zthr-factory across Banner, Colleague, Workday, PeopleSoft, Anthology &amp; Jenzabar</p></div><span class="pill">Default = Success</span></div>' +
+      '<div class="page-head"><div><h1>250-Feature Factory-Locked SIS &amp; Admin Matrix</h1><p>' + p.total_features + ' features locked in zthr-factory across core Community College SIS &amp; Admin domains</p></div><span class="pill">Default = Success</span></div>' +
       '<div class="card"><table><thead><tr><th>#</th><th>Tier</th><th>Feature</th><th>Parent Intent</th><th>Bound Blocks</th><th>Description</th></tr></thead><tbody>' +
       p.features.map(f => '<tr><td>' + f.id + '</td><td><span class="pill blue">' + esc(f.tier) + '</span></td><td><strong>' + esc(f.name) + '</strong></td><td><code>' + esc(f.parent_intent.replace('root:intent:zthr-edu:','')) + '</code></td><td>' + esc(f.bound_blocks.join(', ')) + '</td><td style="font-size:0.79rem;color:var(--muted)">' + esc(f.description) + '</td></tr>').join('') +
       '</tbody></table></div>';
@@ -935,7 +935,7 @@ document.addEventListener('click', async (e) => {
       await refreshMeta();
       const el = document.getElementById('adm-msg');
       el.className = r.decision === 'admitted' ? 'notice ok' : 'notice warn';
-      el.textContent = 'Decision: ' + r.decision + ' · Banner ID ' + r.banner_id;
+      el.textContent = 'Decision: ' + r.decision + ' · College ID ' + r.banner_id;
     }
     if (e.target.id === 'btn-tr') {
       const r = await api('/api/admissions/transfer', { student_id: stuId(), source_institution: document.getElementById('tr-inst').value, source_course: document.getElementById('tr-crs').value, source_grade: document.getElementById('tr-grd').value });

@@ -63,7 +63,7 @@ export function createWorkTask(core: ZthrEduCore, ctx: CallerContext, task: Omit
 }
 
 /**
- * Asana-Grade Dependency Gate:
+ * DAG Dependency Gate:
  * Structurally blocks transitioning a task to 'verified' if any upstream blocked_by task is not 'verified'.
  */
 export function transitionWorkTask(

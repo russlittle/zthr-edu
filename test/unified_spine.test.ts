@@ -50,10 +50,16 @@ test('UI-SYNTAX-01: Client-side script inside HTML parses cleanly with zero JS s
   new Function(m[1]);
 });
 
-test('LAUNCHPAD-01: Banner/Workday Front Door returns server-driven action inbox and 8 role cards', () => {
+test('LAUNCHPAD-01: College Front Door returns server-driven action inbox and 8 role cards', () => {
   const core = createSeededNursingCollege();
   const lp = getBannerWorkdayLaunchpad(core, 'stu:1001');
   assert.equal(lp.spine.student.student_id, 'stu:1001');
   assert.ok(lp.action_inbox.length >= 1);
   assert.equal(lp.cards.length, 8);
+});
+
+test('UI-BRAND-01: UI HTML contains zero competitive or external product names', () => {
+  const forbidden = /\b(Banner|Workday|Colleague|PeopleSoft|Anthology|Jenzabar|Canvas|Blackboard|Brightspace|BoardDocs|Procare|axiUm|Mindbody|Phorest|Neoserra|Tessitura|AudienceView|Mark43|NextRequest|25Live|LACES|Asana|SSP)\b/i;
+  const m = HTML.match(forbidden);
+  assert.equal(m, null, `Found forbidden product name in UI HTML: ${m?.[0]}`);
 });

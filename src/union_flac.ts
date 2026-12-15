@@ -24,7 +24,7 @@ export interface FacultyLoadInput {
 
 /**
  * Union Contract & Faculty Load / Compensation (FLAC) Engine:
- * Solves Banner/Workday black-box errors by computing exact lecture + lab + release load across ALL
+ * Solves legacy ERP black-box errors by computing exact lecture + lab + release load across ALL
  * departments & satellite campuses, ACA adjunct thresholds, overload pay, and class-cap stipends.
  */
 export function evaluateFacultyUnionLoad(input: FacultyLoadInput) {

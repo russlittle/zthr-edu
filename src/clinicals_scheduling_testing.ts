@@ -63,7 +63,7 @@ export interface ScheduledSlot {
 }
 
 /**
- * 25Live / Coursedog-Grade Time-Slot + Turnover + Cross-Campus Travel Conflict Solver:
+ * Room & Travel Conflict Solver:
  */
 export function detectScheduleConflicts(
   existing: readonly ScheduledSlot[],

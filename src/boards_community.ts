@@ -40,7 +40,7 @@ export function submitAdvisoryRecommendation(
   return { rec_id: recId, status: 'queued_for_canon' };
 }
 
-// Public BoardDocs Agenda + Voter/Taxpayer ROI Transparency Packet
+// Public Board Agenda + Voter/Taxpayer ROI Transparency Packet
 export function getPublicCommunityAndVoterPortal(core: ZthrEduCore, args?: { avg_out_of_pocket_cents?: number; grad_median_wage_cents?: number; high_school_median_wage_cents?: number }) {
   initBoardAndAdvisoryTables(core);
   const agendas = core.gov.prepare(`SELECT * FROM public_board_agenda ORDER BY meeting_date DESC LIMIT 20`).all();
