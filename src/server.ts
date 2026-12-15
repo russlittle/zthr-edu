@@ -3,6 +3,8 @@ import { computeKrippendorffAlpha, evaluateGenericCpl, getThreeCourseVariants, r
 import { generateCatalogFromCanon } from './canon.ts';
 import { auditPathwayPlan, scheduleSectionToFacility, triggerSupportEarlyAlert } from './pathway_beacon.ts';
 import { generateAccreditationAndStatutoryPacket } from './pulse.ts';
+import { issueLearningPassport } from './rings_2_to_5.ts';
+import { aggregateObservatoryTelemetry, simulatePolicyTwin } from './rings_6_to_8.ts';
 import { ADVISOR_CTX, createSeededNursingCollege, FACULTY_CTX } from './seed.ts';
 
 const core = createSeededNursingCollege();
@@ -66,6 +68,15 @@ const HTML = `<!doctype html>
     </div>
     <pre id="out-pulse">Tap to run CCRC checks, Beacon resource matching, or live Pulse export.</pre>
   </section>
+  <section class="card">
+    <h2>4. Outer Rings (Passport, Observatory &amp; Policy Digital Twin)</h2>
+    <div class="row">
+      <button id="btn-passport">Issue Signed Passport (Ring 4)</button>
+      <button class="sec" id="btn-obs">Observatory Telemetry (Ring 6)</button>
+      <button class="sec" id="btn-twin">Simulate Sim-Lab Twin (Ring 7)</button>
+    </div>
+    <pre id="out-rings">Tap to inspect Portable LCR Passport, Federated Observatory, or Policy Twin.</pre>
+  </section>
 </main>
 <script>
 const j = (id, d) => { document.getElementById(id).textContent = JSON.stringify(d, null, 2); };
@@ -76,6 +87,9 @@ document.getElementById('btn-ghost').onclick = async () => j('out-bench', await 
 document.getElementById('btn-pathway').onclick = async () => j('out-pulse', await (await fetch('/api/pathway/audit?student=stu:1001&courses=MATH-090,NUR-201')).json());
 document.getElementById('btn-beacon').onclick = async () => j('out-pulse', await (await fetch('/api/beacon/alert', { method:'POST', headers:{'content-type':'application/json'}, body: JSON.stringify({ student_id:'stu:1001', barrier:'work shift change and dosage math', missed_count:1 }) })).json());
 document.getElementById('btn-pulse').onclick = async () => j('out-pulse', await (await fetch('/api/pulse/packet')).json());
+document.getElementById('btn-passport').onclick = async () => j('out-rings', await (await fetch('/api/rings/passport?student=stu:1001')).json());
+document.getElementById('btn-obs').onclick = async () => j('out-rings', await (await fetch('/api/rings/observatory')).json());
+document.getElementById('btn-twin').onclick = async () => j('out-rings', await (await fetch('/api/rings/twin')).json());
 </script>
 </body>
 </html>`;
@@ -99,6 +113,13 @@ export function createEduServer(port = Number(process.env['PORT'] || 3080)) {
       return json(200, auditPathwayPlan(core, url.searchParams.get('student') || 'stu:1001', courses));
     }
     if (url.pathname === '/api/pulse/packet') return json(200, generateAccreditationAndStatutoryPacket(core, SAMPLE_IRR_MATRIX));
+    if (url.pathname === '/api/rings/passport') {
+      return json(200, issueLearningPassport(core, ADVISOR_CTX, url.searchParams.get('student') || 'stu:1001', process.env['ZTHR_PASSPORT_SECRET'] || 'dev-passport-secret'));
+    }
+    if (url.pathname === '/api/rings/observatory') return json(200, aggregateObservatoryTelemetry(core));
+    if (url.pathname === '/api/rings/twin') {
+      return json(200, simulatePolicyTwin(core, { additional_evening_sim_sections: 2, seats_per_section: 12, microgrant_budget_cents: 500000, avg_grant_cents: 25000 }));
+    }
 
     if (req.method === 'POST') {
       const chunks: Buffer[] = [];

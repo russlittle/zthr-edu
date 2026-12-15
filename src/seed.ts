@@ -1,6 +1,7 @@
 import { saveFacultyShell } from './bench.ts';
 import { seedNursingCanon } from './canon.ts';
 import { ZthrEduCore, type CallerContext } from './core.ts';
+import { initLedgerAndInfraTables, postDoubleEntry } from './ledger_infra.ts';
 
 export const COMMITTEE_CTX: CallerContext = { user_id: 'chair:nursing', role: 'canon_committee', campus_id: 'MAIN' };
 export const FACULTY_CTX: CallerContext = { user_id: 'fac:keller', role: 'faculty', campus_id: 'MAIN', section_ids: ['NUR-201-01'] };
@@ -62,6 +63,15 @@ export function createSeededNursingCollege(govPath = ':memory:', workPath = ':me
     syllabus_late_policy: 'Dr. Keller allows Assignment 7 late up to 48 hours with a 10% deduction if you send a note before 5:00 PM today.',
     pedagogy_notes: ['Includes mobile audio summaries and dosage worked examples'],
   });
+
+  initLedgerAndInfraTables(core);
+  core.gov
+    .prepare(`INSERT OR IGNORE INTO software_license (license_id, software_name, campus_id, room_type, total_seats, assigned_seats) VALUES (?, ?, ?, ?, ?, ?)`)
+    .run('lic-ehr-sim', 'Nursing EHR Clinical Simulator', 'MAIN', 'SIM_LAB', 12, 2);
+  postDoubleEntry(core, ADVISOR_CTX, 'Initial ADN Tuition & Chargeback Seed', [
+    { account: 'AR:STUDENT:TUITION', debit_cents: 185000, credit_cents: 0, fund: 'GENERAL', campus_id: 'MAIN' },
+    { account: 'REV:TUITION:ADN', debit_cents: 0, credit_cents: 185000, fund: 'GENERAL', campus_id: 'MAIN' },
+  ]);
 
   return core;
 }
