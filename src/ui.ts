@@ -179,6 +179,7 @@ let activeCrn = '41201';
 let whatIfProg = 'AA-GENED';
 let activeStudentId = 'stu:1001';
 let stuListCache = [];
+let lastDemoTrace = null;
 const stuId = () => document.getElementById('stu-picker')?.value || activeStudentId || 'stu:1001';
 const esc = (s) => String(s ?? '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
 const fmt$ = (c) => '$' + ((Number(c) || 0) / 100).toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 });
@@ -247,7 +248,12 @@ async function render() {
         '<p style="font-size:0.78rem;color:var(--muted);margin:0 0 12px"><strong>Why:</strong> ' + esc(d.why) + '</p></div>' +
         '<button class="btn primary" id="' + esc(d.button_id) + '">Run Guided Story →</button></div>'
       ).join('') +
-      '</div><div id="demo-trace" class="notice"></div></div>' +
+      '</div><div id="demo-trace" class="notice' + (lastDemoTrace ? ' ok' : '') + '">' +
+      (lastDemoTrace ? '<div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:8px"><strong>' + esc(lastDemoTrace.title) + '</strong><button class="btn sm" data-go="' + esc(lastDemoTrace.go) + '">' + esc(lastDemoTrace.goLabel) + ' →</button></div>' +
+      '<table><thead><tr><th>Step</th><th>System Module</th><th>What Changed in Live Database</th></tr></thead><tbody>' +
+      lastDemoTrace.steps.map((st, idx) => '<tr><td><strong>' + (idx + 1) + '</strong></td><td><span class="pill blue">' + esc(st[0]) + '</span></td><td>' + esc(st[1]) + '</td></tr>').join('') +
+      '</tbody></table>' : '') +
+      '</div></div>' +
       '<div class="grid2">' +
       '<div class="card"><h3>Action Inbox (' + lp.action_inbox.length + ' Items Requiring Attention)</h3>' +
       lp.action_inbox.map(a => '<div style="display:flex;justify-content:space-between;align-items:center;gap:12px;padding:8px 0;border-bottom:1px solid var(--border)"><div><span class="pill ' + (a.severity==='HIGH'?'red':'') + '">' + esc(a.severity) + '</span> <strong>' + esc(a.title) + '</strong><div style="font-size:0.8rem;color:var(--muted)">' + esc(a.detail) + '</div></div><button class="btn" data-go="' + esc(a.go) + '">Open →</button></div>').join('') +
@@ -1602,18 +1608,53 @@ document.addEventListener('click', async (e) => {
     }
     if (bid === 'btn-demo-stu') {
       const r = await api('/api/workflows/student-lifecycle', { student_id: stuId(), crn: '41201', hs_gpa: 3.2 });
+      lastDemoTrace = {
+        title: 'Story 1 Executed: Student Day-1 Placement through Title IV Pell & IPEDS',
+        go: 'student:overview',
+        goLabel: 'Inspect Student Record',
+        steps: [
+          ['Admissions Placement', 'Evaluated HS GPA 3.2 -> Math & English college-ready placement'],
+          ['Registration & CRNs', 'Checked prerequisites & holds on CRN 41201 for ' + stuId()],
+          ['Title IV Financial Aid', 'Computed enrollment intensity -> Term Pell ' + fmt$(r.pell_award.term_disbursable_pell_cents)],
+          ['LMS Engagement', 'Recorded Last Date of Attendance (LDA) sync for Title IV R2T4 protection'],
+          ['IPEDS & System Docs', 'Regenerated live IPEDS (' + r.ipeds_snapshot_id + ') & System Docs (' + r.docs_snapshot_id + ')'],
+        ],
+      };
       await refreshMeta(); await render();
-      const m = document.getElementById('demo-trace'); if (m) { m.className = 'notice ok'; m.textContent = 'Story 1 Complete: Placement + CRN Reg + Pell ' + fmt$(r.pell_award.term_disbursable_pell_cents) + ' + LMS LDA + IPEDS ' + r.ipeds_snapshot_id + ' + Docs ' + r.docs_snapshot_id; }
+      document.getElementById('demo-trace')?.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
     }
     if (bid === 'btn-demo-cur') {
       const r = await api('/api/workflows/curriculum-to-lms', {});
+      lastDemoTrace = {
+        title: 'Story 2 Executed: Curriculum 34 CFR 600.2 Check through LMS Blueprint & Docs',
+        go: 'faculty:shells',
+        goLabel: 'Inspect Course Shells',
+        steps: [
+          ['34 CFR 600.2 Gate', 'Validated federal lecture/lab credit-hour formula'],
+          ['Schedule Builder', 'Created/updated linked section CRN ' + r.section.crn],
+          ['Bookstore & OER', 'Tagged zero-cost OER textbook adoption for student savings'],
+          ['LMS Blueprint Sync', 'Propagated updated syllabus & outcomes to live course shell'],
+          ['System Docs Hook', 'Regenerated System Docs & Faculty Playbook (' + r.docs_snapshot_id + ')'],
+        ],
+      };
       await refreshMeta(); await render();
-      const m = document.getElementById('demo-trace'); if (m) { m.className = 'notice ok'; m.textContent = 'Story 2 Complete: 34 CFR 600.2 Check + Section ' + r.section.crn + ' + OER Tag + LMS Blueprint + Docs ' + r.docs_snapshot_id; }
+      document.getElementById('demo-trace')?.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
     }
     if (bid === 'btn-demo-fac') {
       const r = await api('/api/workflows/facility-to-board', {});
+      lastDemoTrace = {
+        title: 'Story 3 Executed: Facilities CMMS Repair through GASB GL & IPEDS F1B',
+        go: 'campus:facilities',
+        goLabel: 'Inspect Facilities & GL',
+        steps: [
+          ['Facilities CMMS', 'Opened maintenance work order ' + r.work_order_opened],
+          ['Work Order Closeout', 'Completed repair and triggered $45 departmental chargeback'],
+          ['GASB 34/35 GL', 'Posted balanced double-entry journals (' + r.gasb_journals + ' total journals)'],
+          ['IPEDS Finance (F1B)', 'Updated institutional finance feed (' + r.ipeds_snapshot_id + ') for Board ROI'],
+        ],
+      };
       await refreshMeta(); await render();
-      const m = document.getElementById('demo-trace'); if (m) { m.className = 'notice ok'; m.textContent = 'Story 3 Complete: CMMS ' + r.work_order_opened + ' -> GL Closed -> ' + r.gasb_journals + ' GASB Journals -> IPEDS ' + r.ipeds_snapshot_id; }
+      document.getElementById('demo-trace')?.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
     }
     const adpBtn = e.target.closest('[data-adopt-inc]');
     if (adpBtn) {
