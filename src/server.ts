@@ -131,7 +131,7 @@ import {
   runFacilityIssueToGlToBoardFlow,
   runStudentEnrollmentToAidToClassroomFlow,
 } from './cohesive_workflows.ts';
-import { getUnifiedCollegeSpineSnapshot } from './spine.ts';
+import { getBannerWorkdayLaunchpad, getUnifiedCollegeSpineSnapshot } from './spine.ts';
 import {
   approveSapAppeal,
   computeStopOutRisk,
@@ -309,6 +309,10 @@ export function createEduServer(port = Number(process.env['PORT'] || 3080)) {
     if (req.method === 'GET' && url.pathname === '/api/spine/snapshot') {
       const sid = url.searchParams.get('student_id') || 'stu:1001';
       return json(200, getUnifiedCollegeSpineSnapshot(core, sid));
+    }
+    if (req.method === 'GET' && url.pathname === '/api/launchpad') {
+      const sid = url.searchParams.get('student_id') || 'stu:1001';
+      return json(200, getBannerWorkdayLaunchpad(core, sid));
     }
 
     if (req.method === 'POST') {
@@ -1270,6 +1274,11 @@ export function createEduServer(port = Number(process.env['PORT'] || 3080)) {
       }
       if (url.pathname === '/api/directory/delete') {
         return json(200, deleteDirectoryEntry(core, COMMITTEE_CTX, String(body['entry_id'] || '')));
+      }
+      if (url.pathname === '/api/launchpad/active-student') {
+        const sid = String(body['student_id'] || 'stu:1001');
+        core.recordLedger(ADVISOR_CTX, 'ui.active_student_pushed', 'OPS', { student_id: sid });
+        return json(200, getBannerWorkdayLaunchpad(core, sid));
       }
     }
     json(404, { error: 'Not found' });

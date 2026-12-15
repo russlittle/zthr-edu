@@ -88,3 +88,70 @@ export function getUnifiedCollegeSpineSnapshot(core: ZthrEduCore, studentId = 's
     },
   };
 }
+
+export function getBannerWorkdayLaunchpad(core: ZthrEduCore, studentId = 'stu:1001') {
+  const spine = getUnifiedCollegeSpineSnapshot(core, studentId);
+  const stuCount = (core.gov.prepare(`SELECT COUNT(*) AS c FROM sis_student`).get() as { c: number }).c;
+  const secCount = (core.gov.prepare(`SELECT COUNT(*) AS c FROM sis_section`).get() as { c: number }).c;
+  const dirCount = (core.gov.prepare(`SELECT COUNT(*) AS c FROM campus_directory`).get() as { c: number }).c;
+
+  const actionInbox: Array<{ id: string; severity: 'HIGH' | 'NORMAL'; title: string; detail: string; go: string }> = [];
+  if (spine.student.active_holds > 0) {
+    actionInbox.push({
+      id: 'act-holds',
+      severity: 'HIGH',
+      title: `${spine.student.active_holds} Active Hold(s) on ${spine.student.full_name}`,
+      detail: 'Registration or transcript hold requires Advisor/Bursar clearance',
+      go: 'exec:holds',
+    });
+  }
+  if (spine.operations_spine.open_work_orders > 0) {
+    actionInbox.push({
+      id: 'act-cmms',
+      severity: 'HIGH',
+      title: `${spine.operations_spine.open_work_orders} Open Facilities CMMS Work Order(s)`,
+      detail: 'Lab/room maintenance awaiting technician closeout & GL posting',
+      go: 'exec:facilities',
+    });
+  }
+  if (spine.governance_and_hooks.ipeds_freshness !== 'VERIFIED_FRESH') {
+    actionInbox.push({
+      id: 'act-ipeds',
+      severity: 'HIGH',
+      title: 'IPEDS & State Compliance Hooks Need Regeneration',
+      detail: 'Operational state changed since last verified federal/state snapshot',
+      go: 'exec:ipeds',
+    });
+  }
+  if (spine.governance_and_hooks.docs_freshness !== 'VERIFIED_FRESH') {
+    actionInbox.push({
+      id: 'act-docs',
+      severity: 'NORMAL',
+      title: 'System Docs & Role Playbooks Out of Sync',
+      detail: 'Run system documentation hook to refresh all 6 role playbooks',
+      go: 'exec:workflows',
+    });
+  }
+  if (actionInbox.length === 0) {
+    actionInbox.push({
+      id: 'act-clear',
+      severity: 'NORMAL',
+      title: 'All Governance, GL & Compliance Hooks Verified',
+      detail: 'Zero blocking holds or stale compliance artifacts detected',
+      go: 'exec:workflows',
+    });
+  }
+
+  const cards = [
+    { title: 'Academics & Degree Audit', subtitle: `${spine.student.program_code} · ${spine.student.enrolled_credits} active cr`, badge: 'Student', go: 'student:audit' },
+    { title: 'Registration & Term Schedule', subtitle: `${secCount} active CRN sections · Prereq & hold gates`, badge: `${secCount} CRNs`, go: 'student:register' },
+    { title: 'Financial Aid & Bursar', subtitle: `Bal ${spine.student.bursar_balance_cents < 0 ? '-' : ''}$${(Math.abs(spine.student.bursar_balance_cents) / 100).toFixed(2)} · Title IV SAP ${spine.student.sap_status}`, badge: 'Title IV', go: 'student:billing' },
+    { title: 'Advising, Resources & Basic Needs', subtitle: `${stuCount} students · College & Community Resource Guide`, badge: 'Advising', go: 'advising:caseload' },
+    { title: 'Faculty, LMS & CMT Curriculum', subtitle: '34 CFR 600.2, Blueprints, Rubric IRR & FLAC Load', badge: 'Faculty', go: 'faculty:shells' },
+    { title: 'Finance (GASB 34/35), HR & ATS', subtitle: `${spine.finance_spine.gl_journals} GL journals · Balanced=${spine.finance_spine.gl_balanced}`, badge: 'GASB GL', go: 'finance:wave2' },
+    { title: 'Campus Operations, Aux & Foundation', subtitle: `CMMS, Bookstore, Clinics, CCAMPIS, Police, Directory (${dirCount})`, badge: `${spine.operations_spine.textbook_adoptions} Texts`, go: 'exec:facilities' },
+    { title: 'IPEDS, Workflows & Auto-Docs', subtitle: `IPEDS: ${spine.governance_and_hooks.ipeds_freshness} · Docs: ${spine.governance_and_hooks.docs_freshness}`, badge: 'Hooks', go: 'exec:workflows' },
+  ];
+
+  return { spine, action_inbox: actionInbox, cards };
+}

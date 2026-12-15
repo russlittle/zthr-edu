@@ -71,7 +71,8 @@ export const HTML = `<!doctype html>
 <header class="app-bar">
   <div class="brand"><div class="brand-mark">Z</div><span>ZTHR EDU · College SIS &amp; ERP</span></div>
   <nav class="app-tabs" aria-label="College Applications">
-    <button class="app-tab" aria-selected="true" data-app="student">Student</button>
+    <button class="app-tab" aria-selected="true" data-app="home">Home</button>
+    <button class="app-tab" data-app="student">Student</button>
     <button class="app-tab" data-app="advising">Advising</button>
     <button class="app-tab" data-app="faculty">Faculty</button>
     <button class="app-tab" data-app="finance">Finance &amp; HR</button>
@@ -97,6 +98,12 @@ export const HTML = `<!doctype html>
 
 <script>
 const APPS = {
+  home: {
+    label: 'College Launchpad',
+    pages: [
+      ['launchpad', 'Banner / Workday Front Door'],
+    ],
+  },
   student: {
     label: 'Student Self-Service',
     pages: [
@@ -174,8 +181,8 @@ const APPS = {
   },
 };
 
-let app = 'student';
-let page = 'overview';
+let app = 'home';
+let page = 'launchpad';
 let catFilter = 'all';
 let catQuery = '';
 let activeCrn = '41201';
@@ -225,6 +232,20 @@ async function render() {
   renderSidebar();
   const el = document.getElementById('content');
   const sid = stuId();
+
+  if (app === 'home' && page === 'launchpad') {
+    const lp = await api('/api/launchpad?student_id=' + encodeURIComponent(sid));
+    const st = lp.spine.student;
+    el.innerHTML =
+      '<div class="page-head"><div><h1>ZTHR EDU · Community College Launchpad</h1><p>Server-driven front door for ' + esc(st.full_name) + ' (' + esc(st.banner_id) + ' · ' + esc(st.program_code) + ') — zero out-of-phase client state</p></div>' +
+      '<button class="btn primary" id="btn-lp-sync">Push &amp; Sync Server State</button></div>' +
+      '<div class="card"><h3>Action Inbox (' + lp.action_inbox.length + ' Items Requiring Attention)</h3>' +
+      lp.action_inbox.map(a => '<div style="display:flex;justify-content:space-between;align-items:center;gap:12px;padding:8px 0;border-bottom:1px solid var(--border)"><div><span class="pill ' + (a.severity==='HIGH'?'red':'') + '">' + esc(a.severity) + '</span> <strong>' + esc(a.title) + '</strong><div style="font-size:0.8rem;color:var(--muted)">' + esc(a.detail) + '</div></div><button class="btn" data-go="' + esc(a.go) + '">Open →</button></div>').join('') +
+      '</div>' +
+      '<div class="grid4">' +
+      lp.cards.map(c => '<div class="card" style="display:flex;flex-direction:column;justify-content:space-between"><div><span class="pill blue">' + esc(c.badge) + '</span><h3 style="margin:8px 0 4px">' + esc(c.title) + '</h3><p style="font-size:0.8rem;color:var(--muted);margin:0 0 12px">' + esc(c.subtitle) + '</p></div><button class="btn primary" data-go="' + esc(c.go) + '">Launch Workspace</button></div>').join('') +
+      '</div>';
+  }
 
   if (app === 'student' && page === 'overview') {
     const [rec, holds] = await Promise.all([
@@ -755,7 +776,11 @@ async function render() {
   });
 }
 
-document.getElementById('stu-picker').addEventListener('change', async () => { await refreshMeta(); await render(); });
+document.getElementById('stu-picker').addEventListener('change', async () => {
+  await api('/api/launchpad/active-student', { student_id: stuId() });
+  await refreshMeta();
+  await render();
+});
 document.addEventListener('input', (e) => { if (e.target.id === 'cat-q') { catQuery = e.target.value; render(); } });
 document.addEventListener('change', (e) => {
   if (e.target.id === 'cat-f') { catFilter = e.target.value; render(); }
@@ -1197,6 +1222,12 @@ document.addEventListener('click', async (e) => {
     if (e.target.id === 'btn-close-info') {
       const dlg = document.getElementById('zthr-card-info-dlg');
       if (dlg) dlg.style.display = 'none';
+      return;
+    }
+    if (e.target.id === 'btn-lp-sync') {
+      await api('/api/launchpad/active-student', { student_id: stuId() });
+      await refreshMeta();
+      await render();
       return;
     }
     if (e.target.id === 'btn-cmp-go') {

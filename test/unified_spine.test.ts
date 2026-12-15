@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import test from 'node:test';
 import { createSeededNursingCollege, COMMITTEE_CTX } from '../src/seed.ts';
 import { deleteDirectoryEntry, getSpecializedOpsSnapshot, upsertDirectoryEntry } from '../src/specialized_college_ops.ts';
-import { getUnifiedCollegeSpineSnapshot } from '../src/spine.ts';
+import { getBannerWorkdayLaunchpad, getUnifiedCollegeSpineSnapshot } from '../src/spine.ts';
 import { HTML } from '../src/ui.ts';
 
 test('SPINE-01: Unified College Domain Spine joins Student, Finance GL, Campus Aux, IPEDS & Docs Freshness', () => {
@@ -48,4 +48,12 @@ test('UI-SYNTAX-01: Client-side script inside HTML parses cleanly with zero JS s
   assert.ok(m && m[1], 'Expected <script> block in HTML');
   // Throws SyntaxError if any unescaped quote or syntax bug exists
   new Function(m[1]);
+});
+
+test('LAUNCHPAD-01: Banner/Workday Front Door returns server-driven action inbox and 8 role cards', () => {
+  const core = createSeededNursingCollege();
+  const lp = getBannerWorkdayLaunchpad(core, 'stu:1001');
+  assert.equal(lp.spine.student.student_id, 'stu:1001');
+  assert.ok(lp.action_inbox.length >= 1);
+  assert.equal(lp.cards.length, 8);
 });
