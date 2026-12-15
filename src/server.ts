@@ -1226,10 +1226,22 @@ export function createEduServer(port = Number(process.env['PORT'] || 3080)) {
         return json(200, catalogLibraryMarc21AndIll(core, ADVISOR_CTX, { isbn: '978-0-13-5188', title: 'Clinical Nursing Skills', marc_tag_245: '245 10 $a Clinical Nursing Skills', ill_partner_college: 'Columbus State CC' }));
       }
       if (url.pathname === '/api/sbdc/impact') {
-        return json(200, recordSbdcCounselingAndCapital(core, ADVISOR_CTX, { client_alias: 'Dayton Precision CNC LLC', form_641_signed: true, counseling_hours: 4.5, capital_type: 'SBA_7A', capital_cents: 25000000, jobs_created: 6 }));
+        return json(200, recordSbdcCounselingAndCapital(core, ADVISOR_CTX, {
+          client_alias: String(body['client_alias'] || 'Dayton Precision CNC LLC'),
+          form_641_signed: body['form_641_signed'] !== false,
+          counseling_hours: Number(body['counseling_hours'] ?? 4.5),
+          capital_type: (String(body['capital_type'] || 'SBA_7A') as 'SBA_7A' | 'SBA_504' | 'EQUITY'),
+          capital_cents: Number(body['capital_cents'] ?? 25000000),
+          jobs_created: Number(body['jobs_created'] ?? 6),
+        }));
       }
       if (url.pathname === '/api/police/cad-clery') {
-        return json(200, dispatchCampusPoliceCadAndClery(core, COMMITTEE_CTX, { unit_id: 'UNIT-04', parcel_type: 'ON_CAMPUS', offense: 'Medical Assist / Escort', victim_pii_redacted: true }));
+        return json(200, dispatchCampusPoliceCadAndClery(core, COMMITTEE_CTX, {
+          unit_id: String(body['unit_id'] || 'UNIT-04'),
+          parcel_type: (String(body['parcel_type'] || 'ON_CAMPUS') as 'ON_CAMPUS' | 'PUBLIC_PROPERTY' | 'NONCAMPUS'),
+          offense: String(body['offense'] || 'Medical Assist / Escort'),
+          victim_pii_redacted: body['victim_pii_redacted'] !== false,
+        }));
       }
       if (url.pathname === '/api/legal/foia-redact') {
         return json(200, applyFoiaRapidReviewRedaction({ request_id: 'FOIA-2026-18', exemption_code: 'FERPA / PII', pii_patterns_found: 14, source_isolated: true }));
@@ -1250,7 +1262,12 @@ export function createEduServer(port = Number(process.env['PORT'] || 3080)) {
         return json(200, postSgaClubAgencyExpense(core, ADVISOR_CTX, { club_name: 'Student Nurses Assoc', amount_cents: 12000, advisor_approved: true }));
       }
       if (url.pathname === '/api/foundation/gift-endowment') {
-        return json(200, recordFoundationGiftAndEndowmentPayout(core, COMMITTEE_CTX, { donor_name: 'Kettering Civic Fund', fund_name: 'Nursing First-Gen Endowment', gift_cents: 5000000, endowment_principal_cents: 25000000 }));
+        return json(200, recordFoundationGiftAndEndowmentPayout(core, COMMITTEE_CTX, {
+          donor_name: String(body['donor_name'] || 'Kettering Civic Fund'),
+          fund_name: String(body['fund_name'] || 'Nursing First-Gen Endowment'),
+          gift_cents: Number(body['gift_cents'] ?? 5000000),
+          endowment_principal_cents: Number(body['endowment_principal_cents'] ?? 25000000),
+        }));
       }
       if (url.pathname === '/api/foundation/scholarship-match') {
         return json(200, matchFoundationScholarships({ student_id: String(body['student_id'] || 'stu:1001'), gpa: 3.7, county: 'MONTGOMERY', first_gen: true, thank_you_submitted: true }));

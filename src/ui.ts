@@ -740,58 +740,77 @@ async function render() {
   if (page === 'wave3') {
     const w4 = await api('/api/wave4/snapshot');
     el.innerHTML =
-      '<div class="page-head"><div><h1>HR/Aux, SBDC, Police CAD/Clery, Foundation 501(c)(3), Basic Needs &amp; IR</h1><p>Complete Factory-locked operational controls with live SQLite persistence and stewardship gates</p></div><span class="pill blue">Factory Locked</span></div>' +
-      '<div class="grid2"><div class="card"><h3>HR/ATS, Aux PM/ILL, SBDC, Police CAD, FOIA &amp; Consortium</h3><div class="row">' +
-      '<button class="btn primary" id="btn-w3-sbdc">Log SBDC Form 641 + Capital</button>' +
-      '<button class="btn" id="btn-w3-cad">Dispatch Police CAD + Clery</button>' +
-      '<button class="btn" id="btn-w3-foia">Run FOIA RapidReview</button>' +
-      '<button class="btn" id="btn-w3-ats">Blind ATS Screen</button>' +
-      '<button class="btn" id="btn-w3-aca">Check ACA 1095-C</button>' +
-      '<button class="btn" id="btn-w3-pm">Schedule CMMS PM</button>' +
-      '<button class="btn" id="btn-w3-con">Settle Consortium</button>' +
-      '</div><div id="w3-ops-msg" style="margin-top:10px"></div></div>' +
-      '<div class="card"><h3>Basic-Needs/NJCAA, 501(c)(3) Foundation &amp; IR FVT/HLC</h3><div class="row">' +
-      '<button class="btn primary" id="btn-w3-pantry">Log Food Pantry Visit</button>' +
-      '<button class="btn" id="btn-w3-njcaa">Check NJCAA 12-Cr Guard</button>' +
-      '<button class="btn" id="btn-w3-fnd">Record 501(c)(3) Endowment</button>' +
-      '<button class="btn" id="btn-w3-sch">Match Foundation Scholarships</button>' +
-      '<button class="btn" id="btn-w3-fvt">Eval Gainful Emp (FVT/GE)</button>' +
-      '<button class="btn" id="btn-w3-hlc">Map HLC Criterion 4.B</button>' +
-      '</div><div id="w3-cc-msg" style="margin-top:10px"></div></div></div>' +
+      '<div class="page-head"><div><h1>SBDC, Campus Police CAD, 501(c)(3) Foundation &amp; Basic Needs</h1><p>Real operational workflows with labeled inputs, live SQLite persistence, and statutory stewardship gates</p></div></div>' +
       '<div class="grid2">' +
-      '<div class="card"><h3>Basic Needs Pantry Inventory</h3><div id="pantry-msg" style="margin-bottom:8px"></div>' +
-      '<table><thead><tr><th>Item</th><th>Category</th><th>On Hand</th><th>Action</th></tr></thead><tbody>' +
-      w4.pantryInventory.map(p => '<tr><td><strong>' + esc(p.item_name) + '</strong></td><td><span class="pill blue">' + esc(p.category) + '</span></td><td><strong>' + p.qty_on_hand + '</strong></td><td style="display:flex;gap:6px">' +
-      '<button class="btn" data-pantry-delta="1" data-pantry-name="' + esc(p.item_name) + '" data-pantry-cat="' + esc(p.category) + '">+1 Restock</button>' +
-      '<button class="btn" data-pantry-delta="-1" data-pantry-name="' + esc(p.item_name) + '" data-pantry-cat="' + esc(p.category) + '">-1 Dispense</button>' +
-      '</td></tr>').join('') +
+      '<div class="card"><h3>Small Business Development Center (SBDC · SBA Form 641)</h3>' +
+      '<p style="font-size:0.8rem;color:var(--muted);margin:0 0 10px">Record local business counseling sessions, SBA loan capital raised, and jobs created across the district.</p>' +
+      '<div class="row">' +
+      '<input id="sbdc-client" value="Dayton Precision CNC LLC" placeholder="Business / Client Name">' +
+      '<input id="sbdc-hrs" type="number" step="0.5" min="0.5" value="4.5" style="width:85px" title="Counseling Hours">' +
+      '<input id="sbdc-cap" type="number" min="0" step="1000" value="250000" style="width:110px" title="SBA Capital USD">' +
+      '<input id="sbdc-jobs" type="number" min="0" value="6" style="width:75px" title="Jobs Created">' +
+      '<button class="btn primary" id="btn-w3-sbdc">Record SBDC Impact</button></div><div id="w3-ops-msg" class="notice"></div>' +
+      '<table style="margin-top:10px"><thead><tr><th>Client</th><th>Type</th><th>Hours</th><th>Capital</th><th>Jobs</th></tr></thead><tbody>' +
+      (w4.sbdcRecords.length ? w4.sbdcRecords.map(s => '<tr><td><strong>' + esc(s.client_alias) + '</strong></td><td>' + esc(s.capital_type) + '</td><td>' + s.counseling_hours + 'h</td><td>' + fmt$(s.capital_cents) + '</td><td>' + s.jobs_created + '</td></tr>').join('') : '<tr><td colspan="5" style="color:var(--muted)">No SBDC Form 641 records logged yet</td></tr>') +
       '</tbody></table></div>' +
-      '<div class="card"><h3>501(c)(3) Foundation Scholarship Awarding</h3><div class="row">' +
-      '<input id="sch-fund" value="Presidential Workforce Endowment">' +
-      '<input id="sch-amt" type="number" min="100" step="100" value="50000" title="Amount in cents">' +
-      '<label style="display:flex;align-items:center;gap:6px;font-size:0.85rem"><input type="checkbox" id="sch-thankyou" checked> Thank-You Submitted</label>' +
-      '<button class="btn primary" id="btn-sch-award">Award to Active Student</button></div><div id="sch-msg" style="margin:8px 0"></div>' +
-      '<table><thead><tr><th>Entry</th><th>Fund</th><th>Gift / Award</th></tr></thead><tbody>' +
+      '<div class="card"><h3>Campus Police CAD Dispatch &amp; Clery Daily Log</h3>' +
+      '<p style="font-size:0.8rem;color:var(--muted);margin:0 0 10px">Dispatch patrol units, auto-redact victim PII, maintain the statutory Clery daily crime log, and close dispositions.</p>' +
+      '<div class="row">' +
+      '<input id="cad-unit" value="UNIT-04" style="width:95px" placeholder="Unit">' +
+      '<select id="cad-loc"><option value="ON_CAMPUS">On Campus</option><option value="PUBLIC_PROPERTY">Public Property</option><option value="NONCAMPUS">Non-Campus</option></select>' +
+      '<input id="cad-off" value="Medical Assist / Escort" placeholder="Incident / Offense">' +
+      '<button class="btn primary" id="btn-w3-cad">Dispatch &amp; Log Clery</button></div><div id="cad-msg" class="notice"></div>' +
+      '<table style="margin-top:10px"><thead><tr><th>CAD ID</th><th>Incident</th><th>Disposition</th><th>Action</th></tr></thead><tbody>' +
+      (w4.policeCadLogs.length ? w4.policeCadLogs.map(c => '<tr><td><code>' + esc(c.cad_id) + '</code></td><td>' + esc(c.offense || c.incident_type || 'Dispatch') + '</td><td><span class="pill ' + (c.disposition==='ACTIVE_DISPATCH'?'amber':'') + '">' + esc(c.disposition) + '</span></td><td>' +
+      (c.disposition === 'ACTIVE_DISPATCH' ? '<button class="btn sm" data-cad-resolve="' + esc(c.cad_id) + '">Resolve</button>' : 'Cleared') +
+      '</td></tr>').join('') : '<tr><td colspan="4" style="color:var(--muted)">No CAD incidents logged yet</td></tr>') +
+      '</tbody></table></div></div>' +
+      '<div class="grid2">' +
+      '<div class="card"><h3>Basic Needs Pantry &amp; Transit Inventory</h3>' +
+      '<p style="font-size:0.8rem;color:var(--muted);margin:0 0 10px">Track campus pantry &amp; transit pass stock with non-negative guards and dignity-preserving visit logging.</p>' +
+      '<div id="pantry-msg" class="notice"></div>' +
+      '<table><thead><tr><th>Item</th><th>Category</th><th>On Hand</th><th>Action</th></tr></thead><tbody>' +
+      w4.pantryInventory.map(p => '<tr><td><strong>' + esc(p.item_name) + '</strong></td><td><span class="pill blue">' + esc(p.category) + '</span></td><td><strong>' + p.qty_on_hand + '</strong></td><td>' +
+      '<button class="btn sm" data-pantry-delta="1" data-pantry-name="' + esc(p.item_name) + '" data-pantry-cat="' + esc(p.category) + '">+1 Restock</button> ' +
+      '<button class="btn sm sec" data-pantry-delta="-1" data-pantry-name="' + esc(p.item_name) + '" data-pantry-cat="' + esc(p.category) + '">-1 Dispense</button>' +
+      '</td></tr>').join('') +
+      '</tbody></table><div class="row" style="margin-top:10px"><button class="btn sec sm" id="btn-w3-pantry">Log Anonymous Pantry Visit</button><button class="btn sec sm" id="btn-w3-njcaa">Verify NJCAA 12-Cr Guard</button></div><div id="w3-cc-msg" class="notice"></div></div>' +
+      '<div class="card"><h3>501(c)(3) Foundation — Endowments &amp; Scholarship Stewardship</h3>' +
+      '<p style="font-size:0.8rem;color:var(--muted);margin:0 0 10px">Record donor gifts and disburse scholarships to the student Bursar subledger only after donor thank-you stewardship is verified.</p>' +
+      '<div class="row" style="margin-bottom:8px"><input id="fnd-donor" value="Kettering Civic Fund" placeholder="Donor"><input id="fnd-amt" type="number" min="100" step="500" value="50000" style="width:105px" title="Gift USD"><button class="btn sec" id="btn-w3-fnd">Record Donor Gift</button></div>' +
+      '<div class="row"><input id="sch-fund" value="Presidential Workforce Endowment"><input id="sch-amt" type="number" min="100" step="100" value="50000" style="width:95px" title="Award in cents"><label style="display:flex;align-items:center;gap:6px;font-size:0.84rem"><input type="checkbox" id="sch-thankyou" checked> Thank-You Submitted</label><button class="btn primary" id="btn-sch-award">Award Scholarship</button></div>' +
+      '<div id="sch-msg" class="notice"></div>' +
+      '<table style="margin-top:10px"><thead><tr><th>Donor / Recipient</th><th>Fund</th><th>Gift / Award</th></tr></thead><tbody>' +
       (w4.foundationLedger.length ? w4.foundationLedger.slice(0, 6).map(f => '<tr><td>' + esc(f.donor_name) + '</td><td>' + esc(f.fund_name) + '</td><td>' + fmt$(f.gift_cents) + '</td></tr>').join('') : '<tr><td colspan="3" style="color:var(--muted)">No foundation entries yet</td></tr>') +
       '</tbody></table></div></div>' +
-      '<div class="card"><h3>Campus Police CAD &amp; Clery Daily Log</h3><div id="cad-msg" style="margin-bottom:8px"></div>' +
-      '<table><thead><tr><th>CAD ID</th><th>Incident</th><th>Disposition</th><th>Action</th></tr></thead><tbody>' +
-      (w4.policeCadLogs.length ? w4.policeCadLogs.map(c => '<tr><td><code>' + esc(c.cad_id) + '</code></td><td>' + esc(c.incident_type || c.summary || 'Dispatch') + '</td><td><span class="pill ' + (c.disposition==='ACTIVE_DISPATCH'?'amber':'') + '">' + esc(c.disposition) + '</span></td><td>' +
-      (c.disposition === 'ACTIVE_DISPATCH' ? '<button class="btn" data-cad-resolve="' + esc(c.cad_id) + '">Resolve</button>' : 'Cleared') +
-      '</td></tr>').join('') : '<tr><td colspan="4" style="color:var(--muted)">No CAD incidents logged yet</td></tr>') +
-      '</tbody></table></div>';
+      '<div class="card"><h3>On-Demand Compliance, HR &amp; Institutional Research Checks</h3>' +
+      '<p style="font-size:0.8rem;color:var(--muted);margin:0 0 10px">Execute targeted statutory and operational checks against live college records and inspect the result immediately.</p>' +
+      '<div class="row">' +
+      '<button class="btn sec sm" id="btn-w3-foia">FOIA PII Redaction Check</button>' +
+      '<button class="btn sec sm" id="btn-w3-ats">Blind ATS Screening</button>' +
+      '<button class="btn sec sm" id="btn-w3-aca">ACA 1095-C Hours Guard</button>' +
+      '<button class="btn sec sm" id="btn-w3-pm">Schedule CMMS PM</button>' +
+      '<button class="btn sec sm" id="btn-w3-con">Consortium Tuition Settle</button>' +
+      '<button class="btn sec sm" id="btn-w3-sch">Match Student Scholarships</button>' +
+      '<button class="btn sec sm" id="btn-w3-fvt">Federal Gainful Emp (FVT/GE)</button>' +
+      '<button class="btn sec sm" id="btn-w3-hlc">HLC Criterion 4.B Evidence</button>' +
+      '</div><div id="w3-checks-msg" class="notice"></div></div>';
   }
 
   if (page === 'wave2') {
     const [tb, sto] = await Promise.all([api('/api/finance/gasb-trial-balance'), api('/api/advising/stop-outs')]);
     const fundRows = Object.entries(tb.funds || {}).map(([f, v]) => '<tr><td><span class="pill blue">' + esc(f) + '</span></td><td>' + fmt$(v.debits_cents) + '</td><td>' + fmt$(v.credits_cents) + '</td><td>' + (v.debits_cents===v.credits_cents?'<span class="pill">Balanced</span>':'<span class="pill red">Drift</span>') + '</td></tr>').join('');
     el.innerHTML =
-      '<div class="page-head"><div><h1>Wave 2: GASB 34/35 Fund Trial Balance, COD/FWS, LMS &amp; Advising</h1><p>FAFSA Simplification, COD XML, FWS 75/25 Split, LTI 1.3/WCAG/ADA, SMS Nudges &amp; Stop-Out Re-Engagement</p></div><span class="pill blue">Factory Locked</span></div>' +
-      '<div class="grid2"><div class="card"><h3>GASB 34/35 Fund Trial Balance (' + tb.total_journals + ' Journals)</h3><table><thead><tr><th>Fund</th><th>Debits</th><th>Credits</th><th>Status</th></tr></thead><tbody>' + fundRows + '</tbody></table>' +
-      '<div class="row" style="margin-top:10px"><button class="btn primary" id="btn-w2-pell">Calc FAFSA Pell (9 Cr)</button><button class="btn" id="btn-w2-cod">Export COD XML</button><button class="btn" id="btn-w2-fws">Run FWS 75/25 Split</button><button class="btn" id="btn-w2-w9">Verify W-9/SAM</button></div><div id="w2-fin-msg" style="margin-top:8px"></div></div>' +
-      '<div class="card"><h3>Unit 3 LMS &amp; Unit 5 Advising/Career Controls</h3><div class="row">' +
+      '<div class="page-head"><div><h1>GASB 34/35 Fund Accounting, Title IV COD &amp; Re-Engagement</h1><p>Real-time fund trial balance, FAFSA Simplification Pell intensity, Federal Work-Study 75/25 splits, and stop-out outreach</p></div></div>' +
+      '<div class="grid2"><div class="card"><h3>GASB 34/35 Fund Trial Balance (' + tb.total_journals + ' Journals)</h3>' +
+      '<p style="font-size:0.8rem;color:var(--muted);margin:0 0 8px">Every tuition, aid, payroll, and AP transaction posts balanced debits and credits by fund.</p>' +
+      '<table><thead><tr><th>Fund</th><th>Debits</th><th>Credits</th><th>Status</th></tr></thead><tbody>' + fundRows + '</tbody></table>' +
+      '<div class="row" style="margin-top:10px"><button class="btn primary" id="btn-w2-pell">Calc FAFSA Pell (9 Cr)</button><button class="btn" id="btn-w2-cod">Export COD XML</button><button class="btn" id="btn-w2-fws">Run FWS 75/25 Split</button><button class="btn" id="btn-w2-w9">Verify W-9/SAM</button></div><div id="w2-fin-msg" class="notice"></div></div>' +
+      '<div class="card"><h3>LMS Accessibility, Advising Outreach &amp; Stop-Out Queue</h3>' +
+      '<p style="font-size:0.8rem;color:var(--muted);margin:0 0 8px">Run LTI/WCAG/ADA checks and re-engage near-completer students who paused enrollment.</p>' +
+      '<div class="row">' +
       '<button class="btn primary" id="btn-w2-lti">Register LTI 1.3</button><button class="btn" id="btn-w2-wcag">Check WCAG 2.1 AA</button><button class="btn" id="btn-w2-ada">Apply 1.5x ADA Timer</button><button class="btn" id="btn-w2-sms">Send SMS Nudge</button><button class="btn" id="btn-w2-job">Match Apprenticeship</button>' +
-      '</div><div id="w2-lms-msg" style="margin-top:8px"></div>' +
+      '</div><div id="w2-lms-msg" class="notice"></div>' +
       '<h4 style="margin-top:12px">Stop-Out &amp; Near-Completer Re-Engagement Queue (' + sto.candidates.length + ')</h4><table><thead><tr><th>Student</th><th>Standing</th><th>Earned Cr</th></tr></thead><tbody>' +
       sto.candidates.map(c => '<tr><td>' + esc(c.full_name) + '</td><td>' + esc(c.academic_standing) + '</td><td>' + c.earned_cr + '</td></tr>').join('') +
       '</tbody></table></div></div>';
@@ -800,21 +819,24 @@ async function render() {
   if (page === 'wave1') {
     const [imp, rev] = await Promise.all([api('/api/curriculum/impact?course_code=NUR-201'), api('/api/sis/reverse-transfer')]);
     el.innerHTML =
-      '<div class="page-head"><div><h1>Wave 1: World-Class SIS &amp; CMT Curriculum Governance</h1><p>Multiple-Measures, Tax-District Residency, VA GI Bill SCO, SEVIS F-1, Selective Health Ranking, Ripple Impact &amp; 34 CFR 600.2</p></div><span class="pill blue">Factory Locked</span></div>' +
-      '<div class="grid2"><div class="card"><h3>SIS Placement, Residency, VA SCO &amp; SEVIS</h3><div class="row">' +
+      '<div class="page-head"><div><h1>Placement, Tax-District Residency, VA/SEVIS &amp; Curriculum Impact</h1><p>Automated placement scoring, residency verification, VA GI Bill / SEVIS F-1 checks, and 34 CFR 600.2 credit-hour governance</p></div></div>' +
+      '<div class="grid2"><div class="card"><h3>SIS Placement, Residency, VA SCO &amp; SEVIS</h3>' +
+      '<p style="font-size:0.8rem;color:var(--muted);margin:0 0 8px">Run statutory eligibility checks for the active student and scan for reverse-transfer associate degrees.</p>' +
+      '<div class="row">' +
       '<button class="btn primary" id="btn-w1-mm">Run Multiple-Measures (GPA 3.1)</button>' +
       '<button class="btn" id="btn-w1-res">Verify Tax-District</button>' +
       '<button class="btn" id="btn-w1-va">Certify VA GI Bill</button>' +
       '<button class="btn" id="btn-w1-sevis">Check SEVIS F-1</button>' +
       '<button class="btn" id="btn-w1-rank">Score Selective Nursing</button>' +
-      '</div><div id="w1-sis-msg" style="margin-top:8px"></div>' +
+      '</div><div id="w1-sis-msg" class="notice"></div>' +
       '<h4 style="margin-top:12px">Automated Reverse-Transfer Sweep (' + rev.scanned + ' students)</h4><table><thead><tr><th>Student</th><th>Completed Cr</th><th>Eligibility</th></tr></thead><tbody>' +
       rev.candidates.map(c => '<tr><td><code>' + esc(c.student_id) + '</code></td><td>' + c.completed_credits + '</td><td>' + esc(c.eligible_award) + '</td></tr>').join('') +
       '</tbody></table></div>' +
-      '<div class="card"><h3>CMT Curriculum Ripple, 34 CFR 600.2 &amp; 5-Year Program Review</h3>' +
+      '<div class="card"><h3>Curriculum Ripple Impact, 34 CFR 600.2 &amp; 5-Year Review</h3>' +
+      '<p style="font-size:0.8rem;color:var(--muted);margin:0 0 8px">Preview downstream schedule and Title IV CPoS impact before approving any curriculum change.</p>' +
       '<div class="notice warn" style="margin-bottom:8px"><strong>NUR-201 Ripple Impact:</strong> ' + imp.active_section_count + ' active sections, ' + imp.affected_enrolled_students + ' enrolled students, CPoS Aid Warning = ' + imp.cpos_aid_impact_warning + '</div>' +
       '<div class="row"><button class="btn primary" id="btn-w1-cr">Validate 34 CFR 600.2 (4 Cr)</button><button class="btn" id="btn-w1-pr">Run 5-Yr Program Review</button><button class="btn" id="btn-w1-art">Map 2+2 Articulation</button></div>' +
-      '<div id="w1-cmt-msg" style="margin-top:8px"></div></div></div>';
+      '<div id="w1-cmt-msg" class="notice"></div></div></div>';
   }
 
   if (page === 'licenses') {
@@ -1440,32 +1462,43 @@ document.addEventListener('click', async (e) => {
       await refreshMeta(); const m = document.getElementById('w2-lms-msg'); if (m) { m.className = 'notice ok'; m.textContent = 'Matched ' + r.match_id + ' -> ' + r.employer_name + ' ($' + (r.wage_cents_hr/100).toFixed(2) + '/hr)'; }
     }
     if (bid === 'btn-w3-sbdc') {
-      const r = await api('/api/sbdc/impact', {});
-      await refreshMeta(); const m = document.getElementById('w3-ops-msg'); if (m) { m.className = 'notice ok'; m.textContent = 'SBDC ' + r.sbdc_id + ': ' + fmt$(r.capital_cents) + ' SBA capital, ' + r.jobs_created + ' jobs'; }
+      const r = await api('/api/sbdc/impact', {
+        client_alias: document.getElementById('sbdc-client')?.value || 'Dayton Precision CNC LLC',
+        counseling_hours: Number(document.getElementById('sbdc-hrs')?.value || 4.5),
+        capital_cents: Math.round(Number(document.getElementById('sbdc-cap')?.value || 250000) * 100),
+        jobs_created: Number(document.getElementById('sbdc-jobs')?.value || 6),
+      });
+      await refreshMeta(); await render();
+      const m = document.getElementById('w3-ops-msg'); if (m) { m.className = 'notice ok'; m.textContent = 'Recorded SBDC Form 641 (' + r.sbdc_id + '): ' + fmt$(r.capital_cents) + ' SBA capital, ' + r.jobs_created + ' jobs created.'; }
     }
     if (bid === 'btn-w3-cad') {
-      const r = await api('/api/police/cad-clery', {});
-      await refreshMeta(); const m = document.getElementById('w3-ops-msg'); if (m) { m.className = 'notice ok'; m.textContent = 'Police ' + r.cad_id + ': ' + r.status; }
+      const r = await api('/api/police/cad-clery', {
+        unit_id: document.getElementById('cad-unit')?.value || 'UNIT-04',
+        parcel_type: document.getElementById('cad-loc')?.value || 'ON_CAMPUS',
+        offense: document.getElementById('cad-off')?.value || 'Medical Assist / Escort',
+      });
+      await refreshMeta(); await render();
+      const m = document.getElementById('cad-msg'); if (m) { m.className = 'notice ok'; m.textContent = 'Dispatched ' + r.cad_id + ' (' + r.status + ') — Clery daily log updated.'; }
     }
     if (bid === 'btn-w3-foia') {
       const r = await api('/api/legal/foia-redact', {});
-      const m = document.getElementById('w3-ops-msg'); if (m) { m.className = 'notice ok'; m.textContent = r.request_id + ': ' + r.redactions_applied + ' PII patterns redacted (Source Isolated)'; }
+      const m = document.getElementById('w3-checks-msg'); if (m) { m.className = 'notice ok'; m.textContent = r.request_id + ': ' + r.redactions_applied + ' PII patterns redacted (Source Isolated)'; }
     }
     if (bid === 'btn-w3-ats') {
       const r = await api('/api/hr/ats-blind', {});
-      await refreshMeta(); const m = document.getElementById('w3-ops-msg'); if (m) { m.className = 'notice ok'; m.textContent = 'ATS ' + r.app_id + ': ' + r.status; }
+      await refreshMeta(); const m = document.getElementById('w3-checks-msg'); if (m) { m.className = 'notice ok'; m.textContent = 'ATS ' + r.app_id + ': ' + r.status; }
     }
     if (bid === 'btn-w3-aca') {
       const r = await api('/api/hr/aca-check', { avg_weekly_hours: 28 });
-      const m = document.getElementById('w3-ops-msg'); if (m) { m.className = 'notice ok'; m.textContent = r.alert; }
+      const m = document.getElementById('w3-checks-msg'); if (m) { m.className = 'notice ok'; m.textContent = r.alert; }
     }
     if (bid === 'btn-w3-pm') {
       const r = await api('/api/aux/pm-schedule', {});
-      await refreshMeta(); const m = document.getElementById('w3-ops-msg'); if (m) { m.className = 'notice ok'; m.textContent = 'Scheduled PM ' + r.wo_id + ' (' + r.interval_days + 'd)'; }
+      await refreshMeta(); const m = document.getElementById('w3-checks-msg'); if (m) { m.className = 'notice ok'; m.textContent = 'Scheduled PM ' + r.wo_id + ' (' + r.interval_days + 'd)'; }
     }
     if (bid === 'btn-w3-con') {
       const r = await api('/api/consortium/settle', { student_id: stuId() });
-      await refreshMeta(); const m = document.getElementById('w3-ops-msg'); if (m) { m.className = 'notice ok'; m.textContent = r.settle_id + ': ' + r.status; }
+      await refreshMeta(); const m = document.getElementById('w3-checks-msg'); if (m) { m.className = 'notice ok'; m.textContent = r.settle_id + ': ' + r.status; }
     }
     if (bid === 'btn-w3-pantry') {
       const r = await api('/api/studentlife/pantry', {});
@@ -1476,20 +1509,24 @@ document.addEventListener('click', async (e) => {
       const m = document.getElementById('w3-cc-msg'); if (m) { m.className = r.eligible ? 'notice ok' : 'notice warn'; m.textContent = r.reason; }
     }
     if (bid === 'btn-w3-fnd') {
-      const r = await api('/api/foundation/gift-endowment', {});
-      await refreshMeta(); const m = document.getElementById('w3-cc-msg'); if (m) { m.className = 'notice ok'; m.textContent = '501(c)(3) ' + r.fg_id + ': Spendable Payout ' + fmt$(r.endowment_spendable_cents); }
+      const r = await api('/api/foundation/gift-endowment', {
+        donor_name: document.getElementById('fnd-donor')?.value || 'Kettering Civic Fund',
+        gift_cents: Math.round(Number(document.getElementById('fnd-amt')?.value || 50000) * 100),
+      });
+      await refreshMeta(); await render();
+      const m = document.getElementById('sch-msg'); if (m) { m.className = 'notice ok'; m.textContent = 'Recorded donor gift ' + r.fg_id + ' · Spendable Payout: ' + fmt$(r.endowment_spendable_cents); }
     }
     if (bid === 'btn-w3-sch') {
       const r = await api('/api/foundation/scholarship-match', { student_id: stuId() });
-      const m = document.getElementById('w3-cc-msg'); if (m) { m.className = 'notice ok'; m.textContent = r.matched_scholarships.length + ' scholarships matched (' + r.stewardship_gate + ')'; }
+      const m = document.getElementById('w3-checks-msg'); if (m) { m.className = 'notice ok'; m.textContent = r.matched_scholarships.length + ' scholarships matched (' + r.stewardship_gate + ')'; }
     }
     if (bid === 'btn-w3-fvt') {
       const r = await api('/api/ir/fvt-ge', {});
-      const m = document.getElementById('w3-cc-msg'); if (m) { m.className = r.passes_federal_fvt_ge ? 'notice ok' : 'notice warn'; m.textContent = 'Federal FVT/GE Debt-to-Earnings: ' + r.debt_to_earnings_pct + '% (PASS)'; }
+      const m = document.getElementById('w3-checks-msg'); if (m) { m.className = r.passes_federal_fvt_ge ? 'notice ok' : 'notice warn'; m.textContent = 'Federal FVT/GE Debt-to-Earnings: ' + r.debt_to_earnings_pct + '% (PASS)'; }
     }
     if (bid === 'btn-w3-hlc') {
       const r = await api('/api/ir/hlc-evidence', {});
-      await refreshMeta(); const m = document.getElementById('w3-cc-msg'); if (m) { m.className = 'notice ok'; m.textContent = 'Mapped HLC ' + r.criterion_code + ': ' + r.artifact_title; }
+      await refreshMeta(); const m = document.getElementById('w3-checks-msg'); if (m) { m.className = 'notice ok'; m.textContent = 'Mapped HLC ' + r.criterion_code + ': ' + r.artifact_title; }
     }
     if (bid === 'btn-docs-regen') {
       const r = await api('/api/docs/system-training/run', { author_kind: 'system_hook' });
