@@ -9,7 +9,7 @@ import { getExecutiveBoardPacket, getOrgChartAndDirectory, submitPurchaseOrder }
 import { generateHookedDocsAndTraining, verifyHookFreshness } from './hooks_and_flow.ts';
 import { auditPathwayPlan, scheduleSectionToFacility, triggerSupportEarlyAlert } from './pathway_beacon.ts';
 import { generateAccreditationAndStatutoryPacket } from './pulse.ts';
-import { evaluateTitleIvSap } from './registrar_finaid.ts';
+import { evaluateAcademicRecord, evaluateTitleIvSap, settleThreeWayMatchInvoice, type CourseAttempt } from './registrar_finaid.ts';
 import { issueLearningPassport } from './rings_2_to_5.ts';
 import { aggregateObservatoryTelemetry, simulatePolicyTwin } from './rings_6_to_8.ts';
 import { ADVISOR_CTX, createSeededNursingCollege, FACULTY_CTX } from './seed.ts';
@@ -143,6 +143,11 @@ const HTML = `<!doctype html>
     <section id="panel-exec" hidden></section>
     <section id="panel-work" class="card" hidden>
       <h2>Accreditation, Program Launch &amp; Dependency Execution</h2>
+      <div class="row" style="margin-bottom:10px">
+        <input id="new-task-title" placeholder="New milestone title (e.g. ACEN Site Visit Prep)" style="flex:1;min-width:210px">
+        <input id="new-task-owner" value="chair:nursing" style="width:120px" aria-label="Task Owner">
+        <button class="btn" id="btn-create-task">Add Milestone</button>
+      </div>
       <div class="tabs" role="tablist">
         <button class="tab" role="tab" aria-selected="true" data-sub="board">Board (With Blockers)</button>
         <button class="tab" role="tab" aria-selected="false" data-sub="list">Dependency List</button>
@@ -221,17 +226,20 @@ async function renderView(v) {
 
 async function renderStudent() {
   const s = stuId();
-  const [bursar, aud, pass] = await Promise.all([
-    fetch('/api/bursar/account?student=' + encodeURIComponent(s)).then(r => r.json()),
-    fetch('/api/pathway/audit?student=' + encodeURIComponent(s) + '&courses=MATH-090,NUR-201').then(r => r.json()),
-    fetch('/api/rings/passport?student=' + encodeURIComponent(s)).then(r => r.json()),
+  const [bursar, aud, pass, holds] = await Promise.all([
+    api('/api/bursar/account?student=' + encodeURIComponent(s)),
+    api('/api/pathway/audit?student=' + encodeURIComponent(s) + '&courses=MATH-090,NUR-201'),
+    api('/api/rings/passport?student=' + encodeURIComponent(s)),
+    api('/api/student/holds?student=' + encodeURIComponent(s)),
   ]);
   document.getElementById('panel-student').innerHTML =
     '<div class="grid2">' +
-    '<div class="card"><h2>My Academic Plan (MAP) &amp; Pathway Audit <span class="badge blue">' + esc(s) + '</span></h2>' +
-    (aud.flags.length ? aud.flags.map(f => '<div style="margin-bottom:8px;padding:8px;background:var(--soft);border:1px solid var(--border);border-radius:6px"><span class="badge blk">' + esc(f.code) + '</span> <strong>' + esc(f.message) + '</strong><div style="font-size:0.81rem;color:var(--muted);margin-top:3px">' + esc(f.recommendation) + '</div></div>').join('') : '<p>All planned courses align with active Guided Pathway.</p>') +
+    '<div class="card"><h2>My Academic Plan (MAP) &amp; Active Holds <span class="badge blue">' + esc(s) + '</span></h2>' +
+    (holds.holds.length ? holds.holds.map(h => '<div style="margin-bottom:8px;padding:8px;background:var(--soft);border:1px solid var(--border);border-radius:6px"><span class="badge ' + (h.severity==='block'?'crit':'blk') + '">' + esc(h.code) + '</span> <strong>' + esc(h.title) + '</strong><div style="font-size:0.81rem;color:var(--muted);margin-top:3px">' + esc(h.resolution) + '</div></div>').join('') : '<p>No active holds or advising alerts.</p>') +
     '<h3 style="margin-top:12px">Student Companion (Anti-Ghostwriting + Syllabus Advocate)</h3>' +
-    '<div class="row"><input id="comp-q" value="I missed assignment 7 yesterday, can I turn it in late?" style="flex:1;min-width:200px"><button class="btn" id="btn-comp-ask">Ask Companion</button><button class="btn sec" id="run-ghost">Test Ghostwrite Block</button></div><div id="comp-msg" class="msg"></div></div>' +
+    '<div class="row"><input id="comp-q" value="I missed assignment 7 yesterday, can I turn it in late?" style="flex:1;min-width:200px"><button class="btn" id="btn-comp-ask">Ask Companion</button><button class="btn sec" id="run-ghost">Test Ghostwrite Block</button></div><div id="comp-msg" class="msg"></div>' +
+    '<h3 style="margin-top:12px">Registrar GPA &amp; Repeat-Course Forgiveness</h3>' +
+    '<div class="row"><button class="btn sec" id="btn-gpa-sim">Run Repeat Forgiveness Check (BIO-151 D → A)</button></div><div id="gpa-msg" class="msg"></div></div>' +
     '<div class="card"><h2>Unified Enrollments &amp; Account Balance <span class="badge">' + fmt$(bursar.balance_cents) + ' due</span></h2>' +
     '<table><thead><tr><th>Offering</th><th>Modality</th><th>Cr / CEU</th><th>Fee</th></tr></thead><tbody>' +
     (bursar.enrollments.length ? bursar.enrollments.map(e => '<tr><td><strong>' + esc(e.offering_code) + '</strong> ' + esc(e.offering_title) + '</td><td><span class="badge">' + esc(e.modality) + '</span></td><td>' + (e.credits ? e.credits + ' cr' : ((e.ceu_awarded || ((e.contact_hours || 0) / 10)).toFixed(1) + ' CEU')) + '</td><td>' + fmt$(e.tuition_cents) + '</td></tr>').join('') : '<tr><td colspan="4" style="color:var(--muted)">No enrollments yet for this learner.</td></tr>') +
@@ -247,10 +255,11 @@ async function renderStudent() {
 
 async function renderFaculty() {
   const s = stuId();
-  const [vars, def, union] = await Promise.all([
-    fetch('/api/bench/variants?course=NUR-201').then(r => r.json()),
-    fetch('/api/evidence/defense?student=' + encodeURIComponent(s) + '&course=NUR-201').then(r => r.json()),
-    fetch('/api/union/load').then(r => r.json()),
+  const [vars, def, union, cat] = await Promise.all([
+    api('/api/bench/variants?course=NUR-201'),
+    api('/api/evidence/defense?student=' + encodeURIComponent(s) + '&course=NUR-201'),
+    api('/api/union/load'),
+    api('/api/canon/catalog'),
   ]);
   document.getElementById('panel-faculty').innerHTML =
     '<div class="card"><h2>NUR-201 · Credential Defense ("How You Know") &amp; Blind Multi-Family IRR <span class="badge ' + (def.defensible_credential_earned ? '' : 'blk') + '">' + (def.defensible_credential_earned ? 'CREDENTIAL DEFENSIBLE' : 'HOLD / INCOMPLETE') + '</span></h2>' +
@@ -262,7 +271,9 @@ async function renderFaculty() {
     '<div class="grid2">' +
     '<div class="card"><h2>3 Pre-Built Mobile Course Variants (Canon-Locked)</h2>' +
     vars.map(x => '<div style="padding:8px;border:1px solid var(--border);border-radius:6px;margin-bottom:7px;background:var(--soft)"><strong>' + esc(x.label) + '</strong><div style="font-size:0.81rem;color:var(--muted)">' + esc(x.target_audience) + '</div></div>').join('') +
-    '</div>' +
+    '<h3 style="margin-top:10px">Canon Catalog &amp; Generic CPL Credit</h3>' +
+    '<div style="font-size:0.81rem;color:var(--muted);margin-bottom:6px">Program: <strong>' + esc(cat.program_id || 'ADN') + '</strong> · ' + (cat.courses?.length || 0) + ' locked courses</div>' +
+    '<div class="row"><button class="btn sec" id="btn-cpl-eval">Evaluate Military JST → NUR-201 CPL</button></div><div id="cpl-msg" class="msg"></div></div>' +
     '<div class="card"><h2>Union Contract &amp; FLAC Load Compliance <span class="badge">' + esc(union.compliance_status) + '</span></h2>' +
     '<table><tbody><tr><th>Faculty</th><td>' + esc(union.faculty_id) + ' (' + esc(union.faculty_type) + ')</td></tr>' +
     '<tr><th>Total Contract Load</th><td><strong>' + union.total_load_hours + ' hrs</strong> (Lecture + 0.75×Lab + Release)</td></tr>' +
@@ -308,7 +319,8 @@ async function renderBursar() {
     '<div class="grid2">' +
     '<div class="card"><h2>Title IV SAP 3-Check &amp; Pell 600% LEU Oracle</h2><div class="row"><label style="font-size:0.78rem">GPA <input id="sap-gpa" type="number" step="0.1" value="1.85" style="width:72px"></label><label style="font-size:0.78rem">Att <input id="sap-att" type="number" value="24" style="width:68px"></label><label style="font-size:0.78rem">Earn <input id="sap-ear" type="number" value="18" style="width:68px"></label><button class="btn" id="btn-sap">Evaluate SAP</button></div><div id="sap-msg" class="msg"></div>' +
     '<h3 style="margin-top:12px">Title IV R2T4 Withdrawal Return Oracle</h3><div class="row"><label style="font-size:0.78rem">Days <input id="r2-days" type="number" value="30" style="width:64px"></label><label style="font-size:0.78rem">Term <input id="r2-term" type="number" value="100" style="width:68px"></label><label style="font-size:0.78rem">Aid $ <input id="r2-aid" type="number" value="3000" style="width:80px"></label><button class="btn sec" id="btn-r2t4">Compute R2T4</button></div><div id="r2-msg" class="msg"></div></div>' +
-    '<div class="card"><h2>Departmental Purchasing &amp; Three-Way Match (BUD-NUR-FY27)</h2><div style="font-size:0.82rem;color:var(--muted);margin-bottom:8px">Available unencumbered: <strong>' + fmt$(exec.financial_stewardship.available_cents) + '</strong></div><div class="row"><input id="po-ven" value="Laerdal" style="width:120px" aria-label="Vendor"><input id="po-amt" type="number" value="1200" style="width:92px" aria-label="Amount Dollars"><button class="btn" id="btn-po">Encumber PO ($)</button></div><div id="po-msg" class="msg"></div></div></div>';
+    '<div class="card"><h2>Departmental Purchasing &amp; Three-Way Match (BUD-NUR-FY27)</h2><div style="font-size:0.82rem;color:var(--muted);margin-bottom:8px">Available unencumbered: <strong>' + fmt$(exec.financial_stewardship.available_cents) + '</strong></div><div class="row"><input id="po-ven" value="Laerdal" style="width:120px" aria-label="Vendor"><input id="po-amt" type="number" value="1200" style="width:92px" aria-label="Amount Dollars"><button class="btn" id="btn-po">Encumber PO ($)</button></div><div id="po-msg" class="msg"></div>' +
+    '<h3 style="margin-top:12px">Three-Way Match AP Settlement (PO === Rec === Inv)</h3><div class="row"><label style="font-size:0.78rem">PO $ <input id="m-po" type="number" value="1200" style="width:72px"></label><label style="font-size:0.78rem">Rec $ <input id="m-rec" type="number" value="1200" style="width:72px"></label><label style="font-size:0.78rem">Inv $ <input id="m-inv" type="number" value="1200" style="width:72px"></label><button class="btn sec" id="btn-three-way">Settle AP</button></div><div id="match-msg" class="msg"></div></div></div>';
 }
 
 async function renderOps() {
@@ -345,7 +357,8 @@ async function renderExec() {
     '<div class="card"><h2>Pulse Accreditation &amp; Policy Twin</h2><table><tbody>' +
     '<tr><th>ACEN / State Board IRR (α)</th><td><strong>' + pkt.assessment_metrology_irr.alpha + ' (' + pkt.assessment_metrology_irr.calibration_status + ')</strong></td></tr>' +
     '<tr><th>Clinically Cleared (HIPAA Isolated)</th><td>' + pkt.clinical_and_facilities.clinically_cleared_count + ' / ' + pkt.clinical_and_facilities.enrolled_students + '</td></tr>' +
-    '<tr><th>Digital Twin Sim-Lab Projection</th><td>' + twin.baseline_sim_seats + ' → ' + twin.projected_sim_seats + ' seats (+' + twin.projected_capacity_gain_pct + '%)</td></tr>' +
+    '<tr><th>Digital Twin Sim-Lab Projection</th><td><span id="twin-out">' + twin.baseline_sim_seats + ' → ' + twin.projected_sim_seats + ' seats (+' + twin.projected_capacity_gain_pct + '%)</span>' +
+    '<div class="row" style="margin-top:6px"><label style="font-size:0.76rem">+Evening Sec <input id="tw-sec" type="number" value="4" style="width:58px"></label><button class="btn sec" id="btn-twin-sim">Simulate Twin</button></div></td></tr>' +
     '<tr><th>Doc/SOP Sync Hook</th><td><span class="badge">' + (hook.fresh ? 'FRESH' : 'STALE') + '</span> ' + esc(hook.reason) + '</td></tr></tbody></table></div>' +
     '<div class="card"><h2>Public BoardDocs &amp; Taxpayer ROI</h2><table><tbody>' +
     '<tr><th>ADN Net Cost → Starting RN Wage</th><td>' + fmt$(comm.taxpayer_roi.net_tuition_out_of_pocket_cents) + ' → ' + fmt$(comm.taxpayer_roi.median_graduate_wage_cents) + '/yr (' + comm.taxpayer_roi.tuition_payback_years + ' yr payback)</td></tr>' +
@@ -494,6 +507,32 @@ document.addEventListener('click', async (e) => {
     document.getElementById('clin-msg').textContent = (r.approved ? 'CLEARED (max ' + r.max_allowed_students + ' students)' : 'BLOCKED: ' + r.reasons.join('; '));
     await refreshHeader();
   }
+  if (e.target.id === 'btn-gpa-sim') {
+    const r = await api('/api/registrar/gpa', { attempts: [{ course_id:'BIO-151', term:'2025FA', credits:4, grade:'D' }, { course_id:'BIO-151', term:'2026SP', credits:4, grade:'A', repeat_policy:'use_highest' }, { course_id:'ENG-101', term:'2025FA', credits:3, grade:'B' }] });
+    document.getElementById('gpa-msg').textContent = 'GPA ' + r.gpa + ' · Attempted ' + r.attempted_credits + ' cr · Earned ' + r.earned_credits + ' cr (BIO-151 D replaced by A)';
+  }
+  if (e.target.id === 'btn-cpl-eval') {
+    const r = await api('/api/bench/cpl', { student_id: stuId(), course_id:'NUR-201', milestone_scores:[4, 3] });
+    document.getElementById('cpl-msg').textContent = (r.approved ? 'CPL AWARDED: ' : 'HOLD: ') + (r.reason || JSON.stringify(r));
+    await refreshHeader();
+  }
+  if (e.target.id === 'btn-three-way') {
+    const r = await api('/api/purchasing/match', { po_id:'po:seed-1', budget_id:'BUD-NUR-FY27', unit_id:'DEPT-NURSING', po_cents: Math.round(Number(document.getElementById('m-po').value)*100), received_cents: Math.round(Number(document.getElementById('m-rec').value)*100), invoice_cents: Math.round(Number(document.getElementById('m-inv').value)*100) });
+    document.getElementById('match-msg').textContent = r.reason;
+    await refreshHeader();
+  }
+  if (e.target.id === 'btn-twin-sim') {
+    const r = await api('/api/rings/twin', { additional_evening_sim_sections: Number(document.getElementById('tw-sec').value), seats_per_section:12, microgrant_budget_cents:500000, avg_grant_cents:25000 });
+    document.getElementById('twin-out').textContent = r.baseline_sim_seats + ' → ' + r.projected_sim_seats + ' seats (+' + r.projected_capacity_gain_pct + '%)';
+  }
+  if (e.target.id === 'btn-create-task') {
+    const title = document.getElementById('new-task-title').value.trim();
+    if (!title) return;
+    await api('/api/work/create', { title, owner_id: document.getElementById('new-task-owner').value || 'chair:nursing' });
+    document.getElementById('new-task-title').value = '';
+    await refreshHeader();
+    renderWork();
+  }
 });
 
 refreshHeader().then(() => renderView('student'));
@@ -531,11 +570,28 @@ export function createEduServer(port = Number(process.env['PORT'] || 3080)) {
       return json(200, issueLearningPassport(core, ADVISOR_CTX, url.searchParams.get('student') || 'stu:1001', process.env['ZTHR_PASSPORT_SECRET'] || 'dev-passport-secret'));
     }
     if (url.pathname === '/api/rings/observatory') return json(200, aggregateObservatoryTelemetry(core));
-    if (url.pathname === '/api/rings/twin') {
+    if (req.method === 'GET' && url.pathname === '/api/rings/twin') {
       return json(200, simulatePolicyTwin(core, { additional_evening_sim_sections: 2, seats_per_section: 12, microgrant_budget_cents: 500000, avg_grant_cents: 25000 }));
     }
     if (url.pathname === '/api/exec/board') return json(200, getExecutiveBoardPacket(core));
     if (url.pathname === '/api/bursar/account') return json(200, getStudentBursarBalance(core, url.searchParams.get('student') || 'stu:1001'));
+    if (url.pathname === '/api/student/holds') {
+      const sid = url.searchParams.get('student') || 'stu:1001';
+      const bal = getStudentBursarBalance(core, sid);
+      const clin = core.getClinicalClearance({ user_id: 'clin:coord', role: 'clinical_coordinator', campus_id: 'MAIN' }, sid);
+      const aud = auditPathwayPlan(core, sid, ['MATH-090', 'NUR-201']);
+      const holds: Array<{ code: string; severity: 'block' | 'advisory'; title: string; resolution: string }> = [];
+      if (bal.balance_cents > 0) {
+        holds.push({ code: 'HOLD_BURSAR_BAL', severity: 'block', title: `Open Bursar Balance ($${(bal.balance_cents / 100).toFixed(2)})`, resolution: 'Pay balance, apply Pell (if SAP-eligible), or attach Workforce Sponsor voucher.' });
+      }
+      if (clin.clearance !== 'cleared') {
+        holds.push({ code: 'HOLD_CLINICAL_HIPAA', severity: 'block', title: 'Clinical Immunization / CPR Clearance Pending', resolution: 'Upload immunization & BLS/CPR card in HIPAA-isolated Clinical Portal.' });
+      }
+      for (const f of aud.flags) {
+        holds.push({ code: f.code, severity: 'advisory', title: f.message, resolution: f.recommendation });
+      }
+      return json(200, { student_id: sid, hold_count: holds.length, holds });
+    }
     if (url.pathname === '/api/gov/org') return json(200, getOrgChartAndDirectory(core));
     if (url.pathname === '/api/union/load') {
       return json(
@@ -774,6 +830,40 @@ export function createEduServer(port = Number(process.env['PORT'] || 3080)) {
               student_ids: sids,
             }
           )
+        );
+      }
+      if (url.pathname === '/api/registrar/gpa') {
+        const attempts = Array.isArray(body['attempts'])
+          ? (body['attempts'] as CourseAttempt[])
+          : [
+              { course_id: 'BIO-151', term: '2025FA', credits: 4, grade: 'D' },
+              { course_id: 'BIO-151', term: '2026SP', credits: 4, grade: 'A', repeat_policy: 'use_highest' },
+              { course_id: 'ENG-101', term: '2025FA', credits: 3, grade: 'B' },
+            ];
+        return json(200, evaluateAcademicRecord(attempts));
+      }
+      if (url.pathname === '/api/purchasing/match') {
+        return json(
+          200,
+          settleThreeWayMatchInvoice(core, FACULTY_CTX, {
+            po_id: String(body['po_id'] || 'po:seed-1'),
+            budget_id: String(body['budget_id'] || 'BUD-NUR-FY27'),
+            unit_id: String(body['unit_id'] || 'DEPT-NURSING'),
+            po_cents: Number(body['po_cents'] ?? 120000),
+            received_cents: Number(body['received_cents'] ?? 120000),
+            invoice_cents: Number(body['invoice_cents'] ?? 120000),
+          })
+        );
+      }
+      if (url.pathname === '/api/rings/twin') {
+        return json(
+          200,
+          simulatePolicyTwin(core, {
+            additional_evening_sim_sections: Number(body['additional_evening_sim_sections'] ?? 2),
+            seats_per_section: Number(body['seats_per_section'] ?? 12),
+            microgrant_budget_cents: Number(body['microgrant_budget_cents'] ?? 500000),
+            avg_grant_cents: Number(body['avg_grant_cents'] ?? 25000),
+          })
         );
       }
     }
