@@ -7,11 +7,12 @@ import { getExecutiveBoardPacket, getOrgChartAndDirectory, submitPurchaseOrder }
 import { generateHookedDocsAndTraining, verifyHookFreshness } from './hooks_and_flow.ts';
 import { auditPathwayPlan, scheduleSectionToFacility, triggerSupportEarlyAlert } from './pathway_beacon.ts';
 import { generateAccreditationAndStatutoryPacket } from './pulse.ts';
+import { evaluateTitleIvSap } from './registrar_finaid.ts';
 import { issueLearningPassport } from './rings_2_to_5.ts';
 import { aggregateObservatoryTelemetry, simulatePolicyTwin } from './rings_6_to_8.ts';
 import { ADVISOR_CTX, createSeededNursingCollege, FACULTY_CTX } from './seed.ts';
 import { evaluateFacultyUnionLoad } from './union_flac.ts';
-import { getPortfolioSummary, transitionWorkTask, type WorkStatus } from './work_engine.ts';
+import { createWorkTask, getPortfolioSummary, transitionWorkTask, type WorkStatus } from './work_engine.ts';
 import { getWorkforceSummary } from './workforce.ts';
 
 const core = createSeededNursingCollege(
@@ -177,6 +178,11 @@ document.addEventListener('click', async (e) => {
         '<table style="margin-top:8px"><thead><tr><th>Criterion</th><th>Required</th><th>Blind Scores</th><th>Met?</th></tr></thead><tbody>' +
         def.non_compensatory_criteria.map(c => '<tr><td>' + esc(c.criterion_id + ': ' + c.description) + '</td><td>≥ ' + c.required_milestone + '</td><td>' + esc(c.rater_scores.join(', ')) + ' (avg ' + c.avg_score + ')</td><td>' + (c.criterion_met ? 'YES' : 'NO') + '</td></tr>').join('') +
         '</tbody></table></div>' +
+        '<div class="card" style="background:#fff;margin-bottom:10px"><strong>Live Artifact &amp; Blind Rater Submission</strong>' +
+        '<div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:6px"><select id="art-stu"><option value="stu:1001">Maya Lin (stu:1001)</option><option value="stu:1002">Jordan Reyes (stu:1002)</option></select>' +
+        '<input id="art-title" value="IV Titration & Safety Check" style="flex:1;min-width:180px">' +
+        '<select id="art-scores"><option value="4,4">Scores: [4, 4] (Pass)</option><option value="1,4">Scores: [1, 4] (Fail Non-Compensatory C1)</option></select>' +
+        '<button class="btn" id="btn-submit-art">Submit &amp; Score Live</button></div><p id="art-msg" style="font-size:0.84rem;margin:6px 0 0"></p></div>' +
         '<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:8px;margin-bottom:10px">' +
         vars.map(x => '<div class="card" style="margin-bottom:0"><strong>' + esc(x.label) + '</strong><div style="font-size:0.81rem;color:#4b5c54">' + esc(x.target_audience) + '</div></div>').join('') +
         '</div>' +
@@ -189,7 +195,11 @@ document.addEventListener('click', async (e) => {
       ]);
       document.getElementById('panel-beacon').innerHTML = '<h2>CCRC Guided Pathways &amp; Support-Only Beacon</h2>' +
         aud.flags.map(f => '<div class="card" style="margin-bottom:8px"><span class="badge blk">' + esc(f.code) + '</span> <strong>' + esc(f.message) + '</strong><div style="font-size:0.83rem;color:#4b5c54">' + esc(f.recommendation) + '</div></div>').join('') +
-        '<p style="font-size:0.85rem">Observatory PII-Free Interventions Logged: <strong>' + obs.total_interventions + '</strong></p>';
+        '<div class="card" style="background:#f8faf9;margin-top:10px"><strong>Dispatch Live Support-Only Early Alert</strong><div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:6px">' +
+        '<select id="bcn-stu"><option value="stu:1003">Carlos Vega (stu:1003)</option><option value="stu:1001">Maya Lin (stu:1001)</option><option value="stu:1005">Elena Rostova (stu:1005)</option></select>' +
+        '<select id="bcn-bar"><option value="childcare shift change">Childcare / Shift Change</option><option value="dosage math coreq">Dosage Math Coreq</option><option value="car transport emergency">Transport / Financial</option></select>' +
+        '<button class="btn" id="btn-bcn-go">Dispatch Action Plan</button></div><p id="bcn-msg" style="font-size:0.84rem;margin:6px 0 0"></p></div>' +
+        '<p style="font-size:0.85rem">Observatory PII-Free Interventions Logged: <strong id="obs-cnt">' + obs.total_interventions + '</strong></p>';
     }
     if (v === 'exec') {
       const [pkt, twin] = await Promise.all([
@@ -199,7 +209,10 @@ document.addEventListener('click', async (e) => {
       document.getElementById('panel-exec').innerHTML = '<h2>Executive, Board &amp; Pulse Compliance Side-Effect</h2>' +
         '<table><tbody><tr><th>ACEN / State Board IRR (Krippendorff α)</th><td><strong>' + pkt.assessment_metrology_irr.alpha + ' (' + pkt.assessment_metrology_irr.calibration_status + ')</strong></td></tr>' +
         '<tr><th>Clinically Cleared Students (HIPAA Isolated)</th><td>' + pkt.clinical_and_facilities.clinically_cleared_count + ' / ' + pkt.clinical_and_facilities.enrolled_students + '</td></tr>' +
-        '<tr><th>Digital Twin Sim-Lab Capacity Projection</th><td>' + twin.baseline_sim_seats + ' → ' + twin.projected_sim_seats + ' seats (+' + twin.projected_capacity_gain_pct + '%)</td></tr></tbody></table>';
+        '<tr><th>Digital Twin Sim-Lab Capacity Projection</th><td>' + twin.baseline_sim_seats + ' → ' + twin.projected_sim_seats + ' seats (+' + twin.projected_capacity_gain_pct + '%)</td></tr></tbody></table>' +
+        '<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:10px;margin-top:12px">' +
+        '<div class="card" style="background:#f8faf9;margin:0"><strong>Live Title IV SAP 3-Check Oracle</strong><div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:6px"><input id="sap-gpa" type="number" step="0.1" value="1.85" style="width:80px" aria-label="GPA"><input id="sap-att" type="number" value="24" style="width:70px" aria-label="Attempted"><input id="sap-ear" type="number" value="18" style="width:70px" aria-label="Earned"><button class="btn" id="btn-sap">Evaluate SAP</button></div><p id="sap-msg" style="font-size:0.82rem;margin:6px 0 0"></p></div>' +
+        '<div class="card" style="background:#f8faf9;margin:0"><strong>Submit Nursing PO (BUD-NUR-FY27)</strong><div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:6px"><input id="po-ven" value="Laerdal" style="width:100px" aria-label="Vendor"><input id="po-amt" type="number" value="1200" style="width:90px" aria-label="Amount Dollars"><button class="btn" id="btn-po">Encumber PO ($)</button></div><p id="po-msg" style="font-size:0.82rem;margin:6px 0 0"></p></div></div>';
     }
     if (v === 'union') {
       const u = await fetch('/api/union/load').then(r => r.json());
@@ -254,6 +267,31 @@ document.addEventListener('click', async (e) => {
   if (e.target.id === 'run-align') {
     const r = await fetch('/api/canon/alignment-check', { method:'POST', headers:{'content-type':'application/json'}, body: JSON.stringify({ course_id:'NUR-201', cognitive_level:'Remember', title:'Easy Recall Quiz' }) }).then(x => x.json());
     document.getElementById('comp-msg').textContent = (r.aligned ? 'ALIGNED: ' : 'BLOCKED: ') + r.reason;
+  }
+  if (e.target.id === 'btn-submit-art') {
+    const stu = document.getElementById('art-stu').value;
+    const title = document.getElementById('art-title').value;
+    const sc = document.getElementById('art-scores').value.split(',').map(Number);
+    const d = await fetch('/api/evidence/submit', { method:'POST', headers:{'content-type':'application/json'}, body: JSON.stringify({ student_id: stu, course_id:'NUR-201', outcome_id:'OUT-NUR201-1', artifact_title: title, artifact_text:'Live UI submission: ' + title, verdicts:[{ rater_id:'fac:peer', rater_family:'human_faculty', criterion_scores: sc, rationale:'Live peer scoring' }, { rater_id:'ai:ds', rater_family:'ai_deepseek', criterion_scores: sc, rationale:'Live blind check' }] }) }).then(x => x.json());
+    document.getElementById('art-msg').textContent = (d.defensible_credential_earned ? 'CREDENTIAL DEFENSIBLE' : 'HOLD: ' + d.blockers.join('; ')) + ' (SHA-256 ' + d.artifact.sha256.slice(0,14) + '…)';
+    await refreshAll();
+  }
+  if (e.target.id === 'btn-bcn-go') {
+    const stu = document.getElementById('bcn-stu').value;
+    const bar = document.getElementById('bcn-bar').value;
+    const r = await fetch('/api/beacon/alert', { method:'POST', headers:{'content-type':'application/json'}, body: JSON.stringify({ student_id: stu, barrier: bar, missed_count: 1 }) }).then(x => x.json());
+    document.getElementById('bcn-msg').textContent = 'Plan ' + r.plan_id + ' -> ' + (r.matched_resource?.name || 'Advisor') + ' (auto_drop_or_gate_permitted=' + r.auto_drop_or_gate_permitted + ')';
+    await refreshAll();
+  }
+  if (e.target.id === 'btn-sap') {
+    const r = await fetch('/api/registrar/sap', { method:'POST', headers:{'content-type':'application/json'}, body: JSON.stringify({ gpa: Number(document.getElementById('sap-gpa').value), attempted_credits: Number(document.getElementById('sap-att').value), earned_credits: Number(document.getElementById('sap-ear').value) }) }).then(x => x.json());
+    document.getElementById('sap-msg').textContent = r.new_status + ' (pace ' + r.pace_pct + '%, max ' + r.max_timeframe_credits + ' cr)' + (r.failures.length ? ' · ' + r.failures.join('; ') : '');
+  }
+  if (e.target.id === 'btn-po') {
+    const cents = Math.round(Number(document.getElementById('po-amt').value) * 100);
+    const r = await fetch('/api/purchasing/po', { method:'POST', headers:{'content-type':'application/json'}, body: JSON.stringify({ budget_id:'BUD-NUR-FY27', unit_id:'DEPT-NURSING', vendor: document.getElementById('po-ven').value, description:'UI Requisition', amount_cents: cents }) }).then(x => x.json());
+    document.getElementById('po-msg').textContent = r.reason + ' (Remaining: $' + (r.available_after_cents/100).toLocaleString() + ')';
+    await refreshAll();
   }
 });
 
@@ -336,6 +374,36 @@ export function createEduServer(port = Number(process.env['PORT'] || 3080)) {
       }
       if (url.pathname === '/api/work/transition') {
         return json(200, transitionWorkTask(core, FACULTY_CTX, String(body['task_id'] || ''), String(body['status'] || 'verified') as WorkStatus));
+      }
+      if (url.pathname === '/api/work/create') {
+        return json(
+          200,
+          createWorkTask(core, FACULTY_CTX, {
+            portfolio: 'ADN-NURSING-FALL',
+            ring_area: 'Canon',
+            title: String(body['title'] || 'New Task'),
+            owner_id: String(body['owner_id'] || 'chair:nursing'),
+            status: 'planned',
+            priority: 'normal',
+            due_iso: '2026-08-20',
+            est_hours: 2,
+            blocked_by: [],
+            linked_record_ref: 'canon:adn',
+          })
+        );
+      }
+      if (url.pathname === '/api/registrar/sap') {
+        return json(
+          200,
+          evaluateTitleIvSap({
+            gpa: Number(body['gpa'] ?? 2.0),
+            attempted_credits: Number(body['attempted_credits'] ?? 24),
+            earned_credits: Number(body['earned_credits'] ?? 18),
+            program_published_credits: 60,
+            pell_leu_pct: Number(body['pell_leu_pct'] ?? 150),
+            prior_status: 'GOOD',
+          })
+        );
       }
       if (url.pathname === '/api/canon/alignment-check') {
         const course = getCanonCourses(core).find((c) => c.course_id === String(body['course_id'] || 'NUR-201'));

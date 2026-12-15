@@ -78,6 +78,30 @@ export function seedNursingCanon(core: ZthrEduCore, committeeCtx: CallerContext)
 
   const courses: CanonCourse[] = [
     {
+      course_id: 'ENG-101',
+      title: 'College Composition & Clinical Documentation',
+      credits: 3,
+      program_id: 'ADN-NURSING',
+      prerequisites: [],
+      corequisites: ['ENG-101L'],
+      required_room_type: 'GENERAL_LECTURE',
+      clinical_hours: 0,
+      outcomes: [
+        {
+          outcome_id: 'OUT-ENG101-1',
+          course_id: 'ENG-101',
+          statement: 'Construct evidence-based written arguments and clear SBAR clinical handoff documentation.',
+          bloom_cognitive: 'Create',
+          bloom_knowledge: 'Procedural',
+          accreditor_refs: ['GENED-COMM', 'VALUE-WRITTEN'],
+          criteria: [
+            { id: 'C1', description: 'Synthesizes peer-reviewed evidence with accurate attribution', milestone_passing: 3 },
+            { id: 'C2', description: 'Uses audience-appropriate clinical/academic register', milestone_passing: 3 },
+          ],
+        },
+      ],
+    },
+    {
       course_id: 'BIO-151',
       title: 'Human Anatomy & Physiology I (with Corequisite Lab)',
       credits: 4,

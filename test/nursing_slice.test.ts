@@ -158,7 +158,7 @@ test('EDU-05: CCRC Guided Pathways Detector, Capability-Aware Lab Scheduling, Su
   ]);
   assert.equal(packet.schema, 'zthr.edu.pulse.packet/1');
   assert.equal(packet.ledger_attestation.valid, true);
-  assert.equal(generateCatalogFromCanon(core).total_credits, 14);
+  assert.equal(generateCatalogFromCanon(core).total_credits, 17);
 });
 
 test('EDU-06: Mobile-first HTTP UI & API endpoints respond cleanly', async () => {
@@ -175,7 +175,7 @@ test('EDU-06: Mobile-first HTTP UI & API endpoints respond cleanly', async () =>
     const catRes = await fetch(`${base}/api/canon/catalog`);
     assert.equal(catRes.status, 200);
     const cat = await catRes.json();
-    assert.equal(cat.total_credits, 14);
+    assert.equal(cat.total_credits, 17);
 
     const pulseRes = await fetch(`${base}/api/pulse/packet`);
     assert.equal(pulseRes.status, 200);

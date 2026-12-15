@@ -41,18 +41,25 @@ export function createSeededNursingCollege(govPath = ':memory:', workPath = ':me
       .run(id, camp, name, JSON.stringify(tags), elig, chan);
   }
 
-  // Seed Students, Enrollments, Caseloads & HIPAA Clinical Records
-  core.gov
-    .prepare(`INSERT OR IGNORE INTO student (student_id, full_name, campus_id, program_id, directory_opt_out, placement_math_level, placement_eng_level) VALUES (?, ?, ?, ?, ?, ?, ?)`)
-    .run('stu:1001', 'Maya Lin', 'MAIN', 'ADN-NURSING', 0, 'coreq_needed', 'college_ready');
-  core.gov
-    .prepare(`INSERT OR IGNORE INTO student (student_id, full_name, campus_id, program_id, directory_opt_out, placement_math_level, placement_eng_level) VALUES (?, ?, ?, ?, ?, ?, ?)`)
-    .run('stu:1002', 'Jordan Reyes', 'SAT-NORTH', 'ADN-NURSING', 1, 'college_ready', 'college_ready');
+  // Seed Students, Enrollments, Caseloads & HIPAA Clinical Records (6 realistic learner profiles)
+  const students = [
+    ['stu:1001', 'Maya Lin', 'MAIN', 'ADN-NURSING', 0, 'college_ready', 'college_ready'],
+    ['stu:1002', 'Jordan Reyes', 'SAT-NORTH', 'ADN-NURSING', 1, 'college_ready', 'college_ready'],
+    ['stu:1003', 'Carlos Vega', 'MAIN', 'ADN-NURSING', 0, 'coreq_needed', 'coreq_needed'],
+    ['stu:1004', 'Priya Nair', 'MAIN', 'ADN-NURSING', 0, 'college_ready', 'college_ready'],
+    ['stu:1005', 'Elena Rostova', 'SAT-NORTH', 'ADN-NURSING', 0, 'coreq_needed', 'college_ready'],
+    ['stu:1006', 'Marcus Cole', 'MAIN', 'ADN-NURSING', 0, 'college_ready', 'college_ready'],
+  ] as const;
+  for (const [id, name, camp, prog, opt, m, e] of students) {
+    core.gov
+      .prepare(`INSERT OR IGNORE INTO student (student_id, full_name, campus_id, program_id, directory_opt_out, placement_math_level, placement_eng_level) VALUES (?, ?, ?, ?, ?, ?, ?)`)
+      .run(id, name, camp, prog, opt, m, e);
+    core.gov.prepare(`INSERT OR IGNORE INTO advisor_caseload (advisor_id, student_id) VALUES (?, ?)`).run('adv:rivera', id);
+  }
 
   core.gov.prepare(`INSERT OR IGNORE INTO enrollment (student_id, section_id, course_id) VALUES (?, ?, ?)`).run('stu:1001', 'NUR-201-01', 'NUR-201');
   core.gov.prepare(`INSERT OR IGNORE INTO enrollment (student_id, section_id, course_id) VALUES (?, ?, ?)`).run('stu:1002', 'NUR-101-02', 'NUR-101');
-  core.gov.prepare(`INSERT OR IGNORE INTO advisor_caseload (advisor_id, student_id) VALUES (?, ?)`).run('adv:rivera', 'stu:1001');
-  core.gov.prepare(`INSERT OR IGNORE INTO advisor_caseload (advisor_id, student_id) VALUES (?, ?)`).run('adv:rivera', 'stu:1002');
+  core.gov.prepare(`INSERT OR IGNORE INTO enrollment (student_id, section_id, course_id) VALUES (?, ?, ?)`).run('stu:1003', 'BIO-151-01', 'BIO-151');
 
   core.gov
     .prepare(`INSERT OR IGNORE INTO hipaa_clinical_record (student_id, immunization_verified, background_check_passed, cpr_valid_until, raw_medical_notes) VALUES (?, ?, ?, ?, ?)`)
@@ -60,6 +67,9 @@ export function createSeededNursingCollege(govPath = ':memory:', workPath = ':me
   core.gov
     .prepare(`INSERT OR IGNORE INTO hipaa_clinical_record (student_id, immunization_verified, background_check_passed, cpr_valid_until, raw_medical_notes) VALUES (?, ?, ?, ?, ?)`)
     .run('stu:1002', 0, 1, '2027-05-01', 'CONFIDENTIAL: Tdap booster pending clinic upload');
+  core.gov
+    .prepare(`INSERT OR IGNORE INTO hipaa_clinical_record (student_id, immunization_verified, background_check_passed, cpr_valid_until, raw_medical_notes) VALUES (?, ?, ?, ?, ?)`)
+    .run('stu:1004', 1, 1, '2028-01-15', 'CONFIDENTIAL: Military medic immunization transfer verified');
 
   saveFacultyShell(core, FACULTY_CTX, {
     section_id: 'NUR-201-01',
