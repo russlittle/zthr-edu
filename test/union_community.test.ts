@@ -2,7 +2,9 @@ import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { getPublicCommunityAndVoterPortal, submitAdvisoryRecommendation } from '../src/boards_community.ts';
 import { COMMITTEE_CTX, createSeededNursingCollege } from '../src/seed.ts';
+import { createEduServer } from '../src/server.ts';
 import { assignSectionBySeniority, evaluateFacultyUnionLoad } from '../src/union_flac.ts';
+import { billEmployerSponsor, logApprenticeshipProgress, registerWorkforceTrack } from '../src/workforce.ts';
 
 test('UNION-01: FLAC computes exact lecture + lab + release load, overload pay, over-cap stipends & cross-dept ACA guard', () => {
   const ft = evaluateFacultyUnionLoad({
@@ -73,4 +75,58 @@ test('BOARD-COMMUNITY-01: Program Advisory recommendation & Public BoardDocs + V
   assert.ok(portal.taxpayer_roi.tuition_payback_years < 1);
   assert.ok(portal.board_docs_agendas.length >= 1);
   assert.ok(portal.workforce_advisory_feed.length >= 2);
+});
+
+test('WORKFORCE-01: Workforce/Apprenticeship OJT hours, credential readiness, sponsor billing & full HTTP suite', async () => {
+  const core = createSeededNursingCollege();
+  registerWorkforceTrack(core, COMMITTEE_CTX, {
+    track_id: 'WF-CNC-1',
+    sector_mode: 'workforce_board',
+    title: 'Precision CNC Machinist Apprenticeship',
+    industry_credential: 'NIMS Level 1',
+    required_ojt_hours: 100,
+    stackable_canon_course_id: 'NUR-101',
+    employer_sponsor: 'Dayton-Precision',
+  });
+  const step1 = logApprenticeshipProgress(core, COMMITTEE_CTX, {
+    track_id: 'WF-CNC-1',
+    learner_id: 'stu:2001',
+    hours_added: 60,
+    preceptor_id: 'prec:1',
+    competency_verified: true,
+  });
+  assert.equal(step1.credential_ready, false);
+
+  const step2 = logApprenticeshipProgress(core, COMMITTEE_CTX, {
+    track_id: 'WF-CNC-1',
+    learner_id: 'stu:2001',
+    hours_added: 40,
+    preceptor_id: 'prec:1',
+    competency_verified: true,
+    placed_wage_cents: 5800000,
+  });
+  assert.equal(step2.credential_ready, true);
+  assert.equal(step2.cpl_bridge_eligible, true);
+
+  const bill = billEmployerSponsor(core, COMMITTEE_CTX, {
+    employer_sponsor: 'Dayton-Precision',
+    track_id: 'WF-CNC-1',
+    learner_count: 4,
+    fee_per_learner_cents: 150000,
+  });
+  assert.equal(bill.total_cents, 600000);
+  assert.equal(core.verifyLedgerIntegrity().valid, true);
+
+  const srv = createEduServer(0);
+  const addr = srv.address();
+  const port = typeof addr === 'object' && addr ? addr.port : 3080;
+  const base = `http://127.0.0.1:${port}`;
+  try {
+    for (const p of ['/api/work/portfolio', '/api/union/load', '/api/community/portal', '/api/workforce', '/api/exec/board', '/api/gov/org', '/api/hooks/verify']) {
+      const r = await fetch(base + p);
+      assert.equal(r.status, 200, `${p} must return 200`);
+    }
+  } finally {
+    await new Promise<void>((resolve) => srv.close(() => resolve()));
+  }
 });

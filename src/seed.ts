@@ -2,6 +2,7 @@ import { saveFacultyShell } from './bench.ts';
 import { seedNursingCanon } from './canon.ts';
 import { initBoardAndAdvisoryTables, submitAdvisoryRecommendation } from './boards_community.ts';
 import { ZthrEduCore, type CallerContext } from './core.ts';
+import { billEmployerSponsor, logApprenticeshipProgress, registerWorkforceTrack } from './workforce.ts';
 import { initGovernanceAndOrgTables } from './governance_purchasing_exec.ts';
 import { initLedgerAndInfraTables, postDoubleEntry } from './ledger_infra.ts';
 import { createWorkTask } from './work_engine.ts';
@@ -151,6 +152,30 @@ export function createSeededNursingCollege(govPath = ':memory:', workPath = ':me
     program_id: 'ADN-NURSING',
     employer_partner: 'Kettering Health & Miami Valley Hospital',
     skill_gap: 'Add bedside smart-pump IV barcode titration simulation in NUR-201 Week 2',
+  });
+
+  registerWorkforceTrack(core, COMMITTEE_CTX, {
+    track_id: 'WF-MED-TECH-1',
+    sector_mode: 'apprenticeship_consortium',
+    title: 'Hospital Clinical Medication Tech Apprenticeship',
+    industry_credential: 'State Certified Medication Aide + NUR-201 Bridge',
+    required_ojt_hours: 120,
+    stackable_canon_course_id: 'NUR-201',
+    employer_sponsor: 'Premier-Health',
+  });
+  logApprenticeshipProgress(core, ADVISOR_CTX, {
+    track_id: 'WF-MED-TECH-1',
+    learner_id: 'stu:1001',
+    hours_added: 120,
+    preceptor_id: 'prec:jones',
+    competency_verified: true,
+    placed_wage_cents: 5200000,
+  });
+  billEmployerSponsor(core, ADVISOR_CTX, {
+    employer_sponsor: 'Premier-Health',
+    track_id: 'WF-MED-TECH-1',
+    learner_count: 5,
+    fee_per_learner_cents: 120000,
   });
 
   return core;

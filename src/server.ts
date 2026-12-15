@@ -11,6 +11,7 @@ import { aggregateObservatoryTelemetry, simulatePolicyTwin } from './rings_6_to_
 import { ADVISOR_CTX, createSeededNursingCollege, FACULTY_CTX } from './seed.ts';
 import { evaluateFacultyUnionLoad } from './union_flac.ts';
 import { getPortfolioSummary, transitionWorkTask, type WorkStatus } from './work_engine.ts';
+import { getWorkforceSummary } from './workforce.ts';
 
 const core = createSeededNursingCollege();
 const SAMPLE_IRR_MATRIX = [
@@ -78,6 +79,7 @@ const HTML = `<!doctype html>
     <button class="navbtn" data-view="exec">4. Executive, Ledger &amp; Pulse</button>
     <button class="navbtn" data-view="union">5. Union &amp; FLAC Load</button>
     <button class="navbtn" data-view="community">6. Advisory &amp; Voter ROI</button>
+    <button class="navbtn" data-view="workforce">7. Workforce &amp; Apprenticeships</button>
   </nav>
   <main class="main">
     <div class="top">
@@ -98,6 +100,7 @@ const HTML = `<!doctype html>
     <section id="panel-exec" class="card" hidden></section>
     <section id="panel-union" class="card" hidden></section>
     <section id="panel-community" class="card" hidden></section>
+    <section id="panel-workforce" class="card" hidden></section>
   </main>
 </div>
 <aside class="drawer" id="drawer" hidden aria-label="Record Inspector">
@@ -158,7 +161,7 @@ document.addEventListener('click', async (e) => {
   if (nav) {
     const v = nav.dataset.view;
     document.querySelectorAll('.navbtn').forEach(b => b.setAttribute('aria-current', b === nav ? 'page' : 'false'));
-    ['work','canon','beacon','exec','union','community'].forEach(p => { document.getElementById('panel-' + p).hidden = (p !== v); });
+    ['work','canon','beacon','exec','union','community','workforce'].forEach(p => { document.getElementById('panel-' + p).hidden = (p !== v); });
     if (v === 'canon') {
       const vars = await fetch('/api/bench/variants?course=NUR-201').then(r => r.json());
       document.getElementById('panel-canon').innerHTML = '<h2>NUR-201 · 3 Mobile-First Course Variants (Locked Canon Outcomes)</h2>' +
@@ -198,6 +201,13 @@ document.addEventListener('click', async (e) => {
         '<table><tbody><tr><th>ADN Net Tuition vs. Starting RN Wage</th><td>$' + (c.taxpayer_roi.net_tuition_out_of_pocket_cents/100).toLocaleString() + ' net cost → $' + (c.taxpayer_roi.median_graduate_wage_cents/100).toLocaleString() + '/yr (' + c.taxpayer_roi.tuition_payback_years + ' yr payback)</td></tr>' +
         '<tr><th>Open BoardDocs Motions</th><td>' + c.board_docs_agendas.map(a => esc(a.meeting_date + ': ' + a.title + ' (' + a.vote_result + ')')).join('<br>') + '</td></tr>' +
         '<tr><th>Employer Advisory Feed</th><td>' + c.workforce_advisory_feed.map(f => esc(f.employer_partner + ': ' + f.skill_gap)).join('<br>') + '</td></tr></tbody></table>';
+    }
+    if (v === 'workforce') {
+      const wf = await fetch('/api/workforce').then(r => r.json());
+      document.getElementById('panel-workforce').innerHTML = '<h2>Workforce Boards, Apprenticeships &amp; Micro-Credential Stacking</h2>' +
+        '<table><thead><tr><th>Track</th><th>Mode</th><th>Credential</th><th>OJT Req</th><th>Bridges To</th><th>Sponsor</th></tr></thead><tbody>' +
+        wf.tracks.map(t => '<tr><td><strong>' + esc(t.title) + '</strong></td><td><span class="badge">' + esc(t.sector_mode) + '</span></td><td>' + esc(t.industry_credential) + '</td><td>' + t.required_ojt_hours + 'h</td><td><code>' + esc(t.stackable_canon_course_id) + '</code></td><td>' + esc(t.employer_sponsor) + '</td></tr>').join('') +
+        '</tbody></table>';
     }
   }
   const sub = e.target.closest('[data-sub]');
@@ -283,6 +293,7 @@ export function createEduServer(port = Number(process.env['PORT'] || 3080)) {
       );
     }
     if (url.pathname === '/api/community/portal') return json(200, getPublicCommunityAndVoterPortal(core));
+    if (url.pathname === '/api/workforce') return json(200, getWorkforceSummary(core));
     if (url.pathname === '/api/hooks/verify') {
       const hook = generateHookedDocsAndTraining('canon-nursing', 'NUR-201 Evaluate dosage safety', 'generator');
       return json(200, verifyHookFreshness(hook, 'NUR-201 Evaluate dosage safety'));
