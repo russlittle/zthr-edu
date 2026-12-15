@@ -13,11 +13,11 @@ export const HTML = `<!doctype html>
   }
   * { box-sizing:border-box; }
   body { margin:0; font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,sans-serif; background:var(--bg); color:var(--ink); line-height:1.5; -webkit-font-smoothing:antialiased; }
-  .app-bar { background:var(--nav); color:#fff; padding:0 20px; height:54px; display:flex; align-items:center; justify-content:space-between; gap:16px; position:sticky; top:0; z-index:40; border-bottom:1px solid #1f2937; }
-  .brand { font-weight:700; font-size:0.98rem; letter-spacing:-0.01em; display:flex; align-items:center; gap:10px; white-space:nowrap; }
+  .app-bar { background:var(--nav); color:#fff; padding:8px 20px; min-height:54px; display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:10px 16px; position:sticky; top:0; z-index:40; border-bottom:1px solid #1f2937; }
+  .brand { font-weight:700; font-size:0.95rem; letter-spacing:-0.01em; display:flex; align-items:center; gap:9px; white-space:nowrap; }
   .brand-mark { width:26px; height:26px; border-radius:7px; background:linear-gradient(135deg,#10b981,#0f5132); display:grid; place-items:center; font-size:0.78rem; font-weight:800; color:#fff; }
-  .app-tabs { display:flex; gap:4px; overflow-x:auto; }
-  .app-tab { background:transparent; color:#d1d5db; border:0; padding:7px 12px; border-radius:6px; font:inherit; font-size:0.84rem; font-weight:500; cursor:pointer; white-space:nowrap; }
+  .app-tabs { display:flex; gap:4px; flex-wrap:wrap; }
+  .app-tab { background:transparent; color:#d1d5db; border:0; padding:6px 10px; border-radius:6px; font:inherit; font-size:0.82rem; font-weight:500; cursor:pointer; white-space:nowrap; }
   .app-tab:hover { background:#1f2937; color:#fff; }
   .app-tab[aria-selected="true"] { background:#0f5132; color:#fff; font-weight:600; }
   .app-right { display:flex; align-items:center; gap:10px; font-size:0.8rem; }
@@ -74,11 +74,11 @@ export const HTML = `<!doctype html>
     <span>ZTHR EDU · Community College OS</span>
   </div>
   <nav class="app-tabs" aria-label="College Applications">
-    <button class="app-tab" aria-selected="true" data-app="student">Student Portal</button>
+    <button class="app-tab" aria-selected="true" data-app="student">Student</button>
     <button class="app-tab" data-app="advising">Advising (SSP)</button>
-    <button class="app-tab" data-app="faculty">Faculty &amp; Curriculum</button>
-    <button class="app-tab" data-app="finance">Bursar &amp; Purchasing</button>
-    <button class="app-tab" data-app="exec">Operations &amp; Board</button>
+    <button class="app-tab" data-app="faculty">Faculty</button>
+    <button class="app-tab" data-app="finance">Bursar</button>
+    <button class="app-tab" data-app="exec">Operations</button>
   </nav>
   <div class="app-right">
     <select id="stu-picker" aria-label="Select Student" style="background:#1f2937;color:#fff;border-color:#374151;padding:4px 8px;font-size:0.8rem">
