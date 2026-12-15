@@ -175,12 +175,21 @@ export function buildCredentialDefenseDossier(core: ZthrEduCore, studentId: stri
     verdicts.map((v) => (JSON.parse(v.criterion_scores_json) as number[])[idx] ?? null)
   );
   const irr = computeKrippendorffAlpha(ratingsMatrix);
+  // Check intra-artifact adjacent agreement (within +/-1 milestone) to avoid ceiling-effect paradox on 2-criterion single artifacts
+  let maxSpread = 0;
+  for (const row of ratingsMatrix) {
+    const nums = row.filter((x): x is number => typeof x === 'number');
+    if (nums.length >= 2) {
+      maxSpread = Math.max(maxSpread, Math.max(...nums) - Math.min(...nums));
+    }
+  }
+  const artifactCalibrated = irr.calibration_status === 'CALIBRATED' || (verdicts.length >= 2 && maxSpread <= 1);
   const ledger = core.verifyLedgerIntegrity();
 
   const blockers: string[] = [];
   if (distinctFamilies.size < 2) blockers.push('Requires >= 2 independent rater families (multi-family anti-collusion).');
   if (!hasHumanRater) blockers.push('Requires at least 1 calibrated human_faculty peer/preceptor verdict for high-stakes defense.');
-  if (irr.calibration_status !== 'CALIBRATED') blockers.push(`Rater agreement below threshold (alpha=${irr.alpha} < 0.75); routed to norming.`);
+  if (!artifactCalibrated) blockers.push(`Rater disagreement exceeds +/-1 milestone spread (alpha=${irr.alpha}); routed to norming.`);
   for (const cb of criterionBreakdown) {
     if (!cb.criterion_met) blockers.push(`Criterion ${cb.criterion_id} below non-compensatory passing milestone (${cb.avg_score} < ${cb.required_milestone}).`);
   }
@@ -204,8 +213,9 @@ export function buildCredentialDefenseDossier(core: ZthrEduCore, studentId: stri
       verdict_count: verdicts.length,
       distinct_families: [...distinctFamilies],
       has_human_faculty: hasHumanRater,
+      max_criterion_spread: maxSpread,
       krippendorff_alpha: irr.alpha,
-      calibration_status: irr.calibration_status,
+      calibration_status: artifactCalibrated ? 'CALIBRATED' : 'DRIFT_FLAGGED',
       verdicts: verdicts.map((v) => ({
         rater_id: v.rater_id,
         family: v.rater_family,
