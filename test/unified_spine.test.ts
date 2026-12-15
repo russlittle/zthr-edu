@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
 import test from 'node:test';
 import { createSeededNursingCollege, COMMITTEE_CTX } from '../src/seed.ts';
 import { deleteDirectoryEntry, getSpecializedOpsSnapshot, upsertDirectoryEntry } from '../src/specialized_college_ops.ts';
@@ -58,8 +59,13 @@ test('LAUNCHPAD-01: College Front Door returns server-driven action inbox and 8 
   assert.equal(lp.cards.length, 8);
 });
 
-test('UI-BRAND-01: UI HTML contains zero competitive or external product names', () => {
-  const forbidden = /\b(Banner|Workday|Colleague|PeopleSoft|Anthology|Jenzabar|Canvas|Blackboard|Brightspace|BoardDocs|Procare|axiUm|Mindbody|Phorest|Neoserra|Tessitura|AudienceView|Mark43|NextRequest|25Live|LACES|Asana|SSP)\b/i;
+test('UI-BRAND-01: UI HTML and rendered manifests contain zero competitive or external product names', () => {
+  const forbidden = /\b(Banner|Workday|Colleague|PeopleSoft|Anthology|Jenzabar|Canvas|D2L|Blackboard|Brightspace|BoardDocs|Procare|axiUm|Mindbody|Phorest|Neoserra|Tessitura|AudienceView|Mark43|NextRequest|25Live|LACES|Asana|SSP)\b/i;
   const m = HTML.match(forbidden);
   assert.equal(m, null, `Found forbidden product name in UI HTML: ${m?.[0]}`);
+  for (const f of ['TOP_250_INTENT_MANIFEST.json', 'UNCOVERED_500_MANIFEST.json']) {
+    const raw = readFileSync(new URL(`../intent/${f}`, import.meta.url), 'utf8');
+    const hit = raw.match(forbidden);
+    assert.equal(hit, null, `Found forbidden product name in ${f}: ${hit?.[0]}`);
+  }
 });

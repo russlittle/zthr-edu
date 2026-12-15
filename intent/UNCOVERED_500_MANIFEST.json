@@ -961,7 +961,7 @@
     {
       "id": 1660,
       "area": "Area 4: Adult Basic Education, ESL, GED/HSE & WIOA Title II",
-      "title": "LACES-Style Diagnostic & Data-Integrity Edit Checks",
+      "title": "industry-standard-Style Diagnostic & Data-Integrity Edit Checks",
       "description": "Flag missing baseline tests at 12+ hours, invalid test pairs, and upcoming fiscal-year post-test deadlines."
     },
     {
@@ -1250,7 +1250,7 @@
       "id": 1708,
       "area": "Area 5: SBDC, Entrepreneurship & Regional Business Incubator",
       "title": "Entrepreneurial Training Workshop & Attendee CRM",
-      "description": "Manage Lean Canvas, QuickBooks, GovCon, and tax workshops with automatic contact-hour rollup."
+      "description": "Manage Lean industry-standard, QuickBooks, GovCon, and tax workshops with automatic contact-hour rollup."
     },
     {
       "id": 1709,
@@ -2480,7 +2480,7 @@
       "id": 1913,
       "area": "Area 9: Campus Broadcast Media, Athletics Streaming & Accessibility Captioning",
       "title": "Board of Trustees Livestream & Timestamped Agenda Index",
-      "description": "Sync BoardDocs agenda items directly to livestream video timestamps for public transparency."
+      "description": "Sync Board Agenda agenda items directly to livestream video timestamps for public transparency."
     },
     {
       "id": 1914,

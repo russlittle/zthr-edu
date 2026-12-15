@@ -1261,7 +1261,7 @@
       "tier": "6/6",
       "name": "Degree Audit Requirement Blocks",
       "description": "Evaluates student transcripts against Gen-Ed, Pre-Major, Major Core, and Elective blocks in real time.",
-      "parent_intent": "root:intent:zthr-edu:student-success-ssp",
+      "parent_intent": "root:intent:zthr-edu:student-success-advising",
       "bound_blocks": [
         "audit",
         "validate",
@@ -1275,7 +1275,7 @@
       "tier": "6/6",
       "name": "Minimum Grade & Residency Checks",
       "description": "Verifies institutional residency credits (e.g., 15+ cr at college) and minimum `C` in major courses.",
-      "parent_intent": "root:intent:zthr-edu:student-success-ssp",
+      "parent_intent": "root:intent:zthr-edu:student-success-advising",
       "bound_blocks": [
         "audit",
         "validate"
@@ -1287,7 +1287,7 @@
       "tier": "6/6",
       "name": "\"What-If\" Major Change Audit",
       "description": "Simulates how existing credits apply toward a different degree or certificate before switching programs.",
-      "parent_intent": "root:intent:zthr-edu:student-success-ssp",
+      "parent_intent": "root:intent:zthr-edu:student-success-advising",
       "bound_blocks": [
         "audit",
         "validate"
@@ -1299,7 +1299,7 @@
       "tier": "6/6",
       "name": "Course Substitution & Waiver Tool",
       "description": "Allows advisors/chairs to substitute an alternate course or waive a block requirement with audit rationale.",
-      "parent_intent": "root:intent:zthr-edu:student-success-ssp",
+      "parent_intent": "root:intent:zthr-edu:student-success-advising",
       "bound_blocks": [
         "audit",
         "validate"
@@ -1311,7 +1311,7 @@
       "tier": "6/6",
       "name": "Multi-Term Academic Planner (MAP)",
       "description": "Term-by-term sequence plan ordering prerequisites and balancing credit loads through graduation.",
-      "parent_intent": "root:intent:zthr-edu:student-success-ssp",
+      "parent_intent": "root:intent:zthr-edu:student-success-advising",
       "bound_blocks": [
         "audit",
         "validate"
@@ -1323,7 +1323,7 @@
       "tier": "6/6",
       "name": "Plan-to-Registration Bridge",
       "description": "Lets students register directly into scheduled CRNs from their approved multi-term plan.",
-      "parent_intent": "root:intent:zthr-edu:student-success-ssp",
+      "parent_intent": "root:intent:zthr-edu:student-success-advising",
       "bound_blocks": [
         "audit",
         "validate",
@@ -1336,7 +1336,7 @@
       "tier": "6/6",
       "name": "Advisor Plan Lock & Sign-Off",
       "description": "Records advisor review stamp and flags off-plan course selections before registration.",
-      "parent_intent": "root:intent:zthr-edu:student-success-ssp",
+      "parent_intent": "root:intent:zthr-edu:student-success-advising",
       "bound_blocks": [
         "audit",
         "validate"
@@ -1348,7 +1348,7 @@
       "tier": "6/6",
       "name": "Advisor Caseload Assignment",
       "description": "Assigns students to primary, faculty, and specialized advisors (TRIO, Veteran, Nursing).",
-      "parent_intent": "root:intent:zthr-edu:student-success-ssp",
+      "parent_intent": "root:intent:zthr-edu:student-success-advising",
       "bound_blocks": [
         "audit",
         "validate"
@@ -1360,7 +1360,7 @@
       "tier": "6/6",
       "name": "Early Alert Raising (Faculty/LMS)",
       "description": "Lets instructors flag attendance, missing work, or low quiz scores to trigger student outreach.",
-      "parent_intent": "root:intent:zthr-edu:student-success-ssp",
+      "parent_intent": "root:intent:zthr-edu:student-success-advising",
       "bound_blocks": [
         "audit",
         "validate",
@@ -1374,7 +1374,7 @@
       "tier": "6/6",
       "name": "Early Alert Triage & Case Queue",
       "description": "Prioritizes alerts by severity and assigns follow-up tasks to advisors or success coaches.",
-      "parent_intent": "root:intent:zthr-edu:student-success-ssp",
+      "parent_intent": "root:intent:zthr-edu:student-success-advising",
       "bound_blocks": [
         "audit",
         "validate",
@@ -1387,7 +1387,7 @@
       "tier": "6/6",
       "name": "Advising Notes & Contact Log",
       "description": "Chronological record of advising meetings, action items, and email/SMS outreach.",
-      "parent_intent": "root:intent:zthr-edu:student-success-ssp",
+      "parent_intent": "root:intent:zthr-edu:student-success-advising",
       "bound_blocks": [
         "audit",
         "validate",
@@ -1400,7 +1400,7 @@
       "tier": "6/6",
       "name": "Student Appointment Scheduling",
       "description": "Calendar booking for 1:1 advising, tutoring, and FinAid counseling with reminder notifications.",
-      "parent_intent": "root:intent:zthr-edu:student-success-ssp",
+      "parent_intent": "root:intent:zthr-edu:student-success-advising",
       "bound_blocks": [
         "audit",
         "validate",
@@ -1414,7 +1414,7 @@
       "tier": "6/6",
       "name": "Campus Resource Referral Matrix",
       "description": "Matches student barriers (food, childcare, transit, tutoring, emergency aid) to verified campus/community supports.",
-      "parent_intent": "root:intent:zthr-edu:student-success-ssp",
+      "parent_intent": "root:intent:zthr-edu:student-success-advising",
       "bound_blocks": [
         "audit",
         "validate",
@@ -1427,7 +1427,7 @@
       "tier": "6/6",
       "name": "Closed-Loop Referral Tracking",
       "description": "Tracks referrals through `Referred -> Contacted -> Completed/Resolved` to ensure no drop-offs.",
-      "parent_intent": "root:intent:zthr-edu:student-success-ssp",
+      "parent_intent": "root:intent:zthr-edu:student-success-advising",
       "bound_blocks": [
         "audit",
         "validate"
@@ -1439,7 +1439,7 @@
       "tier": "6/6",
       "name": "Hold-Resolution Guided Actions",
       "description": "Shows students plain-language steps and links to resolve each active hold.",
-      "parent_intent": "root:intent:zthr-edu:student-success-ssp",
+      "parent_intent": "root:intent:zthr-edu:student-success-advising",
       "bound_blocks": [
         "audit",
         "validate",
@@ -1452,7 +1452,7 @@
       "tier": "6/6",
       "name": "Momentum & Gateway Tracking",
       "description": "Monitors Guided Pathways milestones (15/30 credits, gateway Math/English in Year 1).",
-      "parent_intent": "root:intent:zthr-edu:student-success-ssp",
+      "parent_intent": "root:intent:zthr-edu:student-success-advising",
       "bound_blocks": [
         "audit",
         "validate",
@@ -1465,7 +1465,7 @@
       "tier": "6/6",
       "name": "Excess / Stranded Credit Alerts",
       "description": "Flags courses outside the active degree plan that risk Title IV aid ineligibility or wasted tuition.",
-      "parent_intent": "root:intent:zthr-edu:student-success-ssp",
+      "parent_intent": "root:intent:zthr-edu:student-success-advising",
       "bound_blocks": [
         "audit",
         "validate",
@@ -1479,7 +1479,7 @@
       "tier": "6/6",
       "name": "Student Action Plan Tasks",
       "description": "Assigns mutually agreed student milestones with due dates and automated nudges.",
-      "parent_intent": "root:intent:zthr-edu:student-success-ssp",
+      "parent_intent": "root:intent:zthr-edu:student-success-advising",
       "bound_blocks": [
         "audit",
         "validate",
@@ -1492,7 +1492,7 @@
       "tier": "6/6",
       "name": "Counseling / HIPAA Privacy Split",
       "description": "Isolates sensitive mental-health/disability/clinical notes from general academic advising views.",
-      "parent_intent": "root:intent:zthr-edu:student-success-ssp",
+      "parent_intent": "root:intent:zthr-edu:student-success-advising",
       "bound_blocks": [
         "audit",
         "validate",
@@ -2596,7 +2596,7 @@
       "id": 198,
       "tier": "5/6",
       "name": "LMS Course Shell Auto-Provision",
-      "description": "Creates Canvas/D2L/native shells from CRN schedule and syncs add/drop rosters in real time.",
+      "description": "Creates ZTHR LMS shells from CRN schedule and syncs add/drop rosters in real time.",
       "parent_intent": "root:intent:zthr-edu:faculty-teaching-freedom",
       "bound_blocks": [
         "audit",
@@ -2825,7 +2825,7 @@
     {
       "id": 215,
       "tier": "5/6",
-      "name": "Public BoardDocs & Taxpayer ROI",
+      "name": "Public Board Agenda & Taxpayer ROI",
       "description": "Publishes board agendas, resolutions, and regional wage/levy ROI metrics to district voters.",
       "parent_intent": "root:intent:zthr-edu:ir-statutory-observatory",
       "bound_blocks": [
