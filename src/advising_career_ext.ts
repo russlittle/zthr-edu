@@ -1,4 +1,5 @@
 import { randomUUID } from 'node:crypto';
+import { require as rbacRequire, type Policy } from '../blocks/rbac/index.ts';
 import type { CallerContext, ZthrEduCore } from './core.ts';
 import { seedRealisticSisData } from './sis_engine.ts';
 
@@ -48,6 +49,17 @@ export function sendTwoWayStudentSmsNudge(
   return { sms_id: smsId, status: 'DELIVERED' };
 }
 
+const CASE_NOTE_POLICY: Policy = {
+  grants: [
+    { role: 'advisor', action: 'write', kind: 'ADVISING' },
+    { role: 'advisor', action: 'write', kind: 'COUNSELING_CONFIDENTIAL' },
+    { role: 'advisor', action: 'write', kind: 'ADA_ACCESSIBILITY' },
+    { role: 'advisor', action: 'write', kind: 'CARE_BIT' },
+    { role: 'compliance_officer', action: 'write', kind: 'CARE_BIT' },
+    { role: 'faculty', action: 'write', kind: 'ADVISING' },
+  ],
+};
+
 export function recordCompartmentedCaseNote(
   core: ZthrEduCore,
   ctx: CallerContext,
@@ -58,11 +70,10 @@ export function recordCompartmentedCaseNote(
   }
 ) {
   initAdvisingCareerTables(core);
-  if (
-    (args.compartment === 'COUNSELING_CONFIDENTIAL' || args.compartment === 'ADA_ACCESSIBILITY') &&
-    ctx.role === 'faculty'
-  ) {
-    throw new Error(`RBAC compartment wall: faculty cannot write/access ${args.compartment} notes`);
+  try {
+    rbacRequire(CASE_NOTE_POLICY, { id: ctx.user_id, roles: [ctx.role] }, 'write', args.compartment);
+  } catch (err) {
+    throw new Error(`RBAC compartment wall: ${(err as Error).message}`);
   }
   const noteId = `note:${randomUUID().slice(0, 8)}`;
   core.gov

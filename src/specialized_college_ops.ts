@@ -1,4 +1,5 @@
 import { randomUUID } from 'node:crypto';
+import { email as emailSchema, text as textSchema } from '../blocks/validate/index.ts';
 import type { CallerContext, ZthrEduCore } from './core.ts';
 import { postDoubleEntry } from './ledger_infra.ts';
 
@@ -449,7 +450,11 @@ export function upsertDirectoryEntry(
   args: { entry_id?: string; full_name: string; title: string; department: string; campus_id: string; phone: string; email: string }
 ) {
   initSpecializedCollegeTables(core);
-  if (!args.full_name.trim() || !args.email.trim()) throw new Error('Directory full_name and email are required');
+  const nameCheck = textSchema({ min: 1, max: 120, trim: true }).check(args.full_name, 'full_name');
+  const emailCheck = emailSchema().check(args.email, 'email');
+  if (!nameCheck.ok || !emailCheck.ok) {
+    throw new Error('Directory validation failed: valid full_name and email are required');
+  }
   const id = args.entry_id?.trim() || `dir-${randomUUID().slice(0, 8)}`;
   core.gov
     .prepare(

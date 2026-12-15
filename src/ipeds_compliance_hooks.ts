@@ -1,4 +1,5 @@
 import { createHash, randomUUID } from 'node:crypto';
+import { run as runFactoryReport } from '../blocks/reports/index.ts';
 import type { CallerContext, ZthrEduCore } from './core.ts';
 import { initCampusAuxTables } from './campus_aux_ops.ts';
 import { initLedgerAndInfraTables } from './ledger_infra.ts';
@@ -102,7 +103,13 @@ export function generateAndVerifyComplianceHooks(
   const sourceDigest = computeLiveComplianceSourceDigest(core);
 
   // Live IPEDS Metrics computed directly from SQLite tables
-  const stuCount = (core.gov.prepare(`SELECT COUNT(*) AS c FROM sis_student`).get() as { c: number }).c;
+  const allStudents = core.gov.prepare(`SELECT residency FROM sis_student`).all() as Array<{ residency: string }>;
+  const stuCount = allStudents.length;
+  const factoryEfReport = runFactoryReport(allStudents, {
+    groupBy: ['residency'],
+    measures: [{ as: 'headcount', op: 'count' }],
+    minGroupSize: 10,
+  });
   const ftEnrolled = (
     core.gov
       .prepare(
@@ -116,6 +123,7 @@ export function generateAndVerifyComplianceHooks(
   ).c;
   const ptCount = Math.max(0, stuCount - ftEnrolled);
   const efCell = suppressSmallCell(stuCount);
+  const factorySuppressed = factoryEfReport.rows.some((r) => r['headcount'] === null) || factoryEfReport.totalsWithheld;
 
   const completions = (
     core.gov
@@ -168,7 +176,7 @@ export function generateAndVerifyComplianceHooks(
     ipeds_sfa_aid_awarded_cents: totalAidCents,
     ipeds_f1b_total_gl_volume_cents: glStats.vol,
     ipeds_hr_active_instructors: instructors,
-    ferpa_small_cell_suppressed: efCell.suppressed,
+    ferpa_small_cell_suppressed: efCell.suppressed || factorySuppressed,
   };
 
   const audiences: AudienceReportPacket[] = [

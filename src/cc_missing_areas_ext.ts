@@ -1,4 +1,5 @@
 import { randomUUID } from 'node:crypto';
+import { money, times } from '../blocks/money/index.ts';
 import type { CallerContext, ZthrEduCore } from './core.ts';
 import { postDoubleEntry } from './ledger_infra.ts';
 import { seedRealisticSisData } from './sis_engine.ts';
@@ -82,7 +83,8 @@ export function recordFoundationGiftAndEndowmentPayout(
   args: { donor_name: string; fund_name: string; gift_cents: number; endowment_principal_cents: number; spending_rate_pct?: number }
 ) {
   initCcMissingAreasTables(core);
-  const spendable = Math.round(args.endowment_principal_cents * ((args.spending_rate_pct ?? 4.5) / 100));
+  const rateBps = BigInt(Math.round((args.spending_rate_pct ?? 4.5) * 100));
+  const spendable = Number(times(money(args.endowment_principal_cents, 'USD'), rateBps, 10000n).minor);
   const fgId = `fnd:${randomUUID().slice(0, 8)}`;
   core.gov
     .prepare(`INSERT INTO foundation_501c3_ledger (fg_id, donor_name, fund_name, gift_cents, endowment_spendable_cents, recorded_at) VALUES (?, ?, ?, ?, ?, ?)`)

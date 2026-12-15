@@ -22,3 +22,17 @@ if (r.foreman !== 'AutonomousCoordinator' || !r.cycle_id || !r.spec_id || r.rece
   process.exit(1);
 }
 console.log(`Foreman Receipt Verified: ${r.spec_id} (cycle=${r.cycle_id}, sha=${r.receipt_sha256.slice(0, 12)})`);
+
+// Verify bit-for-bit parity of synced Factory blocks when zthr-factory is present alongside zthr-edu
+const factoryBlocksRoot = 'C:/Users/19374/Desktop/Source/zthr-factory/intent/blocks';
+if (existsSync(factoryBlocksRoot)) {
+  for (const b of ['money', 'audit', 'rbac', 'validate', 'reports', 'jobs', 'tabular']) {
+    const fHash = createHash('sha256').update(readFileSync(`${factoryBlocksRoot}/${b}/index.ts`)).digest('hex');
+    const eHash = createHash('sha256').update(readFileSync(new URL(`../blocks/${b}/index.ts`, import.meta.url))).digest('hex');
+    if (fHash !== eHash) {
+      console.error(`FOREMAN_GATE_ERROR: blocks/${b}/index.ts drifted from zthr-factory/intent/blocks/${b}/index.ts`);
+      process.exit(1);
+    }
+  }
+  console.log('Factory Block Parity Verified: 7/7 blocks bit-for-bit identical to zthr-factory');
+}

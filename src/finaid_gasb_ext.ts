@@ -1,4 +1,5 @@
 import { randomUUID } from 'node:crypto';
+import { allocate, money } from '../blocks/money/index.ts';
 import type { CallerContext, ZthrEduCore } from './core.ts';
 import { initLedgerAndInfraTables, postDoubleEntry } from './ledger_infra.ts';
 
@@ -61,8 +62,9 @@ export function processFwsPayrollSplit(
 ) {
   initFinaidGasbTables(core);
   if (args.gross_cents <= 0) throw new Error('gross_cents must be positive');
-  const fedCents = Math.round(args.gross_cents * 0.75);
-  const instCents = args.gross_cents - fedCents;
+  const [fedMoney, instMoney] = allocate(money(args.gross_cents, 'USD'), [75, 25]);
+  const fedCents = Number(fedMoney.minor);
+  const instCents = Number(instMoney.minor);
   const gl = postDoubleEntry(core, ctx, `FWS 75/25 Payroll Split (${args.student_id})`, [
     { account: 'FWS_FEDERAL_75_EXP', debit_cents: fedCents, credit_cents: 0, fund: 'TITLE_IV', campus_id: ctx.campus_id },
     { account: 'DUE_TO_GENERAL_FUND', debit_cents: 0, credit_cents: fedCents, fund: 'TITLE_IV', campus_id: ctx.campus_id },
