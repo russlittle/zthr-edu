@@ -1,0 +1,12 @@
+{
+  "name": "zthr-edu",
+  "version": "0.1.0",
+  "license": "Apache-2.0",
+  "type": "module",
+  "description": "Apache-2.0 Community & Technical College Operating System — Ring-1 Nursing Vertical Slice",
+  "scripts": {
+    "start": "node --experimental-sqlite src/server.ts",
+    "test": "node --experimental-sqlite --test test/*.test.ts",
+    "typecheck": "tsc --noEmit"
+  }
+}

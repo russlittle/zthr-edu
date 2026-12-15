@@ -1,0 +1,67 @@
+import { saveFacultyShell } from './bench.ts';
+import { seedNursingCanon } from './canon.ts';
+import { ZthrEduCore, type CallerContext } from './core.ts';
+
+export const COMMITTEE_CTX: CallerContext = { user_id: 'chair:nursing', role: 'canon_committee', campus_id: 'MAIN' };
+export const FACULTY_CTX: CallerContext = { user_id: 'fac:keller', role: 'faculty', campus_id: 'MAIN', section_ids: ['NUR-201-01'] };
+export const ADVISOR_CTX: CallerContext = { user_id: 'adv:rivera', role: 'advisor', campus_id: 'MAIN', caseload_ids: ['stu:1001', 'stu:1002'] };
+
+export function createSeededNursingCollege(govPath = ':memory:', workPath = ':memory:'): ZthrEduCore {
+  const core = new ZthrEduCore(govPath, workPath);
+  seedNursingCanon(core, COMMITTEE_CTX);
+
+  // Seed Main Campus + Regional Satellite Center Facilities
+  const facilities = [
+    ['rm-main-sim1', 'MAIN', 'Health Sciences', 'HS-210', 'SIM_LAB', ['high-fidelity-mannequin', 'iv-pump', 'sbar-av'], 12],
+    ['rm-main-wet1', 'MAIN', 'Science Hall', 'SH-104', 'BSL2_WET_LAB', ['microscopy', 'autoclave', 'biosafety-cabinet'], 24],
+    ['rm-sat-sim1', 'SAT-NORTH', 'North Regional Center', 'NR-112', 'SIM_LAB', ['mannequin', 'iv-pump'], 10],
+    ['rm-main-lec1', 'MAIN', 'Founders Hall', 'FH-101', 'GENERAL_LECTURE', ['projector'], 40],
+  ] as const;
+  for (const [id, camp, bld, code, rtype, caps, cap] of facilities) {
+    core.gov
+      .prepare(`INSERT OR IGNORE INTO facility_room (room_id, campus_id, building, room_code, room_type, capabilities_json, station_capacity) VALUES (?, ?, ?, ?, ?, ?, ?)`)
+      .run(id, camp, bld, code, rtype, JSON.stringify(caps), cap);
+  }
+
+  // Seed Support Matrix Inventory
+  const supports = [
+    ['sup-dosage', 'ALL', 'Nursing Dosage & Math Coreq Tutoring Lab', ['math', 'dosage', 'coreq'], 'Enrolled in ADN/Pre-Nursing', 'Walk-in or Mobile Video Drop-in'],
+    ['sup-childcare', 'MAIN', 'CCAMPIS Campus Childcare & Shift Grant', ['childcare', 'shift', 'schedule'], 'Pell-eligible or working parent', 'Beacon Navigator Fast-Track'],
+    ['sup-microgrant', 'ALL', 'Student Emergency Retention Micro-Grant', ['financial', 'car', 'eviction', 'transport'], 'Active course enrollment', 'Same-day 48h disbursement'],
+  ] as const;
+  for (const [id, camp, name, tags, elig, chan] of supports) {
+    core.gov
+      .prepare(`INSERT OR IGNORE INTO support_resource (resource_id, campus_id, name, barrier_tags_json, eligibility_rule, contact_channel) VALUES (?, ?, ?, ?, ?, ?)`)
+      .run(id, camp, name, JSON.stringify(tags), elig, chan);
+  }
+
+  // Seed Students, Enrollments, Caseloads & HIPAA Clinical Records
+  core.gov
+    .prepare(`INSERT OR IGNORE INTO student (student_id, full_name, campus_id, program_id, directory_opt_out, placement_math_level, placement_eng_level) VALUES (?, ?, ?, ?, ?, ?, ?)`)
+    .run('stu:1001', 'Maya Lin', 'MAIN', 'ADN-NURSING', 0, 'coreq_needed', 'college_ready');
+  core.gov
+    .prepare(`INSERT OR IGNORE INTO student (student_id, full_name, campus_id, program_id, directory_opt_out, placement_math_level, placement_eng_level) VALUES (?, ?, ?, ?, ?, ?, ?)`)
+    .run('stu:1002', 'Jordan Reyes', 'SAT-NORTH', 'ADN-NURSING', 1, 'college_ready', 'college_ready');
+
+  core.gov.prepare(`INSERT OR IGNORE INTO enrollment (student_id, section_id, course_id) VALUES (?, ?, ?)`).run('stu:1001', 'NUR-201-01', 'NUR-201');
+  core.gov.prepare(`INSERT OR IGNORE INTO enrollment (student_id, section_id, course_id) VALUES (?, ?, ?)`).run('stu:1002', 'NUR-101-02', 'NUR-101');
+  core.gov.prepare(`INSERT OR IGNORE INTO advisor_caseload (advisor_id, student_id) VALUES (?, ?)`).run('adv:rivera', 'stu:1001');
+  core.gov.prepare(`INSERT OR IGNORE INTO advisor_caseload (advisor_id, student_id) VALUES (?, ?)`).run('adv:rivera', 'stu:1002');
+
+  core.gov
+    .prepare(`INSERT OR IGNORE INTO hipaa_clinical_record (student_id, immunization_verified, background_check_passed, cpr_valid_until, raw_medical_notes) VALUES (?, ?, ?, ?, ?)`)
+    .run('stu:1001', 1, 1, '2027-08-01', 'CONFIDENTIAL: HepB titer positive, TB negative 2026-09');
+  core.gov
+    .prepare(`INSERT OR IGNORE INTO hipaa_clinical_record (student_id, immunization_verified, background_check_passed, cpr_valid_until, raw_medical_notes) VALUES (?, ?, ?, ?, ?)`)
+    .run('stu:1002', 0, 1, '2027-05-01', 'CONFIDENTIAL: Tdap booster pending clinic upload');
+
+  saveFacultyShell(core, FACULTY_CTX, {
+    section_id: 'NUR-201-01',
+    course_id: 'NUR-201',
+    variant: 'structured',
+    syllabus_late_policy: 'Dr. Keller allows Assignment 7 late up to 48 hours with a 10% deduction if you send a note before 5:00 PM today.',
+    pedagogy_notes: ['Includes mobile audio summaries and dosage worked examples'],
+  });
+
+  return core;
+}
