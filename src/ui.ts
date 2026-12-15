@@ -78,12 +78,7 @@ export const HTML = `<!doctype html>
     <button class="app-tab" data-app="exec">Operations &amp; Admin</button>
   </nav>
   <div class="app-right">
-    <select id="stu-picker" aria-label="Select Student" style="background:#1f2937;color:#fff;border-color:#374151;padding:4px 8px;font-size:0.8rem">
-      <option value="stu:1001">Maya Lin (A00104829)</option>
-      <option value="stu:1002">Jordan Reyes (A00109114)</option>
-      <option value="stu:1003">Carlos Vega (A00112005)</option>
-      <option value="stu:1005">Elena Rostova (A00098441)</option>
-    </select>
+    <select id="stu-picker" aria-label="Active Student Record" style="background:#1f2937;color:#fff;border-color:#374151;padding:4px 8px;font-size:0.8rem"></select>
     <span class="pill" id="sys-health" style="background:#1f2937;color:#34d399">Ledger Verified</span>
   </div>
 </header>
@@ -185,8 +180,8 @@ let catFilter = 'all';
 let catQuery = '';
 let activeCrn = '41201';
 let whatIfProg = 'AA-GENED';
-const stuId = () => document.getElementById('stu-picker').value;
-const esc = (s) => String(s ?? '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+const stuId = () => document.getElementById('stu-picker').value || 'stu:1001';
+const esc = (s) => String(s ?? '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
 const fmt$ = (c) => '$' + ((Number(c) || 0) / 100).toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 });
 
 async function api(url, body) {
@@ -204,6 +199,12 @@ function renderSidebar() {
 }
 
 async function refreshMeta() {
+  const picker = document.getElementById('stu-picker');
+  if (picker && picker.options.length === 0) {
+    const list = await api('/api/sis/students');
+    const stus = Array.isArray(list) ? list : (list.students || []);
+    picker.innerHTML = stus.map(s => '<option value="' + esc(s.student_id) + '">' + esc(s.full_name) + ' (' + esc(s.banner_id) + ')</option>').join('');
+  }
   const [health, lock, spine] = await Promise.all([api('/health'), api('/api/intent/lock'), api('/api/spine/snapshot?student_id=' + encodeURIComponent(stuId()))]);
   document.getElementById('sys-health').textContent = health.ledger?.valid ? 'Ledger Verified (' + health.ledger.count + ')' : 'Ledger Attention';
   document.getElementById('foot-lock').textContent = lock.persona_count + ' Role Contracts Locked · Intent Studio SHA ' + esc((lock.lock_sha256 || '').slice(0, 12));
