@@ -133,12 +133,13 @@ const APPS = {
       ['accounts', 'Student Subledger & Aid'],
       ['titleiv', 'Title IV SAP & R2T4'],
       ['purchasing', 'Purchasing & Three-Way Match'],
-      ['wave2', 'GASB Funds, COD/FWS & LMS/Advising'],
+      ['wave2', 'GASB Funds, COD & Advising'],
     ],
   },
   exec: {
     label: 'Operations & Board',
     pages: [
+      ['workflows', 'College Workflows, Docs & Training'],
       ['clinical', 'Clinical & Lab Scheduling'],
       ['ipeds', 'IPEDS, State & Hooked Compliance'],
       ['facilities', 'Facilities CMMS & Rooms'],
@@ -155,7 +156,7 @@ const APPS = {
     label: 'System & College Admin',
     pages: [
       ['sections', 'Schedule & CRN Builder'],
-      ['wave1', 'SIS Placement, VA/SEVIS & CMT'],
+      ['wave1', 'Admissions, Placement & VA/SEVIS'],
       ['holds', 'Holds & Student Records'],
       ['poqueue', 'PO Receiving & AP Queue'],
       ['licenses', 'Software Licenses & Directory'],
@@ -511,6 +512,30 @@ async function render() {
       '<div class="card"><table><thead><tr><th>Seq</th><th>Event</th><th>Actor</th><th>Role</th><th>Compartment</th><th>SHA-256</th></tr></thead><tbody>' +
       log.entries.map(e => '<tr><td>' + e.seq + '</td><td><strong>' + esc(e.event_type) + '</strong></td><td>' + esc(e.actor_id) + '</td><td>' + esc(e.actor_role) + '</td><td><span class="pill blue">' + esc(e.compartment) + '</span></td><td><code>' + esc(String(e.entry_hash).slice(0,16)) + '…</code></td></tr>').join('') +
       '</tbody></table></div>';
+  }
+
+  if (app === 'exec' && page === 'workflows') {
+    const docSt = await api('/api/docs/system-training');
+    const snap = docSt.latest_snapshot;
+    el.innerHTML =
+      '<div class="page-head"><div><h1>Cohesive College Workflows, Auto-Docs &amp; Role Training</h1><p>End-to-end cross-system pipelines linking SIS, Curriculum, LMS, Bursar GL, CMMS, IPEDS &amp; System-Generated Playbooks</p></div>' +
+      '<div style="display:flex;gap:8px;align-items:center"><span class="pill ' + (docSt.freshness==='VERIFIED_FRESH'?'':'amber') + '">' + esc(docSt.freshness) + '</span>' +
+      '<button class="btn primary" id="btn-docs-regen">Regenerate &amp; Verify Docs</button></div></div>' +
+      '<div class="card" style="margin-bottom:14px"><h3>End-to-End Cross-System Pipelines</h3><div class="row">' +
+      '<button class="btn primary" id="btn-flow-stu">1. Student Enrollment → Aid → LMS LDA → IPEDS</button>' +
+      '<button class="btn" id="btn-flow-cur">2. Curriculum 34 CFR 600.2 → Schedule → Bookstore → LMS</button>' +
+      '<button class="btn" id="btn-flow-fac">3. CMMS Work Order → Double-Entry GL → GASB → Board</button>' +
+      '</div><div id="flow-msg" style="margin-top:10px"></div></div>' +
+      '<div class="grid2"><div class="card"><h3>System-Generated Role Training Playbooks (' + snap.playbooks.length + ' Roles)</h3>' +
+      snap.playbooks.map(p => '<div style="border-bottom:1px solid #e5e7eb;padding:8px 0"><strong>' + esc(p.role) + '</strong> <span class="pill blue">' + esc(p.app_tab) + '</span>' +
+      '<ul style="margin:4px 0 4px 18px;font-size:0.82rem">' + p.steps.map(s => '<li>' + esc(s) + '</li>').join('') + '</ul>' +
+      '<div style="font-size:0.75rem;color:var(--muted)">Guardrails: ' + esc(p.statutory_guardrails.join(' · ')) + '</div></div>').join('') +
+      '</div>' +
+      '<div class="card"><h3>Documentation Freshness &amp; Anti-Human-Edit Verification</h3>' +
+      '<table><thead><tr><th>Check</th><th>Status</th><th>Detail</th></tr></thead><tbody>' +
+      snap.verification.checks.map(c => '<tr><td><code>' + esc(c.name) + '</code></td><td><span class="pill ' + (c.passed?'':'red') + '">' + (c.passed?'PASS':'FAIL') + '</span></td><td style="font-size:0.79rem">' + esc(c.detail) + '</td></tr>').join('') +
+      '</tbody></table><div style="margin-top:10px;font-size:0.8rem">Live Metrics Bound: <strong>' + snap.system_metrics_summary.sis_students + '</strong> students · <strong>' + snap.system_metrics_summary.active_sections + '</strong> sections · <strong>' + snap.system_metrics_summary.textbook_adoptions + '</strong> adoptions · <strong>' + snap.system_metrics_summary.resource_programs + '</strong> resource programs</div>' +
+      '<div style="margin-top:6px;font-size:0.75rem;color:var(--muted)">Doc ID: <code>' + esc(snap.doc_id) + '</code> · SHA-256: <code>' + esc(snap.source_digest.slice(0,16)) + '…</code></div></div></div>';
   }
 
   if (app === 'exec' && page === 'ipeds') {
@@ -1216,6 +1241,26 @@ document.addEventListener('click', async (e) => {
     if (e.target.id === 'btn-w3-hlc') {
       const r = await api('/api/ir/hlc-evidence', {});
       await refreshMeta(); const m = document.getElementById('w3-cc-msg'); if (m) { m.className = 'notice ok'; m.textContent = 'Mapped HLC ' + r.criterion_code + ': ' + r.artifact_title; }
+    }
+    if (e.target.id === 'btn-docs-regen') {
+      const r = await api('/api/docs/system-training/run', { author_kind: 'system_hook' });
+      await refreshMeta(); await render();
+      const m = document.getElementById('flow-msg'); if (m) { m.className = 'notice ok'; m.textContent = 'System Docs & 6 Role Playbooks regenerated & verified (' + r.doc_id + ')'; }
+    }
+    if (e.target.id === 'btn-flow-stu') {
+      const r = await api('/api/workflows/student-lifecycle', { student_id: stuId(), crn: '41201', hs_gpa: 3.2 });
+      await refreshMeta(); await render();
+      const m = document.getElementById('flow-msg'); if (m) { m.className = 'notice ok'; m.textContent = 'Pipeline 1 Complete (6 steps): Placement + Reg + Pell ' + fmt$(r.pell_award.term_disbursable_pell_cents) + ' + LMS LDA + IPEDS ' + r.ipeds_snapshot_id + ' + Docs ' + r.docs_snapshot_id; }
+    }
+    if (e.target.id === 'btn-flow-cur') {
+      const r = await api('/api/workflows/curriculum-to-lms', {});
+      await refreshMeta(); await render();
+      const m = document.getElementById('flow-msg'); if (m) { m.className = 'notice ok'; m.textContent = 'Pipeline 2 Complete (5 steps): 34 CFR 600.2 + Section ' + r.section.crn + ' + OER Adoption + LMS Blueprint + Docs ' + r.docs_snapshot_id; }
+    }
+    if (e.target.id === 'btn-flow-fac') {
+      const r = await api('/api/workflows/facility-to-board', {});
+      await refreshMeta(); await render();
+      const m = document.getElementById('flow-msg'); if (m) { m.className = 'notice ok'; m.textContent = 'Pipeline 3 Complete (5 steps): CMMS ' + r.work_order_opened + ' -> GL Closed -> ' + r.gasb_journals + ' GASB Journals -> IPEDS ' + r.ipeds_snapshot_id; }
     }
   } catch (err) {
     alert(err.message || 'Operation failed');

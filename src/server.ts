@@ -123,6 +123,12 @@ import {
   recordFoundationGiftAndEndowmentPayout,
   verifyNjcaaAthleticEligibility,
 } from './cc_missing_areas_ext.ts';
+import { generateAndVerifySystemDocsAndTraining, getSystemDocsTrainingStatus } from './docs_training_engine.ts';
+import {
+  runCurriculumToClassroomToBookstoreFlow,
+  runFacilityIssueToGlToBoardFlow,
+  runStudentEnrollmentToAidToClassroomFlow,
+} from './cohesive_workflows.ts';
 import {
   approveSapAppeal,
   computeStopOutRisk,
@@ -293,6 +299,9 @@ export function createEduServer(port = Number(process.env['PORT'] || 3080)) {
     }
     if (req.method === 'GET' && url.pathname === '/api/advising/stop-outs') {
       return json(200, { candidates: findStopOutReengagementCandidates(core) });
+    }
+    if (req.method === 'GET' && url.pathname === '/api/docs/system-training') {
+      return json(200, getSystemDocsTrainingStatus(core));
     }
 
     if (req.method === 'POST') {
@@ -1212,6 +1221,34 @@ export function createEduServer(port = Number(process.env['PORT'] || 3080)) {
       }
       if (url.pathname === '/api/ir/hlc-evidence') {
         return json(200, mapHlcAssuranceEvidence(core, COMMITTEE_CTX, { criterion_code: '4.B', artifact_title: 'NUR-201 Non-Compensatory Rubric IRR', verified_digest: 'sha256:verified' }));
+      }
+      if (url.pathname === '/api/docs/system-training/run') {
+        const ak = body['author_kind'] === 'human' ? 'human' : 'system_hook';
+        return json(200, generateAndVerifySystemDocsAndTraining(core, COMMITTEE_CTX, ak));
+      }
+      if (url.pathname === '/api/workflows/student-lifecycle') {
+        return json(200, runStudentEnrollmentToAidToClassroomFlow(core, ADVISOR_CTX, {
+          student_id: String(body['student_id'] || 'stu:1002'),
+          crn: String(body['crn'] || '41201'),
+          hs_gpa: Number(body['hs_gpa'] ?? 3.2),
+        }));
+      }
+      if (url.pathname === '/api/workflows/curriculum-to-lms') {
+        return json(200, runCurriculumToClassroomToBookstoreFlow(core, COMMITTEE_CTX, {
+          crn: String(body['crn'] || String(42000 + Math.floor(Math.random() * 900))),
+          course_code: String(body['course_code'] || 'NUR-240'),
+          title: String(body['title'] || 'Community Health Nursing Practicum'),
+          isbn: String(body['isbn'] || 'OER-NUR240-OPEN'),
+          unit_price_cents: Number(body['unit_price_cents'] ?? 0),
+        }));
+      }
+      if (url.pathname === '/api/workflows/facility-to-board') {
+        return json(200, runFacilityIssueToGlToBoardFlow(core, COMMITTEE_CTX, {
+          room_id: String(body['room_id'] || 'rm-main-sim1'),
+          asset_tag: String(body['asset_tag'] || 'AUTOCLAVE-02'),
+          summary: String(body['summary'] || 'Sterilizer gasket replacement & GL reconciliation'),
+          cost_cents: Number(body['cost_cents'] ?? 6500),
+        }));
       }
     }
     json(404, { error: 'Not found' });
