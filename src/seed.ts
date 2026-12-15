@@ -2,6 +2,7 @@ import { saveFacultyShell } from './bench.ts';
 import { seedNursingCanon } from './canon.ts';
 import { initBoardAndAdvisoryTables, submitAdvisoryRecommendation } from './boards_community.ts';
 import { ZthrEduCore, type CallerContext } from './core.ts';
+import { applyPaymentOrAid, awardCeuCompletion, enrollLearnerAnyModality } from './enrollment_money.ts';
 import { recordBlindRaterVerdict, submitLearningArtifact } from './evidence_defense.ts';
 import { billEmployerSponsor, logApprenticeshipProgress, registerWorkforceTrack } from './workforce.ts';
 import { initGovernanceAndOrgTables } from './governance_purchasing_exec.ts';
@@ -219,6 +220,29 @@ export function createSeededNursingCollege(govPath = ':memory:', workPath = ':me
     criterion_scores: [4, 4],
     rationale: 'Verified bolus/infusion rates and lab safety gates.',
   });
+
+  // Seed Unified Credit + Continuing Ed CEU + Pell/Sponsor Bursar Ledger for Maya Lin (stu:1001)
+  enrollLearnerAnyModality(core, ADVISOR_CTX, {
+    student_id: 'stu:1001',
+    offering_code: 'NUR-201',
+    offering_title: 'Clinical Pharmacology & Dosage Safety',
+    modality: 'credit',
+    campus_id: 'MAIN',
+    credits: 4,
+    tuition_cents: 74000,
+  });
+  const ceuSeed = enrollLearnerAnyModality(core, ADVISOR_CTX, {
+    student_id: 'stu:1001',
+    offering_code: 'CE-IV-20',
+    offering_title: 'IV Therapy & Smart-Pump CEU',
+    modality: 'ceu_clock_hour',
+    campus_id: 'SAT-NORTH',
+    contact_hours: 20,
+    tuition_cents: 25000,
+  });
+  awardCeuCompletion(core, ADVISOR_CTX, ceuSeed.enrollment_id);
+  applyPaymentOrAid(core, ADVISOR_CTX, { student_id: 'stu:1001', source: 'pell_title_iv', amount_cents: 50000 });
+  applyPaymentOrAid(core, ADVISOR_CTX, { student_id: 'stu:1001', source: 'workforce_sponsor', amount_cents: 25000 });
 
   return core;
 }

@@ -2,6 +2,7 @@ import { createServer } from 'node:http';
 import { computeKrippendorffAlpha, evaluateGenericCpl, getThreeCourseVariants, runStudentCompanion } from './bench.ts';
 import { generateCatalogFromCanon, getCanonCourses, validateConstructiveAlignment, type BloomCognitive } from './canon.ts';
 import { getPublicCommunityAndVoterPortal } from './boards_community.ts';
+import { applyPaymentOrAid, enrollLearnerAnyModality, getStudentBursarBalance, type EnrollmentModality, type PaymentSource } from './enrollment_money.ts';
 import { buildCredentialDefenseDossier, recordBlindRaterVerdict, submitLearningArtifact } from './evidence_defense.ts';
 import { getExecutiveBoardPacket, getOrgChartAndDirectory, submitPurchaseOrder } from './governance_purchasing_exec.ts';
 import { generateHookedDocsAndTraining, verifyHookFreshness } from './hooks_and_flow.ts';
@@ -202,15 +203,19 @@ document.addEventListener('click', async (e) => {
         '<p style="font-size:0.85rem">Observatory PII-Free Interventions Logged: <strong id="obs-cnt">' + obs.total_interventions + '</strong></p>';
     }
     if (v === 'exec') {
-      const [pkt, twin] = await Promise.all([
+      const [pkt, twin, bursar] = await Promise.all([
         fetch('/api/pulse/packet').then(r => r.json()),
         fetch('/api/rings/twin').then(r => r.json()),
+        fetch('/api/bursar/account?student=stu:1001').then(r => r.json()),
       ]);
-      document.getElementById('panel-exec').innerHTML = '<h2>Executive, Board &amp; Pulse Compliance Side-Effect</h2>' +
+      document.getElementById('panel-exec').innerHTML = '<h2>Executive, Bursar (Credit/CE/Pell), Board &amp; Pulse Compliance</h2>' +
         '<table><tbody><tr><th>ACEN / State Board IRR (Krippendorff α)</th><td><strong>' + pkt.assessment_metrology_irr.alpha + ' (' + pkt.assessment_metrology_irr.calibration_status + ')</strong></td></tr>' +
         '<tr><th>Clinically Cleared Students (HIPAA Isolated)</th><td>' + pkt.clinical_and_facilities.clinically_cleared_count + ' / ' + pkt.clinical_and_facilities.enrolled_students + '</td></tr>' +
-        '<tr><th>Digital Twin Sim-Lab Capacity Projection</th><td>' + twin.baseline_sim_seats + ' → ' + twin.projected_sim_seats + ' seats (+' + twin.projected_capacity_gain_pct + '%)</td></tr></tbody></table>' +
+        '<tr><th>Digital Twin Sim-Lab Capacity Projection</th><td>' + twin.baseline_sim_seats + ' → ' + twin.projected_sim_seats + ' seats (+' + twin.projected_capacity_gain_pct + '%)</td></tr>' +
+        '<tr><th>Maya Lin Unified Bursar (Credit + CEU)</th><td id="bursar-bal">Charges: $' + (bursar.charges_cents/100).toFixed(2) + ' · Paid (Pell/Sponsor): $' + (bursar.payments_cents/100).toFixed(2) + ' · <strong>Balance: $' + (bursar.balance_cents/100).toFixed(2) + '</strong></td></tr></tbody></table>' +
         '<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:10px;margin-top:12px">' +
+        '<div class="card" style="background:#f8faf9;margin:0"><strong>Unified Enrollment (Credit / CE / CEU / Workforce)</strong><div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:6px"><select id="enr-mod"><option value="continuing_ed">Continuing Ed</option><option value="ceu_clock_hour">CEU / Clock-Hr</option><option value="workforce_apprenticeship">Workforce</option><option value="credit">Credit</option></select><input id="enr-code" value="CE-BLS-10" style="width:95px"><input id="enr-fee" type="number" value="150" style="width:70px" aria-label="Fee Dollars"><button class="btn" id="btn-enroll">Enroll &amp; Charge</button></div><p id="enr-msg" style="font-size:0.82rem;margin:6px 0 0"></p></div>' +
+        '<div class="card" style="background:#f8faf9;margin:0"><strong>Apply Payment / Pell / Sponsor Voucher</strong><div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:6px"><select id="pay-src"><option value="tuition_card_ach">Card / ACH</option><option value="pell_title_iv">Pell (SAP-Gated)</option><option value="workforce_sponsor">Workforce Sponsor</option><option value="scholarship_grant">Scholarship</option></select><input id="pay-amt" type="number" value="240" style="width:80px" aria-label="Payment Dollars"><button class="btn" id="btn-pay">Post Payment</button></div><p id="pay-msg" style="font-size:0.82rem;margin:6px 0 0"></p></div>' +
         '<div class="card" style="background:#f8faf9;margin:0"><strong>Live Title IV SAP 3-Check Oracle</strong><div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:6px"><input id="sap-gpa" type="number" step="0.1" value="1.85" style="width:80px" aria-label="GPA"><input id="sap-att" type="number" value="24" style="width:70px" aria-label="Attempted"><input id="sap-ear" type="number" value="18" style="width:70px" aria-label="Earned"><button class="btn" id="btn-sap">Evaluate SAP</button></div><p id="sap-msg" style="font-size:0.82rem;margin:6px 0 0"></p></div>' +
         '<div class="card" style="background:#f8faf9;margin:0"><strong>Submit Nursing PO (BUD-NUR-FY27)</strong><div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:6px"><input id="po-ven" value="Laerdal" style="width:100px" aria-label="Vendor"><input id="po-amt" type="number" value="1200" style="width:90px" aria-label="Amount Dollars"><button class="btn" id="btn-po">Encumber PO ($)</button></div><p id="po-msg" style="font-size:0.82rem;margin:6px 0 0"></p></div></div>';
     }
@@ -287,6 +292,16 @@ document.addEventListener('click', async (e) => {
     const r = await fetch('/api/registrar/sap', { method:'POST', headers:{'content-type':'application/json'}, body: JSON.stringify({ gpa: Number(document.getElementById('sap-gpa').value), attempted_credits: Number(document.getElementById('sap-att').value), earned_credits: Number(document.getElementById('sap-ear').value) }) }).then(x => x.json());
     document.getElementById('sap-msg').textContent = r.new_status + ' (pace ' + r.pace_pct + '%, max ' + r.max_timeframe_credits + ' cr)' + (r.failures.length ? ' · ' + r.failures.join('; ') : '');
   }
+  if (e.target.id === 'btn-enroll') {
+    const r = await fetch('/api/enroll', { method:'POST', headers:{'content-type':'application/json'}, body: JSON.stringify({ student_id:'stu:1001', modality: document.getElementById('enr-mod').value, offering_code: document.getElementById('enr-code').value, offering_title:'Live Enrolled Offering', campus_id:'MAIN', contact_hours:10, tuition_cents: Math.round(Number(document.getElementById('enr-fee').value)*100) }) }).then(x => x.json());
+    document.getElementById('enr-msg').textContent = 'Enrolled ' + r.enrollment_id + ' · New Balance: $' + (r.balance_cents/100).toFixed(2);
+    await refreshAll();
+  }
+  if (e.target.id === 'btn-pay') {
+    const r = await fetch('/api/bursar/pay', { method:'POST', headers:{'content-type':'application/json'}, body: JSON.stringify({ student_id:'stu:1001', source: document.getElementById('pay-src').value, amount_cents: Math.round(Number(document.getElementById('pay-amt').value)*100) }) }).then(x => x.json());
+    document.getElementById('pay-msg').textContent = r.reason + ' · Balance: $' + (r.balance_after_cents/100).toFixed(2);
+    await refreshAll();
+  }
   if (e.target.id === 'btn-po') {
     const cents = Math.round(Number(document.getElementById('po-amt').value) * 100);
     const r = await fetch('/api/purchasing/po', { method:'POST', headers:{'content-type':'application/json'}, body: JSON.stringify({ budget_id:'BUD-NUR-FY27', unit_id:'DEPT-NURSING', vendor: document.getElementById('po-ven').value, description:'UI Requisition', amount_cents: cents }) }).then(x => x.json());
@@ -331,6 +346,7 @@ export function createEduServer(port = Number(process.env['PORT'] || 3080)) {
       return json(200, simulatePolicyTwin(core, { additional_evening_sim_sections: 2, seats_per_section: 12, microgrant_budget_cents: 500000, avg_grant_cents: 25000 }));
     }
     if (url.pathname === '/api/exec/board') return json(200, getExecutiveBoardPacket(core));
+    if (url.pathname === '/api/bursar/account') return json(200, getStudentBursarBalance(core, url.searchParams.get('student') || 'stu:1001'));
     if (url.pathname === '/api/gov/org') return json(200, getOrgChartAndDirectory(core));
     if (url.pathname === '/api/union/load') {
       return json(
@@ -374,6 +390,31 @@ export function createEduServer(port = Number(process.env['PORT'] || 3080)) {
       }
       if (url.pathname === '/api/work/transition') {
         return json(200, transitionWorkTask(core, FACULTY_CTX, String(body['task_id'] || ''), String(body['status'] || 'verified') as WorkStatus));
+      }
+      if (url.pathname === '/api/enroll') {
+        return json(
+          200,
+          enrollLearnerAnyModality(core, ADVISOR_CTX, {
+            student_id: String(body['student_id'] || 'stu:1001'),
+            offering_code: String(body['offering_code'] || 'CE-101'),
+            offering_title: String(body['offering_title'] || 'Offering'),
+            modality: String(body['modality'] || 'continuing_ed') as EnrollmentModality,
+            campus_id: String(body['campus_id'] || 'MAIN'),
+            credits: Number(body['credits'] || 0),
+            contact_hours: Number(body['contact_hours'] || 10),
+            tuition_cents: Number(body['tuition_cents'] || 0),
+          })
+        );
+      }
+      if (url.pathname === '/api/bursar/pay') {
+        return json(
+          200,
+          applyPaymentOrAid(core, ADVISOR_CTX, {
+            student_id: String(body['student_id'] || 'stu:1001'),
+            source: String(body['source'] || 'tuition_card_ach') as PaymentSource,
+            amount_cents: Number(body['amount_cents'] || 0),
+          })
+        );
       }
       if (url.pathname === '/api/work/create') {
         return json(

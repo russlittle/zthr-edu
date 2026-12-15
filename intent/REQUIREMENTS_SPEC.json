@@ -1,0 +1,30 @@
+{
+  "schema": "zthr.intent.requirements/2",
+  "intent_id": "root:intent:zthr-edu-enterprise",
+  "title": "ZTHR EDU — Unified Community College, Continuing Ed, CEU & Workforce OS",
+  "purpose": "Replace fragmented commercial SIS/ERP/LMS/CE/Workforce/FinAid stacks with one intent-locked, deterministic-first Apache-2.0 operating system where curriculum standards & proof of learning sit at the core and every enrollment, CEU, payment, Pell disbursement, PO, and statutory report shares one verifiable ledger.",
+  "stakeholder_requirements": {
+    "learners_all_modalities": [
+      "Single learner identity across Credit Degree, Non-Credit Continuing Ed, CEUs, Apprenticeships, Dual Enrollment, and CPL",
+      "Transparent net cost, Pell/FinAid eligibility, employer sponsor coverage, and 1-tap mobile registration",
+      "Support-only Early Alerts + Barrier-to-Resource matching + Anti-ghostwriting Student Companion"
+    ],
+    "faculty_and_union": [
+      "Standards locked in Canon; full Academic Freedom in Bench 3-variant shells",
+      "Deterministic FLAC load (lecture + lab factor + release time) across all campuses/departments + seniority bidding + ACA guard"
+    ],
+    "finance_bursar_finaid_purchasing": [
+      "Single double-entry gl_journal (debits === credits) across Tuition, Continuing Ed fees, Pell/Title IV, Workforce Sponsors, Grants, and Chargebacks",
+      "Title IV SAP 3-check + 150% max timeframe + Pell 600% LEU + R2T4 enforced deterministically before Pell disbursement",
+      "Departmental budget encumbrance + Three-Way Match (PO === Receiving === Invoice) before AP cash release"
+    ],
+    "accreditors_state_workforce_voters": [
+      "Non-compensatory Criterion Mastery + Multi-Family Blind IRR + SHA-256 Artifact Defense Dossier",
+      "Zero-effort IPEDS, Perkins/WIOA, CEU transcripts, BoardDocs, and Taxpayer ROI emitted as side effects"
+    ]
+  },
+  "factory_coupling": {
+    "why_this_data_structure": "Separating immutable governing_entry & double-entry gl_journal from mutable working_event allows zthr-factory agents to generate UIs, schedules, and course shells freely in Tier 0 while deterministic Metrology gates verify every financial, clinical, and learning invariant.",
+    "intent_studio_target": "russlittle/zthr-factory"
+  }
+}
