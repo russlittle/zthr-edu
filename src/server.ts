@@ -51,7 +51,7 @@ const HTML = `<!doctype html>
   .tabs { display:flex; flex-wrap:wrap; gap:6px; margin-bottom:10px; }
   .tab { font:inherit; font-size:0.83rem; font-weight:600; padding:6px 10px; border-radius:6px; border:1px solid var(--border); background:#eef3f0; color:var(--ink); cursor:pointer; }
   .tab[aria-selected="true"] { background:var(--nav); color:#fff; border-color:var(--nav); }
-  .board { display:grid; grid-template-columns:repeat(4, minmax(195px, 1fr)); gap:10px; overflow-x:auto; }
+  .board { display:grid; grid-template-columns:repeat(auto-fit, minmax(165px, 1fr)); gap:10px; }
   .col { background:#f8faf9; border:1px solid var(--border); border-radius:8px; padding:8px; }
   .col h3 { margin:0 0 8px; font-size:0.82rem; text-transform:uppercase; color:var(--muted); }
   .task { background:#fff; border:1px solid var(--border); border-radius:6px; padding:8px; margin-bottom:8px; cursor:pointer; }
