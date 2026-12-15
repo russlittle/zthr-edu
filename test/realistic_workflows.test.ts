@@ -52,8 +52,8 @@ test('REAL-01: Live HTTP /api/student/holds, /api/registrar/gpa, /api/purchasing
     assert.equal(twin.projected_sim_seats, twin.baseline_sim_seats + 48);
 
     const html = await fetch(`${base}/`).then((r) => r.text());
-    assert.ok(html.includes('Academic Plan (MAP)'));
-    assert.ok(html.includes('Course Catalog &amp; Registration'));
+    assert.ok(html.includes('Degree Audit & Transcript'));
+    assert.ok(html.includes('Term Schedule & CRN Add/Drop'));
     assert.ok(!html.includes('Test Ghostwrite'));
     assert.ok(!html.includes('Test Canon Alignment'));
   } finally {

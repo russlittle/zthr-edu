@@ -20,6 +20,16 @@ import { evaluateEmployeeLeave, evaluateStudentLeave, getIntentStudioLockStatus,
 import { verifyClinicalRotationPlacement } from './clinicals_scheduling_testing.ts';
 import { calculateTitleIvR2t4 } from './ledger_infra.ts';
 import { measureCollegeHealth } from './measure.ts';
+import {
+  disburseStudentAidAward,
+  dropStudentByCrn,
+  getSectionRoster,
+  getSisSchedule,
+  getSisStudentRecord,
+  getSisStudents,
+  postSectionGrade,
+  registerStudentByCrn,
+} from './sis_engine.ts';
 import { HTML } from './ui.ts';
 
 const core = createSeededNursingCollege(
@@ -58,6 +68,17 @@ export function createEduServer(port = Number(process.env['PORT'] || 3080)) {
     if (url.pathname === '/api/personas') return json(200, PERSONAS_DATA);
     if (url.pathname === '/api/intent/lock') return json(200, getIntentStudioLockStatus());
     if (url.pathname === '/api/measure') return json(200, measureCollegeHealth(core, SAMPLE_IRR_MATRIX));
+    if (url.pathname === '/api/sis/students') return json(200, { students: getSisStudents(core) });
+    if (url.pathname === '/api/sis/student') {
+      const rec = getSisStudentRecord(core, url.searchParams.get('student') || 'stu:1001');
+      return rec ? json(200, rec) : json(404, { error: 'Student not found' });
+    }
+    if (url.pathname === '/api/sis/schedule') {
+      return json(200, { sections: getSisSchedule(core, url.searchParams.get('q') || '', url.searchParams.get('modality') || 'all') });
+    }
+    if (url.pathname === '/api/sis/roster') {
+      return json(200, getSectionRoster(core, url.searchParams.get('crn') || '41201'));
+    }
     if (url.pathname === '/api/work/portfolio') return json(200, getPortfolioSummary(core));
     if (url.pathname === '/api/canon/catalog') return json(200, generateCatalogFromCanon(core));
     if (url.pathname === '/api/evidence/defense') {
@@ -369,6 +390,18 @@ export function createEduServer(port = Number(process.env['PORT'] || 3080)) {
             avg_grant_cents: Number(body['avg_grant_cents'] ?? 25000),
           })
         );
+      }
+      if (url.pathname === '/api/sis/register') {
+        return json(200, registerStudentByCrn(core, ADVISOR_CTX, String(body['student_id'] || 'stu:1001'), String(body['crn'] || '')));
+      }
+      if (url.pathname === '/api/sis/drop') {
+        return json(200, dropStudentByCrn(core, ADVISOR_CTX, String(body['student_id'] || 'stu:1001'), String(body['crn'] || '')));
+      }
+      if (url.pathname === '/api/sis/grade') {
+        return json(200, postSectionGrade(core, FACULTY_CTX, { attempt_id: String(body['attempt_id'] || ''), grade: String(body['grade'] || 'A'), lda_iso: typeof body['lda_iso'] === 'string' ? body['lda_iso'] : undefined }));
+      }
+      if (url.pathname === '/api/sis/aid/disburse') {
+        return json(200, disburseStudentAidAward(core, ADVISOR_CTX, String(body['award_id'] || '')));
       }
     }
     json(404, { error: 'Not found' });
