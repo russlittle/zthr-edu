@@ -1,6 +1,7 @@
 import { readFileSync } from 'node:fs';
 import { createServer } from 'node:http';
 import { getPlatformGlassBoxSnapshot, recordAdoptionProgress } from './product_enablement.ts';
+import { PERSONAS_100, PRODUCT_GUIDE, reprocessFactoryLayoutFromPersonas } from './personas_100.ts';
 import { computeKrippendorffAlpha, evaluateGenericCpl, getThreeCourseVariants, runStudentCompanion } from './bench.ts';
 import { generateCatalogFromCanon, getCanonCourses, validateConstructiveAlignment, type BloomCognitive } from './canon.ts';
 import { getPublicCommunityAndVoterPortal } from './boards_community.ts';
@@ -334,6 +335,12 @@ export function createEduServer(port = Number(process.env['PORT'] || 3080)) {
     }
     if (req.method === 'GET' && url.pathname === '/api/enablement/glass-box') {
       return json(200, getPlatformGlassBoxSnapshot(core));
+    }
+    if (req.method === 'GET' && url.pathname === '/api/enablement/product-guide') {
+      return json(200, PRODUCT_GUIDE);
+    }
+    if (req.method === 'GET' && url.pathname === '/api/enablement/personas-100') {
+      return json(200, { schema: 'zthr.edu.personas_100/1', layout_reprocess: reprocessFactoryLayoutFromPersonas(PERSONAS_100), personas: PERSONAS_100 });
     }
 
     if (req.method === 'POST') {

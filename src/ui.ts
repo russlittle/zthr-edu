@@ -106,6 +106,7 @@ const APPS = {
     label: 'College Operations Portal',
     pages: [
       ['launchpad', 'Operations & Guided Demo'],
+      ['about', 'Platform Guide & Controls'],
       ['glassbox', 'Glass Box, Evidence & Adoption'],
     ],
   },
@@ -166,8 +167,6 @@ const APPS = {
       ['board', 'Executive, Board Agenda & ROI'],
       ['projects', 'Accreditation Milestones'],
       ['auditlog', 'Security & Audit Ledger'],
-      ['parity250', '250-Feature SIS Intent Matrix'],
-      ['uncovered500', '10-Area 500-Feature Catalog'],
     ],
   },
 };
@@ -230,9 +229,9 @@ async function render() {
     const prf = gb.value_story.live_proof;
     el.innerHTML =
       '<div class="page-head"><div><h1>ZTHR EDU · College Operations &amp; Guided Demo</h1><p>' + esc(gb.value_story.headline) + '</p></div>' +
-      '<div class="row"><button class="btn sec" data-go="home:glassbox">Open Glass Box &amp; Adoption</button><button class="btn primary" id="btn-lp-sync">Sync Institutional State</button></div></div>' +
+      '<div class="row"><button class="btn sec" data-go="home:about">Platform Guide &amp; Controls</button><button class="btn sec" data-go="home:glassbox">Glass Box &amp; Adoption</button><button class="btn primary" id="btn-lp-sync">Sync Institutional State</button></div></div>' +
       '<div class="grid4">' +
-      '<div class="card stat"><div class="lbl">Factory-Locked Scope</div><div class="val">' + prf.factory_locked_features + '</div><div class="sub">Replaces 8+ legacy silos</div></div>' +
+      '<div class="card stat"><div class="lbl">Unified College Spine</div><div class="val">8+ Silos</div><div class="sub">SIS, LMS, Aid, GL, AP, HR, CMMS, IR</div></div>' +
       '<div class="card stat"><div class="lbl">GASB 34/35 Ledger</div><div class="val">' + (prf.gl_balanced ? 'Balanced' : 'Drift') + '</div><div class="sub">' + prf.gl_journals + ' double-entry journals</div></div>' +
       '<div class="card stat"><div class="lbl">Audit &amp; Compliance</div><div class="val">' + esc(prf.ipeds_freshness) + '</div><div class="sub">' + prf.ledger_events + ' immutable ledger events</div></div>' +
       '<div class="card stat"><div class="lbl">Adoption &amp; Outcomes</div><div class="val">' + gb.adoption_scorecard.targets_met + ' / ' + gb.adoption_scorecard.total_targets + '</div><div class="sub">' + esc(gb.adoption_scorecard.status) + '</div></div>' +
@@ -261,12 +260,30 @@ async function render() {
       '</div>';
   }
 
+  if (page === 'about') {
+    const pg = await api('/api/enablement/product-guide');
+    el.innerHTML =
+      '<div class="page-head"><div><h1>' + esc(pg.title) + '</h1><p>' + esc(pg.summary) + '</p></div>' +
+      '<button class="btn primary" data-go="home:launchpad">Try Interactive Demo →</button></div>' +
+      '<div class="grid2">' +
+      '<div class="card"><h2>What ZTHR EDU Does <span class="pill">Included</span></h2><ul style="margin:0;padding-left:18px;font-size:0.86rem">' +
+      pg.what_it_does.map(x => '<li style="margin-bottom:6px">' + esc(x) + '</li>').join('') +
+      '</ul></div>' +
+      '<div class="card"><h2>What ZTHR EDU Explicitly Does NOT Do <span class="pill red">Hard Boundaries</span></h2><ul style="margin:0;padding-left:18px;font-size:0.86rem">' +
+      pg.what_it_does_not_do.map(x => '<li style="margin-bottom:6px">' + esc(x) + '</li>').join('') +
+      '</ul></div></div>' +
+      '<div class="card"><h2>Why &amp; How Safety, Security, Privacy &amp; Audit Controls Work</h2>' +
+      '<table><thead><tr><th>Control Domain</th><th>Why It Matters</th><th>How It Is Enforced</th><th>How to Verify</th></tr></thead><tbody>' +
+      pg.controls.map(c => '<tr><td><strong>' + esc(c.domain) + '</strong></td><td>' + esc(c.why) + '</td><td>' + esc(c.how) + '</td><td><code>' + esc(c.verifiable_by) + '</code></td></tr>').join('') +
+      '</tbody></table></div>';
+  }
+
   if (page === 'glassbox') {
     const gb = await api('/api/enablement/glass-box');
     const prf = gb.value_story.live_proof;
     el.innerHTML =
-      '<div class="page-head"><div><h1>Glass Box Proof, Capabilities &amp; Adoption Scorecard</h1><p>Verifiable operational evidence, legacy silo replacement map, and role-level proficiency toward institutional outcomes</p></div>' +
-      '<div class="row"><button class="btn sec" data-go="exec:parity250">250 Core Features</button><button class="btn sec" data-go="exec:uncovered500">500 Specialized Features</button></div></div>' +
+      '<div class="page-head"><div><h1>Glass Box Proof, Evidence &amp; Adoption Scorecard</h1><p>Verifiable operational evidence, legacy silo replacement map, and role-level proficiency toward institutional outcomes</p></div>' +
+      '<div class="row"><button class="btn sec" data-go="home:about">Platform Guide &amp; Controls</button><button class="btn primary" data-go="home:launchpad">Interactive Demo →</button></div></div>' +
       '<div class="grid4">' +
       '<div class="card stat"><div class="lbl">Students / CRNs</div><div class="val">' + prf.students + ' / ' + prf.sections + '</div><div class="sub">Live SQLite SIS</div></div>' +
       '<div class="card stat"><div class="lbl">GASB Double-Entry</div><div class="val">' + prf.gl_journals + ' Journals</div><div class="sub">' + (prf.gl_balanced ? '100% Balanced' : 'Attention') + '</div></div>' +

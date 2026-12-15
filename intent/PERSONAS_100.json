@@ -1,0 +1,4036 @@
+{
+  "schema": "zthr.edu.personas_100/1",
+  "layout_reprocess": {
+    "schema": "zthr.edu.factory_layout_reprocess/1",
+    "total_personas": 100,
+    "breakdown": {
+      "students": 30,
+      "faculty": 30,
+      "staff_admin_stakeholder": 40
+    },
+    "recommended_workspaces": [
+      {
+        "area": "Student & Advising",
+        "persona_count": 34,
+        "student_count": 26,
+        "faculty_count": 0,
+        "staff_count": 8,
+        "top_blocks": {
+          "rbac": 3,
+          "audit": 32,
+          "money": 23,
+          "validate": 33,
+          "workflow": 9,
+          "notify": 2,
+          "reports": 1
+        }
+      },
+      {
+        "area": "Faculty & Curriculum",
+        "persona_count": 28,
+        "student_count": 0,
+        "faculty_count": 28,
+        "staff_count": 0,
+        "top_blocks": {
+          "rbac": 27,
+          "audit": 28,
+          "money": 26,
+          "workflow": 1,
+          "validate": 2
+        }
+      },
+      {
+        "area": "Campus Ops & Safety",
+        "persona_count": 19,
+        "student_count": 4,
+        "faculty_count": 0,
+        "staff_count": 15,
+        "top_blocks": {
+          "booking": 3,
+          "rbac": 2,
+          "workflow": 15,
+          "time": 1,
+          "audit": 17,
+          "validate": 14,
+          "money": 4,
+          "reports": 1
+        }
+      },
+      {
+        "area": "Finance, AP & Payroll",
+        "persona_count": 10,
+        "student_count": 0,
+        "faculty_count": 2,
+        "staff_count": 8,
+        "top_blocks": {
+          "time": 1,
+          "booking": 1,
+          "validate": 9,
+          "workflow": 7,
+          "money": 3,
+          "audit": 8,
+          "reports": 1
+        }
+      },
+      {
+        "area": "Governance & Compliance",
+        "persona_count": 9,
+        "student_count": 0,
+        "faculty_count": 0,
+        "staff_count": 9,
+        "top_blocks": {
+          "reports": 2,
+          "tabular": 1,
+          "audit": 9,
+          "workflow": 8,
+          "validate": 7
+        }
+      }
+    ]
+  },
+  "safety_and_audit_intents": [
+    {
+      "intent_id": "root:intent:zthr-edu:safety-security-privacy-audit",
+      "title": "Crystal-Clear Platform Boundaries, FERPA/HIPAA Isolation & Immutable Audit Controls",
+      "job": "Enforce strict what-it-does/does-not-do boundaries, HIPAA/FERPA compartment walls, SHA-256 hash-chained audit ledger, and zero silent overrides."
+    },
+    {
+      "intent_id": "root:intent:zthr-edu:persona-100-ecosystem",
+      "title": "100-Persona Community College Ecosystem Alignment",
+      "job": "Ensure every application workspace and certified block directly serves the 30 students, 30 faculty, and 40 staff/admin/community personas."
+    }
+  ],
+  "personas": [
+    {
+      "persona_id": "p-001",
+      "category": "student",
+      "sub_role": "Student",
+      "name": "Maya Lin",
+      "identity": "First-gen AAS Nursing student, age 24, in-county resident",
+      "backstory": "Works 20 hrs/wk as a CNA while completing clinical rotations and relying on Title IV Pell and institutional scholarships.",
+      "goals": [
+        "Graduate AAS Nursing on time",
+        "Pass NUR-201 clinicals",
+        "Maintain SAP & Pell eligibility"
+      ],
+      "barriers": [
+        "Tight shift schedule",
+        "Clinical MOU/CPR renewal deadlines"
+      ],
+      "active_college_state": {
+        "program": "AAS-NURS",
+        "enrolled_credits": 12,
+        "sap_status": "GOOD",
+        "pell_leu_pct": 150,
+        "clinical_cleared": true
+      },
+      "actions_to_complete": [
+        "Check 2026FA clinical schedule & map",
+        "Review Degree Audit & NUR-201 rubric evidence",
+        "Confirm Pell disbursement on Bursar ledger"
+      ],
+      "information_needed": [
+        "Degree progress %",
+        "Clinical clearance status",
+        "Net bursar balance"
+      ],
+      "intent_definition": "Complete clinical nursing degree with verified competency evidence and transparent aid.",
+      "recommended_app_area": "Student & Advising",
+      "required_blocks": [
+        "rbac",
+        "audit",
+        "money",
+        "validate"
+      ]
+    },
+    {
+      "persona_id": "p-002",
+      "category": "student",
+      "sub_role": "Student",
+      "name": "Devon Brooks",
+      "identity": "Working parent & IT Cybersecurity student, age 29",
+      "backstory": "Returned after 6 years to earn an AAS in Cybersecurity while raising a 3-year-old needing campus childcare.",
+      "goals": [
+        "Complete 9 credits this term",
+        "Secure CCAMPIS childcare slot",
+        "Land paid IT apprenticeship"
+      ],
+      "barriers": [
+        "Childcare waitlist & ratio caps",
+        "Evening transit gaps"
+      ],
+      "active_college_state": {
+        "program": "AAS-CYBER",
+        "enrolled_credits": 9,
+        "sap_status": "GOOD",
+        "childcare_waitlist": false,
+        "bus_pass": true
+      },
+      "actions_to_complete": [
+        "Check in child at Campus Childcare Center",
+        "Request 30-day transit pass from Basic Needs",
+        "Match with regional IT apprenticeship employer"
+      ],
+      "information_needed": [
+        "Childcare room occupancy",
+        "Transit pass availability",
+        "Apprenticeship wage & hours"
+      ],
+      "intent_definition": "Balance parenting, basic needs, and workforce apprenticeship without dropping out.",
+      "recommended_app_area": "Campus Ops & Safety",
+      "required_blocks": [
+        "booking",
+        "rbac",
+        "workflow"
+      ]
+    },
+    {
+      "persona_id": "p-003",
+      "category": "student",
+      "sub_role": "Student",
+      "name": "Elena Alvarez",
+      "identity": "Dual-Enrollment (CCP) high school senior, age 17",
+      "backstory": "Taking 6 college credits tuition-free through county school district agreement before graduating high school.",
+      "goals": [
+        "Earn 6 transferable GenEd credits",
+        "Keep 4-party CCP consent active",
+        "Transition seamlessly to full-time fall"
+      ],
+      "barriers": [
+        "4-party consent signature delay",
+        "State credit cap"
+      ],
+      "active_college_state": {
+        "program": "CCP-GENED",
+        "enrolled_credits": 6,
+        "ccp_consent_signed": true,
+        "district": "MONTGOMERY"
+      },
+      "actions_to_complete": [
+        "Verify 4-party CCP consent status",
+        "Register for ENG-101 & MTH-150 CRNs",
+        "Run 2+2 university transfer articulation check"
+      ],
+      "information_needed": [
+        "CCP credit cap remaining",
+        "Prerequisite clearance",
+        "District chargeback status"
+      ],
+      "intent_definition": "Complete college credits in high school with full guardian/counselor/college consent.",
+      "recommended_app_area": "Student & Advising",
+      "required_blocks": [
+        "validate",
+        "workflow",
+        "audit"
+      ]
+    },
+    {
+      "persona_id": "p-004",
+      "category": "student",
+      "sub_role": "Student",
+      "name": "Marcus Thorne",
+      "identity": "U.S. Army Veteran (Ch. 33 GI Bill) Welding student, age 31",
+      "backstory": "Transitioned out of active duty to earn AWS welding certifications and an AAS in Industrial Technology.",
+      "goals": [
+        "Certify 12 credits with VA SCO",
+        "Log 120 OJT apprenticeship hours",
+        "Avoid tuition late holds during VA pay"
+      ],
+      "barriers": [
+        "VA BAH housing delay",
+        "Lab safety equipment checkout"
+      ],
+      "active_college_state": {
+        "program": "AAS-WELD",
+        "enrolled_credits": 12,
+        "va_chapter": "CH33",
+        "ojt_hours": 84
+      },
+      "actions_to_complete": [
+        "Submit VA SCO enrollment certification request",
+        "Log weekly Welding OJT hours",
+        "Reserve evening Welding Lab bay with turnover guard"
+      ],
+      "information_needed": [
+        "VA certified credit count",
+        "OJT hours to credential",
+        "Lab room availability"
+      ],
+      "intent_definition": "Certify GI Bill benefits accurately while completing hands-on welding credentials.",
+      "recommended_app_area": "Campus Ops & Safety",
+      "required_blocks": [
+        "booking",
+        "time",
+        "audit"
+      ]
+    },
+    {
+      "persona_id": "p-005",
+      "category": "student",
+      "sub_role": "Student",
+      "name": "Priya Patel",
+      "identity": "F-1 International Computer Science student, age 20",
+      "backstory": "Studying on an F-1 visa and must strictly maintain 12+ credits with no more than 3 online credits per SEVIS rules.",
+      "goals": [
+        "Maintain full-time SEVIS compliance",
+        "Complete Calculus II & Data Structures",
+        "Transfer to state university"
+      ],
+      "barriers": [
+        "Strict 3-credit online limit",
+        "Out-of-state tuition rate"
+      ],
+      "active_college_state": {
+        "program": "AS-CS",
+        "enrolled_credits": 12,
+        "online_credits": 3,
+        "sevis_compliant": true
+      },
+      "actions_to_complete": [
+        "Run SEVIS credit-load compliance check before drop/add",
+        "Use non-ghostwriting Course Companion for study rubric",
+        "Verify 2+2 transfer pathway equivalency"
+      ],
+      "information_needed": [
+        "SEVIS in-person vs online credit split",
+        "Tuition payment plan schedule",
+        "Transfer equivalency map"
+      ],
+      "intent_definition": "Stay 100% SEVIS-compliant while preparing for university CS transfer.",
+      "recommended_app_area": "Student & Advising",
+      "required_blocks": [
+        "validate",
+        "workflow",
+        "money"
+      ]
+    },
+    {
+      "persona_id": "p-006",
+      "category": "student",
+      "sub_role": "Student",
+      "name": "Jordan Vance",
+      "identity": "Returning Adult Fresh Start student, age 38",
+      "backstory": "Had a 1.4 GPA 12 years ago due to family medical crisis; returning under Academic Fresh Start for Accounting.",
+      "goals": [
+        "Mask 12-year-old failing grades",
+        "Pass ACC-101 with B or better",
+        "Qualify for SAP appeal"
+      ],
+      "barriers": [
+        "Prior SAP suspension flag",
+        "Employer tuition reimbursement paperwork"
+      ],
+      "active_college_state": {
+        "program": "AAS-ACCT",
+        "enrolled_credits": 6,
+        "fresh_start_applied": true,
+        "sap_appeal": "APPROVED"
+      },
+      "actions_to_complete": [
+        "Verify Fresh Start GPA recalculation on transcript",
+        "Set up 4-installment Bursar payment plan",
+        "Submit employer sponsor PO voucher"
+      ],
+      "information_needed": [
+        "Recalculated Fresh Start GPA",
+        "Installment due dates",
+        "Sponsor AR receipt"
+      ],
+      "intent_definition": "Restart academic standing cleanly and fund courses via payment plan and employer sponsor.",
+      "recommended_app_area": "Student & Advising",
+      "required_blocks": [
+        "money",
+        "audit",
+        "validate"
+      ]
+    },
+    {
+      "persona_id": "p-007",
+      "category": "student",
+      "sub_role": "Student",
+      "name": "Sofia Morales",
+      "identity": "ABE / ESL & GED bridge learner, age 26",
+      "backstory": "Working full-time in hospitality while improving English and math NRS levels to enter Healthcare.",
+      "goals": [
+        "Gain 1+ NRS Educational Functioning Level",
+        "Earn GED credential",
+        "Enroll in Phlebotomy certificate"
+      ],
+      "barriers": [
+        "No prior college transcript",
+        "Evening work shifts"
+      ],
+      "active_college_state": {
+        "program": "ABE-ESL",
+        "nrs_efl": 4,
+        "instructional_hours": 44,
+        "msg_earned": true
+      },
+      "actions_to_complete": [
+        "View NRS post-test Measurable Skill Gain status",
+        "Use Guide to Resources for free tutoring & pantry",
+        "Enroll in non-credit Phlebotomy CEU bridge"
+      ],
+      "information_needed": [
+        "NRS EFL progress",
+        "Instructional hours logged",
+        "CEU bridge schedule"
+      ],
+      "intent_definition": "Achieve measurable literacy/math gains and bridge into a healthcare certificate.",
+      "recommended_app_area": "Campus Ops & Safety",
+      "required_blocks": [
+        "validate",
+        "workflow",
+        "audit"
+      ]
+    },
+    {
+      "persona_id": "p-008",
+      "category": "student",
+      "sub_role": "Student",
+      "name": "Caleb Foster",
+      "identity": "NJCAA Men’s Basketball student-athlete, age 19",
+      "backstory": "Must maintain 12+ enrolled credits and 2.0+ GPA every term to remain eligible for NJCAA competition.",
+      "goals": [
+        "Keep 12+ credits through census",
+        "Meet weekly advising check-in",
+        "Graduate with AA Liberal Arts"
+      ],
+      "barriers": [
+        "Mid-season travel absences",
+        "Risk of dropping below 12 credits"
+      ],
+      "active_college_state": {
+        "program": "AA-GENED",
+        "enrolled_credits": 12,
+        "gpa": 2.65,
+        "njcaa_eligible": true
+      },
+      "actions_to_complete": [
+        "Verify NJCAA 12-credit eligibility guard before schedule change",
+        "Review faculty support-only early alert feedback",
+        "Submit protected athletic travel notice"
+      ],
+      "information_needed": [
+        "NJCAA credit/GPA status",
+        "Early alert action plan",
+        "Missing assignment checklist"
+      ],
+      "intent_definition": "Stay eligible on the court and on track for an Associate of Arts degree.",
+      "recommended_app_area": "Student & Advising",
+      "required_blocks": [
+        "validate",
+        "notify",
+        "audit"
+      ]
+    },
+    {
+      "persona_id": "p-009",
+      "category": "student",
+      "sub_role": "Student",
+      "name": "Hannah Kim",
+      "identity": "Selective-Admission Dental Hygiene applicant, age 22",
+      "backstory": "Completed prerequisites and TEAS exam, competing for 24 fall seats in Dental Hygiene.",
+      "goals": [
+        "Maximize selective admission ranking",
+        "Verify in-district tax residency",
+        "Clear clinical background check"
+      ],
+      "barriers": [
+        "Competitive 24-seat cap",
+        "Tax-district proof requirement"
+      ],
+      "active_college_state": {
+        "program": "PRE-DENT",
+        "gpa": 3.75,
+        "teas_score": 88,
+        "tax_district": "IN_COUNTY"
+      },
+      "actions_to_complete": [
+        "Submit tax-parcel residency verification",
+        "Calculate composite selective admission score",
+        "Upload immunization & CPR status to HIPAA compartment"
+      ],
+      "information_needed": [
+        "Composite ranking score",
+        "In-district tuition rate",
+        "Clinical clearance status"
+      ],
+      "intent_definition": "Gain transparent, rubric-scored admission to Dental Hygiene.",
+      "recommended_app_area": "Student & Advising",
+      "required_blocks": [
+        "validate",
+        "rbac",
+        "audit"
+      ]
+    },
+    {
+      "persona_id": "p-010",
+      "category": "student",
+      "sub_role": "Student",
+      "name": "Tariq Hassan",
+      "identity": "CDL-A & Diesel Workforce Apprentice, age 27",
+      "backstory": "Sponsored by regional logistics employer to earn CDL-A ELDT hours and Diesel Technician micro-credential.",
+      "goals": [
+        "Log 160 CDL range & road hours",
+        "Pass DOT medical clearance gate",
+        "Earn WIOA-funded certificate"
+      ],
+      "barriers": [
+        "DOT medical card expiration",
+        "Employer invoice timing"
+      ],
+      "active_college_state": {
+        "program": "CDL-ELDT",
+        "ojt_hours": 112,
+        "medical_cleared": true,
+        "sponsor": "VND-LOGISTICS"
+      },
+      "actions_to_complete": [
+        "Verify DOT medical clearance before range session",
+        "Log 4 hours of range backing instruction",
+        "Confirm sponsor voucher billing on Bursar subledger"
+      ],
+      "information_needed": [
+        "Remaining ELDT hours",
+        "Medical card expiry date",
+        "Sponsor payment status"
+      ],
+      "intent_definition": "Complete federally compliant ELDT training funded by employer sponsor.",
+      "recommended_app_area": "Campus Ops & Safety",
+      "required_blocks": [
+        "validate",
+        "money",
+        "audit"
+      ]
+    },
+    {
+      "persona_id": "p-011",
+      "category": "student",
+      "sub_role": "Workforce / CE Student",
+      "name": "Aaliyah Robinson",
+      "identity": "AAS-NURS community college learner, age 19, part-time evening",
+      "backstory": "Balancing full-time employment and family care while progressing through AAS-NURS milestones.",
+      "goals": [
+        "Complete 6 credits this term",
+        "Stay clear of registration holds",
+        "Track degree audit completion"
+      ],
+      "barriers": [
+        "Evening schedule conflicts",
+        "Unclear prerequisite sequence"
+      ],
+      "active_college_state": {
+        "program": "AAS-NURS",
+        "enrolled_credits": 6,
+        "sap_status": "WARNING",
+        "oer_preferred": true
+      },
+      "actions_to_complete": [
+        "Review Degree Audit & AAS-NURS remaining requirements",
+        "Register or adjust 2026FA CRN schedule with prereq check",
+        "Check Bursar balance & apply payment or institutional aid"
+      ],
+      "information_needed": [
+        "Degree progress %",
+        "Open CRN seats & OER status",
+        "Net balance after aid"
+      ],
+      "intent_definition": "Complete AAS-NURS term milestones with clear cost, schedule, and support visibility.",
+      "recommended_app_area": "Student & Advising",
+      "required_blocks": [
+        "validate",
+        "money",
+        "audit"
+      ]
+    },
+    {
+      "persona_id": "p-012",
+      "category": "student",
+      "sub_role": "Credit Student",
+      "name": "Liam OConnor",
+      "identity": "AS-CS community college learner, age 20, full-time",
+      "backstory": "Balancing campus work-study while progressing through AS-CS milestones.",
+      "goals": [
+        "Complete 9 credits this term",
+        "Stay clear of registration holds",
+        "Track degree audit completion"
+      ],
+      "barriers": [
+        "Textbook & lab fee cost",
+        "Unclear prerequisite sequence"
+      ],
+      "active_college_state": {
+        "program": "AS-CS",
+        "enrolled_credits": 9,
+        "sap_status": "GOOD",
+        "oer_preferred": true
+      },
+      "actions_to_complete": [
+        "Review Degree Audit & AS-CS remaining requirements",
+        "Register or adjust 2026FA CRN schedule with prereq check",
+        "Check Bursar balance & apply payment or institutional aid"
+      ],
+      "information_needed": [
+        "Degree progress %",
+        "Open CRN seats & OER status",
+        "Net balance after aid"
+      ],
+      "intent_definition": "Complete AS-CS term milestones with clear cost, schedule, and support visibility.",
+      "recommended_app_area": "Student & Advising",
+      "required_blocks": [
+        "validate",
+        "money",
+        "audit"
+      ]
+    },
+    {
+      "persona_id": "p-013",
+      "category": "student",
+      "sub_role": "Credit Student",
+      "name": "Mei-Ling Zhou",
+      "identity": "AAS-CYBER community college learner, age 21, part-time evening",
+      "backstory": "Balancing full-time employment and family care while progressing through AAS-CYBER milestones.",
+      "goals": [
+        "Complete 12 credits this term",
+        "Stay clear of registration holds",
+        "Track degree audit completion"
+      ],
+      "barriers": [
+        "Evening schedule conflicts",
+        "Unclear prerequisite sequence"
+      ],
+      "active_college_state": {
+        "program": "AAS-CYBER",
+        "enrolled_credits": 12,
+        "sap_status": "GOOD",
+        "oer_preferred": true
+      },
+      "actions_to_complete": [
+        "Review Degree Audit & AAS-CYBER remaining requirements",
+        "Register or adjust 2026FA CRN schedule with prereq check",
+        "Check Bursar balance & apply payment or institutional aid"
+      ],
+      "information_needed": [
+        "Degree progress %",
+        "Open CRN seats & OER status",
+        "Net balance after aid"
+      ],
+      "intent_definition": "Complete AAS-CYBER term milestones with clear cost, schedule, and support visibility.",
+      "recommended_app_area": "Student & Advising",
+      "required_blocks": [
+        "validate",
+        "money",
+        "audit"
+      ]
+    },
+    {
+      "persona_id": "p-014",
+      "category": "student",
+      "sub_role": "Credit Student",
+      "name": "Noah Goldstein",
+      "identity": "AA-GENED community college learner, age 22, full-time",
+      "backstory": "Balancing campus work-study while progressing through AA-GENED milestones.",
+      "goals": [
+        "Complete 6 credits this term",
+        "Stay clear of registration holds",
+        "Track degree audit completion"
+      ],
+      "barriers": [
+        "Textbook & lab fee cost",
+        "Unclear prerequisite sequence"
+      ],
+      "active_college_state": {
+        "program": "AA-GENED",
+        "enrolled_credits": 6,
+        "sap_status": "GOOD",
+        "oer_preferred": true
+      },
+      "actions_to_complete": [
+        "Review Degree Audit & AA-GENED remaining requirements",
+        "Register or adjust 2026FA CRN schedule with prereq check",
+        "Check Bursar balance & apply payment or institutional aid"
+      ],
+      "information_needed": [
+        "Degree progress %",
+        "Open CRN seats & OER status",
+        "Net balance after aid"
+      ],
+      "intent_definition": "Complete AA-GENED term milestones with clear cost, schedule, and support visibility.",
+      "recommended_app_area": "Student & Advising",
+      "required_blocks": [
+        "validate",
+        "money",
+        "audit"
+      ]
+    },
+    {
+      "persona_id": "p-015",
+      "category": "student",
+      "sub_role": "Credit Student",
+      "name": "Camila Reyes",
+      "identity": "AAS-WELD community college learner, age 23, part-time evening",
+      "backstory": "Balancing full-time employment and family care while progressing through AAS-WELD milestones.",
+      "goals": [
+        "Complete 9 credits this term",
+        "Stay clear of registration holds",
+        "Track degree audit completion"
+      ],
+      "barriers": [
+        "Evening schedule conflicts",
+        "Unclear prerequisite sequence"
+      ],
+      "active_college_state": {
+        "program": "AAS-WELD",
+        "enrolled_credits": 9,
+        "sap_status": "GOOD",
+        "oer_preferred": true
+      },
+      "actions_to_complete": [
+        "Review Degree Audit & AAS-WELD remaining requirements",
+        "Register or adjust 2026FA CRN schedule with prereq check",
+        "Check Bursar balance & apply payment or institutional aid"
+      ],
+      "information_needed": [
+        "Degree progress %",
+        "Open CRN seats & OER status",
+        "Net balance after aid"
+      ],
+      "intent_definition": "Complete AAS-WELD term milestones with clear cost, schedule, and support visibility.",
+      "recommended_app_area": "Student & Advising",
+      "required_blocks": [
+        "validate",
+        "money",
+        "audit"
+      ]
+    },
+    {
+      "persona_id": "p-016",
+      "category": "student",
+      "sub_role": "Workforce / CE Student",
+      "name": "Ethan Kowalski",
+      "identity": "CERT-PHLEB community college learner, age 24, full-time",
+      "backstory": "Balancing campus work-study while progressing through CERT-PHLEB milestones.",
+      "goals": [
+        "Complete 12 credits this term",
+        "Stay clear of registration holds",
+        "Track degree audit completion"
+      ],
+      "barriers": [
+        "Textbook & lab fee cost",
+        "Unclear prerequisite sequence"
+      ],
+      "active_college_state": {
+        "program": "CERT-PHLEB",
+        "enrolled_credits": 12,
+        "sap_status": "GOOD",
+        "oer_preferred": true
+      },
+      "actions_to_complete": [
+        "Review Degree Audit & CERT-PHLEB remaining requirements",
+        "Register or adjust 2026FA CRN schedule with prereq check",
+        "Check Bursar balance & apply payment or institutional aid"
+      ],
+      "information_needed": [
+        "Degree progress %",
+        "Open CRN seats & OER status",
+        "Net balance after aid"
+      ],
+      "intent_definition": "Complete CERT-PHLEB term milestones with clear cost, schedule, and support visibility.",
+      "recommended_app_area": "Student & Advising",
+      "required_blocks": [
+        "validate",
+        "money",
+        "audit"
+      ]
+    },
+    {
+      "persona_id": "p-017",
+      "category": "student",
+      "sub_role": "Credit Student",
+      "name": "Zoe Papadopoulos",
+      "identity": "AAS-ACCT community college learner, age 25, part-time evening",
+      "backstory": "Balancing full-time employment and family care while progressing through AAS-ACCT milestones.",
+      "goals": [
+        "Complete 6 credits this term",
+        "Stay clear of registration holds",
+        "Track degree audit completion"
+      ],
+      "barriers": [
+        "Evening schedule conflicts",
+        "Unclear prerequisite sequence"
+      ],
+      "active_college_state": {
+        "program": "AAS-ACCT",
+        "enrolled_credits": 6,
+        "sap_status": "GOOD",
+        "oer_preferred": true
+      },
+      "actions_to_complete": [
+        "Review Degree Audit & AAS-ACCT remaining requirements",
+        "Register or adjust 2026FA CRN schedule with prereq check",
+        "Check Bursar balance & apply payment or institutional aid"
+      ],
+      "information_needed": [
+        "Degree progress %",
+        "Open CRN seats & OER status",
+        "Net balance after aid"
+      ],
+      "intent_definition": "Complete AAS-ACCT term milestones with clear cost, schedule, and support visibility.",
+      "recommended_app_area": "Student & Advising",
+      "required_blocks": [
+        "validate",
+        "money",
+        "audit"
+      ]
+    },
+    {
+      "persona_id": "p-018",
+      "category": "student",
+      "sub_role": "Credit Student",
+      "name": "Isaiah Washington",
+      "identity": "ABE-ESL community college learner, age 26, full-time",
+      "backstory": "Balancing campus work-study while progressing through ABE-ESL milestones.",
+      "goals": [
+        "Complete 9 credits this term",
+        "Stay clear of registration holds",
+        "Track degree audit completion"
+      ],
+      "barriers": [
+        "Textbook & lab fee cost",
+        "Unclear prerequisite sequence"
+      ],
+      "active_college_state": {
+        "program": "ABE-ESL",
+        "enrolled_credits": 9,
+        "sap_status": "WARNING",
+        "oer_preferred": true
+      },
+      "actions_to_complete": [
+        "Review Degree Audit & ABE-ESL remaining requirements",
+        "Register or adjust 2026FA CRN schedule with prereq check",
+        "Check Bursar balance & apply payment or institutional aid"
+      ],
+      "information_needed": [
+        "Degree progress %",
+        "Open CRN seats & OER status",
+        "Net balance after aid"
+      ],
+      "intent_definition": "Complete ABE-ESL term milestones with clear cost, schedule, and support visibility.",
+      "recommended_app_area": "Student & Advising",
+      "required_blocks": [
+        "validate",
+        "money",
+        "audit"
+      ]
+    },
+    {
+      "persona_id": "p-019",
+      "category": "student",
+      "sub_role": "Credit Student",
+      "name": "Nadia Mansour",
+      "identity": "CDL-ELDT community college learner, age 27, part-time evening",
+      "backstory": "Balancing full-time employment and family care while progressing through CDL-ELDT milestones.",
+      "goals": [
+        "Complete 12 credits this term",
+        "Stay clear of registration holds",
+        "Track degree audit completion"
+      ],
+      "barriers": [
+        "Evening schedule conflicts",
+        "Unclear prerequisite sequence"
+      ],
+      "active_college_state": {
+        "program": "CDL-ELDT",
+        "enrolled_credits": 12,
+        "sap_status": "GOOD",
+        "oer_preferred": true
+      },
+      "actions_to_complete": [
+        "Review Degree Audit & CDL-ELDT remaining requirements",
+        "Register or adjust 2026FA CRN schedule with prereq check",
+        "Check Bursar balance & apply payment or institutional aid"
+      ],
+      "information_needed": [
+        "Degree progress %",
+        "Open CRN seats & OER status",
+        "Net balance after aid"
+      ],
+      "intent_definition": "Complete CDL-ELDT term milestones with clear cost, schedule, and support visibility.",
+      "recommended_app_area": "Student & Advising",
+      "required_blocks": [
+        "validate",
+        "money",
+        "audit"
+      ]
+    },
+    {
+      "persona_id": "p-020",
+      "category": "student",
+      "sub_role": "Credit Student",
+      "name": "Lucas Lindqvist",
+      "identity": "PRE-DENT community college learner, age 28, full-time",
+      "backstory": "Balancing campus work-study while progressing through PRE-DENT milestones.",
+      "goals": [
+        "Complete 6 credits this term",
+        "Stay clear of registration holds",
+        "Track degree audit completion"
+      ],
+      "barriers": [
+        "Textbook & lab fee cost",
+        "Unclear prerequisite sequence"
+      ],
+      "active_college_state": {
+        "program": "PRE-DENT",
+        "enrolled_credits": 6,
+        "sap_status": "GOOD",
+        "oer_preferred": true
+      },
+      "actions_to_complete": [
+        "Review Degree Audit & PRE-DENT remaining requirements",
+        "Register or adjust 2026FA CRN schedule with prereq check",
+        "Check Bursar balance & apply payment or institutional aid"
+      ],
+      "information_needed": [
+        "Degree progress %",
+        "Open CRN seats & OER status",
+        "Net balance after aid"
+      ],
+      "intent_definition": "Complete PRE-DENT term milestones with clear cost, schedule, and support visibility.",
+      "recommended_app_area": "Student & Advising",
+      "required_blocks": [
+        "validate",
+        "money",
+        "audit"
+      ]
+    },
+    {
+      "persona_id": "p-021",
+      "category": "student",
+      "sub_role": "Workforce / CE Student",
+      "name": "Destiny Carter",
+      "identity": "AAS-NURS community college learner, age 29, part-time evening",
+      "backstory": "Balancing full-time employment and family care while progressing through AAS-NURS milestones.",
+      "goals": [
+        "Complete 9 credits this term",
+        "Stay clear of registration holds",
+        "Track degree audit completion"
+      ],
+      "barriers": [
+        "Evening schedule conflicts",
+        "Unclear prerequisite sequence"
+      ],
+      "active_college_state": {
+        "program": "AAS-NURS",
+        "enrolled_credits": 9,
+        "sap_status": "GOOD",
+        "oer_preferred": true
+      },
+      "actions_to_complete": [
+        "Review Degree Audit & AAS-NURS remaining requirements",
+        "Register or adjust 2026FA CRN schedule with prereq check",
+        "Check Bursar balance & apply payment or institutional aid"
+      ],
+      "information_needed": [
+        "Degree progress %",
+        "Open CRN seats & OER status",
+        "Net balance after aid"
+      ],
+      "intent_definition": "Complete AAS-NURS term milestones with clear cost, schedule, and support visibility.",
+      "recommended_app_area": "Student & Advising",
+      "required_blocks": [
+        "validate",
+        "money",
+        "audit"
+      ]
+    },
+    {
+      "persona_id": "p-022",
+      "category": "student",
+      "sub_role": "Credit Student",
+      "name": "Mateo Silva",
+      "identity": "AS-CS community college learner, age 30, full-time",
+      "backstory": "Balancing campus work-study while progressing through AS-CS milestones.",
+      "goals": [
+        "Complete 12 credits this term",
+        "Stay clear of registration holds",
+        "Track degree audit completion"
+      ],
+      "barriers": [
+        "Textbook & lab fee cost",
+        "Unclear prerequisite sequence"
+      ],
+      "active_college_state": {
+        "program": "AS-CS",
+        "enrolled_credits": 12,
+        "sap_status": "GOOD",
+        "oer_preferred": true
+      },
+      "actions_to_complete": [
+        "Review Degree Audit & AS-CS remaining requirements",
+        "Register or adjust 2026FA CRN schedule with prereq check",
+        "Check Bursar balance & apply payment or institutional aid"
+      ],
+      "information_needed": [
+        "Degree progress %",
+        "Open CRN seats & OER status",
+        "Net balance after aid"
+      ],
+      "intent_definition": "Complete AS-CS term milestones with clear cost, schedule, and support visibility.",
+      "recommended_app_area": "Student & Advising",
+      "required_blocks": [
+        "validate",
+        "money",
+        "audit"
+      ]
+    },
+    {
+      "persona_id": "p-023",
+      "category": "student",
+      "sub_role": "Credit Student",
+      "name": "Chloe Tremblay",
+      "identity": "AAS-CYBER community college learner, age 31, part-time evening",
+      "backstory": "Balancing full-time employment and family care while progressing through AAS-CYBER milestones.",
+      "goals": [
+        "Complete 6 credits this term",
+        "Stay clear of registration holds",
+        "Track degree audit completion"
+      ],
+      "barriers": [
+        "Evening schedule conflicts",
+        "Unclear prerequisite sequence"
+      ],
+      "active_college_state": {
+        "program": "AAS-CYBER",
+        "enrolled_credits": 6,
+        "sap_status": "GOOD",
+        "oer_preferred": true
+      },
+      "actions_to_complete": [
+        "Review Degree Audit & AAS-CYBER remaining requirements",
+        "Register or adjust 2026FA CRN schedule with prereq check",
+        "Check Bursar balance & apply payment or institutional aid"
+      ],
+      "information_needed": [
+        "Degree progress %",
+        "Open CRN seats & OER status",
+        "Net balance after aid"
+      ],
+      "intent_definition": "Complete AAS-CYBER term milestones with clear cost, schedule, and support visibility.",
+      "recommended_app_area": "Student & Advising",
+      "required_blocks": [
+        "validate",
+        "money",
+        "audit"
+      ]
+    },
+    {
+      "persona_id": "p-024",
+      "category": "student",
+      "sub_role": "Credit Student",
+      "name": "Sanjay Gupta",
+      "identity": "AA-GENED community college learner, age 32, full-time",
+      "backstory": "Balancing campus work-study while progressing through AA-GENED milestones.",
+      "goals": [
+        "Complete 9 credits this term",
+        "Stay clear of registration holds",
+        "Track degree audit completion"
+      ],
+      "barriers": [
+        "Textbook & lab fee cost",
+        "Unclear prerequisite sequence"
+      ],
+      "active_college_state": {
+        "program": "AA-GENED",
+        "enrolled_credits": 9,
+        "sap_status": "GOOD",
+        "oer_preferred": true
+      },
+      "actions_to_complete": [
+        "Review Degree Audit & AA-GENED remaining requirements",
+        "Register or adjust 2026FA CRN schedule with prereq check",
+        "Check Bursar balance & apply payment or institutional aid"
+      ],
+      "information_needed": [
+        "Degree progress %",
+        "Open CRN seats & OER status",
+        "Net balance after aid"
+      ],
+      "intent_definition": "Complete AA-GENED term milestones with clear cost, schedule, and support visibility.",
+      "recommended_app_area": "Student & Advising",
+      "required_blocks": [
+        "validate",
+        "money",
+        "audit"
+      ]
+    },
+    {
+      "persona_id": "p-025",
+      "category": "student",
+      "sub_role": "Credit Student",
+      "name": "Savannah Brooks",
+      "identity": "AAS-WELD community college learner, age 33, part-time evening",
+      "backstory": "Balancing full-time employment and family care while progressing through AAS-WELD milestones.",
+      "goals": [
+        "Complete 12 credits this term",
+        "Stay clear of registration holds",
+        "Track degree audit completion"
+      ],
+      "barriers": [
+        "Evening schedule conflicts",
+        "Unclear prerequisite sequence"
+      ],
+      "active_college_state": {
+        "program": "AAS-WELD",
+        "enrolled_credits": 12,
+        "sap_status": "WARNING",
+        "oer_preferred": true
+      },
+      "actions_to_complete": [
+        "Review Degree Audit & AAS-WELD remaining requirements",
+        "Register or adjust 2026FA CRN schedule with prereq check",
+        "Check Bursar balance & apply payment or institutional aid"
+      ],
+      "information_needed": [
+        "Degree progress %",
+        "Open CRN seats & OER status",
+        "Net balance after aid"
+      ],
+      "intent_definition": "Complete AAS-WELD term milestones with clear cost, schedule, and support visibility.",
+      "recommended_app_area": "Student & Advising",
+      "required_blocks": [
+        "validate",
+        "money",
+        "audit"
+      ]
+    },
+    {
+      "persona_id": "p-026",
+      "category": "student",
+      "sub_role": "Workforce / CE Student",
+      "name": "Omar Farooq",
+      "identity": "CERT-PHLEB community college learner, age 34, full-time",
+      "backstory": "Balancing campus work-study while progressing through CERT-PHLEB milestones.",
+      "goals": [
+        "Complete 6 credits this term",
+        "Stay clear of registration holds",
+        "Track degree audit completion"
+      ],
+      "barriers": [
+        "Textbook & lab fee cost",
+        "Unclear prerequisite sequence"
+      ],
+      "active_college_state": {
+        "program": "CERT-PHLEB",
+        "enrolled_credits": 6,
+        "sap_status": "GOOD",
+        "oer_preferred": true
+      },
+      "actions_to_complete": [
+        "Review Degree Audit & CERT-PHLEB remaining requirements",
+        "Register or adjust 2026FA CRN schedule with prereq check",
+        "Check Bursar balance & apply payment or institutional aid"
+      ],
+      "information_needed": [
+        "Degree progress %",
+        "Open CRN seats & OER status",
+        "Net balance after aid"
+      ],
+      "intent_definition": "Complete CERT-PHLEB term milestones with clear cost, schedule, and support visibility.",
+      "recommended_app_area": "Student & Advising",
+      "required_blocks": [
+        "validate",
+        "money",
+        "audit"
+      ]
+    },
+    {
+      "persona_id": "p-027",
+      "category": "student",
+      "sub_role": "Credit Student",
+      "name": "Grace Callahan",
+      "identity": "AAS-ACCT community college learner, age 35, part-time evening",
+      "backstory": "Balancing full-time employment and family care while progressing through AAS-ACCT milestones.",
+      "goals": [
+        "Complete 9 credits this term",
+        "Stay clear of registration holds",
+        "Track degree audit completion"
+      ],
+      "barriers": [
+        "Evening schedule conflicts",
+        "Unclear prerequisite sequence"
+      ],
+      "active_college_state": {
+        "program": "AAS-ACCT",
+        "enrolled_credits": 9,
+        "sap_status": "GOOD",
+        "oer_preferred": true
+      },
+      "actions_to_complete": [
+        "Review Degree Audit & AAS-ACCT remaining requirements",
+        "Register or adjust 2026FA CRN schedule with prereq check",
+        "Check Bursar balance & apply payment or institutional aid"
+      ],
+      "information_needed": [
+        "Degree progress %",
+        "Open CRN seats & OER status",
+        "Net balance after aid"
+      ],
+      "intent_definition": "Complete AAS-ACCT term milestones with clear cost, schedule, and support visibility.",
+      "recommended_app_area": "Student & Advising",
+      "required_blocks": [
+        "validate",
+        "money",
+        "audit"
+      ]
+    },
+    {
+      "persona_id": "p-028",
+      "category": "student",
+      "sub_role": "Credit Student",
+      "name": "Gabriel Morales",
+      "identity": "ABE-ESL community college learner, age 36, full-time",
+      "backstory": "Balancing campus work-study while progressing through ABE-ESL milestones.",
+      "goals": [
+        "Complete 12 credits this term",
+        "Stay clear of registration holds",
+        "Track degree audit completion"
+      ],
+      "barriers": [
+        "Textbook & lab fee cost",
+        "Unclear prerequisite sequence"
+      ],
+      "active_college_state": {
+        "program": "ABE-ESL",
+        "enrolled_credits": 12,
+        "sap_status": "GOOD",
+        "oer_preferred": true
+      },
+      "actions_to_complete": [
+        "Review Degree Audit & ABE-ESL remaining requirements",
+        "Register or adjust 2026FA CRN schedule with prereq check",
+        "Check Bursar balance & apply payment or institutional aid"
+      ],
+      "information_needed": [
+        "Degree progress %",
+        "Open CRN seats & OER status",
+        "Net balance after aid"
+      ],
+      "intent_definition": "Complete ABE-ESL term milestones with clear cost, schedule, and support visibility.",
+      "recommended_app_area": "Student & Advising",
+      "required_blocks": [
+        "validate",
+        "money",
+        "audit"
+      ]
+    },
+    {
+      "persona_id": "p-029",
+      "category": "student",
+      "sub_role": "Credit Student",
+      "name": "kiara Jenkins",
+      "identity": "CDL-ELDT community college learner, age 37, part-time evening",
+      "backstory": "Balancing full-time employment and family care while progressing through CDL-ELDT milestones.",
+      "goals": [
+        "Complete 6 credits this term",
+        "Stay clear of registration holds",
+        "Track degree audit completion"
+      ],
+      "barriers": [
+        "Evening schedule conflicts",
+        "Unclear prerequisite sequence"
+      ],
+      "active_college_state": {
+        "program": "CDL-ELDT",
+        "enrolled_credits": 6,
+        "sap_status": "GOOD",
+        "oer_preferred": true
+      },
+      "actions_to_complete": [
+        "Review Degree Audit & CDL-ELDT remaining requirements",
+        "Register or adjust 2026FA CRN schedule with prereq check",
+        "Check Bursar balance & apply payment or institutional aid"
+      ],
+      "information_needed": [
+        "Degree progress %",
+        "Open CRN seats & OER status",
+        "Net balance after aid"
+      ],
+      "intent_definition": "Complete CDL-ELDT term milestones with clear cost, schedule, and support visibility.",
+      "recommended_app_area": "Student & Advising",
+      "required_blocks": [
+        "validate",
+        "money",
+        "audit"
+      ]
+    },
+    {
+      "persona_id": "p-030",
+      "category": "student",
+      "sub_role": "Credit Student",
+      "name": "Benji Takahashi",
+      "identity": "PRE-DENT community college learner, age 38, full-time",
+      "backstory": "Balancing campus work-study while progressing through PRE-DENT milestones.",
+      "goals": [
+        "Complete 9 credits this term",
+        "Stay clear of registration holds",
+        "Track degree audit completion"
+      ],
+      "barriers": [
+        "Textbook & lab fee cost",
+        "Unclear prerequisite sequence"
+      ],
+      "active_college_state": {
+        "program": "PRE-DENT",
+        "enrolled_credits": 9,
+        "sap_status": "GOOD",
+        "oer_preferred": true
+      },
+      "actions_to_complete": [
+        "Review Degree Audit & PRE-DENT remaining requirements",
+        "Register or adjust 2026FA CRN schedule with prereq check",
+        "Check Bursar balance & apply payment or institutional aid"
+      ],
+      "information_needed": [
+        "Degree progress %",
+        "Open CRN seats & OER status",
+        "Net balance after aid"
+      ],
+      "intent_definition": "Complete PRE-DENT term milestones with clear cost, schedule, and support visibility.",
+      "recommended_app_area": "Student & Advising",
+      "required_blocks": [
+        "validate",
+        "money",
+        "audit"
+      ]
+    },
+    {
+      "persona_id": "p-031",
+      "category": "faculty",
+      "sub_role": "Faculty",
+      "name": "Dr. Evelyn Keller",
+      "identity": "Full-Time Nursing Professor & Clinical Lead, 12 yrs service",
+      "backstory": "Leads NUR-201 clinicals across 3 partner hospitals and mentors adjunct clinical instructors.",
+      "goals": [
+        "Maintain 1:8 state board clinical ratio",
+        "Enforce non-compensatory bedside mastery",
+        "Manage 15-TLU FLAC load"
+      ],
+      "barriers": [
+        "Expired hospital MOU alerts",
+        "Clinical makeup scheduling"
+      ],
+      "active_college_state": {
+        "dept": "NURS",
+        "tlu_load": 15,
+        "overload_tlu": 2,
+        "clinical_ratio": "1:8"
+      },
+      "actions_to_complete": [
+        "Verify hospital MOU & CPR clearance for clinical roster",
+        "Submit blind rubric verdicts for NUR-201 artifacts",
+        "Review FLAC overload compensation statement"
+      ],
+      "information_needed": [
+        "Section clinical clearance summary",
+        "Blind IRR agreement alpha",
+        "FLAC load & overload pay"
+      ],
+      "intent_definition": "Deliver safe, accreditation-defensible nursing clinicals with transparent union load accounting.",
+      "recommended_app_area": "Faculty & Curriculum",
+      "required_blocks": [
+        "rbac",
+        "audit",
+        "money"
+      ]
+    },
+    {
+      "persona_id": "p-032",
+      "category": "faculty",
+      "sub_role": "Faculty",
+      "name": "Prof. Raymond Ortiz",
+      "identity": "Adjunct Welding & Fabrication Instructor (2 campuses)",
+      "backstory": "Teaches evening lab sections at Main and North Regional Center while keeping weekly hours under the 30h ACA threshold.",
+      "goals": [
+        "Stay compliant with 29h cross-dept ACA cap",
+        "Bid on fall evening welding sections by seniority",
+        "Log lab equipment safety lockouts"
+      ],
+      "barriers": [
+        "Cross-campus travel buffer",
+        "Adjunct seniority tie-breaking"
+      ],
+      "active_college_state": {
+        "dept": "WELD",
+        "weekly_hours": 26,
+        "seniority_rank": 4,
+        "campus": "MAIN+NORTH"
+      },
+      "actions_to_complete": [
+        "Submit seniority course bid for 2026FA Welding CRNs",
+        "Check cross-department ACA 30-hour guard",
+        "Open CMMS work order for faulty MIG welder"
+      ],
+      "information_needed": [
+        "Seniority bid priority",
+        "Cross-campus ACA hours",
+        "CMMS repair ticket status"
+      ],
+      "intent_definition": "Teach safely across campuses with predictable seniority scheduling and ACA protection.",
+      "recommended_app_area": "Finance, AP & Payroll",
+      "required_blocks": [
+        "time",
+        "booking",
+        "validate"
+      ]
+    },
+    {
+      "persona_id": "p-033",
+      "category": "faculty",
+      "sub_role": "Faculty",
+      "name": "Dr. Simone Laurent",
+      "identity": "Curriculum Committee Chair & Biology Professor",
+      "backstory": "Chairs the campus curriculum body ensuring every course change propagates cleanly to Catalog, Schedule, and LMS.",
+      "goals": [
+        "Enforce 34 CFR 600.2 credit-hour ratios",
+        "Run ripple impact before retiring BIO-105",
+        "Tag zero-cost OER sections"
+      ],
+      "barriers": [
+        "Manual catalog-to-LMS drift",
+        "Quorum tracking on proposals"
+      ],
+      "active_college_state": {
+        "dept": "BIOL",
+        "committee_role": "CHAIR",
+        "active_proposals": 3
+      },
+      "actions_to_complete": [
+        "Validate 34 CFR 600.2 lecture/lab credit-hour formula",
+        "Run downstream prerequisite ripple impact check",
+        "Publish approved course blueprint to LMS shells"
+      ],
+      "information_needed": [
+        "Ripple impact degree list",
+        "Credit-hour compliance status",
+        "LMS blueprint sync state"
+      ],
+      "intent_definition": "Keep Canon curriculum, Catalog, Schedule, and LMS 100% synchronized.",
+      "recommended_app_area": "Faculty & Curriculum",
+      "required_blocks": [
+        "workflow",
+        "validate",
+        "audit"
+      ]
+    },
+    {
+      "persona_id": "p-034",
+      "category": "faculty",
+      "sub_role": "Faculty",
+      "name": "Prof. Marcus Chen",
+      "identity": "Computer Science Faculty & WCAG Accessibility Lead",
+      "backstory": "Designs mobile-first OER programming courses with automated WCAG 2.1 AA checks and ADA 1.5x exam timers.",
+      "goals": [
+        "Pass WCAG 2.1 AA on all course assets",
+        "Apply ADA 1.5x extended exam timers",
+        "Track Last Date of Attendance (LDA)"
+      ],
+      "barriers": [
+        "PDF accessibility remediation",
+        "Manual exam timer overrides"
+      ],
+      "active_college_state": {
+        "dept": "CS",
+        "oer_adopted": true,
+        "wcag_pass": true
+      },
+      "actions_to_complete": [
+        "Run WCAG 2.1 AA gate on CS-101 lab packet",
+        "Apply 1.5x ADA multiplier for approved student",
+        "Verify KR-20 psychometric reliability on midterm"
+      ],
+      "information_needed": [
+        "WCAG issue list",
+        "ADA effective timer minutes",
+        "Item-level KR-20 score"
+      ],
+      "intent_definition": "Deliver accessible, psychometrically sound CS instruction.",
+      "recommended_app_area": "Faculty & Curriculum",
+      "required_blocks": [
+        "validate",
+        "audit",
+        "rbac"
+      ]
+    },
+    {
+      "persona_id": "p-035",
+      "category": "faculty",
+      "sub_role": "Faculty",
+      "name": "Dr. Anita Rao",
+      "identity": "Full-Time Chemistry Faculty & Sabbatical Applicant",
+      "backstory": "Tenured 9-year faculty member applying for a one-semester sabbatical to build open-source lab simulations.",
+      "goals": [
+        "Submit CBA sabbatical leave request",
+        "Verify replacement section coverage",
+        "Complete 5-year program viability review"
+      ],
+      "barriers": [
+        "Sabbatical replacement budget",
+        "Incomplete grade auto-lapse"
+      ],
+      "active_college_state": {
+        "dept": "CHEM",
+        "years_service": 9,
+        "leave_eligible": true
+      },
+      "actions_to_complete": [
+        "Submit sabbatical leave check under CBA rules",
+        "Review 5-year Chemistry program margin & completers",
+        "Post final grades with incomplete auto-lapse date"
+      ],
+      "information_needed": [
+        "CBA leave balance",
+        "5-year program viability tier",
+        "Roster grade status"
+      ],
+      "intent_definition": "Plan sabbatical cleanly while maintaining program viability and grading compliance.",
+      "recommended_app_area": "Finance, AP & Payroll",
+      "required_blocks": [
+        "workflow",
+        "money",
+        "audit"
+      ]
+    },
+    {
+      "persona_id": "p-036",
+      "category": "faculty",
+      "sub_role": "Full-Time Faculty",
+      "name": "Prof. Garrett Vance",
+      "identity": "Full-Time NURS Instructor, 2 yrs teaching",
+      "backstory": "Leads core degree courses, advises students, and serves on curriculum review.",
+      "goals": [
+        "Deliver high-alignment NURS instruction",
+        "Submit timely census & final grades",
+        "Receive accurate FLAC/payroll pay"
+      ],
+      "barriers": [
+        "Lab equipment & rubric calibration workload"
+      ],
+      "active_college_state": {
+        "dept": "NURS",
+        "employment": "FULL_TIME",
+        "tlu": 15,
+        "wcag_checked": true
+      },
+      "actions_to_complete": [
+        "Verify section roster & census attendance for NURS",
+        "Evaluate student competency artifacts & post final grades",
+        "Review FLAC teaching load & payroll stub deductions"
+      ],
+      "information_needed": [
+        "Section roster & hold flags",
+        "Rubric IRR & WCAG pass status",
+        "FLAC TLU & net pay"
+      ],
+      "intent_definition": "Teach NURS cleanly with synchronized LMS shells, fair FLAC pay, and defensible grading.",
+      "recommended_app_area": "Faculty & Curriculum",
+      "required_blocks": [
+        "rbac",
+        "audit",
+        "money"
+      ]
+    },
+    {
+      "persona_id": "p-037",
+      "category": "faculty",
+      "sub_role": "Adjunct Faculty",
+      "name": "Dr. Linnea Bergstrom",
+      "identity": "Adjunct CS Instructor, 3 yrs teaching",
+      "backstory": "Teaches evening/hybrid sections while tracking ACA 30-hour limits.",
+      "goals": [
+        "Deliver high-alignment CS instruction",
+        "Submit timely census & final grades",
+        "Receive accurate FLAC/payroll pay"
+      ],
+      "barriers": [
+        "Cross-campus prep time & ACA cap"
+      ],
+      "active_college_state": {
+        "dept": "CS",
+        "employment": "ADJUNCT",
+        "tlu": 6,
+        "wcag_checked": true
+      },
+      "actions_to_complete": [
+        "Verify section roster & census attendance for CS",
+        "Evaluate student competency artifacts & post final grades",
+        "Review FLAC teaching load & payroll stub deductions"
+      ],
+      "information_needed": [
+        "Section roster & hold flags",
+        "Rubric IRR & WCAG pass status",
+        "FLAC TLU & net pay"
+      ],
+      "intent_definition": "Teach CS cleanly with synchronized LMS shells, fair FLAC pay, and defensible grading.",
+      "recommended_app_area": "Faculty & Curriculum",
+      "required_blocks": [
+        "rbac",
+        "audit",
+        "money"
+      ]
+    },
+    {
+      "persona_id": "p-038",
+      "category": "faculty",
+      "sub_role": "Full-Time Faculty",
+      "name": "Prof. Hector Salgado",
+      "identity": "Full-Time ENGL Instructor, 4 yrs teaching",
+      "backstory": "Leads core degree courses, advises students, and serves on curriculum review.",
+      "goals": [
+        "Deliver high-alignment ENGL instruction",
+        "Submit timely census & final grades",
+        "Receive accurate FLAC/payroll pay"
+      ],
+      "barriers": [
+        "Lab equipment & rubric calibration workload"
+      ],
+      "active_college_state": {
+        "dept": "ENGL",
+        "employment": "FULL_TIME",
+        "tlu": 15,
+        "wcag_checked": true
+      },
+      "actions_to_complete": [
+        "Verify section roster & census attendance for ENGL",
+        "Evaluate student competency artifacts & post final grades",
+        "Review FLAC teaching load & payroll stub deductions"
+      ],
+      "information_needed": [
+        "Section roster & hold flags",
+        "Rubric IRR & WCAG pass status",
+        "FLAC TLU & net pay"
+      ],
+      "intent_definition": "Teach ENGL cleanly with synchronized LMS shells, fair FLAC pay, and defensible grading.",
+      "recommended_app_area": "Faculty & Curriculum",
+      "required_blocks": [
+        "rbac",
+        "audit",
+        "money"
+      ]
+    },
+    {
+      "persona_id": "p-039",
+      "category": "faculty",
+      "sub_role": "Adjunct Faculty",
+      "name": "Dr. Nadia Okafor",
+      "identity": "Adjunct MATH Instructor, 5 yrs teaching",
+      "backstory": "Teaches evening/hybrid sections while tracking ACA 30-hour limits.",
+      "goals": [
+        "Deliver high-alignment MATH instruction",
+        "Submit timely census & final grades",
+        "Receive accurate FLAC/payroll pay"
+      ],
+      "barriers": [
+        "Cross-campus prep time & ACA cap"
+      ],
+      "active_college_state": {
+        "dept": "MATH",
+        "employment": "ADJUNCT",
+        "tlu": 6,
+        "wcag_checked": true
+      },
+      "actions_to_complete": [
+        "Verify section roster & census attendance for MATH",
+        "Evaluate student competency artifacts & post final grades",
+        "Review FLAC teaching load & payroll stub deductions"
+      ],
+      "information_needed": [
+        "Section roster & hold flags",
+        "Rubric IRR & WCAG pass status",
+        "FLAC TLU & net pay"
+      ],
+      "intent_definition": "Teach MATH cleanly with synchronized LMS shells, fair FLAC pay, and defensible grading.",
+      "recommended_app_area": "Faculty & Curriculum",
+      "required_blocks": [
+        "rbac",
+        "audit",
+        "money"
+      ]
+    },
+    {
+      "persona_id": "p-040",
+      "category": "faculty",
+      "sub_role": "Full-Time Faculty",
+      "name": "Prof. Thomas McAllister",
+      "identity": "Full-Time WELD Instructor, 6 yrs teaching",
+      "backstory": "Leads core degree courses, advises students, and serves on curriculum review.",
+      "goals": [
+        "Deliver high-alignment WELD instruction",
+        "Submit timely census & final grades",
+        "Receive accurate FLAC/payroll pay"
+      ],
+      "barriers": [
+        "Lab equipment & rubric calibration workload"
+      ],
+      "active_college_state": {
+        "dept": "WELD",
+        "employment": "FULL_TIME",
+        "tlu": 15,
+        "wcag_checked": true
+      },
+      "actions_to_complete": [
+        "Verify section roster & census attendance for WELD",
+        "Evaluate student competency artifacts & post final grades",
+        "Review FLAC teaching load & payroll stub deductions"
+      ],
+      "information_needed": [
+        "Section roster & hold flags",
+        "Rubric IRR & WCAG pass status",
+        "FLAC TLU & net pay"
+      ],
+      "intent_definition": "Teach WELD cleanly with synchronized LMS shells, fair FLAC pay, and defensible grading.",
+      "recommended_app_area": "Faculty & Curriculum",
+      "required_blocks": [
+        "rbac",
+        "audit",
+        "money"
+      ]
+    },
+    {
+      "persona_id": "p-041",
+      "category": "faculty",
+      "sub_role": "Adjunct Faculty",
+      "name": "Dr. Mei-Hua Wu",
+      "identity": "Adjunct BIOL Instructor, 7 yrs teaching",
+      "backstory": "Teaches evening/hybrid sections while tracking ACA 30-hour limits.",
+      "goals": [
+        "Deliver high-alignment BIOL instruction",
+        "Submit timely census & final grades",
+        "Receive accurate FLAC/payroll pay"
+      ],
+      "barriers": [
+        "Cross-campus prep time & ACA cap"
+      ],
+      "active_college_state": {
+        "dept": "BIOL",
+        "employment": "ADJUNCT",
+        "tlu": 6,
+        "wcag_checked": true
+      },
+      "actions_to_complete": [
+        "Verify section roster & census attendance for BIOL",
+        "Evaluate student competency artifacts & post final grades",
+        "Review FLAC teaching load & payroll stub deductions"
+      ],
+      "information_needed": [
+        "Section roster & hold flags",
+        "Rubric IRR & WCAG pass status",
+        "FLAC TLU & net pay"
+      ],
+      "intent_definition": "Teach BIOL cleanly with synchronized LMS shells, fair FLAC pay, and defensible grading.",
+      "recommended_app_area": "Faculty & Curriculum",
+      "required_blocks": [
+        "rbac",
+        "audit",
+        "money"
+      ]
+    },
+    {
+      "persona_id": "p-042",
+      "category": "faculty",
+      "sub_role": "Full-Time Faculty",
+      "name": "Prof. Samuel Goldstein",
+      "identity": "Full-Time ACCT Instructor, 8 yrs teaching",
+      "backstory": "Leads core degree courses, advises students, and serves on curriculum review.",
+      "goals": [
+        "Deliver high-alignment ACCT instruction",
+        "Submit timely census & final grades",
+        "Receive accurate FLAC/payroll pay"
+      ],
+      "barriers": [
+        "Lab equipment & rubric calibration workload"
+      ],
+      "active_college_state": {
+        "dept": "ACCT",
+        "employment": "FULL_TIME",
+        "tlu": 15,
+        "wcag_checked": true
+      },
+      "actions_to_complete": [
+        "Verify section roster & census attendance for ACCT",
+        "Evaluate student competency artifacts & post final grades",
+        "Review FLAC teaching load & payroll stub deductions"
+      ],
+      "information_needed": [
+        "Section roster & hold flags",
+        "Rubric IRR & WCAG pass status",
+        "FLAC TLU & net pay"
+      ],
+      "intent_definition": "Teach ACCT cleanly with synchronized LMS shells, fair FLAC pay, and defensible grading.",
+      "recommended_app_area": "Faculty & Curriculum",
+      "required_blocks": [
+        "rbac",
+        "audit",
+        "money"
+      ]
+    },
+    {
+      "persona_id": "p-043",
+      "category": "faculty",
+      "sub_role": "Adjunct Faculty",
+      "name": "Dr. Carmen Delgado",
+      "identity": "Adjunct AUTO Instructor, 9 yrs teaching",
+      "backstory": "Teaches evening/hybrid sections while tracking ACA 30-hour limits.",
+      "goals": [
+        "Deliver high-alignment AUTO instruction",
+        "Submit timely census & final grades",
+        "Receive accurate FLAC/payroll pay"
+      ],
+      "barriers": [
+        "Cross-campus prep time & ACA cap"
+      ],
+      "active_college_state": {
+        "dept": "AUTO",
+        "employment": "ADJUNCT",
+        "tlu": 6,
+        "wcag_checked": true
+      },
+      "actions_to_complete": [
+        "Verify section roster & census attendance for AUTO",
+        "Evaluate student competency artifacts & post final grades",
+        "Review FLAC teaching load & payroll stub deductions"
+      ],
+      "information_needed": [
+        "Section roster & hold flags",
+        "Rubric IRR & WCAG pass status",
+        "FLAC TLU & net pay"
+      ],
+      "intent_definition": "Teach AUTO cleanly with synchronized LMS shells, fair FLAC pay, and defensible grading.",
+      "recommended_app_area": "Faculty & Curriculum",
+      "required_blocks": [
+        "rbac",
+        "audit",
+        "money"
+      ]
+    },
+    {
+      "persona_id": "p-044",
+      "category": "faculty",
+      "sub_role": "Full-Time Faculty",
+      "name": "Prof. Derek Holloway",
+      "identity": "Full-Time NURS Instructor, 10 yrs teaching",
+      "backstory": "Leads core degree courses, advises students, and serves on curriculum review.",
+      "goals": [
+        "Deliver high-alignment NURS instruction",
+        "Submit timely census & final grades",
+        "Receive accurate FLAC/payroll pay"
+      ],
+      "barriers": [
+        "Lab equipment & rubric calibration workload"
+      ],
+      "active_college_state": {
+        "dept": "NURS",
+        "employment": "FULL_TIME",
+        "tlu": 15,
+        "wcag_checked": true
+      },
+      "actions_to_complete": [
+        "Verify section roster & census attendance for NURS",
+        "Evaluate student competency artifacts & post final grades",
+        "Review FLAC teaching load & payroll stub deductions"
+      ],
+      "information_needed": [
+        "Section roster & hold flags",
+        "Rubric IRR & WCAG pass status",
+        "FLAC TLU & net pay"
+      ],
+      "intent_definition": "Teach NURS cleanly with synchronized LMS shells, fair FLAC pay, and defensible grading.",
+      "recommended_app_area": "Faculty & Curriculum",
+      "required_blocks": [
+        "rbac",
+        "audit",
+        "money"
+      ]
+    },
+    {
+      "persona_id": "p-045",
+      "category": "faculty",
+      "sub_role": "Adjunct Faculty",
+      "name": "Dr. Fatima Al-Zahra",
+      "identity": "Adjunct CS Instructor, 11 yrs teaching",
+      "backstory": "Teaches evening/hybrid sections while tracking ACA 30-hour limits.",
+      "goals": [
+        "Deliver high-alignment CS instruction",
+        "Submit timely census & final grades",
+        "Receive accurate FLAC/payroll pay"
+      ],
+      "barriers": [
+        "Cross-campus prep time & ACA cap"
+      ],
+      "active_college_state": {
+        "dept": "CS",
+        "employment": "ADJUNCT",
+        "tlu": 6,
+        "wcag_checked": true
+      },
+      "actions_to_complete": [
+        "Verify section roster & census attendance for CS",
+        "Evaluate student competency artifacts & post final grades",
+        "Review FLAC teaching load & payroll stub deductions"
+      ],
+      "information_needed": [
+        "Section roster & hold flags",
+        "Rubric IRR & WCAG pass status",
+        "FLAC TLU & net pay"
+      ],
+      "intent_definition": "Teach CS cleanly with synchronized LMS shells, fair FLAC pay, and defensible grading.",
+      "recommended_app_area": "Faculty & Curriculum",
+      "required_blocks": [
+        "rbac",
+        "audit",
+        "money"
+      ]
+    },
+    {
+      "persona_id": "p-046",
+      "category": "faculty",
+      "sub_role": "Full-Time Faculty",
+      "name": "Prof. Kevin ODonnell",
+      "identity": "Full-Time ENGL Instructor, 12 yrs teaching",
+      "backstory": "Leads core degree courses, advises students, and serves on curriculum review.",
+      "goals": [
+        "Deliver high-alignment ENGL instruction",
+        "Submit timely census & final grades",
+        "Receive accurate FLAC/payroll pay"
+      ],
+      "barriers": [
+        "Lab equipment & rubric calibration workload"
+      ],
+      "active_college_state": {
+        "dept": "ENGL",
+        "employment": "FULL_TIME",
+        "tlu": 15,
+        "wcag_checked": true
+      },
+      "actions_to_complete": [
+        "Verify section roster & census attendance for ENGL",
+        "Evaluate student competency artifacts & post final grades",
+        "Review FLAC teaching load & payroll stub deductions"
+      ],
+      "information_needed": [
+        "Section roster & hold flags",
+        "Rubric IRR & WCAG pass status",
+        "FLAC TLU & net pay"
+      ],
+      "intent_definition": "Teach ENGL cleanly with synchronized LMS shells, fair FLAC pay, and defensible grading.",
+      "recommended_app_area": "Faculty & Curriculum",
+      "required_blocks": [
+        "rbac",
+        "audit",
+        "money"
+      ]
+    },
+    {
+      "persona_id": "p-047",
+      "category": "faculty",
+      "sub_role": "Adjunct Faculty",
+      "name": "Dr. Angela Rossi",
+      "identity": "Adjunct MATH Instructor, 13 yrs teaching",
+      "backstory": "Teaches evening/hybrid sections while tracking ACA 30-hour limits.",
+      "goals": [
+        "Deliver high-alignment MATH instruction",
+        "Submit timely census & final grades",
+        "Receive accurate FLAC/payroll pay"
+      ],
+      "barriers": [
+        "Cross-campus prep time & ACA cap"
+      ],
+      "active_college_state": {
+        "dept": "MATH",
+        "employment": "ADJUNCT",
+        "tlu": 6,
+        "wcag_checked": true
+      },
+      "actions_to_complete": [
+        "Verify section roster & census attendance for MATH",
+        "Evaluate student competency artifacts & post final grades",
+        "Review FLAC teaching load & payroll stub deductions"
+      ],
+      "information_needed": [
+        "Section roster & hold flags",
+        "Rubric IRR & WCAG pass status",
+        "FLAC TLU & net pay"
+      ],
+      "intent_definition": "Teach MATH cleanly with synchronized LMS shells, fair FLAC pay, and defensible grading.",
+      "recommended_app_area": "Faculty & Curriculum",
+      "required_blocks": [
+        "rbac",
+        "audit",
+        "money"
+      ]
+    },
+    {
+      "persona_id": "p-048",
+      "category": "faculty",
+      "sub_role": "Full-Time Faculty",
+      "name": "Prof. Brandon Tate",
+      "identity": "Full-Time WELD Instructor, 14 yrs teaching",
+      "backstory": "Leads core degree courses, advises students, and serves on curriculum review.",
+      "goals": [
+        "Deliver high-alignment WELD instruction",
+        "Submit timely census & final grades",
+        "Receive accurate FLAC/payroll pay"
+      ],
+      "barriers": [
+        "Lab equipment & rubric calibration workload"
+      ],
+      "active_college_state": {
+        "dept": "WELD",
+        "employment": "FULL_TIME",
+        "tlu": 15,
+        "wcag_checked": true
+      },
+      "actions_to_complete": [
+        "Verify section roster & census attendance for WELD",
+        "Evaluate student competency artifacts & post final grades",
+        "Review FLAC teaching load & payroll stub deductions"
+      ],
+      "information_needed": [
+        "Section roster & hold flags",
+        "Rubric IRR & WCAG pass status",
+        "FLAC TLU & net pay"
+      ],
+      "intent_definition": "Teach WELD cleanly with synchronized LMS shells, fair FLAC pay, and defensible grading.",
+      "recommended_app_area": "Faculty & Curriculum",
+      "required_blocks": [
+        "rbac",
+        "audit",
+        "money"
+      ]
+    },
+    {
+      "persona_id": "p-049",
+      "category": "faculty",
+      "sub_role": "Adjunct Faculty",
+      "name": "Dr. Yael Shapira",
+      "identity": "Adjunct BIOL Instructor, 15 yrs teaching",
+      "backstory": "Teaches evening/hybrid sections while tracking ACA 30-hour limits.",
+      "goals": [
+        "Deliver high-alignment BIOL instruction",
+        "Submit timely census & final grades",
+        "Receive accurate FLAC/payroll pay"
+      ],
+      "barriers": [
+        "Cross-campus prep time & ACA cap"
+      ],
+      "active_college_state": {
+        "dept": "BIOL",
+        "employment": "ADJUNCT",
+        "tlu": 6,
+        "wcag_checked": true
+      },
+      "actions_to_complete": [
+        "Verify section roster & census attendance for BIOL",
+        "Evaluate student competency artifacts & post final grades",
+        "Review FLAC teaching load & payroll stub deductions"
+      ],
+      "information_needed": [
+        "Section roster & hold flags",
+        "Rubric IRR & WCAG pass status",
+        "FLAC TLU & net pay"
+      ],
+      "intent_definition": "Teach BIOL cleanly with synchronized LMS shells, fair FLAC pay, and defensible grading.",
+      "recommended_app_area": "Faculty & Curriculum",
+      "required_blocks": [
+        "rbac",
+        "audit",
+        "money"
+      ]
+    },
+    {
+      "persona_id": "p-050",
+      "category": "faculty",
+      "sub_role": "Full-Time Faculty",
+      "name": "Prof. Victor Nguyen",
+      "identity": "Full-Time ACCT Instructor, 2 yrs teaching",
+      "backstory": "Leads core degree courses, advises students, and serves on curriculum review.",
+      "goals": [
+        "Deliver high-alignment ACCT instruction",
+        "Submit timely census & final grades",
+        "Receive accurate FLAC/payroll pay"
+      ],
+      "barriers": [
+        "Lab equipment & rubric calibration workload"
+      ],
+      "active_college_state": {
+        "dept": "ACCT",
+        "employment": "FULL_TIME",
+        "tlu": 15,
+        "wcag_checked": true
+      },
+      "actions_to_complete": [
+        "Verify section roster & census attendance for ACCT",
+        "Evaluate student competency artifacts & post final grades",
+        "Review FLAC teaching load & payroll stub deductions"
+      ],
+      "information_needed": [
+        "Section roster & hold flags",
+        "Rubric IRR & WCAG pass status",
+        "FLAC TLU & net pay"
+      ],
+      "intent_definition": "Teach ACCT cleanly with synchronized LMS shells, fair FLAC pay, and defensible grading.",
+      "recommended_app_area": "Faculty & Curriculum",
+      "required_blocks": [
+        "rbac",
+        "audit",
+        "money"
+      ]
+    },
+    {
+      "persona_id": "p-051",
+      "category": "faculty",
+      "sub_role": "Adjunct Faculty",
+      "name": "Dr. Denise Washington",
+      "identity": "Adjunct AUTO Instructor, 3 yrs teaching",
+      "backstory": "Teaches evening/hybrid sections while tracking ACA 30-hour limits.",
+      "goals": [
+        "Deliver high-alignment AUTO instruction",
+        "Submit timely census & final grades",
+        "Receive accurate FLAC/payroll pay"
+      ],
+      "barriers": [
+        "Cross-campus prep time & ACA cap"
+      ],
+      "active_college_state": {
+        "dept": "AUTO",
+        "employment": "ADJUNCT",
+        "tlu": 6,
+        "wcag_checked": true
+      },
+      "actions_to_complete": [
+        "Verify section roster & census attendance for AUTO",
+        "Evaluate student competency artifacts & post final grades",
+        "Review FLAC teaching load & payroll stub deductions"
+      ],
+      "information_needed": [
+        "Section roster & hold flags",
+        "Rubric IRR & WCAG pass status",
+        "FLAC TLU & net pay"
+      ],
+      "intent_definition": "Teach AUTO cleanly with synchronized LMS shells, fair FLAC pay, and defensible grading.",
+      "recommended_app_area": "Faculty & Curriculum",
+      "required_blocks": [
+        "rbac",
+        "audit",
+        "money"
+      ]
+    },
+    {
+      "persona_id": "p-052",
+      "category": "faculty",
+      "sub_role": "Full-Time Faculty",
+      "name": "Prof. Gregory Novak",
+      "identity": "Full-Time NURS Instructor, 4 yrs teaching",
+      "backstory": "Leads core degree courses, advises students, and serves on curriculum review.",
+      "goals": [
+        "Deliver high-alignment NURS instruction",
+        "Submit timely census & final grades",
+        "Receive accurate FLAC/payroll pay"
+      ],
+      "barriers": [
+        "Lab equipment & rubric calibration workload"
+      ],
+      "active_college_state": {
+        "dept": "NURS",
+        "employment": "FULL_TIME",
+        "tlu": 15,
+        "wcag_checked": true
+      },
+      "actions_to_complete": [
+        "Verify section roster & census attendance for NURS",
+        "Evaluate student competency artifacts & post final grades",
+        "Review FLAC teaching load & payroll stub deductions"
+      ],
+      "information_needed": [
+        "Section roster & hold flags",
+        "Rubric IRR & WCAG pass status",
+        "FLAC TLU & net pay"
+      ],
+      "intent_definition": "Teach NURS cleanly with synchronized LMS shells, fair FLAC pay, and defensible grading.",
+      "recommended_app_area": "Faculty & Curriculum",
+      "required_blocks": [
+        "rbac",
+        "audit",
+        "money"
+      ]
+    },
+    {
+      "persona_id": "p-053",
+      "category": "faculty",
+      "sub_role": "Adjunct Faculty",
+      "name": "Dr. Priya Ramanathan",
+      "identity": "Adjunct CS Instructor, 5 yrs teaching",
+      "backstory": "Teaches evening/hybrid sections while tracking ACA 30-hour limits.",
+      "goals": [
+        "Deliver high-alignment CS instruction",
+        "Submit timely census & final grades",
+        "Receive accurate FLAC/payroll pay"
+      ],
+      "barriers": [
+        "Cross-campus prep time & ACA cap"
+      ],
+      "active_college_state": {
+        "dept": "CS",
+        "employment": "ADJUNCT",
+        "tlu": 6,
+        "wcag_checked": true
+      },
+      "actions_to_complete": [
+        "Verify section roster & census attendance for CS",
+        "Evaluate student competency artifacts & post final grades",
+        "Review FLAC teaching load & payroll stub deductions"
+      ],
+      "information_needed": [
+        "Section roster & hold flags",
+        "Rubric IRR & WCAG pass status",
+        "FLAC TLU & net pay"
+      ],
+      "intent_definition": "Teach CS cleanly with synchronized LMS shells, fair FLAC pay, and defensible grading.",
+      "recommended_app_area": "Faculty & Curriculum",
+      "required_blocks": [
+        "rbac",
+        "audit",
+        "money"
+      ]
+    },
+    {
+      "persona_id": "p-054",
+      "category": "faculty",
+      "sub_role": "Full-Time Faculty",
+      "name": "Prof. Luis Mendoza",
+      "identity": "Full-Time ENGL Instructor, 6 yrs teaching",
+      "backstory": "Leads core degree courses, advises students, and serves on curriculum review.",
+      "goals": [
+        "Deliver high-alignment ENGL instruction",
+        "Submit timely census & final grades",
+        "Receive accurate FLAC/payroll pay"
+      ],
+      "barriers": [
+        "Lab equipment & rubric calibration workload"
+      ],
+      "active_college_state": {
+        "dept": "ENGL",
+        "employment": "FULL_TIME",
+        "tlu": 15,
+        "wcag_checked": true
+      },
+      "actions_to_complete": [
+        "Verify section roster & census attendance for ENGL",
+        "Evaluate student competency artifacts & post final grades",
+        "Review FLAC teaching load & payroll stub deductions"
+      ],
+      "information_needed": [
+        "Section roster & hold flags",
+        "Rubric IRR & WCAG pass status",
+        "FLAC TLU & net pay"
+      ],
+      "intent_definition": "Teach ENGL cleanly with synchronized LMS shells, fair FLAC pay, and defensible grading.",
+      "recommended_app_area": "Faculty & Curriculum",
+      "required_blocks": [
+        "rbac",
+        "audit",
+        "money"
+      ]
+    },
+    {
+      "persona_id": "p-055",
+      "category": "faculty",
+      "sub_role": "Adjunct Faculty",
+      "name": "Dr. Claire Beaumont",
+      "identity": "Adjunct MATH Instructor, 7 yrs teaching",
+      "backstory": "Teaches evening/hybrid sections while tracking ACA 30-hour limits.",
+      "goals": [
+        "Deliver high-alignment MATH instruction",
+        "Submit timely census & final grades",
+        "Receive accurate FLAC/payroll pay"
+      ],
+      "barriers": [
+        "Cross-campus prep time & ACA cap"
+      ],
+      "active_college_state": {
+        "dept": "MATH",
+        "employment": "ADJUNCT",
+        "tlu": 6,
+        "wcag_checked": true
+      },
+      "actions_to_complete": [
+        "Verify section roster & census attendance for MATH",
+        "Evaluate student competency artifacts & post final grades",
+        "Review FLAC teaching load & payroll stub deductions"
+      ],
+      "information_needed": [
+        "Section roster & hold flags",
+        "Rubric IRR & WCAG pass status",
+        "FLAC TLU & net pay"
+      ],
+      "intent_definition": "Teach MATH cleanly with synchronized LMS shells, fair FLAC pay, and defensible grading.",
+      "recommended_app_area": "Faculty & Curriculum",
+      "required_blocks": [
+        "rbac",
+        "audit",
+        "money"
+      ]
+    },
+    {
+      "persona_id": "p-056",
+      "category": "faculty",
+      "sub_role": "Full-Time Faculty",
+      "name": "Prof. Arthur Pendelton",
+      "identity": "Full-Time WELD Instructor, 8 yrs teaching",
+      "backstory": "Leads core degree courses, advises students, and serves on curriculum review.",
+      "goals": [
+        "Deliver high-alignment WELD instruction",
+        "Submit timely census & final grades",
+        "Receive accurate FLAC/payroll pay"
+      ],
+      "barriers": [
+        "Lab equipment & rubric calibration workload"
+      ],
+      "active_college_state": {
+        "dept": "WELD",
+        "employment": "FULL_TIME",
+        "tlu": 15,
+        "wcag_checked": true
+      },
+      "actions_to_complete": [
+        "Verify section roster & census attendance for WELD",
+        "Evaluate student competency artifacts & post final grades",
+        "Review FLAC teaching load & payroll stub deductions"
+      ],
+      "information_needed": [
+        "Section roster & hold flags",
+        "Rubric IRR & WCAG pass status",
+        "FLAC TLU & net pay"
+      ],
+      "intent_definition": "Teach WELD cleanly with synchronized LMS shells, fair FLAC pay, and defensible grading.",
+      "recommended_app_area": "Faculty & Curriculum",
+      "required_blocks": [
+        "rbac",
+        "audit",
+        "money"
+      ]
+    },
+    {
+      "persona_id": "p-057",
+      "category": "faculty",
+      "sub_role": "Adjunct Faculty",
+      "name": "Dr. Keiko Watanabe",
+      "identity": "Adjunct BIOL Instructor, 9 yrs teaching",
+      "backstory": "Teaches evening/hybrid sections while tracking ACA 30-hour limits.",
+      "goals": [
+        "Deliver high-alignment BIOL instruction",
+        "Submit timely census & final grades",
+        "Receive accurate FLAC/payroll pay"
+      ],
+      "barriers": [
+        "Cross-campus prep time & ACA cap"
+      ],
+      "active_college_state": {
+        "dept": "BIOL",
+        "employment": "ADJUNCT",
+        "tlu": 6,
+        "wcag_checked": true
+      },
+      "actions_to_complete": [
+        "Verify section roster & census attendance for BIOL",
+        "Evaluate student competency artifacts & post final grades",
+        "Review FLAC teaching load & payroll stub deductions"
+      ],
+      "information_needed": [
+        "Section roster & hold flags",
+        "Rubric IRR & WCAG pass status",
+        "FLAC TLU & net pay"
+      ],
+      "intent_definition": "Teach BIOL cleanly with synchronized LMS shells, fair FLAC pay, and defensible grading.",
+      "recommended_app_area": "Faculty & Curriculum",
+      "required_blocks": [
+        "rbac",
+        "audit",
+        "money"
+      ]
+    },
+    {
+      "persona_id": "p-058",
+      "category": "faculty",
+      "sub_role": "Full-Time Faculty",
+      "name": "Prof. Jamal Crawford",
+      "identity": "Full-Time ACCT Instructor, 10 yrs teaching",
+      "backstory": "Leads core degree courses, advises students, and serves on curriculum review.",
+      "goals": [
+        "Deliver high-alignment ACCT instruction",
+        "Submit timely census & final grades",
+        "Receive accurate FLAC/payroll pay"
+      ],
+      "barriers": [
+        "Lab equipment & rubric calibration workload"
+      ],
+      "active_college_state": {
+        "dept": "ACCT",
+        "employment": "FULL_TIME",
+        "tlu": 15,
+        "wcag_checked": true
+      },
+      "actions_to_complete": [
+        "Verify section roster & census attendance for ACCT",
+        "Evaluate student competency artifacts & post final grades",
+        "Review FLAC teaching load & payroll stub deductions"
+      ],
+      "information_needed": [
+        "Section roster & hold flags",
+        "Rubric IRR & WCAG pass status",
+        "FLAC TLU & net pay"
+      ],
+      "intent_definition": "Teach ACCT cleanly with synchronized LMS shells, fair FLAC pay, and defensible grading.",
+      "recommended_app_area": "Faculty & Curriculum",
+      "required_blocks": [
+        "rbac",
+        "audit",
+        "money"
+      ]
+    },
+    {
+      "persona_id": "p-059",
+      "category": "faculty",
+      "sub_role": "Adjunct Faculty",
+      "name": "Dr. Miriam Klein",
+      "identity": "Adjunct AUTO Instructor, 11 yrs teaching",
+      "backstory": "Teaches evening/hybrid sections while tracking ACA 30-hour limits.",
+      "goals": [
+        "Deliver high-alignment AUTO instruction",
+        "Submit timely census & final grades",
+        "Receive accurate FLAC/payroll pay"
+      ],
+      "barriers": [
+        "Cross-campus prep time & ACA cap"
+      ],
+      "active_college_state": {
+        "dept": "AUTO",
+        "employment": "ADJUNCT",
+        "tlu": 6,
+        "wcag_checked": true
+      },
+      "actions_to_complete": [
+        "Verify section roster & census attendance for AUTO",
+        "Evaluate student competency artifacts & post final grades",
+        "Review FLAC teaching load & payroll stub deductions"
+      ],
+      "information_needed": [
+        "Section roster & hold flags",
+        "Rubric IRR & WCAG pass status",
+        "FLAC TLU & net pay"
+      ],
+      "intent_definition": "Teach AUTO cleanly with synchronized LMS shells, fair FLAC pay, and defensible grading.",
+      "recommended_app_area": "Faculty & Curriculum",
+      "required_blocks": [
+        "rbac",
+        "audit",
+        "money"
+      ]
+    },
+    {
+      "persona_id": "p-060",
+      "category": "faculty",
+      "sub_role": "Full-Time Faculty",
+      "name": "Prof. Oscar Lindholm",
+      "identity": "Full-Time NURS Instructor, 12 yrs teaching",
+      "backstory": "Leads core degree courses, advises students, and serves on curriculum review.",
+      "goals": [
+        "Deliver high-alignment NURS instruction",
+        "Submit timely census & final grades",
+        "Receive accurate FLAC/payroll pay"
+      ],
+      "barriers": [
+        "Lab equipment & rubric calibration workload"
+      ],
+      "active_college_state": {
+        "dept": "NURS",
+        "employment": "FULL_TIME",
+        "tlu": 15,
+        "wcag_checked": true
+      },
+      "actions_to_complete": [
+        "Verify section roster & census attendance for NURS",
+        "Evaluate student competency artifacts & post final grades",
+        "Review FLAC teaching load & payroll stub deductions"
+      ],
+      "information_needed": [
+        "Section roster & hold flags",
+        "Rubric IRR & WCAG pass status",
+        "FLAC TLU & net pay"
+      ],
+      "intent_definition": "Teach NURS cleanly with synchronized LMS shells, fair FLAC pay, and defensible grading.",
+      "recommended_app_area": "Faculty & Curriculum",
+      "required_blocks": [
+        "rbac",
+        "audit",
+        "money"
+      ]
+    },
+    {
+      "persona_id": "p-061",
+      "category": "staff_admin_stakeholder",
+      "sub_role": "Advisor & Student Success",
+      "name": "Brenda Holloway",
+      "identity": "Senior Academic Advisor (Caseload: 280 Nursing/Health students)",
+      "backstory": "Coordinates early alerts, barrier-to-resource matching, and Title IV SAP appeals.",
+      "goals": [
+        "Resolve high-severity early alerts within 48h",
+        "Match food/transit barriers to campus & community programs",
+        "Guide What-If degree audits"
+      ],
+      "barriers": [
+        "Students disappearing silently",
+        "HIPAA vs FERPA boundary"
+      ],
+      "active_college_state": {
+        "caseload": 280,
+        "open_alerts": 14,
+        "sms_opt_in": true
+      },
+      "actions_to_complete": [
+        "Send opt-in SMS nudge to at-risk advisee",
+        "Run What-If program audit for Nursing-to-GenEd pivot",
+        "Log closed-loop referral to Basic Needs Pantry"
+      ],
+      "information_needed": [
+        "Student stop-out risk list",
+        "Resource directory availability",
+        "What-If credit applicability"
+      ],
+      "intent_definition": "Intervene early with support-only alerts and closed-loop referrals.",
+      "recommended_app_area": "Student & Advising",
+      "required_blocks": [
+        "notify",
+        "rbac",
+        "workflow"
+      ]
+    },
+    {
+      "persona_id": "p-062",
+      "category": "staff_admin_stakeholder",
+      "sub_role": "Bursar & Controller",
+      "name": "Victor Mercer",
+      "identity": "College Controller & Bursar Director (CPA)",
+      "backstory": "Owns GASB 34/35 fund trial balance, Three-Way Match AP, and 1098-T/sponsor billing.",
+      "goals": [
+        "Keep GASB General Ledger 100% balanced",
+        "Block mismatched vendor invoices via 3-Way Match",
+        "Settle sponsor & student AR cleanly"
+      ],
+      "barriers": [
+        "Duplicate vendor POs",
+        "Manual month-end reconciliation"
+      ],
+      "active_college_state": {
+        "gl_balanced": true,
+        "open_pos": 3,
+        "fund_count": 4
+      },
+      "actions_to_complete": [
+        "Inspect GASB 34/35 Trial Balance across all funds",
+        "Run Three-Way Match on vendor medical supply invoice",
+        "Verify W-9 & SAM.gov clearance before AP payout"
+      ],
+      "information_needed": [
+        "Debit/Credit balance per fund",
+        "PO vs Receipt vs Invoice delta",
+        "SAM.gov vendor status"
+      ],
+      "intent_definition": "Guarantee zero-drift fund accounting and fraud-proof AP disbursements.",
+      "recommended_app_area": "Finance, AP & Payroll",
+      "required_blocks": [
+        "money",
+        "audit",
+        "validate"
+      ]
+    },
+    {
+      "persona_id": "p-063",
+      "category": "staff_admin_stakeholder",
+      "sub_role": "Financial Aid & Title IV",
+      "name": "Sandra Vance",
+      "identity": "Director of Financial Aid",
+      "backstory": "Administers FAFSA Simplification Pell intensity, COD XML batches, FWS 75/25 payroll split, and R2T4.",
+      "goals": [
+        "Run FAFSA Simplification Pell intensity calculations",
+        "Export COD XML award batches",
+        "Prevent Title IV payouts on SAP suspension"
+      ],
+      "barriers": [
+        "Enrollment intensity shifts at census",
+        "R2T4 60% withdrawal timing"
+      ],
+      "active_college_state": {
+        "pending_awards": 42,
+        "cod_ready": true,
+        "fws_split": "75/25"
+      },
+      "actions_to_complete": [
+        "Compute term Pell intensity for 9-credit enrollment",
+        "Generate COD XML disbursement batch",
+        "Split Federal Work-Study 75% Fed / 25% Inst payroll"
+      ],
+      "information_needed": [
+        "SAP 3-check status",
+        "Pell LEU % remaining",
+        "COD batch confirmation"
+      ],
+      "intent_definition": "Disburse Title IV aid accurately with zero audit findings.",
+      "recommended_app_area": "Finance, AP & Payroll",
+      "required_blocks": [
+        "money",
+        "validate",
+        "reports"
+      ]
+    },
+    {
+      "persona_id": "p-064",
+      "category": "staff_admin_stakeholder",
+      "sub_role": "Registrar & Records",
+      "name": "Derrick Boone",
+      "identity": "College Registrar",
+      "backstory": "Owns academic calendar, census purge, degree conferral, NSC clearinghouse feeds, and grade-change audit.",
+      "goals": [
+        "Execute clean census drop/purge",
+        "Confer verified degrees & honors",
+        "Ensure zero unauthorized grade edits"
+      ],
+      "barriers": [
+        "Late faculty grade submissions",
+        "Duplicate student records"
+      ],
+      "active_college_state": {
+        "term": "2026FA",
+        "census_locked": false,
+        "pending_conferrals": 18
+      },
+      "actions_to_complete": [
+        "Run 2026FA Census Snapshot & non-attendance purge",
+        "Verify and confer Nursing AAS graduate",
+        "Audit grade-change log in immutable ledger"
+      ],
+      "information_needed": [
+        "Census headcount & FTE",
+        "Conferral GPA & honors check",
+        "Ledger grade-change entries"
+      ],
+      "intent_definition": "Protect academic record integrity from admission through NSC conferral.",
+      "recommended_app_area": "Student & Advising",
+      "required_blocks": [
+        "audit",
+        "validate",
+        "reports"
+      ]
+    },
+    {
+      "persona_id": "p-065",
+      "category": "staff_admin_stakeholder",
+      "sub_role": "IR & Statutory Compliance",
+      "name": "Monica Chen",
+      "identity": "Director of Institutional Research & Accreditation",
+      "backstory": "Authors IPEDS EF/C/SFA/F1B/HR submissions, Federal FVT/GE debt-to-earnings, and HLC Criterion 4.B evidence.",
+      "goals": [
+        "Keep IPEDS & State hooks VERIFIED_FRESH",
+        "Export RFC 4180 IPEDS CSVs with zero manual edits",
+        "Track FVT/GE debt-to-earnings pass rates"
+      ],
+      "barriers": [
+        "Manual spreadsheet copy-paste errors",
+        "FERPA small-cell disclosure"
+      ],
+      "active_college_state": {
+        "ipeds_fresh": true,
+        "fvt_pass": true,
+        "hlc_artifacts": 12
+      },
+      "actions_to_complete": [
+        "Run & verify automated IPEDS compliance hooks",
+        "Download RFC 4180 IPEDS CSV bundle",
+        "Evaluate Federal Gainful Employment (FVT/GE) threshold"
+      ],
+      "information_needed": [
+        "IPEDS snapshot freshness",
+        "Small-cell FERPA mask status",
+        "FVT/GE debt-to-earnings %"
+      ],
+      "intent_definition": "Eliminate manual compliance prep with live, system-authored evidence.",
+      "recommended_app_area": "Governance & Compliance",
+      "required_blocks": [
+        "reports",
+        "tabular",
+        "audit"
+      ]
+    },
+    {
+      "persona_id": "p-066",
+      "category": "staff_admin_stakeholder",
+      "sub_role": "Facilities & Campus Ops",
+      "name": "Carlos Mendez",
+      "identity": "Director of Facilities CMMS & Space Scheduling",
+      "backstory": "Oversees lab equipment maintenance, room capability scheduling, and 15-minute turnover buffers.",
+      "goals": [
+        "Prevent lab double-booking with 15-min buffers",
+        "Close CMMS work orders with GL chargeback",
+        "Schedule preventive maintenance intervals"
+      ],
+      "barriers": [
+        "Equipment downtime before lab start",
+        "Unrecorded room reservations"
+      ],
+      "active_college_state": {
+        "open_wo": 2,
+        "rooms": 14,
+        "buffer_min": 15
+      },
+      "actions_to_complete": [
+        "Reserve Nursing Sim Lab with 15-min turnover guard",
+        "Close open CMMS work order & post $45 GL",
+        "Schedule 90-day recurring PM inspection"
+      ],
+      "information_needed": [
+        "Room booking calendar",
+        "Open CMMS priority queue",
+        "GL chargeback journal"
+      ],
+      "intent_definition": "Keep campus labs safe, maintained, and conflict-free.",
+      "recommended_app_area": "Campus Ops & Safety",
+      "required_blocks": [
+        "booking",
+        "money",
+        "audit"
+      ]
+    },
+    {
+      "persona_id": "p-067",
+      "category": "staff_admin_stakeholder",
+      "sub_role": "Campus Police & Safety",
+      "name": "Lt. Patricia Miller",
+      "identity": "Campus Police Lieutenant & Clery Coordinator",
+      "backstory": "Manages CAD incident dispatch, Clery daily crime log, and mutual-aid handoffs.",
+      "goals": [
+        "Dispatch & resolve CAD incidents cleanly",
+        "Maintain accurate Clery daily log",
+        "Respect FERPA/FOIA redaction boundaries"
+      ],
+      "barriers": [
+        "Incomplete incident dispositions",
+        "Delayed Clery classification"
+      ],
+      "active_college_state": {
+        "active_cad": 1,
+        "clery_compliant": true
+      },
+      "actions_to_complete": [
+        "Dispatch new Police CAD + Clery log entry",
+        "Resolve active CAD incident to CLOSED_CLEARED",
+        "Verify Clery log status in audit ledger"
+      ],
+      "information_needed": [
+        "Active CAD disposition queue",
+        "Clery daily log summary",
+        "Resolution timestamps"
+      ],
+      "intent_definition": "Maintain transparent campus safety operations and Clery compliance.",
+      "recommended_app_area": "Campus Ops & Safety",
+      "required_blocks": [
+        "audit",
+        "rbac",
+        "workflow"
+      ]
+    },
+    {
+      "persona_id": "p-068",
+      "category": "staff_admin_stakeholder",
+      "sub_role": "Foundation & Basic Needs",
+      "name": "Rebecca Vance",
+      "identity": "Executive Director, 501(c)(3) College Foundation",
+      "backstory": "Manages donor endowments, scholarship disbursements, stewardship thank-you gates, and food pantry support.",
+      "goals": [
+        "Enforce donor thank-you stewardship gate",
+        "Keep Basic Needs Pantry stocked",
+        "Match scholarships to eligible students"
+      ],
+      "barriers": [
+        "Disbursing aid without thank-you note",
+        "Pantry meal-kit stockouts"
+      ],
+      "active_college_state": {
+        "endowment_cents": 45000000,
+        "pantry_items": 2
+      },
+      "actions_to_complete": [
+        "Record 501(c)(3) endowment payout entry",
+        "Award scholarship with thank-you stewardship check",
+        "Restock Shelf-Stable Family Meal Box inventory"
+      ],
+      "information_needed": [
+        "Stewardship gate status",
+        "Endowment spendable balance",
+        "Pantry on-hand counts"
+      ],
+      "intent_definition": "Connect donor generosity directly to student retention with full 501(c)(3) accountability.",
+      "recommended_app_area": "Campus Ops & Safety",
+      "required_blocks": [
+        "money",
+        "validate",
+        "audit"
+      ]
+    },
+    {
+      "persona_id": "p-069",
+      "category": "staff_admin_stakeholder",
+      "sub_role": "Executive & Board",
+      "name": "Dr. Arthur Sterling",
+      "identity": "College President & Board Liaison",
+      "backstory": "Presents GL-reconciled Board agendas, accreditation milestones, and taxpayer ROI to trustees and voters.",
+      "goals": [
+        "Present live Glass Box proof to Trustees",
+        "Track adoption & proficiency toward outcomes",
+        "Demonstrate taxpayer & employer ROI"
+      ],
+      "barriers": [
+        "Disconnected departmental reports",
+        "Low software adoption after go-live"
+      ],
+      "active_college_state": {
+        "board_packet_ready": true,
+        "adoption_targets": 4
+      },
+      "actions_to_complete": [
+        "Inspect Glass Box Proof & Adoption Scorecard",
+        "Run Policy Twin simulation for nursing seat expansion",
+        "Publish Board agenda & Taxpayer ROI summary"
+      ],
+      "information_needed": [
+        "Adoption target % vs actual",
+        "Taxpayer payback years",
+        "GASB GL & IPEDS freshness"
+      ],
+      "intent_definition": "Lead a transparent, outcome-proven institution accountable to students and voters.",
+      "recommended_app_area": "Governance & Compliance",
+      "required_blocks": [
+        "reports",
+        "audit",
+        "workflow"
+      ]
+    },
+    {
+      "persona_id": "p-070",
+      "category": "staff_admin_stakeholder",
+      "sub_role": "Employer & Workforce",
+      "name": "Laura Henderson",
+      "identity": "Regional Hospital Workforce VP & Advisory Board Chair",
+      "backstory": "Partners with Nursing & Allied Health programs to hire graduates and sponsor employee upskilling.",
+      "goals": [
+        "Sign off on Nursing Advisory curriculum updates",
+        "Sponsor employee cohorts via PO vouchers",
+        "Track apprentice OJT readiness"
+      ],
+      "barriers": [
+        "Curriculum lagging hospital tech",
+        "Slow sponsor invoicing"
+      ],
+      "active_college_state": {
+        "sponsored_learners": 14,
+        "advisory_signoff": true
+      },
+      "actions_to_complete": [
+        "Review Nursing Advisory Board recommendation",
+        "Track sponsored cohort OJT & credential readiness",
+        "Verify institutional invoice on sponsor AR"
+      ],
+      "information_needed": [
+        "Graduate job placement %",
+        "OJT hours completed",
+        "Sponsor PO balance"
+      ],
+      "intent_definition": "Ensure college programs produce job-ready healthcare talent.",
+      "recommended_app_area": "Campus Ops & Safety",
+      "required_blocks": [
+        "workflow",
+        "money",
+        "reports"
+      ]
+    },
+    {
+      "persona_id": "p-071",
+      "category": "staff_admin_stakeholder",
+      "sub_role": "Academic Advisor",
+      "name": "Rachel Vance",
+      "identity": "Academic Advisor at ZTHR Community College",
+      "backstory": "Responsible for Advising caseload & stop-out outreach across campus operations without manual spreadsheet re-keying.",
+      "goals": [
+        "Execute Advising caseload & stop-out outreach accurately",
+        "Eliminate cross-system data drift",
+        "Maintain 100% audit readiness"
+      ],
+      "barriers": [
+        "Legacy departmental silos",
+        "Manual compliance verification overhead"
+      ],
+      "active_college_state": {
+        "role": "Academic Advisor",
+        "area": "Student & Advising",
+        "active_queue": 2
+      },
+      "actions_to_complete": [
+        "Inspect live queue & status in Student & Advising",
+        "Execute Academic Advisor operational control with ledger audit",
+        "Verify downstream GL / compliance / adoption impact in Glass Box"
+      ],
+      "information_needed": [
+        "Live operational queue",
+        "Audit ledger trail",
+        "Downstream compliance freshness"
+      ],
+      "intent_definition": "Operate Advising caseload & stop-out outreach with automated cross-system verification and zero manual rework.",
+      "recommended_app_area": "Student & Advising",
+      "required_blocks": [
+        "audit",
+        "validate",
+        "workflow"
+      ]
+    },
+    {
+      "persona_id": "p-072",
+      "category": "staff_admin_stakeholder",
+      "sub_role": "Career Coach",
+      "name": "David Kowalski",
+      "identity": "Career Coach at ZTHR Community College",
+      "backstory": "Responsible for Employer apprenticeship matching & resumes across campus operations without manual spreadsheet re-keying.",
+      "goals": [
+        "Execute Employer apprenticeship matching & resumes accurately",
+        "Eliminate cross-system data drift",
+        "Maintain 100% audit readiness"
+      ],
+      "barriers": [
+        "Legacy departmental silos",
+        "Manual compliance verification overhead"
+      ],
+      "active_college_state": {
+        "role": "Career Coach",
+        "area": "Student & Advising",
+        "active_queue": 3
+      },
+      "actions_to_complete": [
+        "Inspect live queue & status in Student & Advising",
+        "Execute Career Coach operational control with ledger audit",
+        "Verify downstream GL / compliance / adoption impact in Glass Box"
+      ],
+      "information_needed": [
+        "Live operational queue",
+        "Audit ledger trail",
+        "Downstream compliance freshness"
+      ],
+      "intent_definition": "Operate Employer apprenticeship matching & resumes with automated cross-system verification and zero manual rework.",
+      "recommended_app_area": "Student & Advising",
+      "required_blocks": [
+        "audit",
+        "validate",
+        "workflow"
+      ]
+    },
+    {
+      "persona_id": "p-073",
+      "category": "staff_admin_stakeholder",
+      "sub_role": "Accessibility Coordinator",
+      "name": "Tanya Morales",
+      "identity": "Accessibility Coordinator at ZTHR Community College",
+      "backstory": "Responsible for ADA 1.5x exam accommodations & WCAG audits across campus operations without manual spreadsheet re-keying.",
+      "goals": [
+        "Execute ADA 1.5x exam accommodations & WCAG audits accurately",
+        "Eliminate cross-system data drift",
+        "Maintain 100% audit readiness"
+      ],
+      "barriers": [
+        "Legacy departmental silos",
+        "Manual compliance verification overhead"
+      ],
+      "active_college_state": {
+        "role": "Accessibility Coordinator",
+        "area": "Student & Advising",
+        "active_queue": 4
+      },
+      "actions_to_complete": [
+        "Inspect live queue & status in Student & Advising",
+        "Execute Accessibility Coordinator operational control with ledger audit",
+        "Verify downstream GL / compliance / adoption impact in Glass Box"
+      ],
+      "information_needed": [
+        "Live operational queue",
+        "Audit ledger trail",
+        "Downstream compliance freshness"
+      ],
+      "intent_definition": "Operate ADA 1.5x exam accommodations & WCAG audits with automated cross-system verification and zero manual rework.",
+      "recommended_app_area": "Student & Advising",
+      "required_blocks": [
+        "audit",
+        "validate",
+        "workflow"
+      ]
+    },
+    {
+      "persona_id": "p-074",
+      "category": "staff_admin_stakeholder",
+      "sub_role": "Veterans Certifying Official (SCO)",
+      "name": "Steven Park",
+      "identity": "Veterans Certifying Official (SCO) at ZTHR Community College",
+      "backstory": "Responsible for VA Chapter 33/31 enrollment certification across campus operations without manual spreadsheet re-keying.",
+      "goals": [
+        "Execute VA Chapter 33/31 enrollment certification accurately",
+        "Eliminate cross-system data drift",
+        "Maintain 100% audit readiness"
+      ],
+      "barriers": [
+        "Legacy departmental silos",
+        "Manual compliance verification overhead"
+      ],
+      "active_college_state": {
+        "role": "Veterans Certifying Official (SCO)",
+        "area": "Student & Advising",
+        "active_queue": 5
+      },
+      "actions_to_complete": [
+        "Inspect live queue & status in Student & Advising",
+        "Execute Veterans Certifying Official (SCO) operational control with ledger audit",
+        "Verify downstream GL / compliance / adoption impact in Glass Box"
+      ],
+      "information_needed": [
+        "Live operational queue",
+        "Audit ledger trail",
+        "Downstream compliance freshness"
+      ],
+      "intent_definition": "Operate VA Chapter 33/31 enrollment certification with automated cross-system verification and zero manual rework.",
+      "recommended_app_area": "Student & Advising",
+      "required_blocks": [
+        "audit",
+        "validate",
+        "workflow"
+      ]
+    },
+    {
+      "persona_id": "p-075",
+      "category": "staff_admin_stakeholder",
+      "sub_role": "Admissions Evaluator",
+      "name": "Melissa Grant",
+      "identity": "Admissions Evaluator at ZTHR Community College",
+      "backstory": "Responsible for Multiple-measures placement & transfer credit across campus operations without manual spreadsheet re-keying.",
+      "goals": [
+        "Execute Multiple-measures placement & transfer credit accurately",
+        "Eliminate cross-system data drift",
+        "Maintain 100% audit readiness"
+      ],
+      "barriers": [
+        "Legacy departmental silos",
+        "Manual compliance verification overhead"
+      ],
+      "active_college_state": {
+        "role": "Admissions Evaluator",
+        "area": "Student & Advising",
+        "active_queue": 6
+      },
+      "actions_to_complete": [
+        "Inspect live queue & status in Student & Advising",
+        "Execute Admissions Evaluator operational control with ledger audit",
+        "Verify downstream GL / compliance / adoption impact in Glass Box"
+      ],
+      "information_needed": [
+        "Live operational queue",
+        "Audit ledger trail",
+        "Downstream compliance freshness"
+      ],
+      "intent_definition": "Operate Multiple-measures placement & transfer credit with automated cross-system verification and zero manual rework.",
+      "recommended_app_area": "Student & Advising",
+      "required_blocks": [
+        "audit",
+        "validate",
+        "workflow"
+      ]
+    },
+    {
+      "persona_id": "p-076",
+      "category": "staff_admin_stakeholder",
+      "sub_role": "Bursar Specialist",
+      "name": "Brian OConnor",
+      "identity": "Bursar Specialist at ZTHR Community College",
+      "backstory": "Responsible for Payment plans, holds & third-party billing across campus operations without manual spreadsheet re-keying.",
+      "goals": [
+        "Execute Payment plans, holds & third-party billing accurately",
+        "Eliminate cross-system data drift",
+        "Maintain 100% audit readiness"
+      ],
+      "barriers": [
+        "Legacy departmental silos",
+        "Manual compliance verification overhead"
+      ],
+      "active_college_state": {
+        "role": "Bursar Specialist",
+        "area": "Finance, AP & Payroll",
+        "active_queue": 2
+      },
+      "actions_to_complete": [
+        "Inspect live queue & status in Finance, AP & Payroll",
+        "Execute Bursar Specialist operational control with ledger audit",
+        "Verify downstream GL / compliance / adoption impact in Glass Box"
+      ],
+      "information_needed": [
+        "Live operational queue",
+        "Audit ledger trail",
+        "Downstream compliance freshness"
+      ],
+      "intent_definition": "Operate Payment plans, holds & third-party billing with automated cross-system verification and zero manual rework.",
+      "recommended_app_area": "Finance, AP & Payroll",
+      "required_blocks": [
+        "audit",
+        "validate",
+        "workflow"
+      ]
+    },
+    {
+      "persona_id": "p-077",
+      "category": "staff_admin_stakeholder",
+      "sub_role": "AP Specialist",
+      "name": "Latoya Williams",
+      "identity": "AP Specialist at ZTHR Community College",
+      "backstory": "Responsible for PO receiving & Three-Way Match invoice queue across campus operations without manual spreadsheet re-keying.",
+      "goals": [
+        "Execute PO receiving & Three-Way Match invoice queue accurately",
+        "Eliminate cross-system data drift",
+        "Maintain 100% audit readiness"
+      ],
+      "barriers": [
+        "Legacy departmental silos",
+        "Manual compliance verification overhead"
+      ],
+      "active_college_state": {
+        "role": "AP Specialist",
+        "area": "Finance, AP & Payroll",
+        "active_queue": 3
+      },
+      "actions_to_complete": [
+        "Inspect live queue & status in Finance, AP & Payroll",
+        "Execute AP Specialist operational control with ledger audit",
+        "Verify downstream GL / compliance / adoption impact in Glass Box"
+      ],
+      "information_needed": [
+        "Live operational queue",
+        "Audit ledger trail",
+        "Downstream compliance freshness"
+      ],
+      "intent_definition": "Operate PO receiving & Three-Way Match invoice queue with automated cross-system verification and zero manual rework.",
+      "recommended_app_area": "Finance, AP & Payroll",
+      "required_blocks": [
+        "audit",
+        "validate",
+        "workflow"
+      ]
+    },
+    {
+      "persona_id": "p-078",
+      "category": "staff_admin_stakeholder",
+      "sub_role": "Payroll Accountant",
+      "name": "Kenji Sato",
+      "identity": "Payroll Accountant at ZTHR Community College",
+      "backstory": "Responsible for FLAC overload, FWS 75/25 & STRS/PERS withholdings across campus operations without manual spreadsheet re-keying.",
+      "goals": [
+        "Execute FLAC overload, FWS 75/25 & STRS/PERS withholdings accurately",
+        "Eliminate cross-system data drift",
+        "Maintain 100% audit readiness"
+      ],
+      "barriers": [
+        "Legacy departmental silos",
+        "Manual compliance verification overhead"
+      ],
+      "active_college_state": {
+        "role": "Payroll Accountant",
+        "area": "Finance, AP & Payroll",
+        "active_queue": 4
+      },
+      "actions_to_complete": [
+        "Inspect live queue & status in Finance, AP & Payroll",
+        "Execute Payroll Accountant operational control with ledger audit",
+        "Verify downstream GL / compliance / adoption impact in Glass Box"
+      ],
+      "information_needed": [
+        "Live operational queue",
+        "Audit ledger trail",
+        "Downstream compliance freshness"
+      ],
+      "intent_definition": "Operate FLAC overload, FWS 75/25 & STRS/PERS withholdings with automated cross-system verification and zero manual rework.",
+      "recommended_app_area": "Finance, AP & Payroll",
+      "required_blocks": [
+        "audit",
+        "validate",
+        "workflow"
+      ]
+    },
+    {
+      "persona_id": "p-079",
+      "category": "staff_admin_stakeholder",
+      "sub_role": "Financial Aid Counselor",
+      "name": "Heather Dawson",
+      "identity": "Financial Aid Counselor at ZTHR Community College",
+      "backstory": "Responsible for ISIR verification, SAP appeals & R2T4 across campus operations without manual spreadsheet re-keying.",
+      "goals": [
+        "Execute ISIR verification, SAP appeals & R2T4 accurately",
+        "Eliminate cross-system data drift",
+        "Maintain 100% audit readiness"
+      ],
+      "barriers": [
+        "Legacy departmental silos",
+        "Manual compliance verification overhead"
+      ],
+      "active_college_state": {
+        "role": "Financial Aid Counselor",
+        "area": "Finance, AP & Payroll",
+        "active_queue": 5
+      },
+      "actions_to_complete": [
+        "Inspect live queue & status in Finance, AP & Payroll",
+        "Execute Financial Aid Counselor operational control with ledger audit",
+        "Verify downstream GL / compliance / adoption impact in Glass Box"
+      ],
+      "information_needed": [
+        "Live operational queue",
+        "Audit ledger trail",
+        "Downstream compliance freshness"
+      ],
+      "intent_definition": "Operate ISIR verification, SAP appeals & R2T4 with automated cross-system verification and zero manual rework.",
+      "recommended_app_area": "Finance, AP & Payroll",
+      "required_blocks": [
+        "audit",
+        "validate",
+        "workflow"
+      ]
+    },
+    {
+      "persona_id": "p-080",
+      "category": "staff_admin_stakeholder",
+      "sub_role": "Grants Compliance Officer",
+      "name": "Pauline Dubois",
+      "identity": "Grants Compliance Officer at ZTHR Community College",
+      "backstory": "Responsible for Restricted Perkins/WIOA allowability & drawdowns across campus operations without manual spreadsheet re-keying.",
+      "goals": [
+        "Execute Restricted Perkins/WIOA allowability & drawdowns accurately",
+        "Eliminate cross-system data drift",
+        "Maintain 100% audit readiness"
+      ],
+      "barriers": [
+        "Legacy departmental silos",
+        "Manual compliance verification overhead"
+      ],
+      "active_college_state": {
+        "role": "Grants Compliance Officer",
+        "area": "Finance, AP & Payroll",
+        "active_queue": 6
+      },
+      "actions_to_complete": [
+        "Inspect live queue & status in Finance, AP & Payroll",
+        "Execute Grants Compliance Officer operational control with ledger audit",
+        "Verify downstream GL / compliance / adoption impact in Glass Box"
+      ],
+      "information_needed": [
+        "Live operational queue",
+        "Audit ledger trail",
+        "Downstream compliance freshness"
+      ],
+      "intent_definition": "Operate Restricted Perkins/WIOA allowability & drawdowns with automated cross-system verification and zero manual rework.",
+      "recommended_app_area": "Finance, AP & Payroll",
+      "required_blocks": [
+        "audit",
+        "validate",
+        "workflow"
+      ]
+    },
+    {
+      "persona_id": "p-081",
+      "category": "staff_admin_stakeholder",
+      "sub_role": "HR & Blind ATS Recruiter",
+      "name": "Ronald Jenkins",
+      "identity": "HR & Blind ATS Recruiter at ZTHR Community College",
+      "backstory": "Responsible for Blind resume screening & CBA leave balances across campus operations without manual spreadsheet re-keying.",
+      "goals": [
+        "Execute Blind resume screening & CBA leave balances accurately",
+        "Eliminate cross-system data drift",
+        "Maintain 100% audit readiness"
+      ],
+      "barriers": [
+        "Legacy departmental silos",
+        "Manual compliance verification overhead"
+      ],
+      "active_college_state": {
+        "role": "HR & Blind ATS Recruiter",
+        "area": "Finance, AP & Payroll",
+        "active_queue": 2
+      },
+      "actions_to_complete": [
+        "Inspect live queue & status in Finance, AP & Payroll",
+        "Execute HR & Blind ATS Recruiter operational control with ledger audit",
+        "Verify downstream GL / compliance / adoption impact in Glass Box"
+      ],
+      "information_needed": [
+        "Live operational queue",
+        "Audit ledger trail",
+        "Downstream compliance freshness"
+      ],
+      "intent_definition": "Operate Blind resume screening & CBA leave balances with automated cross-system verification and zero manual rework.",
+      "recommended_app_area": "Finance, AP & Payroll",
+      "required_blocks": [
+        "audit",
+        "validate",
+        "workflow"
+      ]
+    },
+    {
+      "persona_id": "p-082",
+      "category": "staff_admin_stakeholder",
+      "sub_role": "SBDC Business Advisor",
+      "name": "Nina Petrov",
+      "identity": "SBDC Business Advisor at ZTHR Community College",
+      "backstory": "Responsible for SBA Form 641 counseling & capital formation across campus operations without manual spreadsheet re-keying.",
+      "goals": [
+        "Execute SBA Form 641 counseling & capital formation accurately",
+        "Eliminate cross-system data drift",
+        "Maintain 100% audit readiness"
+      ],
+      "barriers": [
+        "Legacy departmental silos",
+        "Manual compliance verification overhead"
+      ],
+      "active_college_state": {
+        "role": "SBDC Business Advisor",
+        "area": "Campus Ops & Safety",
+        "active_queue": 3
+      },
+      "actions_to_complete": [
+        "Inspect live queue & status in Campus Ops & Safety",
+        "Execute SBDC Business Advisor operational control with ledger audit",
+        "Verify downstream GL / compliance / adoption impact in Glass Box"
+      ],
+      "information_needed": [
+        "Live operational queue",
+        "Audit ledger trail",
+        "Downstream compliance freshness"
+      ],
+      "intent_definition": "Operate SBA Form 641 counseling & capital formation with automated cross-system verification and zero manual rework.",
+      "recommended_app_area": "Campus Ops & Safety",
+      "required_blocks": [
+        "audit",
+        "validate",
+        "workflow"
+      ]
+    },
+    {
+      "persona_id": "p-083",
+      "category": "staff_admin_stakeholder",
+      "sub_role": "Bookstore & OER Manager",
+      "name": "Craig Miller",
+      "identity": "Bookstore & OER Manager at ZTHR Community College",
+      "backstory": "Responsible for HEOA textbook opt-out & zero-cost OER tagging across campus operations without manual spreadsheet re-keying.",
+      "goals": [
+        "Execute HEOA textbook opt-out & zero-cost OER tagging accurately",
+        "Eliminate cross-system data drift",
+        "Maintain 100% audit readiness"
+      ],
+      "barriers": [
+        "Legacy departmental silos",
+        "Manual compliance verification overhead"
+      ],
+      "active_college_state": {
+        "role": "Bookstore & OER Manager",
+        "area": "Campus Ops & Safety",
+        "active_queue": 4
+      },
+      "actions_to_complete": [
+        "Inspect live queue & status in Campus Ops & Safety",
+        "Execute Bookstore & OER Manager operational control with ledger audit",
+        "Verify downstream GL / compliance / adoption impact in Glass Box"
+      ],
+      "information_needed": [
+        "Live operational queue",
+        "Audit ledger trail",
+        "Downstream compliance freshness"
+      ],
+      "intent_definition": "Operate HEOA textbook opt-out & zero-cost OER tagging with automated cross-system verification and zero manual rework.",
+      "recommended_app_area": "Campus Ops & Safety",
+      "required_blocks": [
+        "audit",
+        "validate",
+        "workflow"
+      ]
+    },
+    {
+      "persona_id": "p-084",
+      "category": "staff_admin_stakeholder",
+      "sub_role": "Library & Reserves Lead",
+      "name": "Vanessa Cruz",
+      "identity": "Library & Reserves Lead at ZTHR Community College",
+      "backstory": "Responsible for MARC21/ILL loans & damaged-book bursar holds across campus operations without manual spreadsheet re-keying.",
+      "goals": [
+        "Execute MARC21/ILL loans & damaged-book bursar holds accurately",
+        "Eliminate cross-system data drift",
+        "Maintain 100% audit readiness"
+      ],
+      "barriers": [
+        "Legacy departmental silos",
+        "Manual compliance verification overhead"
+      ],
+      "active_college_state": {
+        "role": "Library & Reserves Lead",
+        "area": "Campus Ops & Safety",
+        "active_queue": 5
+      },
+      "actions_to_complete": [
+        "Inspect live queue & status in Campus Ops & Safety",
+        "Execute Library & Reserves Lead operational control with ledger audit",
+        "Verify downstream GL / compliance / adoption impact in Glass Box"
+      ],
+      "information_needed": [
+        "Live operational queue",
+        "Audit ledger trail",
+        "Downstream compliance freshness"
+      ],
+      "intent_definition": "Operate MARC21/ILL loans & damaged-book bursar holds with automated cross-system verification and zero manual rework.",
+      "recommended_app_area": "Campus Ops & Safety",
+      "required_blocks": [
+        "audit",
+        "validate",
+        "workflow"
+      ]
+    },
+    {
+      "persona_id": "p-085",
+      "category": "staff_admin_stakeholder",
+      "sub_role": "Childcare Center Director",
+      "name": "Derek Simmons",
+      "identity": "Childcare Center Director at ZTHR Community College",
+      "backstory": "Responsible for CCAMPIS state ratio guard & daily check-in across campus operations without manual spreadsheet re-keying.",
+      "goals": [
+        "Execute CCAMPIS state ratio guard & daily check-in accurately",
+        "Eliminate cross-system data drift",
+        "Maintain 100% audit readiness"
+      ],
+      "barriers": [
+        "Legacy departmental silos",
+        "Manual compliance verification overhead"
+      ],
+      "active_college_state": {
+        "role": "Childcare Center Director",
+        "area": "Campus Ops & Safety",
+        "active_queue": 6
+      },
+      "actions_to_complete": [
+        "Inspect live queue & status in Campus Ops & Safety",
+        "Execute Childcare Center Director operational control with ledger audit",
+        "Verify downstream GL / compliance / adoption impact in Glass Box"
+      ],
+      "information_needed": [
+        "Live operational queue",
+        "Audit ledger trail",
+        "Downstream compliance freshness"
+      ],
+      "intent_definition": "Operate CCAMPIS state ratio guard & daily check-in with automated cross-system verification and zero manual rework.",
+      "recommended_app_area": "Campus Ops & Safety",
+      "required_blocks": [
+        "audit",
+        "validate",
+        "workflow"
+      ]
+    },
+    {
+      "persona_id": "p-086",
+      "category": "staff_admin_stakeholder",
+      "sub_role": "Print Shop Supervisor",
+      "name": "Lauren Alverez",
+      "identity": "Print Shop Supervisor at ZTHR Community College",
+      "backstory": "Responsible for Departmental print chargebacks to GASB GL across campus operations without manual spreadsheet re-keying.",
+      "goals": [
+        "Execute Departmental print chargebacks to GASB GL accurately",
+        "Eliminate cross-system data drift",
+        "Maintain 100% audit readiness"
+      ],
+      "barriers": [
+        "Legacy departmental silos",
+        "Manual compliance verification overhead"
+      ],
+      "active_college_state": {
+        "role": "Print Shop Supervisor",
+        "area": "Campus Ops & Safety",
+        "active_queue": 2
+      },
+      "actions_to_complete": [
+        "Inspect live queue & status in Campus Ops & Safety",
+        "Execute Print Shop Supervisor operational control with ledger audit",
+        "Verify downstream GL / compliance / adoption impact in Glass Box"
+      ],
+      "information_needed": [
+        "Live operational queue",
+        "Audit ledger trail",
+        "Downstream compliance freshness"
+      ],
+      "intent_definition": "Operate Departmental print chargebacks to GASB GL with automated cross-system verification and zero manual rework.",
+      "recommended_app_area": "Campus Ops & Safety",
+      "required_blocks": [
+        "audit",
+        "validate",
+        "workflow"
+      ]
+    },
+    {
+      "persona_id": "p-087",
+      "category": "staff_admin_stakeholder",
+      "sub_role": "Dental Clinic Coordinator",
+      "name": "Trevor Brooks",
+      "identity": "Dental Clinic Coordinator at ZTHR Community College",
+      "backstory": "Responsible for HIPAA-compartmented public clinic POS across campus operations without manual spreadsheet re-keying.",
+      "goals": [
+        "Execute HIPAA-compartmented public clinic POS accurately",
+        "Eliminate cross-system data drift",
+        "Maintain 100% audit readiness"
+      ],
+      "barriers": [
+        "Legacy departmental silos",
+        "Manual compliance verification overhead"
+      ],
+      "active_college_state": {
+        "role": "Dental Clinic Coordinator",
+        "area": "Campus Ops & Safety",
+        "active_queue": 3
+      },
+      "actions_to_complete": [
+        "Inspect live queue & status in Campus Ops & Safety",
+        "Execute Dental Clinic Coordinator operational control with ledger audit",
+        "Verify downstream GL / compliance / adoption impact in Glass Box"
+      ],
+      "information_needed": [
+        "Live operational queue",
+        "Audit ledger trail",
+        "Downstream compliance freshness"
+      ],
+      "intent_definition": "Operate HIPAA-compartmented public clinic POS with automated cross-system verification and zero manual rework.",
+      "recommended_app_area": "Campus Ops & Safety",
+      "required_blocks": [
+        "audit",
+        "validate",
+        "workflow"
+      ]
+    },
+    {
+      "persona_id": "p-088",
+      "category": "staff_admin_stakeholder",
+      "sub_role": "Box Office & Performing Arts Mgr",
+      "name": "Stephanie Cho",
+      "identity": "Box Office & Performing Arts Mgr at ZTHR Community College",
+      "backstory": "Responsible for QR seat ticketing & community event revenue across campus operations without manual spreadsheet re-keying.",
+      "goals": [
+        "Execute QR seat ticketing & community event revenue accurately",
+        "Eliminate cross-system data drift",
+        "Maintain 100% audit readiness"
+      ],
+      "barriers": [
+        "Legacy departmental silos",
+        "Manual compliance verification overhead"
+      ],
+      "active_college_state": {
+        "role": "Box Office & Performing Arts Mgr",
+        "area": "Campus Ops & Safety",
+        "active_queue": 4
+      },
+      "actions_to_complete": [
+        "Inspect live queue & status in Campus Ops & Safety",
+        "Execute Box Office & Performing Arts Mgr operational control with ledger audit",
+        "Verify downstream GL / compliance / adoption impact in Glass Box"
+      ],
+      "information_needed": [
+        "Live operational queue",
+        "Audit ledger trail",
+        "Downstream compliance freshness"
+      ],
+      "intent_definition": "Operate QR seat ticketing & community event revenue with automated cross-system verification and zero manual rework.",
+      "recommended_app_area": "Campus Ops & Safety",
+      "required_blocks": [
+        "audit",
+        "validate",
+        "workflow"
+      ]
+    },
+    {
+      "persona_id": "p-089",
+      "category": "staff_admin_stakeholder",
+      "sub_role": "FOIA & Legal Counsel",
+      "name": "Andre Baptiste",
+      "identity": "FOIA & Legal Counsel at ZTHR Community College",
+      "backstory": "Responsible for FOIA RapidReview PII redaction & public logs across campus operations without manual spreadsheet re-keying.",
+      "goals": [
+        "Execute FOIA RapidReview PII redaction & public logs accurately",
+        "Eliminate cross-system data drift",
+        "Maintain 100% audit readiness"
+      ],
+      "barriers": [
+        "Legacy departmental silos",
+        "Manual compliance verification overhead"
+      ],
+      "active_college_state": {
+        "role": "FOIA & Legal Counsel",
+        "area": "Governance & Compliance",
+        "active_queue": 5
+      },
+      "actions_to_complete": [
+        "Inspect live queue & status in Governance & Compliance",
+        "Execute FOIA & Legal Counsel operational control with ledger audit",
+        "Verify downstream GL / compliance / adoption impact in Glass Box"
+      ],
+      "information_needed": [
+        "Live operational queue",
+        "Audit ledger trail",
+        "Downstream compliance freshness"
+      ],
+      "intent_definition": "Operate FOIA RapidReview PII redaction & public logs with automated cross-system verification and zero manual rework.",
+      "recommended_app_area": "Governance & Compliance",
+      "required_blocks": [
+        "audit",
+        "validate",
+        "workflow"
+      ]
+    },
+    {
+      "persona_id": "p-090",
+      "category": "staff_admin_stakeholder",
+      "sub_role": "CISO & IT Asset Manager",
+      "name": "Kimberly Ross",
+      "identity": "CISO & IT Asset Manager at ZTHR Community College",
+      "backstory": "Responsible for SaaS seat cap reclamation & audit ledger checks across campus operations without manual spreadsheet re-keying.",
+      "goals": [
+        "Execute SaaS seat cap reclamation & audit ledger checks accurately",
+        "Eliminate cross-system data drift",
+        "Maintain 100% audit readiness"
+      ],
+      "barriers": [
+        "Legacy departmental silos",
+        "Manual compliance verification overhead"
+      ],
+      "active_college_state": {
+        "role": "CISO & IT Asset Manager",
+        "area": "Governance & Compliance",
+        "active_queue": 6
+      },
+      "actions_to_complete": [
+        "Inspect live queue & status in Governance & Compliance",
+        "Execute CISO & IT Asset Manager operational control with ledger audit",
+        "Verify downstream GL / compliance / adoption impact in Glass Box"
+      ],
+      "information_needed": [
+        "Live operational queue",
+        "Audit ledger trail",
+        "Downstream compliance freshness"
+      ],
+      "intent_definition": "Operate SaaS seat cap reclamation & audit ledger checks with automated cross-system verification and zero manual rework.",
+      "recommended_app_area": "Governance & Compliance",
+      "required_blocks": [
+        "audit",
+        "validate",
+        "workflow"
+      ]
+    },
+    {
+      "persona_id": "p-091",
+      "category": "staff_admin_stakeholder",
+      "sub_role": "Division Dean (Health Sciences)",
+      "name": "Malcolm Reed",
+      "identity": "Division Dean (Health Sciences) at ZTHR Community College",
+      "backstory": "Responsible for Section fill rates, bottlenecks & division P&L across campus operations without manual spreadsheet re-keying.",
+      "goals": [
+        "Execute Section fill rates, bottlenecks & division P&L accurately",
+        "Eliminate cross-system data drift",
+        "Maintain 100% audit readiness"
+      ],
+      "barriers": [
+        "Legacy departmental silos",
+        "Manual compliance verification overhead"
+      ],
+      "active_college_state": {
+        "role": "Division Dean (Health Sciences)",
+        "area": "Governance & Compliance",
+        "active_queue": 2
+      },
+      "actions_to_complete": [
+        "Inspect live queue & status in Governance & Compliance",
+        "Execute Division Dean (Health Sciences) operational control with ledger audit",
+        "Verify downstream GL / compliance / adoption impact in Glass Box"
+      ],
+      "information_needed": [
+        "Live operational queue",
+        "Audit ledger trail",
+        "Downstream compliance freshness"
+      ],
+      "intent_definition": "Operate Section fill rates, bottlenecks & division P&L with automated cross-system verification and zero manual rework.",
+      "recommended_app_area": "Governance & Compliance",
+      "required_blocks": [
+        "audit",
+        "validate",
+        "workflow"
+      ]
+    },
+    {
+      "persona_id": "p-092",
+      "category": "staff_admin_stakeholder",
+      "sub_role": "Provost / VP Academic Affairs",
+      "name": "Cynthia Lopez",
+      "identity": "Provost / VP Academic Affairs at ZTHR Community College",
+      "backstory": "Responsible for 5-year program reviews & HLC accreditation across campus operations without manual spreadsheet re-keying.",
+      "goals": [
+        "Execute 5-year program reviews & HLC accreditation accurately",
+        "Eliminate cross-system data drift",
+        "Maintain 100% audit readiness"
+      ],
+      "barriers": [
+        "Legacy departmental silos",
+        "Manual compliance verification overhead"
+      ],
+      "active_college_state": {
+        "role": "Provost / VP Academic Affairs",
+        "area": "Governance & Compliance",
+        "active_queue": 3
+      },
+      "actions_to_complete": [
+        "Inspect live queue & status in Governance & Compliance",
+        "Execute Provost / VP Academic Affairs operational control with ledger audit",
+        "Verify downstream GL / compliance / adoption impact in Glass Box"
+      ],
+      "information_needed": [
+        "Live operational queue",
+        "Audit ledger trail",
+        "Downstream compliance freshness"
+      ],
+      "intent_definition": "Operate 5-year program reviews & HLC accreditation with automated cross-system verification and zero manual rework.",
+      "recommended_app_area": "Governance & Compliance",
+      "required_blocks": [
+        "audit",
+        "validate",
+        "workflow"
+      ]
+    },
+    {
+      "persona_id": "p-093",
+      "category": "staff_admin_stakeholder",
+      "sub_role": "Board Trustee",
+      "name": "Jeremy Walsh",
+      "identity": "Board Trustee at ZTHR Community College",
+      "backstory": "Responsible for Board agenda ratification & fiduciary oversight across campus operations without manual spreadsheet re-keying.",
+      "goals": [
+        "Execute Board agenda ratification & fiduciary oversight accurately",
+        "Eliminate cross-system data drift",
+        "Maintain 100% audit readiness"
+      ],
+      "barriers": [
+        "Legacy departmental silos",
+        "Manual compliance verification overhead"
+      ],
+      "active_college_state": {
+        "role": "Board Trustee",
+        "area": "Governance & Compliance",
+        "active_queue": 4
+      },
+      "actions_to_complete": [
+        "Inspect live queue & status in Governance & Compliance",
+        "Execute Board Trustee operational control with ledger audit",
+        "Verify downstream GL / compliance / adoption impact in Glass Box"
+      ],
+      "information_needed": [
+        "Live operational queue",
+        "Audit ledger trail",
+        "Downstream compliance freshness"
+      ],
+      "intent_definition": "Operate Board agenda ratification & fiduciary oversight with automated cross-system verification and zero manual rework.",
+      "recommended_app_area": "Governance & Compliance",
+      "required_blocks": [
+        "audit",
+        "validate",
+        "workflow"
+      ]
+    },
+    {
+      "persona_id": "p-094",
+      "category": "staff_admin_stakeholder",
+      "sub_role": "Community Taxpayer & Voter",
+      "name": "Amber Patel",
+      "identity": "Community Taxpayer & Voter at ZTHR Community College",
+      "backstory": "Responsible for Public ROI portal & degree payback transparency across campus operations without manual spreadsheet re-keying.",
+      "goals": [
+        "Execute Public ROI portal & degree payback transparency accurately",
+        "Eliminate cross-system data drift",
+        "Maintain 100% audit readiness"
+      ],
+      "barriers": [
+        "Legacy departmental silos",
+        "Manual compliance verification overhead"
+      ],
+      "active_college_state": {
+        "role": "Community Taxpayer & Voter",
+        "area": "Governance & Compliance",
+        "active_queue": 5
+      },
+      "actions_to_complete": [
+        "Inspect live queue & status in Governance & Compliance",
+        "Execute Community Taxpayer & Voter operational control with ledger audit",
+        "Verify downstream GL / compliance / adoption impact in Glass Box"
+      ],
+      "information_needed": [
+        "Live operational queue",
+        "Audit ledger trail",
+        "Downstream compliance freshness"
+      ],
+      "intent_definition": "Operate Public ROI portal & degree payback transparency with automated cross-system verification and zero manual rework.",
+      "recommended_app_area": "Governance & Compliance",
+      "required_blocks": [
+        "audit",
+        "validate",
+        "workflow"
+      ]
+    },
+    {
+      "persona_id": "p-095",
+      "category": "staff_admin_stakeholder",
+      "sub_role": "Local Manufacturing Employer",
+      "name": "Scott Henderson",
+      "identity": "Local Manufacturing Employer at ZTHR Community College",
+      "backstory": "Responsible for Apprenticeship OJT sign-off & advisory input across campus operations without manual spreadsheet re-keying.",
+      "goals": [
+        "Execute Apprenticeship OJT sign-off & advisory input accurately",
+        "Eliminate cross-system data drift",
+        "Maintain 100% audit readiness"
+      ],
+      "barriers": [
+        "Legacy departmental silos",
+        "Manual compliance verification overhead"
+      ],
+      "active_college_state": {
+        "role": "Local Manufacturing Employer",
+        "area": "Campus Ops & Safety",
+        "active_queue": 6
+      },
+      "actions_to_complete": [
+        "Inspect live queue & status in Campus Ops & Safety",
+        "Execute Local Manufacturing Employer operational control with ledger audit",
+        "Verify downstream GL / compliance / adoption impact in Glass Box"
+      ],
+      "information_needed": [
+        "Live operational queue",
+        "Audit ledger trail",
+        "Downstream compliance freshness"
+      ],
+      "intent_definition": "Operate Apprenticeship OJT sign-off & advisory input with automated cross-system verification and zero manual rework.",
+      "recommended_app_area": "Campus Ops & Safety",
+      "required_blocks": [
+        "audit",
+        "validate",
+        "workflow"
+      ]
+    },
+    {
+      "persona_id": "p-096",
+      "category": "staff_admin_stakeholder",
+      "sub_role": "High School CCP Counselor",
+      "name": "Alicia Gomez",
+      "identity": "High School CCP Counselor at ZTHR Community College",
+      "backstory": "Responsible for Dual-enrollment 4-party consent & grade sync across campus operations without manual spreadsheet re-keying.",
+      "goals": [
+        "Execute Dual-enrollment 4-party consent & grade sync accurately",
+        "Eliminate cross-system data drift",
+        "Maintain 100% audit readiness"
+      ],
+      "barriers": [
+        "Legacy departmental silos",
+        "Manual compliance verification overhead"
+      ],
+      "active_college_state": {
+        "role": "High School CCP Counselor",
+        "area": "Student & Advising",
+        "active_queue": 2
+      },
+      "actions_to_complete": [
+        "Inspect live queue & status in Student & Advising",
+        "Execute High School CCP Counselor operational control with ledger audit",
+        "Verify downstream GL / compliance / adoption impact in Glass Box"
+      ],
+      "information_needed": [
+        "Live operational queue",
+        "Audit ledger trail",
+        "Downstream compliance freshness"
+      ],
+      "intent_definition": "Operate Dual-enrollment 4-party consent & grade sync with automated cross-system verification and zero manual rework.",
+      "recommended_app_area": "Student & Advising",
+      "required_blocks": [
+        "audit",
+        "validate",
+        "workflow"
+      ]
+    },
+    {
+      "persona_id": "p-097",
+      "category": "staff_admin_stakeholder",
+      "sub_role": "Basic Needs Pantry Coordinator",
+      "name": "Nathaniel Price",
+      "identity": "Basic Needs Pantry Coordinator at ZTHR Community College",
+      "backstory": "Responsible for Anonymous dignity pantry visits & stock restock across campus operations without manual spreadsheet re-keying.",
+      "goals": [
+        "Execute Anonymous dignity pantry visits & stock restock accurately",
+        "Eliminate cross-system data drift",
+        "Maintain 100% audit readiness"
+      ],
+      "barriers": [
+        "Legacy departmental silos",
+        "Manual compliance verification overhead"
+      ],
+      "active_college_state": {
+        "role": "Basic Needs Pantry Coordinator",
+        "area": "Campus Ops & Safety",
+        "active_queue": 3
+      },
+      "actions_to_complete": [
+        "Inspect live queue & status in Campus Ops & Safety",
+        "Execute Basic Needs Pantry Coordinator operational control with ledger audit",
+        "Verify downstream GL / compliance / adoption impact in Glass Box"
+      ],
+      "information_needed": [
+        "Live operational queue",
+        "Audit ledger trail",
+        "Downstream compliance freshness"
+      ],
+      "intent_definition": "Operate Anonymous dignity pantry visits & stock restock with automated cross-system verification and zero manual rework.",
+      "recommended_app_area": "Campus Ops & Safety",
+      "required_blocks": [
+        "audit",
+        "validate",
+        "workflow"
+      ]
+    },
+    {
+      "persona_id": "p-098",
+      "category": "staff_admin_stakeholder",
+      "sub_role": "NJCAA Compliance Officer",
+      "name": "Danielle Foster",
+      "identity": "NJCAA Compliance Officer at ZTHR Community College",
+      "backstory": "Responsible for 12-credit athlete eligibility & travel letters across campus operations without manual spreadsheet re-keying.",
+      "goals": [
+        "Execute 12-credit athlete eligibility & travel letters accurately",
+        "Eliminate cross-system data drift",
+        "Maintain 100% audit readiness"
+      ],
+      "barriers": [
+        "Legacy departmental silos",
+        "Manual compliance verification overhead"
+      ],
+      "active_college_state": {
+        "role": "NJCAA Compliance Officer",
+        "area": "Campus Ops & Safety",
+        "active_queue": 4
+      },
+      "actions_to_complete": [
+        "Inspect live queue & status in Campus Ops & Safety",
+        "Execute NJCAA Compliance Officer operational control with ledger audit",
+        "Verify downstream GL / compliance / adoption impact in Glass Box"
+      ],
+      "information_needed": [
+        "Live operational queue",
+        "Audit ledger trail",
+        "Downstream compliance freshness"
+      ],
+      "intent_definition": "Operate 12-credit athlete eligibility & travel letters with automated cross-system verification and zero manual rework.",
+      "recommended_app_area": "Campus Ops & Safety",
+      "required_blocks": [
+        "audit",
+        "validate",
+        "workflow"
+      ]
+    },
+    {
+      "persona_id": "p-099",
+      "category": "staff_admin_stakeholder",
+      "sub_role": "Consortium Exchange Coordinator",
+      "name": "Erica Zimmerman",
+      "identity": "Consortium Exchange Coordinator at ZTHR Community College",
+      "backstory": "Responsible for Cross-college tuition settlement across campus operations without manual spreadsheet re-keying.",
+      "goals": [
+        "Execute Cross-college tuition settlement accurately",
+        "Eliminate cross-system data drift",
+        "Maintain 100% audit readiness"
+      ],
+      "barriers": [
+        "Legacy departmental silos",
+        "Manual compliance verification overhead"
+      ],
+      "active_college_state": {
+        "role": "Consortium Exchange Coordinator",
+        "area": "Campus Ops & Safety",
+        "active_queue": 5
+      },
+      "actions_to_complete": [
+        "Inspect live queue & status in Campus Ops & Safety",
+        "Execute Consortium Exchange Coordinator operational control with ledger audit",
+        "Verify downstream GL / compliance / adoption impact in Glass Box"
+      ],
+      "information_needed": [
+        "Live operational queue",
+        "Audit ledger trail",
+        "Downstream compliance freshness"
+      ],
+      "intent_definition": "Operate Cross-college tuition settlement with automated cross-system verification and zero manual rework.",
+      "recommended_app_area": "Campus Ops & Safety",
+      "required_blocks": [
+        "audit",
+        "validate",
+        "workflow"
+      ]
+    },
+    {
+      "persona_id": "p-100",
+      "category": "staff_admin_stakeholder",
+      "sub_role": "System Enablement Coach",
+      "name": "Howard Lin",
+      "identity": "System Enablement Coach at ZTHR Community College",
+      "backstory": "Responsible for Staff proficiency tracking & adoption outcomes across campus operations without manual spreadsheet re-keying.",
+      "goals": [
+        "Execute Staff proficiency tracking & adoption outcomes accurately",
+        "Eliminate cross-system data drift",
+        "Maintain 100% audit readiness"
+      ],
+      "barriers": [
+        "Legacy departmental silos",
+        "Manual compliance verification overhead"
+      ],
+      "active_college_state": {
+        "role": "System Enablement Coach",
+        "area": "Governance & Compliance",
+        "active_queue": 6
+      },
+      "actions_to_complete": [
+        "Inspect live queue & status in Governance & Compliance",
+        "Execute System Enablement Coach operational control with ledger audit",
+        "Verify downstream GL / compliance / adoption impact in Glass Box"
+      ],
+      "information_needed": [
+        "Live operational queue",
+        "Audit ledger trail",
+        "Downstream compliance freshness"
+      ],
+      "intent_definition": "Operate Staff proficiency tracking & adoption outcomes with automated cross-system verification and zero manual rework.",
+      "recommended_app_area": "Governance & Compliance",
+      "required_blocks": [
+        "audit",
+        "validate",
+        "workflow"
+      ]
+    }
+  ]
+}
