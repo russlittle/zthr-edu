@@ -331,7 +331,10 @@ async function render() {
     const [vars, cat] = await Promise.all([api('/api/bench/variants?course=NUR-201'), api('/api/canon/catalog')]);
     el.innerHTML =
       '<div class="page-head"><div><h1>Course Shells &amp; Curriculum Canon</h1><p>' + (cat.courses?.length || 0) + ' locked Canon courses driving Catalog, Schedule &amp; LMS</p></div></div>' +
-      '<div class="grid3">' + vars.map(x => '<div class="card"><h2>' + esc(x.label) + '</h2><p style="font-size:0.84rem;color:var(--muted);margin:0">' + esc(x.target_audience) + '</p></div>').join('') + '</div>';
+      '<div class="grid3">' + vars.map(x => '<div class="card"><h2>' + esc(x.label) + '</h2><p style="font-size:0.84rem;color:var(--muted);margin:0">' + esc(x.target_audience) + '</p></div>').join('') + '</div>' +
+      '<div class="card"><h2>Locked Canon Courses &amp; Outcomes</h2><table><thead><tr><th>Course</th><th>Title</th><th>Credits</th><th>Clinical Hrs</th><th>Primary Outcome &amp; Bloom Level</th></tr></thead><tbody>' +
+      (cat.courses || []).map(c => '<tr><td><strong>' + esc(c.course_id) + '</strong></td><td>' + esc(c.title) + '</td><td>' + c.credits + '</td><td>' + c.clinical_hours + 'h</td><td>' + esc(c.outcomes?.[0]?.statement || 'Outcome locked') + ' <span class="pill blue">' + esc(c.outcomes?.[0]?.bloom_level || 'Analyze') + '</span></td></tr>').join('') +
+      '</tbody></table><div class="row" style="margin-top:12px"><select id="al-lvl"><option value="Remember">Remember (Low-Level Recall)</option><option value="Evaluate">Evaluate (Clinical Mastery)</option></select><button class="btn sec" id="btn-align">Check Constructive Alignment</button></div><div id="al-msg" class="notice"></div></div>';
   }
 
   if (app === 'faculty' && page === 'grading') {
@@ -661,6 +664,12 @@ document.addEventListener('click', async (e) => {
       const el = document.getElementById('cen-msg');
       el.className = r.conferred ? 'notice ok' : 'notice warn';
       el.textContent = r.conferred ? 'Conferred ' + r.diploma_id + ' (' + r.honors + ', GPA ' + r.gpa.toFixed(2) + ')' : r.reason;
+    }
+    if (e.target.id === 'btn-align') {
+      const r = await api('/api/canon/alignment-check', { course_id:'NUR-201', cognitive_level: document.getElementById('al-lvl').value, title:'Proposed Assessment' });
+      const el = document.getElementById('al-msg');
+      el.className = r.aligned ? 'notice ok' : 'notice warn';
+      el.textContent = (r.aligned ? 'Aligned: ' : 'Blocked: ') + r.reason;
     }
   } catch (err) {
     alert(err.message || 'Operation failed');
