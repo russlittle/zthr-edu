@@ -25,6 +25,25 @@
   },
   "factory_coupling": {
     "why_this_data_structure": "Separating immutable governing_entry & double-entry gl_journal from mutable working_event allows zthr-factory agents to generate UIs, schedules, and course shells freely in Tier 0 while deterministic Metrology gates verify every financial, clinical, and learning invariant.",
-    "intent_studio_target": "russlittle/zthr-factory"
+    "intent_studio_target": "russlittle/zthr-factory",
+    "personas_catalog": "intent/PERSONAS_AND_INTENTS.json",
+    "registered_persona_intents": [
+      "root:intent:zthr-edu:learner-journey",
+      "root:intent:zthr-edu:ce-workforce",
+      "root:intent:zthr-edu:dual-enrollment",
+      "root:intent:zthr-edu:faculty-teaching-freedom",
+      "root:intent:zthr-edu:canon-curriculum-governance",
+      "root:intent:zthr-edu:student-success-ssp",
+      "root:intent:zthr-edu:registrar-integrity",
+      "root:intent:zthr-edu:unified-bursar-erp",
+      "root:intent:zthr-edu:title-iv-compliance",
+      "root:intent:zthr-edu:clinical-and-space-ops",
+      "root:intent:zthr-edu:hr-union-flac",
+      "root:intent:zthr-edu:dean-operations",
+      "root:intent:zthr-edu:ir-statutory-observatory",
+      "root:intent:zthr-edu:security-and-it-ops",
+      "root:intent:zthr-edu:executive-board-public-roi",
+      "root:intent:zthr-edu:employer-grants-civic"
+    ]
   }
 }

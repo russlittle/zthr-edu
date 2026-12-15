@@ -1,0 +1,403 @@
+{
+  "schema": "zthr.intent.personas/1",
+  "program": "ZTHR EDU — Community College & Workforce OS",
+  "purpose": "Complete persona catalog, commercial tool replacements, measurable outcomes, hard regulatory/operational needs, and registered Factory Intents for a comprehensive 2-year community college & workforce ecosystem.",
+  "personas": [
+    {
+      "persona_id": "persona:credit-degree-student",
+      "name": "Credit / Transfer / Allied-Health Student (e.g., AAS Nursing, AA Transfer)",
+      "replaces_tools": ["Banner Self-Service", "DegreeWorks", "EAB Navigate / SSP", "Canvas", "TouchNet", "Campus Bookstore Portal"],
+      "daily_friction": "Must log into 5-7 disconnected portals for degree audit (MAP), financial aid holds, clinical compliance, LMS coursework, and bursar billing; discovers out-of-sequence prerequisites or non-transferable electives too late.",
+      "outcomes": [
+        "100% of enrolled credits map to an active Guided Pathway (MAP) or approved stackable credential",
+        "Zero surprise tuition/book bills via real-time net-price + Pell/sponsor/course-fee transparency before registration lock",
+        "Early barrier detection (attendance, LMS submission, housing/food/childcare/transport) triggers support-only casework within 24 hours without punitive academic penalty"
+      ],
+      "hard_needs": [
+        "Single mobile-first Academic Plan (MAP) showing remaining milestones, prerequisite chains, and transfer/licensure alignment",
+        "Non-ghostwriting Student Companion: deadline nudges, syllabus late-policy advocacy, and rubric pre-submission checks",
+        "Instant visibility of holds (Bursar, Immunization/CPR, SAP, Advising) with exact deterministic resolution steps"
+      ],
+      "registered_intent": {
+        "intent_id": "root:intent:zthr-edu:learner-journey",
+        "invariants": [
+          "No registration allowed into course outside active MAP without explicit advisor override logged",
+          "Student Companion never authors graded prose or alters rubric criteria",
+          "FERPA RLS isolates learner record strictly to learner + authorized academic/support roles"
+        ],
+        "failure_modes_blocked": ["Stranded credits", "Hidden clinical/fee surprises", "AI academic dishonesty"]
+      }
+    },
+    {
+      "persona_id": "persona:ce-workforce-apprentice",
+      "name": "Continuing Ed, CEU & Workforce / Apprenticeship Learner",
+      "replaces_tools": ["Destiny One / Lumens", "ActiveNet", "DOL RAPIDS", "Credly", "Manual Excel Rosters"],
+      "daily_friction": "Treated as a second-class non-credit citizen; cannot easily stack CEUs/clock-hours or military/OJT experience into credit (CPL), and employer vouchers require manual PDF/invoice chasing.",
+      "outcomes": [
+        "1-tap mobile enrollment into CE, CEU/clock-hour, contract training, and registered apprenticeships",
+        "Deterministic 10:1 contact-hour-to-CEU calculation and instant verifiable CEU/badge transcript on completion",
+        "Seamless CPL crosswalk converting verified OJT/CEU/industry credentials into degree credit"
+      ],
+      "hard_needs": [
+        "Employer/WIOA/Perkins sponsor voucher billing without forcing learner out-of-pocket payment",
+        "OJT hour & competency sign-off tracking aligned to state/DOL apprenticeship standards",
+        "Unified learner ID so returning CE learners keep one lifelong transcript across credit and non-credit"
+      ],
+      "registered_intent": {
+        "intent_id": "root:intent:zthr-edu:ce-workforce",
+        "invariants": [
+          "CEU award = exact deterministic contact_hours / 10 only after verified completion",
+          "Sponsor voucher encumbers employer/grant AR before seat confirmation",
+          "CPL credit posting requires faculty/assessor rubric evidence, never automatic rubber-stamp"
+        ],
+        "failure_modes_blocked": ["Unbilled sponsor seats", "Lost non-credit transcripts", "Unverified CPL awards"]
+      }
+    },
+    {
+      "persona_id": "persona:dual-enrollment-hs-learner",
+      "name": "High School Dual-Enrollment / CCP Learner & HS Counselor",
+      "replaces_tools": ["DualEnroll.com", "Manual Paper Permission Slips", "State CCP Portals"],
+      "daily_friction": "Paper/PDF signatures from student, parent, HS counselor, and college advisor delay registration past census; state funding caps and HS graduation vs college credit equivalencies are tracked in spreadsheets.",
+      "outcomes": [
+        "Digital 4-party consent workflow (Student, Parent/Guardian, HS Counselor, College) completed before term census",
+        "Zero-tuition or state-capped billing routed automatically to HS district / state reimbursement ledger"
+      ],
+      "hard_needs": [
+        "Minor-age FERPA + parental proxy consent boundary",
+        "State credit-hour cap enforcement and HS-to-college course equivalency mapping"
+      ],
+      "registered_intent": {
+        "intent_id": "root:intent:zthr-edu:dual-enrollment",
+        "invariants": [
+          "Seat lock requires verified 4-party consent and remaining state CCP credit-hour eligibility",
+          "District/state chargeback routes to institutional AR, never to minor learner card unless uncovered"
+        ],
+        "failure_modes_blocked": ["Wrongful minor billing", "Missing parental/HS consent at census"]
+      }
+    },
+    {
+      "persona_id": "persona:fulltime-and-adjunct-faculty",
+      "name": "Full-Time & Adjunct Faculty Member",
+      "replaces_tools": ["Canvas / D2L", "CourseLeaf", "Banner Faculty Self-Service", "Interfolio", "ExamSoft"],
+      "daily_friction": "Adjuncts (often 60%+ of CC sections) receive empty LMS shells days before class; full-time faculty fight clunky curriculum tools, manual load sheets, and disconnected rubric/outcomes reporting.",
+      "outcomes": [
+        "3 ready-to-teach, mobile-first course variants pre-built from Canon Outcomes before day 1 (zero blank-shell panic)",
+        "100% Academic Freedom to customize pedagogy/activities in Bench while Criterion Standards remain locked in Canon",
+        "Automated outcomes/accreditation evidence capture as a zero-effort side effect of normal grading"
+      ],
+      "hard_needs": [
+        "Transparent FLAC load calculation (lecture + lab contact-hour factor + release time + overload)",
+        "Blind peer/multi-family rubric calibration tools (Krippendorff's alpha) to defend grading rigor",
+        "Clear separation between formative student feedback and high-stakes summative mastery checks"
+      ],
+      "registered_intent": {
+        "intent_id": "root:intent:zthr-edu:faculty-teaching-freedom",
+        "invariants": [
+          "Bench pedagogy changes cannot weaken Canon competency thresholds or assessment criteria",
+          "Non-compensatory mastery: failing a critical safety/clinical criterion blocks credential pass regardless of total points",
+          "Faculty load & overload pay calculated deterministically from contract rules"
+        ],
+        "failure_modes_blocked": ["Grade inflation / lowered standards", "Adjunct unpreparedness", "Lost outcomes evidence"]
+      }
+    },
+    {
+      "persona_id": "persona:curriculum-chair-and-senate",
+      "name": "Curriculum Committee Chair, Faculty Senate & Assessment Director",
+      "replaces_tools": ["CourseLeaf CIM / Curriculog", "eLumen", "Watermark Planning & Self-Study", "SharePoint"],
+      "daily_friction": "Curriculum proposals sit in email/PDF queues for months; catalog, website, schedule, and LMS drift out of sync; accreditors (HLC/SACSCOC/ACEN) demand years of retroactive evidence assembly.",
+      "outcomes": [
+        "Single source of truth: approved Canon curriculum drives Catalog, Web, Schedule, and LMS shells automatically",
+        "Continuous, audit-ready accreditation & program review dossiers generated from live assessment artifacts",
+        "Transparent Senate governance quorum, voting ledger, and formal dispute/arbitration record"
+      ],
+      "hard_needs": [
+        "Constructive Alignment Gate rejecting any course/module whose assessments fail to cover declared program outcomes",
+        "Catalog-year locking so continuing students are held to their entry-term degree requirements",
+        "Automated blind Inter-Rater Reliability (IRR) sampling across sections (especially high-adjunct courses)"
+      ],
+      "registered_intent": {
+        "intent_id": "root:intent:zthr-edu:canon-curriculum-governance",
+        "invariants": [
+          "Catalog, Schedule, and LMS cannot publish unapproved or unaligned curriculum",
+          "Every rubric/outcome edit requires recorded Curriculum Committee quorum",
+          "Blind rater identity separation enforced during IRR audit"
+        ],
+        "failure_modes_blocked": ["Catalog-to-LMS drift", "Unaligned assessments", "Accreditation show-cause findings"]
+      }
+    },
+    {
+      "persona_id": "persona:advisor-success-case-manager",
+      "name": "Academic Advisor, Student Success Case Manager (SSP) & Early Alert Coordinator",
+      "replaces_tools": ["Sinclair SSP / EAB Navigate", "Starfish", "Maxient", "Excel Caseload Trackers"],
+      "daily_friction": "Advisors carry 400-800+ student caseloads across disconnected alert systems; barrier-to-resource matching is tribal knowledge; students fall through cracks between advising, FinAid, and counseling.",
+      "outcomes": [
+        "Case-management Plan of Action (MAP + SSP) with automated risk triage and barrier-to-resource matching",
+        "Closed-loop referrals (food pantry, emergency micro-grant, tutoring, ADA accommodations, childcare) tracked to resolution",
+        "Guided Pathways momentum alerts (15-to-finish, gateway math/English in year 1, milestone drift)"
+      ],
+      "hard_needs": [
+        "Support-only Early Alert invariant: alerts trigger outreach/resources, never automated punitive drops",
+        "FERPA-scoped visibility (academic alerts visible; clinical/counseling notes isolated behind HIPAA/consent)",
+        "Caseload prioritization queue ranked by actionable intervention impact"
+      ],
+      "registered_intent": {
+        "intent_id": "root:intent:zthr-edu:student-success-ssp",
+        "invariants": [
+          "Early Alert may notify and assign support tasks, never auto-withdraw or penalize grade",
+          "Barrier referral matrix matches verified local/college resources with consent tracking",
+          "Counseling/medical notes stay strictly isolated from general advising view"
+        ],
+        "failure_modes_blocked": ["Silent stop-outs", "FERPA/HIPAA cross-leakage", "Unclosed student referrals"]
+      }
+    },
+    {
+      "persona_id": "persona:registrar-and-records",
+      "name": "College Registrar & Academic Records Officer",
+      "replaces_tools": ["Banner Student / Colleague", "National Student Clearinghouse", "Parchment", "Transferology"],
+      "daily_friction": "Manual grade changes, incomplete-to-F expirations, repeat-course GPA recalculations, Fresh Start/academic bankruptcy masking, and census-date enrollment reporting consume massive clerical hours.",
+      "outcomes": [
+        "100% deterministic transcript math (GPA, repeat forgiveness, Fresh Start masking, incomplete auto-lapse)",
+        "1-click Census, NSC enrollment verification, and State MIS / IPEDS completion submissions",
+        "Cryptographically signed, verifiable digital transcripts and credential defense dossiers"
+      ],
+      "hard_needs": [
+        "Immutable governing ledger for every grade change, drop/add, withdrawal, and Fresh Start petition",
+        "Strict add/drop, census, and withdrawal deadline state machine with audit trail",
+        "Credit/Non-Credit/CPL transcript unification without polluting GPA calculations"
+      ],
+      "registered_intent": {
+        "intent_id": "root:intent:zthr-edu:registrar-integrity",
+        "invariants": [
+          "Grade/transcript mutations require authorized role + reason code + immutable ledger entry",
+          "Fresh Start excludes eligible prior terms from GPA while preserving auditable historical record",
+          "Incomplete grades auto-lapse deterministically at policy deadline unless extended"
+        ],
+        "failure_modes_blocked": ["Transcript tampering", "Missed census/NSC reporting", "Broken GPA/repeat math"]
+      }
+    },
+    {
+      "persona_id": "persona:bursar-controller-purchasing",
+      "name": "Bursar, Controller, Accounts Payable & Purchasing Director",
+      "replaces_tools": ["Banner Finance / Workday", "TouchNet / Nelnet", "Jaggaer / ESM Solutions", "Manual PO/Invoice Packets"],
+      "daily_friction": "Tuition, CE fees, Title IV aid, workforce sponsors, bookstore chargebacks, and departmental POs live in separate subledgers requiring weeks of monthly reconciliation; maverick spend bypasses encumbrances.",
+      "outcomes": [
+        "Real-time balanced double-entry GL (`debits === credits`, integer cents) across every student, sponsor, and department",
+        "Zero unencumbered overspend: POs reserve departmental budget immediately; AP cash releases only on Three-Way Match",
+        "Automated 1098-T, aging/collections, payment plans, and departmental chargebacks"
+      ],
+      "hard_needs": [
+        "Three-Way Match invariant (`PO === Receiving === Invoice`) before AP disbursement",
+        "Multi-tender settlement (Card/ACH, Pell/Title IV, Workforce Sponsor Voucher, Scholarship, Dept Chargeback)",
+        "Immutable hash-chained financial journal with zero silent edits or deletes"
+      ],
+      "registered_intent": {
+        "intent_id": "root:intent:zthr-edu:unified-bursar-erp",
+        "invariants": [
+          "Every GL journal entry strictly satisfies sum(debits_cents) === sum(credits_cents) and integer cents",
+          "No PO approved without sufficient unencumbered departmental budget",
+          "No AP check/ACH released without verified Three-Way Match"
+        ],
+        "failure_modes_blocked": ["Out-of-balance subledgers", "Duplicate/fraudulent vendor invoices", "Unbudgeted departmental spend"]
+      }
+    },
+    {
+      "persona_id": "persona:financial-aid-director",
+      "name": "Financial Aid Director & Title IV Compliance Officer",
+      "replaces_tools": ["PowerFAIDS / Banner FinAid", "COD / NSLDS Portals", "CampusLogic"],
+      "daily_friction": "Title IV audit findings are existential risks: SAP (2.0 GPA, 67% pace, 150% max timeframe), Pell 600% Lifetime Eligibility Used (LEU), and Return of Title IV (R2T4) withdrawals are error-prone when synced late from SIS.",
+      "outcomes": [
+        "Zero illegal Title IV disbursements: SAP 3-check and Pell 600% LEU enforced at disbursement commit time",
+        "Exact deterministic R2T4 calculation within federal 45-day / 30-day windows on student withdrawal",
+        "Automated aid packaging, verification workflow, and COD-ready audit trail"
+      ],
+      "hard_needs": [
+        "Hard deterministic gate blocking Pell/Direct Loan posting when SAP is SUSPENSION or LEU >= 600%",
+        "Real-time enrollment-intensity recalculation (FT/3Q/HT/LHT) at census/freeze date",
+        "R2T4 earned/unearned percentage calculation driven directly by official last-date-of-attendance"
+      ],
+      "registered_intent": {
+        "intent_id": "root:intent:zthr-edu:title-iv-compliance",
+        "invariants": [
+          "Pell disbursement blocked if GPA < threshold, pace < 67%, timeframe > 150%, or LEU > 600% without approved appeal",
+          "R2T4 unearned funds return to Title IV liability account before institutional refund",
+          "Every aid decision cites exact regulatory rule version and timestamp"
+        ],
+        "failure_modes_blocked": ["Title IV audit liabilities", "Over-awarded Pell LEU", "Late R2T4 returns"]
+      }
+    },
+    {
+      "persona_id": "persona:clinical-lab-scheduler",
+      "name": "Clinical Coordinator, Lab Manager & Academic Scheduler",
+      "replaces_tools": ["25Live / Ad Astra", "CastleBranch / Platinum Planner", "Excel Clinical Grids"],
+      "daily_friction": "Scheduling nursing clinicals, welding/CNC labs, and multi-campus sections requires tracking hospital MOUs, state board 1:8 faculty-student ratios, CPR/background expirations, room equipment, and cross-campus drive times.",
+      "outcomes": [
+        "Zero uncertified clinical placements: expired hospital MOUs, missing CPR/immunizations, or >1:8 ratios blocked automatically",
+        "Conflict-free room/lab assignment matching equipment capabilities (e.g., smart-pump bay, CNC 5-axis) and travel buffers",
+        "High room/lab utilization across main campus and satellite centers"
+      ],
+      "hard_needs": [
+        "Hard clinical placement gate checking MOU expiration, student credential packet, and preceptor ratio",
+        "Turnover buffer + cross-campus travel solver for faculty and cohort schedules",
+        "ADA extended-time exam/lab room reservation solver"
+      ],
+      "registered_intent": {
+        "intent_id": "root:intent:zthr-edu:clinical-and-space-ops",
+        "invariants": [
+          "No student placed at clinical site with expired MOU, expired CPR/background, or ratio exceeding state board cap",
+          "Lab sections can only bind to rooms with verified required equipment capability",
+          "Cross-campus instructor/cohort scheduling enforces minimum travel buffer"
+        ],
+        "failure_modes_blocked": ["State Board of Nursing citation", "Double-booked specialized labs", "Impossible instructor commute"]
+      }
+    },
+    {
+      "persona_id": "persona:hr-union-payroll",
+      "name": "HR, Payroll & Faculty Union / Collective Bargaining Officer",
+      "replaces_tools": ["PeopleAdmin / NeoGov", "Banner HR/Payroll", "Manual Union Seniority Spreadsheets"],
+      "daily_friction": "Calculating adjunct vs full-time loads, lab contact multipliers, release time, overload stipends, seniority bidding order, and ACA 30-hour limits across multiple departments and campuses causes constant grievances.",
+      "outcomes": [
+        "Zero-grievance contract compliance: seniority bidding, overload pay, and stipends computed deterministically from CBA rules",
+        "Proactive ACA adjunct hours guard preventing accidental cross-department benefits threshold breaches",
+        "Streamlined credential verification (HLC faculty qualifications / tested experience) before section assignment"
+      ],
+      "hard_needs": [
+        "FLAC load engine unifying lecture, lab factor, clinical ratio, and committee/chair release time",
+        "Cross-department, cross-campus adjunct weekly-hour aggregator for ACA compliance",
+        "Auditable seniority bidding & grievance/arbitration workflow"
+      ],
+      "registered_intent": {
+        "intent_id": "root:intent:zthr-edu:hr-union-flac",
+        "invariants": [
+          "Section assignment blocked if instructor lacks verified discipline credentials or breaches ACA cap without HR override",
+          "Seniority bidding selects highest-seniority qualified faculty with remaining load capacity",
+          "Overload/stipend payroll lines derive directly from locked CBA formulas"
+        ],
+        "failure_modes_blocked": ["Union grievances", "ACA tax penalties", "Uncredentialed faculty assignments"]
+      }
+    },
+    {
+      "persona_id": "persona:dean-division-vp",
+      "name": "Academic Dean, Division Chair & Provost / VP of Instruction",
+      "replaces_tools": ["Tableau / PowerBI", "Ad Astra", "Excel Budget & Fill-Rate Sheets"],
+      "daily_friction": "Deans fly blind until after census: they cannot see section fill rates, waitlists bottlenecking graduation, adjunct ratios, DFW equity gaps, or division budget burn in one operational cockpit.",
+      "outcomes": [
+        "Real-time section demand, waitlist pressure, and low-enrollment cancellation/merge recommendations before term start",
+        "Division P&L, instructional cost per credit hour, and faculty/adjunct mix visibility",
+        "Program viability & equity-gap pulse alerts tied to guided pathways completion"
+      ],
+      "hard_needs": [
+        "Waitlist-to-graduation bottleneck detector (sections blocking near-completers)",
+        "Departmental budget encumbrance + position control dashboard",
+        "Asana-grade dependency tracking for accreditation, program launch, and grant deliverables"
+      ],
+      "registered_intent": {
+        "intent_id": "root:intent:zthr-edu:dean-operations",
+        "invariants": [
+          "Division spending cannot exceed allocated budget without VP/CFO budget transfer",
+          "Section cancellation check flags any enrolled near-completer needing teach-out/substitution"
+        ],
+        "failure_modes_blocked": ["Delayed graduation from canceled bottleneck sections", "Mid-year division budget deficits"]
+      }
+    },
+    {
+      "persona_id": "persona:ir-statutory-accreditation",
+      "name": "Institutional Research (IR), State Reporting & Accreditation Officer",
+      "replaces_tools": ["SAS / SPSS / SQL Scripts", "IPEDS Data Center", "State HEI/MIS Portals", "HLC Assurance System"],
+      "daily_friction": "80% of IR time goes to cleaning mismatched SIS/FinAid/CE tables for IPEDS, Perkins V, WIOA, State subsidy/FTE, and accreditor annual updates rather than actionable student-success analytics.",
+      "outcomes": [
+        "Statutory reporting (IPEDS, Perkins V, WIOA, State FTE/Completion) generated as an automated, auditable side effect",
+        "PII-free Observatory analytics & Policy Twin simulations (e.g., modeling 15-to-finish or tuition/aid changes before enactment)",
+        "One-click HLC/SACSCOC/ACEN evidence packets linked to live hashed artifacts"
+      ],
+      "hard_needs": [
+        "Deterministic census snapshot freezing enrollment/FTE/demographic denominators",
+        "Strict k-anonymity / PII-stripping before Observatory aggregation",
+        "Reproducible metric definitions (retention, 150%/200% graduation, gateway completion, wage gain)"
+      ],
+      "registered_intent": {
+        "intent_id": "root:intent:zthr-edu:ir-statutory-observatory",
+        "invariants": [
+          "Statutory reports read from frozen census snapshots, never mutable live tables",
+          "Observatory telemetry strips direct PII and enforces minimum cell-size suppression",
+          "Every published KPI traces back to exact SQL/formula definition"
+        ],
+        "failure_modes_blocked": ["Conflicting official headcounts", "FERPA leakage in public dashboards", "Manual reporting errors"]
+      }
+    },
+    {
+      "persona_id": "persona:cio-security-software-ops",
+      "name": "CIO, CISO, IT Infra & Software/License Asset Manager",
+      "replaces_tools": ["ServiceNow / Jira", "Snipe-IT", "Okta / AD", "Spreadsheets of SaaS Renewals"],
+      "daily_friction": "Colleges pay for overlapping commercial SaaS licenses, struggle with shadow IT, lack unified RBAC/RLS across student/HIPAA/finance data, and spend all IT capacity patching brittle point-to-point integrations.",
+      "outcomes": [
+        "Zero-trust FERPA RLS, HIPAA compartment isolation, and RBAC enforced at the kernel data layer",
+        "Real-time software seat cap, license renewal, and lab hardware inventory management",
+        "Single cohesive OS eliminating 10-20 redundant commercial SaaS contracts"
+      ],
+      "hard_needs": [
+        "Mandatory pre-commit/runtime doc & training hook synchronization so SOPs never drift from system behavior",
+        "Immutable security audit ledger for every privileged read/write",
+        "Seat-cap enforcement and automated deprovisioning on separation/graduation"
+      ],
+      "registered_intent": {
+        "intent_id": "root:intent:zthr-edu:security-and-it-ops",
+        "invariants": [
+          "Kernel enforces FERPA/HIPAA row-level isolation regardless of UI route",
+          "Privileged overrides require explicit role authority and append to hash-chained ledger",
+          "Software seat allocation cannot exceed licensed cap"
+        ],
+        "failure_modes_blocked": ["FERPA/HIPAA breaches", "SaaS license overages", "Stale operational runbooks"]
+      }
+    },
+    {
+      "persona_id": "persona:president-board-taxpayers",
+      "name": "College President, CFO, Board of Trustees & District Taxpayers/Voters",
+      "replaces_tools": ["BoardDocs", "PDF Board Packets", "Manual Levy/Bond ROI Decks"],
+      "daily_friction": "Boards receive static 300-page PDFs with lagging indicators; taxpayers and local employers cannot clearly see levy ROI, graduate job placement, regional wage gains, or program stewardship.",
+      "outcomes": [
+        "Live BoardDocs & Executive Packet with audited financial health, enrollment/completion trends, and levy/bond ROI",
+        "Public Taxpayer & Employer ROI portal showing regional workforce placement, licensure pass rates, and net fiscal impact",
+        "Complete transparency on reserves, debt, grant stewardship, and strategic KPIs"
+      ],
+      "hard_needs": [
+        "Single source of truth between Board packet numbers and underlying GL/Census tables",
+        "Public-safe aggregation (zero student PII) for community/voter transparency",
+        "Formal Board resolution & policy vote ledger"
+      ],
+      "registered_intent": {
+        "intent_id": "root:intent:zthr-edu:executive-board-public-roi",
+        "invariants": [
+          "Board packet financials reconcile 100% to gl_journal",
+          "Public ROI portal exposes only aggregate, k-anonymous outcomes",
+          "Board resolutions are immutable once ratified"
+        ],
+        "failure_modes_blocked": ["Board/GL number mismatches", "Opaque levy accountability"]
+      }
+    },
+    {
+      "persona_id": "persona:employer-advisory-grants-civic",
+      "name": "Employer Partner, Program Advisory Board, Grants/Foundation & Civic Partner",
+      "replaces_tools": ["Email Attachments", "Manual Advisory Minutes", "Raiser's Edge / Grant Trackers", "211 Paper Referrals"],
+      "daily_friction": "Industry advisory boards meet twice a year with outdated curriculum docs; grant managers track Perkins/NSF/DOL deliverables in spreadsheets; community agencies cannot close the loop on basic-needs referrals.",
+      "outcomes": [
+        "Live Program Advisory Board portal where employers review skills/equipment gaps and sign off on curriculum currency",
+        "Grant & Foundation stewardship tracking budget encumbrance, match requirements, and milestone deliverables",
+        "Consent-gated Civic Referral Exchange connecting learners to regional housing, transit, and workforce agencies"
+      ],
+      "hard_needs": [
+        "Formal advisory recommendation workflow linked directly to Canon curriculum review queue",
+        "Grant-restricted fund accounting separated from general fund",
+        "Explicit opt-in learner consent before any external civic referral transmission"
+      ],
+      "registered_intent": {
+        "intent_id": "root:intent:zthr-edu:employer-grants-civic",
+        "invariants": [
+          "Civic referral blocked without signed, scoped learner consent",
+          "Grant expenditures validate against grant-period dates and allowability rules",
+          "Advisory board recommendations create traceable Canon review tasks"
+        ],
+        "failure_modes_blocked": ["Stale workforce curriculum", "Grant disallowances", "Unconsented PII sharing"]
+      }
+    }
+  ]
+}
