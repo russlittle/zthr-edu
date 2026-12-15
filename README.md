@@ -11,8 +11,9 @@ An **Apache-2.0**, open-source **Community & Technical College Operating System*
    - **Student Companion Agents** tutor, proofread drafts against rubrics, and advocate via syllabus rules—structurally blocked from doing graded work for the student.
    - **Blind Multi-Family AI + Human Peer IRR** grades the reliability of the assessment instrument itself.
    - **Autonomous Case Management (`ZTHR Beacon`)** handles ~85% of routine early-alert follow-up and barrier-to-resource matching, escalating crises and non-responders to human advisors.
-4. **Compliance as a Side Effect (`ZTHR Pulse`)**: IPEDS, state census/Perkins/WIOA, Title IV, 2 CFR 200 grants, Clery, and accreditation evidence packets are generated deterministically from live system records.
-5. **Security, Privacy & Anti-Bias by Construction**: Kernel-enforced RLS/RBAC, isolated FERPA/HIPAA/GLBA compartments, blind de-identified grading, and support-only predictive alerts.
+4. **Deterministic First — Never Use AI Just to Use It**: Every rule that *can* be deterministic (RLS/HIPAA/FERPA gates, prerequisite & degree audits, room/lab capability scheduling, double-entry ledger, Title IV R2T4 math, early-alert threshold triggers, support eligibility filtering, objective exam grading, Krippendorff's $\alpha$ math, and statutory exports) runs in deterministic code with zero LLM calls. AI is reserved strictly for unstructured human language, drafting 3-variant UDL courseware up to locked standards, Socratic tutoring/proofreading, and blind multi-family peer artifact evaluation.
+5. **Compliance as a Side Effect (`ZTHR Pulse`)**: IPEDS, state census/Perkins/WIOA, Title IV, 2 CFR 200 grants, Clery, and accreditation evidence packets are generated deterministically from live system records.
+6. **Security, Privacy & Anti-Bias by Construction**: Kernel-enforced RLS/RBAC, isolated FERPA/HIPAA/GLBA compartments, blind de-identified grading, and support-only predictive alerts.
 
 ## Architecture & Roadmap
 
