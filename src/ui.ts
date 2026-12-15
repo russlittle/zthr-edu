@@ -755,7 +755,7 @@ async function render() {
   });
 }
 
-document.getElementById('stu-picker').addEventListener('change', () => render());
+document.getElementById('stu-picker').addEventListener('change', async () => { await refreshMeta(); await render(); });
 document.addEventListener('input', (e) => { if (e.target.id === 'cat-q') { catQuery = e.target.value; render(); } });
 document.addEventListener('change', (e) => {
   if (e.target.id === 'cat-f') { catFilter = e.target.value; render(); }
