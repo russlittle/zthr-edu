@@ -1,9 +1,9 @@
 {
   "foreman": "AutonomousCoordinator",
   "cycle_id": 1,
-  "store_hash": "d9feb093a4fcef37cd28e846a96db45f9c4e88eee0b1a66e795ce108fe91ccdf",
-  "spec_id": "spec:zthr-edu:banner-workday-launchpad-v1",
+  "store_hash": "333ef84e70ed166318cc95b35fa06654a338d0bf0c8d1f528bdfc47877980c46",
+  "spec_id": "spec:zthr-edu:wave4-full-crud-and-exports-v1",
   "target_repo": "russlittle/zthr-edu",
-  "issued_at": "2026-12-15T22:08:07.681Z",
-  "receipt_sha256": "9ee8034c92b8519344bcb8124da221ae70d942ce1729f4796b2bc1156bdfb651"
+  "issued_at": "2026-12-15T22:18:38.700Z",
+  "receipt_sha256": "cd84ba8e0b877de0f018053b1ee7130e9e027c21b9325237f5c1caf4b41b1dcc"
 }

@@ -133,6 +133,14 @@ import {
 } from './cohesive_workflows.ts';
 import { getBannerWorkdayLaunchpad, getUnifiedCollegeSpineSnapshot } from './spine.ts';
 import {
+  awardFoundationScholarshipToStudent,
+  bookFacilityRoomSlot,
+  exportIpedsCsvBundle,
+  getWave4OperationsSnapshot,
+  resolvePoliceCadIncident,
+  restockOrDispensePantryItem,
+} from './wave4_full_depth.ts';
+import {
   approveSapAppeal,
   computeStopOutRisk,
   get250FeatureManifest,
@@ -313,6 +321,15 @@ export function createEduServer(port = Number(process.env['PORT'] || 3080)) {
     if (req.method === 'GET' && url.pathname === '/api/launchpad') {
       const sid = url.searchParams.get('student_id') || 'stu:1001';
       return json(200, getBannerWorkdayLaunchpad(core, sid));
+    }
+    if (req.method === 'GET' && url.pathname === '/api/compliance/ipeds-csv') {
+      const csv = exportIpedsCsvBundle(core);
+      res.writeHead(200, { 'content-type': 'text/csv; charset=utf-8', 'content-disposition': 'attachment; filename="zthr-edu-ipeds.csv"' });
+      res.end(csv);
+      return;
+    }
+    if (req.method === 'GET' && url.pathname === '/api/wave4/snapshot') {
+      return json(200, getWave4OperationsSnapshot(core));
     }
 
     if (req.method === 'POST') {
@@ -1279,6 +1296,35 @@ export function createEduServer(port = Number(process.env['PORT'] || 3080)) {
         const sid = String(body['student_id'] || 'stu:1001');
         core.recordLedger(ADVISOR_CTX, 'ui.active_student_pushed', 'OPS', { student_id: sid });
         return json(200, getBannerWorkdayLaunchpad(core, sid));
+      }
+      if (url.pathname === '/api/campus-aux/room-book') {
+        return json(200, bookFacilityRoomSlot(core, FACULTY_CTX, {
+          room_id: String(body['room_id'] || 'rm-main-sim1'),
+          title: String(body['title'] || 'Nursing Sim Lab'),
+          start_iso: String(body['start_iso'] || '2026-10-16T09:00:00Z'),
+          end_iso: String(body['end_iso'] || '2026-10-16T11:00:00Z'),
+        }));
+      }
+      if (url.pathname === '/api/foundation/award-scholarship') {
+        return json(200, awardFoundationScholarshipToStudent(core, COMMITTEE_CTX, {
+          student_id: String(body['student_id'] || 'stu:1001'),
+          fund_name: String(body['fund_name'] || 'Nursing First-Gen Endowment'),
+          amount_cents: Number(body['amount_cents'] ?? 50000),
+          thank_you_submitted: body['thank_you_submitted'] !== false,
+        }));
+      }
+      if (url.pathname === '/api/studentlife/pantry-inventory') {
+        return json(200, restockOrDispensePantryItem(core, ADVISOR_CTX, {
+          item_name: String(body['item_name'] || 'Shelf-Stable Family Meal Box'),
+          category: String(body['category'] || 'FOOD_PANTRY'),
+          delta_qty: Number(body['delta_qty'] ?? -1),
+        }));
+      }
+      if (url.pathname === '/api/police/cad-resolve') {
+        return json(200, resolvePoliceCadIncident(core, COMMITTEE_CTX, {
+          cad_id: String(body['cad_id'] || ''),
+          disposition: (String(body['disposition'] || 'CLOSED_CLEARED') as 'CLOSED_CLEARED' | 'REFERRED_CONDUCT' | 'MUTUAL_AID_HANDOFF'),
+        }));
       }
     }
     json(404, { error: 'Not found' });

@@ -589,6 +589,7 @@ async function render() {
     el.innerHTML =
       '<div class="page-head"><div><h1>Automated IPEDS &amp; Multi-Audience Compliance Hooks</h1><p>System-authored from live SQLite tables and automatically verified — zero manual edits allowed</p></div>' +
       '<div style="display:flex;gap:8px;align-items:center"><span class="pill ' + (st.freshness==='VERIFIED_FRESH'?'':'amber') + '">' + esc(st.freshness) + '</span>' +
+      '<a class="btn" href="/api/compliance/ipeds-csv" download="zthr-edu-ipeds.csv">Download IPEDS CSV</a>' +
       '<button class="btn primary" id="btn-ipeds-run">Run &amp; Verify All Hooks</button></div></div>' +
       '<div id="ipeds-msg" style="margin-bottom:10px"></div>' +
       '<div class="grid2"><div class="card"><h3>IPEDS Federal Survey Feeds (Live Computed)</h3><table><thead><tr><th>Survey</th><th>Metric</th><th>Value</th></tr></thead><tbody>' +
@@ -608,16 +609,25 @@ async function render() {
   }
 
   if (app === 'exec' && page === 'facilities') {
-    const aux = await api('/api/campus-aux/snapshot');
+    const [aux, w4] = await Promise.all([api('/api/campus-aux/snapshot'), api('/api/wave4/snapshot')]);
     el.innerHTML =
-      '<div class="page-head"><div><h1>Facilities CMMS, Room Capabilities &amp; Satellite Campuses</h1><p>Track physical lab attributes, equipment lockouts, and CMMS work orders across Main &amp; North Regional Center</p></div><span class="pill blue">' + aux.rooms.length + ' Rooms · ' + aux.workOrders.length + ' Work Orders</span></div>' +
-      '<div class="grid2"><div class="card"><h3>Open Facilities Work Order</h3><div class="row">' +
+      '<div class="page-head"><div><h1>Facilities CMMS, Room Bookings &amp; Satellite Campuses</h1><p>Track physical lab attributes, 15-minute turnover room reservations, and CMMS work orders</p></div><span class="pill blue">' + aux.rooms.length + ' Rooms · ' + w4.roomBookings.length + ' Bookings · ' + aux.workOrders.length + ' Work Orders</span></div>' +
+      '<div class="grid2"><div class="card"><h3>Book Facility Room (15-Min Turnover Guard)</h3><div class="row">' +
+      '<select id="rb-room">' + aux.rooms.map(r => '<option value="' + esc(r.room_id) + '">' + esc(r.room_id) + '</option>').join('') + '</select>' +
+      '<input id="rb-title" placeholder="Event / Lab Session" value="Nursing Skills Lab Section B">' +
+      '<input id="rb-start" type="datetime-local" value="2026-09-10T10:00">' +
+      '<input id="rb-end" type="datetime-local" value="2026-09-10T11:30">' +
+      '<button class="btn primary" id="btn-room-book">Reserve Room</button></div><div id="rb-msg" style="margin-top:8px"></div></div>' +
+      '<div class="card"><h3>Open Facilities Work Order</h3><div class="row">' +
       '<select id="wo-room">' + aux.rooms.map(r => '<option value="' + esc(r.room_id) + '">' + esc(r.campus_id + ' · ' + r.room_code + ' (' + r.room_type + ')') + '</option>').join('') + '</select>' +
       '<input id="wo-asset" value="HVAC-SIM-02" placeholder="Asset tag"><select id="wo-pri"><option value="HIGH">HIGH</option><option value="SAFETY_CRITICAL">SAFETY_CRITICAL</option><option value="NORMAL">NORMAL</option></select>' +
       '<input id="wo-sum" value="Autoclave pressure seal inspection" placeholder="Summary"><button class="btn primary" id="btn-wo-open">Create Work Order</button></div><div id="wo-msg" style="margin-top:8px"></div></div>' +
       '<div class="card"><h3>Campus Rooms &amp; Lab Capabilities</h3><table><thead><tr><th>Campus</th><th>Room</th><th>Type</th><th>Capabilities</th><th>Cap</th></tr></thead><tbody>' +
       aux.rooms.map(r => '<tr><td><span class="pill">' + esc(r.campus_id) + '</span></td><td><strong>' + esc(r.building + ' ' + r.room_code) + '</strong></td><td>' + esc(r.room_type) + '</td><td style="font-size:0.78rem">' + esc(JSON.parse(r.capabilities_json || '[]').join(', ')) + '</td><td>' + r.station_capacity + '</td></tr>').join('') +
       '</tbody></table></div></div>' +
+      '<div class="card"><h3>Scheduled Room Bookings</h3><table><thead><tr><th>Booking ID</th><th>Room</th><th>Session</th><th>Start</th><th>End</th><th>Booked By</th></tr></thead><tbody>' +
+      (w4.roomBookings.length ? w4.roomBookings.map(b => '<tr><td><code>' + esc(b.booking_id) + '</code></td><td>' + esc(b.room_id) + '</td><td>' + esc(b.title) + '</td><td>' + esc(b.start_iso) + '</td><td>' + esc(b.end_iso) + '</td><td>' + esc(b.booked_by) + '</td></tr>').join('') : '<tr><td colspan="6" style="color:var(--muted)">No room reservations yet</td></tr>') +
+      '</tbody></table></div>' +
       '<div class="card"><h3>CMMS Work Orders</h3><table><thead><tr><th>ID</th><th>Room</th><th>Asset</th><th>Priority</th><th>Summary</th><th>Status</th><th>Action</th></tr></thead><tbody>' +
       aux.workOrders.map(w => '<tr><td><code>' + esc(w.wo_id) + '</code></td><td>' + esc(w.room_id) + '</td><td>' + esc(w.asset_tag) + '</td><td><span class="pill ' + (w.priority==='HIGH'||w.priority==='SAFETY_CRITICAL'?'red':'blue') + '">' + esc(w.priority) + '</span></td><td>' + esc(w.summary) + '</td><td><span class="pill ' + (w.status==='CLOSED'?'':'amber') + '">' + esc(w.status) + '</span></td><td>' + (w.status==='OPEN' ? '<button class="btn" data-wo-close="' + esc(w.wo_id) + '">Close &amp; Post $45 GL</button>' : fmt$(w.cost_cents)) + '</td></tr>').join('') +
       '</tbody></table></div>';
@@ -664,9 +674,10 @@ async function render() {
   }
 
   if (app === 'exec' && page === 'wave3') {
+    const w4 = await api('/api/wave4/snapshot');
     el.innerHTML =
-      '<div class="page-head"><div><h1>Wave 3: HR/Aux, SBDC, Police CAD/Clery, Foundation 501(c)(3), Basic Needs &amp; IR</h1><p>Complete Factory-locked coverage across Units 6–8 and all 3 newly added 2-Year Community College operational areas</p></div><span class="pill blue">Factory Locked</span></div>' +
-      '<div class="grid2"><div class="card"><h3>Units 6–8: HR/ATS, Aux PM/ILL, SBDC, Police CAD, FOIA, Media &amp; Consortium</h3><div class="row">' +
+      '<div class="page-head"><div><h1>HR/Aux, SBDC, Police CAD/Clery, Foundation 501(c)(3), Basic Needs &amp; IR</h1><p>Complete Factory-locked operational controls with live SQLite persistence and stewardship gates</p></div><span class="pill blue">Factory Locked</span></div>' +
+      '<div class="grid2"><div class="card"><h3>HR/ATS, Aux PM/ILL, SBDC, Police CAD, FOIA &amp; Consortium</h3><div class="row">' +
       '<button class="btn primary" id="btn-w3-sbdc">Log SBDC Form 641 + Capital</button>' +
       '<button class="btn" id="btn-w3-cad">Dispatch Police CAD + Clery</button>' +
       '<button class="btn" id="btn-w3-foia">Run FOIA RapidReview</button>' +
@@ -675,14 +686,36 @@ async function render() {
       '<button class="btn" id="btn-w3-pm">Schedule CMMS PM</button>' +
       '<button class="btn" id="btn-w3-con">Settle Consortium</button>' +
       '</div><div id="w3-ops-msg" style="margin-top:10px"></div></div>' +
-      '<div class="card"><h3>3 New 2-Year CC Areas: Basic-Needs/NJCAA, 501(c)(3) Foundation &amp; IR FVT/HLC</h3><div class="row">' +
+      '<div class="card"><h3>Basic-Needs/NJCAA, 501(c)(3) Foundation &amp; IR FVT/HLC</h3><div class="row">' +
       '<button class="btn primary" id="btn-w3-pantry">Log Food Pantry Visit</button>' +
       '<button class="btn" id="btn-w3-njcaa">Check NJCAA 12-Cr Guard</button>' +
       '<button class="btn" id="btn-w3-fnd">Record 501(c)(3) Endowment</button>' +
       '<button class="btn" id="btn-w3-sch">Match Foundation Scholarships</button>' +
       '<button class="btn" id="btn-w3-fvt">Eval Gainful Emp (FVT/GE)</button>' +
       '<button class="btn" id="btn-w3-hlc">Map HLC Criterion 4.B</button>' +
-      '</div><div id="w3-cc-msg" style="margin-top:10px"></div></div></div>';
+      '</div><div id="w3-cc-msg" style="margin-top:10px"></div></div></div>' +
+      '<div class="grid2">' +
+      '<div class="card"><h3>Basic Needs Pantry Inventory</h3><div id="pantry-msg" style="margin-bottom:8px"></div>' +
+      '<table><thead><tr><th>Item</th><th>Category</th><th>On Hand</th><th>Action</th></tr></thead><tbody>' +
+      w4.pantryInventory.map(p => '<tr><td><strong>' + esc(p.item_name) + '</strong></td><td><span class="pill blue">' + esc(p.category) + '</span></td><td><strong>' + p.qty_on_hand + '</strong></td><td style="display:flex;gap:6px">' +
+      '<button class="btn" data-pantry-delta="1" data-pantry-name="' + esc(p.item_name) + '" data-pantry-cat="' + esc(p.category) + '">+1 Restock</button>' +
+      '<button class="btn" data-pantry-delta="-1" data-pantry-name="' + esc(p.item_name) + '" data-pantry-cat="' + esc(p.category) + '">-1 Dispense</button>' +
+      '</td></tr>').join('') +
+      '</tbody></table></div>' +
+      '<div class="card"><h3>501(c)(3) Foundation Scholarship Awarding</h3><div class="row">' +
+      '<input id="sch-fund" value="Presidential Workforce Endowment">' +
+      '<input id="sch-amt" type="number" min="100" step="100" value="50000" title="Amount in cents">' +
+      '<label style="display:flex;align-items:center;gap:6px;font-size:0.85rem"><input type="checkbox" id="sch-thankyou" checked> Thank-You Submitted</label>' +
+      '<button class="btn primary" id="btn-sch-award">Award to Active Student</button></div><div id="sch-msg" style="margin:8px 0"></div>' +
+      '<table><thead><tr><th>Entry</th><th>Fund</th><th>Gift / Award</th></tr></thead><tbody>' +
+      (w4.foundationLedger.length ? w4.foundationLedger.slice(0, 6).map(f => '<tr><td>' + esc(f.donor_name) + '</td><td>' + esc(f.fund_name) + '</td><td>' + fmt$(f.gift_cents) + '</td></tr>').join('') : '<tr><td colspan="3" style="color:var(--muted)">No foundation entries yet</td></tr>') +
+      '</tbody></table></div></div>' +
+      '<div class="card"><h3>Campus Police CAD &amp; Clery Daily Log</h3><div id="cad-msg" style="margin-bottom:8px"></div>' +
+      '<table><thead><tr><th>CAD ID</th><th>Incident</th><th>Disposition</th><th>Action</th></tr></thead><tbody>' +
+      (w4.policeCadLogs.length ? w4.policeCadLogs.map(c => '<tr><td><code>' + esc(c.cad_id) + '</code></td><td>' + esc(c.incident_type || c.summary || 'Dispatch') + '</td><td><span class="pill ' + (c.disposition==='ACTIVE_DISPATCH'?'amber':'') + '">' + esc(c.disposition) + '</span></td><td>' +
+      (c.disposition === 'ACTIVE_DISPATCH' ? '<button class="btn" data-cad-resolve="' + esc(c.cad_id) + '">Resolve</button>' : 'Cleared') +
+      '</td></tr>').join('') : '<tr><td colspan="4" style="color:var(--muted)">No CAD incidents logged yet</td></tr>') +
+      '</tbody></table></div>';
   }
 
   if (app === 'finance' && page === 'wave2') {
@@ -1391,6 +1424,58 @@ document.addEventListener('click', async (e) => {
       const r = await api('/api/workflows/facility-to-board', {});
       await refreshMeta(); await render();
       const m = document.getElementById('flow-msg'); if (m) { m.className = 'notice ok'; m.textContent = 'Pipeline 3 Complete (5 steps): CMMS ' + r.work_order_opened + ' -> GL Closed -> ' + r.gasb_journals + ' GASB Journals -> IPEDS ' + r.ipeds_snapshot_id; }
+    }
+    if (e.target.id === 'btn-room-book') {
+      try {
+        const r = await api('/api/campus-aux/room-book', {
+          room_id: document.getElementById('rb-room').value,
+          title: document.getElementById('rb-title').value,
+          start_iso: document.getElementById('rb-start').value,
+          end_iso: document.getElementById('rb-end').value,
+        });
+        await refreshMeta(); await render();
+        const m = document.getElementById('rb-msg'); if (m) { m.className = 'notice ok'; m.textContent = 'Booked ' + r.booking_id + ' in ' + r.room_id; }
+      } catch (ex) {
+        const m = document.getElementById('rb-msg'); if (m) { m.className = 'notice warn'; m.textContent = ex.message || 'Booking blocked'; }
+      }
+    }
+    const pdBtn = e.target.closest('[data-pantry-delta]');
+    if (pdBtn) {
+      try {
+        const r = await api('/api/studentlife/pantry-inventory', {
+          item_name: pdBtn.dataset.pantryName,
+          category: pdBtn.dataset.pantryCat,
+          delta_qty: Number(pdBtn.dataset.pantryDelta),
+        });
+        await refreshMeta(); await render();
+        const m = document.getElementById('pantry-msg'); if (m) { m.className = 'notice ok'; m.textContent = r.item_name + ' on hand: ' + r.qty_on_hand; }
+      } catch (ex) {
+        const m = document.getElementById('pantry-msg'); if (m) { m.className = 'notice warn'; m.textContent = ex.message || 'Inventory update blocked'; }
+      }
+    }
+    if (e.target.id === 'btn-sch-award') {
+      try {
+        const r = await api('/api/foundation/award-scholarship', {
+          student_id: stuId(),
+          fund_name: document.getElementById('sch-fund').value,
+          amount_cents: Number(document.getElementById('sch-amt').value),
+          thank_you_submitted: Boolean(document.getElementById('sch-thankyou').checked),
+        });
+        await refreshMeta(); await render();
+        const m = document.getElementById('sch-msg'); if (m) { m.className = 'notice ok'; m.textContent = 'Disbursed ' + r.fg_id + ' (' + fmt$(r.amount_cents) + ') -> Bursar Bal ' + fmt$(r.bursar_balance_after_cents); }
+      } catch (ex) {
+        const m = document.getElementById('sch-msg'); if (m) { m.className = 'notice warn'; m.textContent = ex.message || 'Award blocked'; }
+      }
+    }
+    const cadBtn = e.target.closest('[data-cad-resolve]');
+    if (cadBtn) {
+      try {
+        const r = await api('/api/police/cad-resolve', { cad_id: cadBtn.dataset.cadResolve, disposition: 'CLOSED_CLEARED' });
+        await refreshMeta(); await render();
+        const m = document.getElementById('cad-msg'); if (m) { m.className = 'notice ok'; m.textContent = 'Resolved ' + r.cad_id + ' (' + r.disposition + ')'; }
+      } catch (ex) {
+        const m = document.getElementById('cad-msg'); if (m) { m.className = 'notice warn'; m.textContent = ex.message || 'CAD resolve failed'; }
+      }
     }
   } catch (err) {
     alert(err.message || 'Operation failed');
