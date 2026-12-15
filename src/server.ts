@@ -129,6 +129,7 @@ import {
   runFacilityIssueToGlToBoardFlow,
   runStudentEnrollmentToAidToClassroomFlow,
 } from './cohesive_workflows.ts';
+import { getUnifiedCollegeSpineSnapshot } from './spine.ts';
 import {
   approveSapAppeal,
   computeStopOutRisk,
@@ -302,6 +303,10 @@ export function createEduServer(port = Number(process.env['PORT'] || 3080)) {
     }
     if (req.method === 'GET' && url.pathname === '/api/docs/system-training') {
       return json(200, getSystemDocsTrainingStatus(core));
+    }
+    if (req.method === 'GET' && url.pathname === '/api/spine/snapshot') {
+      const sid = url.searchParams.get('student_id') || 'stu:1001';
+      return json(200, getUnifiedCollegeSpineSnapshot(core, sid));
     }
 
     if (req.method === 'POST') {

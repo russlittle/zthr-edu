@@ -71,9 +71,8 @@ export const HTML = `<!doctype html>
     <button class="app-tab" aria-selected="true" data-app="student">Student</button>
     <button class="app-tab" data-app="advising">Advising</button>
     <button class="app-tab" data-app="faculty">Faculty</button>
-    <button class="app-tab" data-app="finance">Bursar</button>
-    <button class="app-tab" data-app="exec">Operations</button>
-    <button class="app-tab" data-app="admin">Admin</button>
+    <button class="app-tab" data-app="finance">Finance &amp; HR</button>
+    <button class="app-tab" data-app="exec">Operations &amp; Admin</button>
   </nav>
   <div class="app-right">
     <select id="stu-picker" aria-label="Select Student" style="background:#1f2937;color:#fff;border-color:#374151;padding:4px 8px;font-size:0.8rem">
@@ -89,6 +88,7 @@ export const HTML = `<!doctype html>
 <div class="shell">
   <aside class="side" id="side-nav" aria-label="Section Navigation"></aside>
   <main class="main">
+    <div id="spine-bar" class="card" style="padding:8px 12px;margin-bottom:12px;display:flex;gap:12px;flex-wrap:wrap;align-items:center;font-size:0.78rem;background:#f8fafc">Loading unified college spine…</div>
     <div id="content"></div>
     <footer class="footer-bar">
       <span>ZTHR EDU · Apache-2.0 Community College SIS, ERP &amp; LMS</span>
@@ -137,31 +137,40 @@ const APPS = {
     ],
   },
   exec: {
-    label: 'Operations & Board',
+    label: 'Operations, Governance & Admin',
     pages: [
       ['workflows', 'College Workflows, Docs & Training'],
-      ['clinical', 'Clinical & Lab Scheduling'],
       ['ipeds', 'IPEDS, State & Hooked Compliance'],
+      ['wave1', 'Admissions, Placement & VA/SEVIS'],
       ['facilities', 'Facilities CMMS & Rooms'],
-      ['campusaux', 'Campus Aux: Bookstore, Print & Library'],
+      ['campusaux', 'Bookstore, Print & Library'],
       ['specialized', 'Clinics, Childcare, ABE & Box Office'],
       ['wave3', 'SBDC, Police, Foundation & Basic Needs'],
+      ['clinical', 'Clinical & Lab Scheduling'],
       ['census', 'Census, Conferral & NSC'],
       ['workforce', 'Workforce & Apprenticeships'],
       ['board', 'Executive, BoardDocs & ROI'],
       ['projects', 'Accreditation Milestones'],
+      ['sections', 'Schedule & CRN Builder'],
+      ['holds', 'Holds & Student Records'],
+      ['poqueue', 'PO Receiving & AP Queue'],
+      ['licenses', 'Resources Admin, Licenses & Directory'],
+      ['auditlog', 'Security & Audit Ledger'],
+      ['parity250', '250-Feature SIS Intent Matrix'],
+      ['uncovered500', '10-Area 500-Feature Catalog'],
     ],
   },
   admin: {
-    label: 'System & College Admin',
+    label: 'Operations, Governance & Admin',
     pages: [
+      ['workflows', 'College Workflows, Docs & Training'],
       ['sections', 'Schedule & CRN Builder'],
       ['wave1', 'Admissions, Placement & VA/SEVIS'],
       ['holds', 'Holds & Student Records'],
       ['poqueue', 'PO Receiving & AP Queue'],
-      ['licenses', 'Software Licenses & Directory'],
+      ['licenses', 'Resources Admin, Licenses & Directory'],
       ['auditlog', 'Security & Audit Ledger'],
-      ['parity250', '250-Feature Intent Matrix'],
+      ['parity250', '250-Feature SIS Intent Matrix'],
       ['uncovered500', '10-Area 500-Feature Catalog'],
     ],
   },
@@ -192,9 +201,19 @@ function renderSidebar() {
 }
 
 async function refreshMeta() {
-  const [health, lock] = await Promise.all([api('/health'), api('/api/intent/lock')]);
+  const [health, lock, spine] = await Promise.all([api('/health'), api('/api/intent/lock'), api('/api/spine/snapshot?student_id=' + encodeURIComponent(stuId()))]);
   document.getElementById('sys-health').textContent = health.ledger?.valid ? 'Ledger Verified (' + health.ledger.count + ')' : 'Ledger Attention';
   document.getElementById('foot-lock').textContent = lock.persona_count + ' Role Contracts Locked · Intent Studio SHA ' + esc((lock.lock_sha256 || '').slice(0, 12));
+  const sb = document.getElementById('spine-bar');
+  if (sb && spine && spine.student) {
+    sb.innerHTML =
+      '<span><strong>Unified Spine:</strong> ' + esc(spine.student.full_name) + ' (' + esc(spine.student.banner_id) + ' · ' + esc(spine.student.program_code) + ')</span>' +
+      '<span>Enrolled Cr: <strong>' + spine.student.enrolled_credits + '</strong></span>' +
+      '<span>Bursar Bal: <strong>' + fmt$(spine.student.bursar_balance_cents) + '</strong></span>' +
+      '<span>GASB GL: <span class="pill ' + (spine.finance_spine.gl_balanced ? '' : 'red') + '">' + (spine.finance_spine.gl_balanced ? 'Balanced (' + spine.finance_spine.gl_journals + ')' : 'Unbalanced') + '</span></span>' +
+      '<span>IPEDS Hooks: <span class="pill ' + (spine.governance_and_hooks.ipeds_freshness === 'VERIFIED_FRESH' ? '' : 'amber') + '">' + esc(spine.governance_and_hooks.ipeds_freshness) + '</span></span>' +
+      '<span>Docs &amp; Training: <span class="pill ' + (spine.governance_and_hooks.docs_freshness === 'VERIFIED_FRESH' ? '' : 'amber') + '">' + esc(spine.governance_and_hooks.docs_freshness) + '</span></span>';
+  }
 }
 
 async function render() {
@@ -472,7 +491,7 @@ async function render() {
       '</tbody></table></div>';
   }
 
-  if (app === 'admin' && page === 'sections') {
+  if ((app === 'admin' || app === 'exec') && page === 'sections') {
     const sched = await api('/api/sis/schedule');
     el.innerHTML =
       '<div class="page-head"><div><h1>Admin · Schedule &amp; CRN Builder</h1><p>Create live 2026FA sections immediately available for Student Registration &amp; Faculty Rosters</p></div></div>' +
@@ -485,7 +504,7 @@ async function render() {
       '</tbody></table></div>';
   }
 
-  if (app === 'admin' && page === 'holds') {
+  if ((app === 'admin' || app === 'exec') && page === 'holds') {
     const stus = await api('/api/sis/students');
     el.innerHTML =
       '<div class="page-head"><div><h1>Admin · Holds &amp; Student Records</h1><p>Place or clear registration &amp; transcript holds with immutable audit logging</p></div></div>' +
@@ -496,7 +515,7 @@ async function render() {
       '</tbody></table></div>';
   }
 
-  if (app === 'admin' && page === 'poqueue') {
+  if ((app === 'admin' || app === 'exec') && page === 'poqueue') {
     const pos = await api('/api/admin/pos');
     el.innerHTML =
       '<div class="page-head"><div><h1>Admin · Purchase Order Receiving &amp; AP Queue</h1><p>Track requisitions from encumbrance through receiving inspection and Three-Way Match settlement</p></div></div>' +
@@ -505,7 +524,7 @@ async function render() {
       '</tbody></table><div id="poq-msg" class="notice"></div></div>';
   }
 
-  if (app === 'admin' && page === 'auditlog') {
+  if ((app === 'admin' || app === 'exec') && page === 'auditlog') {
     const log = await api('/api/admin/ledger');
     el.innerHTML =
       '<div class="page-head"><div><h1>Admin · Hash-Chained Security &amp; Audit Ledger</h1><p>Immutable chronological record across FERPA, HIPAA, GL, and Operational transitions</p></div></div>' +
@@ -656,7 +675,7 @@ async function render() {
       '</tbody></table></div></div>';
   }
 
-  if (app === 'admin' && page === 'wave1') {
+  if ((app === 'admin' || app === 'exec') && page === 'wave1') {
     const [imp, rev] = await Promise.all([api('/api/curriculum/impact?course_code=NUR-201'), api('/api/sis/reverse-transfer')]);
     el.innerHTML =
       '<div class="page-head"><div><h1>Wave 1: World-Class SIS &amp; CMT Curriculum Governance</h1><p>Multiple-Measures, Tax-District Residency, VA GI Bill SCO, SEVIS F-1, Selective Health Ranking, Ripple Impact &amp; 34 CFR 600.2</p></div><span class="pill blue">Factory Locked</span></div>' +
@@ -676,7 +695,7 @@ async function render() {
       '<div id="w1-cmt-msg" style="margin-top:8px"></div></div></div>';
   }
 
-  if (app === 'admin' && page === 'licenses') {
+  if ((app === 'admin' || app === 'exec') && page === 'licenses') {
     const [aux, sp] = await Promise.all([api('/api/campus-aux/snapshot'), api('/api/specialized-ops/snapshot')]);
     el.innerHTML =
       '<div class="page-head"><div><h1>Software License Inventory, Campus Directory &amp; Legal/FOIA</h1><p>Track campus seat allocations, org directory, and FOIA/Clery compliance logs</p></div></div>' +
@@ -696,7 +715,7 @@ async function render() {
       '</tbody></table></div>';
   }
 
-  if (app === 'admin' && page === 'uncovered500') {
+  if ((app === 'admin' || app === 'exec') && page === 'uncovered500') {
     const u = await api('/api/uncovered/500');
     el.innerHTML =
       '<div class="page-head"><div><h1>10-Area 500-Feature Operational Catalog (#1501–#2000)</h1><p>' + u.total + ' features across ' + u.areas + ' specialized college operational areas locked via zthr-factory spec ' + esc(u.spec) + '</p></div><span class="pill blue">500 Features</span></div>' +
@@ -705,7 +724,7 @@ async function render() {
       '</tbody></table><div class="notice" style="margin-top:10px">Showing first 120 of ' + u.total + ' cataloged features (#1501–#2000). Full manifest available at <code>/api/uncovered/500</code>.</div></div>';
   }
 
-  if (app === 'admin' && page === 'parity250') {
+  if ((app === 'admin' || app === 'exec') && page === 'parity250') {
     const p = await api('/api/parity/250');
     el.innerHTML =
       '<div class="page-head"><div><h1>250-Feature Factory-Locked SIS &amp; Admin Matrix</h1><p>' + p.total_features + ' features locked in zthr-factory across Banner, Colleague, Workday, PeopleSoft, Anthology &amp; Jenzabar</p></div><span class="pill">Default = Success</span></div>' +
