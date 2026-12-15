@@ -1,0 +1,26 @@
+{
+  "schema": "zthr.edu.intent/1",
+  "id": "root:intent:zthr-edu-nursing-slice",
+  "title": "ZTHR EDU — Ring 1 Nursing Vertical Slice (ADN)",
+  "license": "Apache-2.0",
+  "target_sector": "2-year community and technical colleges (multi-campus & regional centers)",
+  "founding_job": "Operate an end-to-end Associate Degree in Nursing (ADN) vertical slice working backward from State Board of Nursing, NCLEX-RN, ACEN, and Regional Accreditor standards—integrating Core (RLS/FERPA/HIPAA), Canon (outcomes/rubrics/catalog/accreditation), Bench (mobile-first 3-variant LMS, high-stakes testing, Student Companion, blind AI+human IRR, generic CPL), Pathway+Beacon+Ops-Lite (CCRC Guided Pathways, typed Sim/Clinical lab scheduling, early alerts, support matrix, AI action plans), and Pulse (zero-effort statutory/accreditor packets).",
+  "non_negotiable_invariants": [
+    "Standards locked in governing.db (Canon); academic freedom preserved in working.db (Bench teaching delivery)",
+    "AI generates scaffolding up to locked Canon standards and is structurally blocked from lowering standards",
+    "Student Companion agents never write graded work for students",
+    "Predictive early-alert signals are strictly support-only and never auto-drop or gate students",
+    "RLS, FERPA, and isolated HIPAA clinical compartments enforced at Ring 0 kernel",
+    "Blind de-identified peer + multi-family AI IRR (Krippendorff alpha) verifies assessment reliability",
+    "All compliance and accreditation packets are deterministic side effects of live system records"
+  ],
+  "research_foundations": [
+    "Bailey, Jaggars, & Jenkins (2015) — Redesigning America's Community Colleges (CCRC Guided Pathways & Corequisite Remediation)",
+    "Wiggins & McTighe (2005) — Understanding by Design (Backward Design)",
+    "Biggs (1996) — Constructive Alignment",
+    "Anderson & Krathwohl (2001) — Revised Bloom's Taxonomy (2D Matrix)",
+    "Rhodes (2010) — AAC&U VALUE Rubrics",
+    "CAST — Universal Design for Learning (UDL)",
+    "Krippendorff (2004) — Krippendorff's Alpha Inter-Rater Reliability"
+  ]
+}
