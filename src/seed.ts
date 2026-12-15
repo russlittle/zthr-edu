@@ -1,5 +1,6 @@
 import { saveFacultyShell } from './bench.ts';
 import { seedNursingCanon } from './canon.ts';
+import { initBoardAndAdvisoryTables, submitAdvisoryRecommendation } from './boards_community.ts';
 import { ZthrEduCore, type CallerContext } from './core.ts';
 import { initGovernanceAndOrgTables } from './governance_purchasing_exec.ts';
 import { initLedgerAndInfraTables, postDoubleEntry } from './ledger_infra.ts';
@@ -140,6 +141,16 @@ export function createSeededNursingCollege(govPath = ':memory:', workPath = ':me
     est_hours: 2,
     blocked_by: [t2.task_id, t3.task_id],
     linked_record_ref: 'pulse:ADN-NURSING',
+  });
+
+  initBoardAndAdvisoryTables(core);
+  core.gov
+    .prepare(`INSERT OR IGNORE INTO public_board_agenda (agenda_id, meeting_date, title, fiscal_impact_cents, vote_result, public_summary) VALUES (?, ?, ?, ?, ?, ?)`)
+    .run('ag-2026-12', '2026-12-10', 'Approve Evening Nursing Sim-Lab Expansion & Apache-2.0 Open Stack', 4500000, 'Approved 7-0', 'Expands ADN clinical capacity by +24 seats with $0 commercial SaaS licensing fees.');
+  submitAdvisoryRecommendation(core, COMMITTEE_CTX, {
+    program_id: 'ADN-NURSING',
+    employer_partner: 'Kettering Health & Miami Valley Hospital',
+    skill_gap: 'Add bedside smart-pump IV barcode titration simulation in NUR-201 Week 2',
   });
 
   return core;

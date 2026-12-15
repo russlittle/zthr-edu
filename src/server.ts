@@ -1,6 +1,7 @@
 import { createServer } from 'node:http';
 import { computeKrippendorffAlpha, evaluateGenericCpl, getThreeCourseVariants, runStudentCompanion } from './bench.ts';
 import { generateCatalogFromCanon } from './canon.ts';
+import { getPublicCommunityAndVoterPortal } from './boards_community.ts';
 import { getExecutiveBoardPacket, getOrgChartAndDirectory } from './governance_purchasing_exec.ts';
 import { generateHookedDocsAndTraining, verifyHookFreshness } from './hooks_and_flow.ts';
 import { auditPathwayPlan, scheduleSectionToFacility, triggerSupportEarlyAlert } from './pathway_beacon.ts';
@@ -8,6 +9,7 @@ import { generateAccreditationAndStatutoryPacket } from './pulse.ts';
 import { issueLearningPassport } from './rings_2_to_5.ts';
 import { aggregateObservatoryTelemetry, simulatePolicyTwin } from './rings_6_to_8.ts';
 import { ADVISOR_CTX, createSeededNursingCollege, FACULTY_CTX } from './seed.ts';
+import { evaluateFacultyUnionLoad } from './union_flac.ts';
 import { getPortfolioSummary, transitionWorkTask, type WorkStatus } from './work_engine.ts';
 
 const core = createSeededNursingCollege();
@@ -74,6 +76,8 @@ const HTML = `<!doctype html>
     <button class="navbtn" data-view="canon">2. Canon &amp; Mobile Bench</button>
     <button class="navbtn" data-view="beacon">3. Pathway, Beacon &amp; Ops</button>
     <button class="navbtn" data-view="exec">4. Executive, Ledger &amp; Pulse</button>
+    <button class="navbtn" data-view="union">5. Union &amp; FLAC Load</button>
+    <button class="navbtn" data-view="community">6. Advisory &amp; Voter ROI</button>
   </nav>
   <main class="main">
     <div class="top">
@@ -92,6 +96,8 @@ const HTML = `<!doctype html>
     <section id="panel-canon" class="card" hidden></section>
     <section id="panel-beacon" class="card" hidden></section>
     <section id="panel-exec" class="card" hidden></section>
+    <section id="panel-union" class="card" hidden></section>
+    <section id="panel-community" class="card" hidden></section>
   </main>
 </div>
 <aside class="drawer" id="drawer" hidden aria-label="Record Inspector">
@@ -152,7 +158,7 @@ document.addEventListener('click', async (e) => {
   if (nav) {
     const v = nav.dataset.view;
     document.querySelectorAll('.navbtn').forEach(b => b.setAttribute('aria-current', b === nav ? 'page' : 'false'));
-    ['work','canon','beacon','exec'].forEach(p => { document.getElementById('panel-' + p).hidden = (p !== v); });
+    ['work','canon','beacon','exec','union','community'].forEach(p => { document.getElementById('panel-' + p).hidden = (p !== v); });
     if (v === 'canon') {
       const vars = await fetch('/api/bench/variants?course=NUR-201').then(r => r.json());
       document.getElementById('panel-canon').innerHTML = '<h2>NUR-201 · 3 Mobile-First Course Variants (Locked Canon Outcomes)</h2>' +
@@ -177,6 +183,21 @@ document.addEventListener('click', async (e) => {
         '<table><tbody><tr><th>ACEN / State Board IRR (Krippendorff α)</th><td><strong>' + pkt.assessment_metrology_irr.alpha + ' (' + pkt.assessment_metrology_irr.calibration_status + ')</strong></td></tr>' +
         '<tr><th>Clinically Cleared Students (HIPAA Isolated)</th><td>' + pkt.clinical_and_facilities.clinically_cleared_count + ' / ' + pkt.clinical_and_facilities.enrolled_students + '</td></tr>' +
         '<tr><th>Digital Twin Sim-Lab Capacity Projection</th><td>' + twin.baseline_sim_seats + ' → ' + twin.projected_sim_seats + ' seats (+' + twin.projected_capacity_gain_pct + '%)</td></tr></tbody></table>';
+    }
+    if (v === 'union') {
+      const u = await fetch('/api/union/load').then(r => r.json());
+      document.getElementById('panel-union').innerHTML = '<h2>Union Contract &amp; FLAC Load Compliance</h2>' +
+        '<table><tbody><tr><th>Faculty</th><td>' + esc(u.faculty_id) + ' (' + esc(u.faculty_type) + ')</td></tr>' +
+        '<tr><th>Total Contract Load (Lecture + 0.75×Lab + Release)</th><td><strong>' + u.total_load_hours + ' hrs</strong></td></tr>' +
+        '<tr><th>Overload Pay &amp; Over-Cap Stipend</th><td>$' + (u.overload_pay_cents/100).toFixed(2) + ' overload · $' + (u.over_cap_stipend_cents/100).toFixed(2) + ' over-cap</td></tr>' +
+        '<tr><th>Compliance Status</th><td><span class="badge">' + esc(u.compliance_status) + '</span></td></tr></tbody></table>';
+    }
+    if (v === 'community') {
+      const c = await fetch('/api/community/portal').then(r => r.json());
+      document.getElementById('panel-community').innerHTML = '<h2>Program Advisory Boards, Public BoardDocs &amp; Taxpayer ROI</h2>' +
+        '<table><tbody><tr><th>ADN Net Tuition vs. Starting RN Wage</th><td>$' + (c.taxpayer_roi.net_tuition_out_of_pocket_cents/100).toLocaleString() + ' net cost → $' + (c.taxpayer_roi.median_graduate_wage_cents/100).toLocaleString() + '/yr (' + c.taxpayer_roi.tuition_payback_years + ' yr payback)</td></tr>' +
+        '<tr><th>Open BoardDocs Motions</th><td>' + c.board_docs_agendas.map(a => esc(a.meeting_date + ': ' + a.title + ' (' + a.vote_result + ')')).join('<br>') + '</td></tr>' +
+        '<tr><th>Employer Advisory Feed</th><td>' + c.workforce_advisory_feed.map(f => esc(f.employer_partner + ': ' + f.skill_gap)).join('<br>') + '</td></tr></tbody></table>';
     }
   }
   const sub = e.target.closest('[data-sub]');
@@ -242,6 +263,26 @@ export function createEduServer(port = Number(process.env['PORT'] || 3080)) {
     }
     if (url.pathname === '/api/exec/board') return json(200, getExecutiveBoardPacket(core));
     if (url.pathname === '/api/gov/org') return json(200, getOrgChartAndDirectory(core));
+    if (url.pathname === '/api/union/load') {
+      return json(
+        200,
+        evaluateFacultyUnionLoad({
+          faculty_id: 'fac:keller',
+          faculty_type: 'full_time',
+          base_load_hours: 15,
+          release_time_hours: 3,
+          max_adjunct_aca_hours: 11.9,
+          lab_factor: 0.75,
+          overload_rate_cents: 95000,
+          over_cap_stipend_per_student_cents: 15000,
+          assignments: [
+            { section_id: 'NUR-201-01', department: 'NURSING', campus_id: 'MAIN', lecture_hours: 6, lab_hours: 8, enrolled: 13, contract_cap: 12 },
+            { section_id: 'NUR-101-02', department: 'NURSING', campus_id: 'SAT-NORTH', lecture_hours: 3, lab_hours: 0, enrolled: 18, contract_cap: 20 },
+          ],
+        })
+      );
+    }
+    if (url.pathname === '/api/community/portal') return json(200, getPublicCommunityAndVoterPortal(core));
     if (url.pathname === '/api/hooks/verify') {
       const hook = generateHookedDocsAndTraining('canon-nursing', 'NUR-201 Evaluate dosage safety', 'generator');
       return json(200, verifyHookFreshness(hook, 'NUR-201 Evaluate dosage safety'));
