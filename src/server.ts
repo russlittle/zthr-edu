@@ -1,3 +1,4 @@
+import { readFileSync } from 'node:fs';
 import { createServer } from 'node:http';
 import { computeKrippendorffAlpha, evaluateGenericCpl, getThreeCourseVariants, runStudentCompanion } from './bench.ts';
 import { generateCatalogFromCanon, getCanonCourses, validateConstructiveAlignment, type BloomCognitive } from './canon.ts';
@@ -27,73 +28,117 @@ const SAMPLE_IRR_MATRIX = [
   [4, 3, 4],
 ] as const;
 
+let PERSONAS_DATA: { personas: Array<Record<string, unknown>> } = { personas: [] };
+try {
+  PERSONAS_DATA = JSON.parse(readFileSync(new URL('../intent/PERSONAS_AND_INTENTS.json', import.meta.url), 'utf8')) as {
+    personas: Array<Record<string, unknown>>;
+  };
+} catch {
+  PERSONAS_DATA = { personas: [] };
+}
+
 const HTML = `<!doctype html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>ZTHR EDU · Unified College Workspace</title>
+<title>ZTHR EDU · Community College &amp; Workforce OS</title>
 <style>
-  :root { --bg:#f4f7f5; --nav:#0f1915; --card:#ffffff; --ink:#13201b; --muted:#4b5c54; --accent:#186a43; --border:#cfd8d2; }
+  :root { --bg:#f3f6f4; --nav:#0d1b16; --card:#ffffff; --ink:#12201b; --muted:#4f625a; --accent:#146c43; --accent2:#0f4c81; --border:#d4ded8; --soft:#f8faf9; }
   * { box-sizing:border-box; }
-  body { margin:0; font-family:system-ui,-apple-system,sans-serif; background:var(--bg); color:var(--ink); line-height:1.45; }
-  .shell { display:grid; grid-template-columns:230px 1fr; min-height:100vh; }
-  @media (max-width:860px) { .shell { grid-template-columns:1fr; } .rail { position:static !important; } }
-  .rail { background:var(--nav); color:#eaf2ed; padding:14px; display:flex; flex-direction:column; gap:6px; position:sticky; top:0; align-self:start; min-height:100vh; }
-  @media (max-width:860px) { .rail { min-height:auto; } }
-  .brand { font-weight:700; font-size:1rem; padding-bottom:10px; border-bottom:1px solid #263a31; margin-bottom:6px; }
-  .brand span { display:block; font-weight:400; font-size:0.75rem; color:#94b7a5; }
-  .navbtn { text-align:left; background:transparent; color:#cfe0d6; border:1px solid transparent; padding:8px 10px; border-radius:6px; cursor:pointer; font:inherit; font-size:0.88rem; }
-  .navbtn[aria-current="page"] { background:#1c3228; color:#fff; border-color:#2e7d57; font-weight:600; }
-  .main { padding:16px 18px 36px; min-width:0; }
-  .top { display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:14px; }
-  .top h1 { margin:0; font-size:1.25rem; }
-  .kpis { display:grid; grid-template-columns:repeat(auto-fit, minmax(155px, 1fr)); gap:10px; margin-bottom:14px; }
-  .kpi { background:var(--card); border:1px solid var(--border); border-radius:8px; padding:10px 12px; }
-  .kpi .lbl { font-size:0.75rem; color:var(--muted); text-transform:uppercase; letter-spacing:0.04em; }
-  .kpi .val { font-size:1.25rem; font-weight:700; margin-top:2px; }
-  .card { background:var(--card); border:1px solid var(--border); border-radius:10px; padding:14px; margin-bottom:12px; }
-  .card h2 { margin:0 0 10px; font-size:1rem; }
+  body { margin:0; font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif; background:var(--bg); color:var(--ink); line-height:1.45; }
+  .shell { display:grid; grid-template-columns:250px 1fr; min-height:100vh; }
+  @media (max-width:900px) { .shell { grid-template-columns:1fr; } .rail { position:static !important; min-height:auto !important; } }
+  .rail { background:var(--nav); color:#eaf2ed; padding:16px 14px; display:flex; flex-direction:column; gap:5px; position:sticky; top:0; align-self:start; min-height:100vh; }
+  .brand { font-weight:700; font-size:1.05rem; padding-bottom:12px; border-bottom:1px solid #243b31; margin-bottom:8px; }
+  .brand span { display:block; font-weight:400; font-size:0.75rem; color:#8eb4a0; margin-top:2px; }
+  .rail-lbl { font-size:0.68rem; text-transform:uppercase; letter-spacing:0.08em; color:#7fa390; margin:10px 6px 4px; }
+  .navbtn { text-align:left; background:transparent; color:#cfe0d6; border:1px solid transparent; padding:9px 10px; border-radius:7px; cursor:pointer; font:inherit; font-size:0.86rem; display:flex; justify-content:space-between; align-items:center; }
+  .navbtn:hover { background:#162b22; }
+  .navbtn[aria-current="page"] { background:#19392b; color:#fff; border-color:#2e855c; font-weight:600; }
+  .main { padding:18px 22px 44px; min-width:0; }
+  .topbar { display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px; margin-bottom:16px; background:var(--card); border:1px solid var(--border); border-radius:10px; padding:12px 16px; }
+  .topbar h1 { margin:0; font-size:1.18rem; }
+  .topbar .sub { font-size:0.8rem; color:var(--muted); margin-top:2px; }
+  .controls { display:flex; align-items:center; gap:8px; flex-wrap:wrap; }
+  select, input { font:inherit; font-size:0.84rem; padding:6px 9px; border:1px solid var(--border); border-radius:6px; background:#fff; color:var(--ink); }
+  .kpis { display:grid; grid-template-columns:repeat(auto-fit, minmax(170px, 1fr)); gap:10px; margin-bottom:14px; }
+  .kpi { background:var(--card); border:1px solid var(--border); border-radius:9px; padding:11px 13px; }
+  .kpi .lbl { font-size:0.72rem; color:var(--muted); text-transform:uppercase; letter-spacing:0.05em; }
+  .kpi .val { font-size:1.22rem; font-weight:700; margin-top:3px; }
+  .kpi .hint { font-size:0.74rem; color:var(--muted); margin-top:2px; }
+  .grid2 { display:grid; grid-template-columns:repeat(auto-fit, minmax(330px, 1fr)); gap:12px; }
+  .card { background:var(--card); border:1px solid var(--border); border-radius:10px; padding:15px; margin-bottom:12px; }
+  .card h2 { margin:0 0 10px; font-size:0.98rem; display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap; }
+  .card h3 { margin:0 0 8px; font-size:0.9rem; }
   .tabs { display:flex; flex-wrap:wrap; gap:6px; margin-bottom:10px; }
-  .tab { font:inherit; font-size:0.83rem; font-weight:600; padding:6px 10px; border-radius:6px; border:1px solid var(--border); background:#eef3f0; color:var(--ink); cursor:pointer; }
+  .tab { font:inherit; font-size:0.82rem; font-weight:600; padding:6px 10px; border-radius:6px; border:1px solid var(--border); background:#eef3f0; color:var(--ink); cursor:pointer; }
   .tab[aria-selected="true"] { background:var(--nav); color:#fff; border-color:var(--nav); }
-  .board { display:grid; grid-template-columns:repeat(auto-fit, minmax(165px, 1fr)); gap:10px; }
-  .col { background:#f8faf9; border:1px solid var(--border); border-radius:8px; padding:8px; }
-  .col h3 { margin:0 0 8px; font-size:0.82rem; text-transform:uppercase; color:var(--muted); }
+  .board { display:grid; grid-template-columns:repeat(auto-fit, minmax(175px, 1fr)); gap:10px; }
+  .col { background:var(--soft); border:1px solid var(--border); border-radius:8px; padding:8px; }
+  .col h3 { margin:0 0 8px; font-size:0.78rem; text-transform:uppercase; color:var(--muted); }
   .task { background:#fff; border:1px solid var(--border); border-radius:6px; padding:8px; margin-bottom:8px; cursor:pointer; }
   .task:hover { border-color:var(--accent); }
-  .badge { display:inline-block; font-size:0.7rem; font-weight:700; padding:2px 6px; border-radius:4px; background:#e3efe8; color:#0f5132; font-family:monospace; }
+  .badge { display:inline-block; font-size:0.7rem; font-weight:700; padding:2px 7px; border-radius:4px; background:#e3efe8; color:#0f5132; font-family:ui-monospace,SFMono-Regular,Consolas,monospace; }
+  .badge.blue { background:#e2eef8; color:#0f4c81; }
   .badge.crit { background:#fde2e4; color:#842029; }
   .badge.blk { background:#fff3cd; color:#664d03; }
-  table { width:100%; border-collapse:collapse; font-size:0.86rem; }
-  th, td { text-align:left; padding:8px; border-bottom:1px solid #e4ebe6; }
-  th { font-size:0.75rem; text-transform:uppercase; color:var(--muted); }
-  .btn { font:inherit; font-size:0.84rem; font-weight:600; padding:7px 11px; border-radius:6px; border:1px solid var(--accent); background:var(--accent); color:#fff; cursor:pointer; }
+  table { width:100%; border-collapse:collapse; font-size:0.85rem; }
+  th, td { text-align:left; padding:8px 7px; border-bottom:1px solid #e6ede9; vertical-align:top; }
+  th { font-size:0.73rem; text-transform:uppercase; color:var(--muted); letter-spacing:0.03em; }
+  .btn { font:inherit; font-size:0.83rem; font-weight:600; padding:7px 12px; border-radius:6px; border:1px solid var(--accent); background:var(--accent); color:#fff; cursor:pointer; }
+  .btn:hover { filter:brightness(1.06); }
   .btn.sec { background:#eef3f0; color:var(--ink); border-color:var(--border); }
-  .drawer { position:fixed; right:0; top:0; bottom:0; width:min(420px, 100vw); background:#fff; border-left:1px solid var(--border); padding:16px; box-shadow:-8px 0 24px rgba(0,0,0,0.12); overflow:auto; z-index:20; }
+  .row { display:flex; gap:8px; flex-wrap:wrap; align-items:center; }
+  .msg { font-size:0.83rem; margin:8px 0 0; padding:7px 9px; border-radius:6px; background:var(--soft); border:1px solid var(--border); }
+  .msg:empty { display:none; }
+  .drawer { position:fixed; right:0; top:0; bottom:0; width:min(440px, 100vw); background:#fff; border-left:1px solid var(--border); padding:16px; box-shadow:-8px 0 24px rgba(0,0,0,0.12); overflow:auto; z-index:30; }
   .drawer[hidden] { display:none; }
   :focus-visible { outline:2px solid #2ea369; outline-offset:2px; }
 </style>
 </head>
 <body>
 <div class="shell">
-  <nav class="rail" aria-label="Unified ZTHR EDU Tiers">
-    <div class="brand">ZTHR EDU <span>Apache-2.0 College OS</span></div>
-    <button class="navbtn" aria-current="page" data-view="work">1. Work &amp; Dependencies</button>
-    <button class="navbtn" data-view="canon">2. Canon &amp; Mobile Bench</button>
-    <button class="navbtn" data-view="beacon">3. Pathway, Beacon &amp; Ops</button>
-    <button class="navbtn" data-view="exec">4. Executive, Ledger &amp; Pulse</button>
-    <button class="navbtn" data-view="union">5. Union &amp; FLAC Load</button>
-    <button class="navbtn" data-view="community">6. Advisory &amp; Voter ROI</button>
-    <button class="navbtn" data-view="workforce">7. Workforce &amp; Apprenticeships</button>
+  <nav class="rail" aria-label="Role Workspaces">
+    <div class="brand">ZTHR EDU <span>Community College &amp; Workforce OS</span></div>
+    <div class="rail-lbl">Role Workspaces</div>
+    <button class="navbtn" aria-current="page" data-view="student">Student Portal (MAP &amp; Pay)</button>
+    <button class="navbtn" data-view="faculty">Faculty, Canon &amp; FLAC</button>
+    <button class="navbtn" data-view="advisor">Advisor / SSP &amp; Early Alert</button>
+    <button class="navbtn" data-view="bursar">Bursar, Title IV &amp; Purchasing</button>
+    <button class="navbtn" data-view="ops">Clinical, Labs &amp; Workforce</button>
+    <button class="navbtn" data-view="exec">Dean, Board &amp; Taxpayer ROI</button>
+    <div class="rail-lbl">Architecture &amp; Governance</div>
+    <button class="navbtn" data-view="work">Accreditation &amp; Project Ops</button>
+    <button class="navbtn" data-view="intents">16 Personas &amp; Intents</button>
   </nav>
   <main class="main">
-    <div class="top">
-      <h1 id="view-title">Portfolio &amp; Dependency Execution · ADN Nursing</h1>
-      <span class="badge" id="ledger-pill">Ledger: verifying…</span>
+    <div class="topbar">
+      <div>
+        <h1 id="view-title">Student Portal · Guided Pathway (MAP), Unified Enrollment &amp; Bursar</h1>
+        <div class="sub" id="view-sub">Replaces Banner Self-Service, DegreeWorks, Canvas Companion &amp; TouchNet</div>
+      </div>
+      <div class="controls">
+        <label style="font-size:0.8rem;color:var(--muted)">Active Learner:
+          <select id="active-stu">
+            <option value="stu:1001">Maya Lin (stu:1001 · ADN)</option>
+            <option value="stu:1002">Jordan Reyes (stu:1002 · ADN)</option>
+            <option value="stu:1003">Carlos Vega (stu:1003 · ADN)</option>
+            <option value="stu:1005">Elena Rostova (stu:1005 · ADN)</option>
+          </select>
+        </label>
+        <span class="badge" id="ledger-pill">Ledger: verifying…</span>
+      </div>
     </div>
     <div class="kpis" id="kpi-strip"></div>
-    <section id="panel-work" class="card">
+    <section id="panel-student"></section>
+    <section id="panel-faculty" hidden></section>
+    <section id="panel-advisor" hidden></section>
+    <section id="panel-bursar" hidden></section>
+    <section id="panel-ops" hidden></section>
+    <section id="panel-exec" hidden></section>
+    <section id="panel-work" class="card" hidden>
+      <h2>Accreditation, Program Launch &amp; Dependency Execution</h2>
       <div class="tabs" role="tablist">
         <button class="tab" role="tab" aria-selected="true" data-sub="board">Board (With Blockers)</button>
         <button class="tab" role="tab" aria-selected="false" data-sub="list">Dependency List</button>
@@ -101,12 +146,7 @@ const HTML = `<!doctype html>
       </div>
       <div id="work-body"></div>
     </section>
-    <section id="panel-canon" class="card" hidden></section>
-    <section id="panel-beacon" class="card" hidden></section>
-    <section id="panel-exec" class="card" hidden></section>
-    <section id="panel-union" class="card" hidden></section>
-    <section id="panel-community" class="card" hidden></section>
-    <section id="panel-workforce" class="card" hidden></section>
+    <section id="panel-intents" hidden></section>
   </main>
 </div>
 <aside class="drawer" id="drawer" hidden aria-label="Record Inspector">
@@ -117,11 +157,24 @@ const HTML = `<!doctype html>
   <div id="drw-body"></div>
 </aside>
 <script>
-let portfolio = null;
+const VIEWS = {
+  student: ['Student Portal · Guided Pathway (MAP), Unified Enrollment & Bursar', 'Replaces Banner Self-Service, DegreeWorks, Canvas Companion & TouchNet'],
+  faculty: ['Faculty Workspace · Canon Standards, 3-Variant Bench, Blind IRR & FLAC Load', 'Replaces Canvas/D2L, CourseLeaf, ExamSoft & Union Load Sheets'],
+  advisor: ['Advisor & SSP Case Management · Support-Only Early Alerts & Barrier Matrix', 'Replaces Sinclair SSP, EAB Navigate, Starfish & Maxient'],
+  bursar: ['Bursar, Financial Aid & Purchasing · Double-Entry GL, SAP/LEU & Three-Way Match', 'Replaces Banner Finance, PowerFAIDS, TouchNet & Jaggaer'],
+  ops: ['Clinical, Lab Scheduling & Workforce Apprenticeships', 'Replaces 25Live/Ad Astra, CastleBranch, Destiny One & DOL RAPIDS'],
+  exec: ['Dean, BoardDocs, IR Pulse & Public Taxpayer ROI', 'Replaces BoardDocs, Tableau, IPEDS Manual Extracts & Levy ROI Decks'],
+  work: ['Accreditation & Program Operations · Dependency-Gated Execution', 'Asana-grade critical-path blocking across Canon, Clinical & FinAid'],
+  intents: ['16 Registered Community College Personas, Outcomes & Factory Intents', 'Locked in zthr-factory Intent Studio (root:intent:zthr-edu:*)'],
+};
+let activeView = 'student';
 let workSub = 'board';
-const esc = (s) => String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+let portfolio = null;
+const stuId = () => document.getElementById('active-stu').value;
+const esc = (s) => String(s ?? '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+const fmt$ = (c) => '$' + ((Number(c) || 0) / 100).toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 });
 
-async function refreshAll() {
+async function refreshHeader() {
   const [port, cat, exec, health] = await Promise.all([
     fetch('/api/work/portfolio').then(r => r.json()),
     fetch('/api/canon/catalog').then(r => r.json()),
@@ -131,12 +184,149 @@ async function refreshAll() {
   portfolio = port;
   document.getElementById('ledger-pill').textContent = 'Ledger: ' + (health.ledger?.valid ? 'VERIFIED' : 'INVALID') + ' (' + (health.ledger?.count || 0) + ' entries)';
   document.getElementById('kpi-strip').innerHTML = [
-    ['Portfolio Done', port.completion_pct + '% (' + port.verified_count + '/' + port.total_tasks + ')'],
-    ['ADN Credits / Clinicals', cat.total_credits + ' cr · ' + cat.total_clinical_hours + ' hrs'],
-    ['Budget Available', '$' + ((exec.financial_stewardship.available_cents || 0) / 100).toLocaleString()],
-    ['Active Beacon Plans', String(exec.student_and_academic_health.beacon_action_plans_active)],
-  ].map(([l,v]) => '<div class="kpi"><div class="lbl">' + esc(l) + '</div><div class="val">' + esc(v) + '</div></div>').join('');
-  renderWork();
+    ['ADN Catalog', cat.total_credits + ' cr · ' + cat.total_clinical_hours + ' clinical hrs', 'Single source driving LMS & Schedule'],
+    ['Division Budget Free', fmt$(exec.financial_stewardship.available_cents), 'Encumbrance + 3-Way Match enforced'],
+    ['Active SSP Action Plans', String(exec.student_and_academic_health.beacon_action_plans_active), 'Support-only Early Alerts'],
+    ['Accreditation Ops Done', port.completion_pct + '% (' + port.verified_count + '/' + port.total_tasks + ')', 'Dependency-gated milestones'],
+  ].map(([l,v,h]) => '<div class="kpi"><div class="lbl">' + esc(l) + '</div><div class="val">' + esc(v) + '</div><div class="hint">' + esc(h) + '</div></div>').join('');
+}
+
+async function renderView(v) {
+  activeView = v;
+  const [title, sub] = VIEWS[v] || ['ZTHR EDU', ''];
+  document.getElementById('view-title').textContent = title;
+  document.getElementById('view-sub').textContent = sub;
+  document.querySelectorAll('.navbtn').forEach(b => b.setAttribute('aria-current', b.dataset.view === v ? 'page' : 'false'));
+  Object.keys(VIEWS).forEach(k => { document.getElementById('panel-' + k).hidden = (k !== v); });
+
+  if (v === 'student') await renderStudent();
+  if (v === 'faculty') await renderFaculty();
+  if (v === 'advisor') await renderAdvisor();
+  if (v === 'bursar') await renderBursar();
+  if (v === 'ops') await renderOps();
+  if (v === 'exec') await renderExec();
+  if (v === 'work') renderWork();
+  if (v === 'intents') await renderIntents();
+}
+
+async function renderStudent() {
+  const s = stuId();
+  const [bursar, aud, pass] = await Promise.all([
+    fetch('/api/bursar/account?student=' + encodeURIComponent(s)).then(r => r.json()),
+    fetch('/api/pathway/audit?student=' + encodeURIComponent(s) + '&courses=MATH-090,NUR-201').then(r => r.json()),
+    fetch('/api/rings/passport?student=' + encodeURIComponent(s)).then(r => r.json()),
+  ]);
+  document.getElementById('panel-student').innerHTML =
+    '<div class="grid2">' +
+    '<div class="card"><h2>My Academic Plan (MAP) &amp; Pathway Audit <span class="badge blue">' + esc(s) + '</span></h2>' +
+    (aud.flags.length ? aud.flags.map(f => '<div style="margin-bottom:8px;padding:8px;background:var(--soft);border:1px solid var(--border);border-radius:6px"><span class="badge blk">' + esc(f.code) + '</span> <strong>' + esc(f.message) + '</strong><div style="font-size:0.81rem;color:var(--muted);margin-top:3px">' + esc(f.recommendation) + '</div></div>').join('') : '<p>All planned courses align with active Guided Pathway.</p>') +
+    '<h3 style="margin-top:12px">Student Companion (Anti-Ghostwriting + Syllabus Advocate)</h3>' +
+    '<div class="row"><input id="comp-q" value="I missed assignment 7 yesterday, can I turn it in late?" style="flex:1;min-width:200px"><button class="btn" id="btn-comp-ask">Ask Companion</button><button class="btn sec" id="run-ghost">Test Ghostwrite Block</button></div><div id="comp-msg" class="msg"></div></div>' +
+    '<div class="card"><h2>Unified Enrollments &amp; Account Balance <span class="badge">' + fmt$(bursar.balance_cents) + ' due</span></h2>' +
+    '<table><thead><tr><th>Offering</th><th>Modality</th><th>Cr / CEU</th><th>Fee</th></tr></thead><tbody>' +
+    (bursar.enrollments.length ? bursar.enrollments.map(e => '<tr><td><strong>' + esc(e.offering_code) + '</strong> ' + esc(e.offering_title) + '</td><td><span class="badge">' + esc(e.modality) + '</span></td><td>' + (e.credits || e.ceu_potential + ' CEU') + '</td><td>' + fmt$(e.tuition_cents) + '</td></tr>').join('') : '<tr><td colspan="4" style="color:var(--muted)">No enrollments yet for this learner.</td></tr>') +
+    '</tbody></table>' +
+    '<div class="row" style="margin-top:10px">' +
+    '<select id="enr-mod"><option value="continuing_ed">Continuing Ed</option><option value="ceu_clock_hour">CEU / Clock-Hr</option><option value="workforce_apprenticeship">Workforce</option><option value="credit">Credit</option></select>' +
+    '<input id="enr-code" value="CE-BLS-10" style="width:98px" aria-label="Course Code">' +
+    '<input id="enr-fee" type="number" value="150" style="width:74px" aria-label="Fee Dollars">' +
+    '<button class="btn" id="btn-enroll">Enroll &amp; Charge</button></div><div id="enr-msg" class="msg"></div>' +
+    '<h3 style="margin-top:12px">Verifiable Learning Passport</h3><div style="font-size:0.82rem;color:var(--muted)">Signed Credentials: <strong>' + (pass.credentials?.length || 0) + '</strong> · Signature: <code>' + esc((pass.signature || '').slice(0, 20)) + '…</code></div>' +
+    '</div></div>';
+}
+
+async function renderFaculty() {
+  const s = stuId();
+  const [vars, def, union] = await Promise.all([
+    fetch('/api/bench/variants?course=NUR-201').then(r => r.json()),
+    fetch('/api/evidence/defense?student=' + encodeURIComponent(s) + '&course=NUR-201').then(r => r.json()),
+    fetch('/api/union/load').then(r => r.json()),
+  ]);
+  document.getElementById('panel-faculty').innerHTML =
+    '<div class="card"><h2>NUR-201 · Credential Defense ("How You Know") &amp; Blind Multi-Family IRR <span class="badge ' + (def.defensible_credential_earned ? '' : 'blk') + '">' + (def.defensible_credential_earned ? 'CREDENTIAL DEFENSIBLE' : 'HOLD / INCOMPLETE') + '</span></h2>' +
+    '<div style="font-size:0.83rem;color:var(--muted);margin-bottom:8px">Outcome: <strong>' + esc(def.outcome_id) + ' (' + esc(def.bloom_standard) + ')</strong> · Krippendorff α = <strong>' + def.rater_triangulation.krippendorff_alpha + '</strong> · Families: ' + esc(def.rater_triangulation.distinct_families.join(', ')) + ' · SHA-256: <code>' + esc(def.artifact.sha256.slice(0, 20)) + '…</code></div>' +
+    '<table><thead><tr><th>Criterion</th><th>Required</th><th>Blind Scores</th><th>Met?</th></tr></thead><tbody>' +
+    def.non_compensatory_criteria.map(c => '<tr><td>' + esc(c.criterion_id + ': ' + c.description) + '</td><td>≥ ' + c.required_milestone + '</td><td>' + esc(c.rater_scores.join(', ')) + ' (avg ' + c.avg_score + ')</td><td><span class="badge ' + (c.criterion_met ? '' : 'crit') + '">' + (c.criterion_met ? 'YES' : 'NO') + '</span></td></tr>').join('') +
+    '</tbody></table>' +
+    '<div class="row" style="margin-top:10px"><input id="art-title" value="IV Titration & Safety Check" style="flex:1;min-width:190px"><select id="art-scores"><option value="4,4">Blind Scores: [4, 4] (Pass)</option><option value="1,4">Blind Scores: [1, 4] (Fail Non-Compensatory C1)</option></select><button class="btn" id="btn-submit-art">Submit &amp; Score Live</button><button class="btn sec" id="run-align">Test Canon Alignment Gate</button></div><div id="art-msg" class="msg"></div></div>' +
+    '<div class="grid2">' +
+    '<div class="card"><h2>3 Pre-Built Mobile Course Variants (Canon-Locked)</h2>' +
+    vars.map(x => '<div style="padding:8px;border:1px solid var(--border);border-radius:6px;margin-bottom:7px;background:var(--soft)"><strong>' + esc(x.label) + '</strong><div style="font-size:0.81rem;color:var(--muted)">' + esc(x.target_audience) + '</div></div>').join('') +
+    '</div>' +
+    '<div class="card"><h2>Union Contract &amp; FLAC Load Compliance <span class="badge">' + esc(union.compliance_status) + '</span></h2>' +
+    '<table><tbody><tr><th>Faculty</th><td>' + esc(union.faculty_id) + ' (' + esc(union.faculty_type) + ')</td></tr>' +
+    '<tr><th>Total Contract Load</th><td><strong>' + union.total_load_hours + ' hrs</strong> (Lecture + 0.75×Lab + Release)</td></tr>' +
+    '<tr><th>Overload &amp; Stipends</th><td>' + fmt$(union.overload_pay_cents) + ' overload · ' + fmt$(union.over_cap_stipend_cents) + ' over-cap</td></tr></tbody></table></div></div>';
+}
+
+async function renderAdvisor() {
+  const s = stuId();
+  const [aud, obs] = await Promise.all([
+    fetch('/api/pathway/audit?student=' + encodeURIComponent(s) + '&courses=MATH-090,NUR-201').then(r => r.json()),
+    fetch('/api/rings/observatory').then(r => r.json()),
+  ]);
+  document.getElementById('panel-advisor').innerHTML =
+    '<div class="grid2">' +
+    '<div class="card"><h2>SSP Casework · Support-Only Early Alert &amp; Barrier Matrix</h2>' +
+    '<p style="font-size:0.83rem;color:var(--muted);margin-top:0">Early alerts dispatch verified campus/community resources and advisor outreach; automated punitive drops or grade penalties are structurally blocked.</p>' +
+    '<div class="row"><select id="bcn-bar"><option value="childcare shift change">Childcare / Shift Change</option><option value="dosage math coreq">Dosage Math Coreq</option><option value="car transport emergency">Transport / Financial</option></select><button class="btn" id="btn-bcn-go">Dispatch Action Plan</button></div><div id="bcn-msg" class="msg"></div>' +
+    '<div style="font-size:0.83rem;margin-top:10px">Observatory PII-Free Interventions Logged: <strong id="obs-cnt">' + obs.total_interventions + '</strong></div></div>' +
+    '<div class="card"><h2>Guided Pathways Momentum Flags (' + esc(s) + ')</h2>' +
+    aud.flags.map(f => '<div style="margin-bottom:8px;padding:8px;background:var(--soft);border:1px solid var(--border);border-radius:6px"><span class="badge blk">' + esc(f.code) + '</span> <strong>' + esc(f.message) + '</strong><div style="font-size:0.81rem;color:var(--muted)">' + esc(f.recommendation) + '</div></div>').join('') +
+    '</div></div>';
+}
+
+async function renderBursar() {
+  const s = stuId();
+  const [bursar, exec] = await Promise.all([
+    fetch('/api/bursar/account?student=' + encodeURIComponent(s)).then(r => r.json()),
+    fetch('/api/exec/board').then(r => r.json()),
+  ]);
+  document.getElementById('panel-bursar').innerHTML =
+    '<div class="card"><h2>Student Bursar Subledger (' + esc(s) + ') · Double-Entry GL <span class="badge">' + fmt$(bursar.balance_cents) + ' open</span></h2>' +
+    '<div style="font-size:0.84rem;margin-bottom:8px">Charges: <strong>' + fmt$(bursar.charges_cents) + '</strong> · Payments / Pell / Sponsors: <strong>' + fmt$(bursar.payments_cents) + '</strong> · Open Balance: <strong>' + fmt$(bursar.balance_cents) + '</strong></div>' +
+    '<table><thead><tr><th>Tx ID</th><th>Type</th><th>Source</th><th>Amount</th></tr></thead><tbody>' +
+    (bursar.transactions.length ? bursar.transactions.map(t => '<tr><td><code>' + esc(t.tx_id) + '</code></td><td>' + esc(t.tx_type) + '</td><td><span class="badge blue">' + esc(t.source) + '</span></td><td>' + fmt$(t.amount_cents) + '</td></tr>').join('') : '<tr><td colspan="4" style="color:var(--muted)">No transactions recorded.</td></tr>') +
+    '</tbody></table>' +
+    '<div class="row" style="margin-top:10px"><select id="pay-src"><option value="tuition_card_ach">Card / ACH</option><option value="pell_title_iv">Pell (SAP-Gated)</option><option value="workforce_sponsor">Workforce Sponsor</option><option value="scholarship_grant">Scholarship</option></select><input id="pay-amt" type="number" value="240" style="width:88px" aria-label="Payment Dollars"><button class="btn" id="btn-pay">Post Payment</button></div><div id="pay-msg" class="msg"></div></div>' +
+    '<div class="grid2">' +
+    '<div class="card"><h2>Title IV SAP 3-Check &amp; Pell 600% LEU Oracle</h2><div class="row"><label style="font-size:0.78rem">GPA <input id="sap-gpa" type="number" step="0.1" value="1.85" style="width:72px"></label><label style="font-size:0.78rem">Att <input id="sap-att" type="number" value="24" style="width:68px"></label><label style="font-size:0.78rem">Earn <input id="sap-ear" type="number" value="18" style="width:68px"></label><button class="btn" id="btn-sap">Evaluate SAP</button></div><div id="sap-msg" class="msg"></div></div>' +
+    '<div class="card"><h2>Departmental Purchasing &amp; Three-Way Match (BUD-NUR-FY27)</h2><div style="font-size:0.82rem;color:var(--muted);margin-bottom:8px">Available unencumbered: <strong>' + fmt$(exec.financial_stewardship.available_cents) + '</strong></div><div class="row"><input id="po-ven" value="Laerdal" style="width:120px" aria-label="Vendor"><input id="po-amt" type="number" value="1200" style="width:92px" aria-label="Amount Dollars"><button class="btn" id="btn-po">Encumber PO ($)</button></div><div id="po-msg" class="msg"></div></div></div>';
+}
+
+async function renderOps() {
+  const wf = await fetch('/api/workforce').then(r => r.json());
+  document.getElementById('panel-ops').innerHTML =
+    '<div class="card"><h2>Capability-Aware Lab &amp; Clinical Room Solver</h2>' +
+    '<div class="row"><input id="ops-cnt" type="number" value="10" style="width:80px" aria-label="Enrolled Count"><button class="btn" id="btn-ops-sched">Assign Qualified Lab / Clinical Bay</button></div><div id="ops-msg" class="msg"></div></div>' +
+    '<div class="card"><h2>Workforce Boards, Apprenticeships &amp; Micro-Credential Stacking</h2>' +
+    '<table><thead><tr><th>Track</th><th>Mode</th><th>Credential</th><th>OJT Req</th><th>Bridges To</th><th>Sponsor</th></tr></thead><tbody>' +
+    wf.tracks.map(t => '<tr><td><strong>' + esc(t.title) + '</strong></td><td><span class="badge">' + esc(t.sector_mode) + '</span></td><td>' + esc(t.industry_credential) + '</td><td>' + t.required_ojt_hours + 'h</td><td><code>' + esc(t.stackable_canon_course_id) + '</code></td><td>' + esc(t.employer_sponsor) + '</td></tr>').join('') +
+    '</tbody></table></div>';
+}
+
+async function renderExec() {
+  const [pkt, twin, comm, org, hook] = await Promise.all([
+    fetch('/api/pulse/packet').then(r => r.json()),
+    fetch('/api/rings/twin').then(r => r.json()),
+    fetch('/api/community/portal').then(r => r.json()),
+    fetch('/api/gov/org').then(r => r.json()),
+    fetch('/api/hooks/verify').then(r => r.json()),
+  ]);
+  document.getElementById('panel-exec').innerHTML =
+    '<div class="grid2">' +
+    '<div class="card"><h2>Pulse Accreditation &amp; Policy Twin</h2><table><tbody>' +
+    '<tr><th>ACEN / State Board IRR (α)</th><td><strong>' + pkt.assessment_metrology_irr.alpha + ' (' + pkt.assessment_metrology_irr.calibration_status + ')</strong></td></tr>' +
+    '<tr><th>Clinically Cleared (HIPAA Isolated)</th><td>' + pkt.clinical_and_facilities.clinically_cleared_count + ' / ' + pkt.clinical_and_facilities.enrolled_students + '</td></tr>' +
+    '<tr><th>Digital Twin Sim-Lab Projection</th><td>' + twin.baseline_sim_seats + ' → ' + twin.projected_sim_seats + ' seats (+' + twin.projected_capacity_gain_pct + '%)</td></tr>' +
+    '<tr><th>Doc/SOP Sync Hook</th><td><span class="badge">' + (hook.fresh ? 'FRESH' : 'STALE') + '</span> ' + esc(hook.reason) + '</td></tr></tbody></table></div>' +
+    '<div class="card"><h2>Public BoardDocs &amp; Taxpayer ROI</h2><table><tbody>' +
+    '<tr><th>ADN Net Cost → Starting RN Wage</th><td>' + fmt$(comm.taxpayer_roi.net_tuition_out_of_pocket_cents) + ' → ' + fmt$(comm.taxpayer_roi.median_graduate_wage_cents) + '/yr (' + comm.taxpayer_roi.tuition_payback_years + ' yr payback)</td></tr>' +
+    '<tr><th>BoardDocs Motions</th><td>' + comm.board_docs_agendas.map(a => esc(a.meeting_date + ': ' + a.title + ' (' + a.vote_result + ')')).join('<br>') + '</td></tr>' +
+    '<tr><th>Advisory Feed</th><td>' + comm.workforce_advisory_feed.map(f => esc(f.employer_partner + ': ' + f.skill_gap)).join('<br>') + '</td></tr></tbody></table></div></div>' +
+    '<div class="card"><h2>Institutional Org Chart &amp; Governance Units</h2><table><thead><tr><th>Unit</th><th>Type</th><th>Leader</th></tr></thead><tbody>' +
+    (org.units || []).map(u => '<tr><td><strong>' + esc(u.title) + '</strong></td><td><span class="badge blue">' + esc(u.unit_type) + '</span></td><td>' + esc(u.leader_id) + '</td></tr>').join('') +
+    '</tbody></table></div>';
 }
 
 function renderWork() {
@@ -148,7 +338,7 @@ function renderWork() {
       const items = portfolio.tasks.filter(t => t.status === st);
       return '<div class="col"><h3>' + lbl + ' (' + items.length + ')</h3>' + items.map(t => {
         const blk = t.blocked_by.length ? '<span class="badge blk">Blocked by ' + t.blocked_by.length + '</span> ' : '';
-        return '<div class="task" data-task="' + esc(t.task_id) + '"><div><span class="badge ' + (t.priority==='critical'?'crit':'') + '">' + esc(t.ring_area) + '</span> ' + blk + '</div><div style="font-weight:600;margin:4px 0;font-size:0.86rem">' + esc(t.title) + '</div><div style="font-size:0.76rem;color:#4b5c54">' + esc(t.owner_id) + ' · Due ' + esc(t.due_iso) + '</div></div>';
+        return '<div class="task" data-task="' + esc(t.task_id) + '"><div><span class="badge ' + (t.priority==='critical'?'crit':'') + '">' + esc(t.ring_area) + '</span> ' + blk + '</div><div style="font-weight:600;margin:4px 0;font-size:0.86rem">' + esc(t.title) + '</div><div style="font-size:0.76rem;color:#4f625a">' + esc(t.owner_id) + ' · Due ' + esc(t.due_iso) + '</div></div>';
       }).join('') + '</div>';
     }).join('') + '</div>';
   } else if (workSub === 'list') {
@@ -162,91 +352,27 @@ function renderWork() {
   }
 }
 
+async function renderIntents() {
+  const data = await fetch('/api/personas').then(r => r.json());
+  const list = data.personas || [];
+  document.getElementById('panel-intents').innerHTML =
+    '<div class="card"><h2>16 Community College Personas, Replaced Commercial Tools &amp; Registered Factory Intents <span class="badge">' + list.length + ' locked</span></h2>' +
+    '<table><thead><tr><th>Persona</th><th>Replaces Commercial Tools</th><th>Measurable Outcomes</th><th>Hard Invariants &amp; Intent ID</th></tr></thead><tbody>' +
+    list.map(p => '<tr><td><strong>' + esc(p.name) + '</strong><div style="font-size:0.78rem;color:var(--muted);margin-top:3px">' + esc(p.daily_friction) + '</div></td><td>' + esc((p.replaces_tools || []).join(', ')) + '</td><td><ul style="margin:0;padding-left:16px;font-size:0.8rem">' + (p.outcomes || []).map(o => '<li>' + esc(o) + '</li>').join('') + '</ul></td><td><code>' + esc(p.registered_intent?.intent_id) + '</code><ul style="margin:4px 0 0;padding-left:16px;font-size:0.78rem">' + (p.registered_intent?.invariants || []).map(i => '<li>' + esc(i) + '</li>').join('') + '</ul></td></tr>').join('') +
+    '</tbody></table></div>';
+}
+
+document.getElementById('active-stu').addEventListener('change', () => renderView(activeView));
+
 document.addEventListener('click', async (e) => {
   const nav = e.target.closest('[data-view]');
-  if (nav) {
-    const v = nav.dataset.view;
-    document.querySelectorAll('.navbtn').forEach(b => b.setAttribute('aria-current', b === nav ? 'page' : 'false'));
-    ['work','canon','beacon','exec','union','community','workforce'].forEach(p => { document.getElementById('panel-' + p).hidden = (p !== v); });
-    if (v === 'canon') {
-      const [vars, def] = await Promise.all([
-        fetch('/api/bench/variants?course=NUR-201').then(r => r.json()),
-        fetch('/api/evidence/defense?student=stu:1001&course=NUR-201').then(r => r.json()),
-      ]);
-      document.getElementById('panel-canon').innerHTML = '<h2>NUR-201 · Credential Defense ("How You Know") &amp; 3 Course Variants</h2>' +
-        '<div class="card" style="background:#f8faf9;margin-bottom:10px"><div><span class="badge">' + (def.defensible_credential_earned ? 'CREDENTIAL DEFENSIBLE' : 'HOLD') + '</span> <strong>' + esc(def.outcome_id) + ' (' + esc(def.bloom_standard) + ')</strong> · Krippendorff α = <strong>' + def.rater_triangulation.krippendorff_alpha + '</strong></div>' +
-        '<div style="font-size:0.82rem;color:#4b5c54;margin-top:4px">Artifact SHA-256: <code>' + esc(def.artifact.sha256.slice(0, 24)) + '…</code> · Rater Families: ' + esc(def.rater_triangulation.distinct_families.join(', ')) + '</div>' +
-        '<table style="margin-top:8px"><thead><tr><th>Criterion</th><th>Required</th><th>Blind Scores</th><th>Met?</th></tr></thead><tbody>' +
-        def.non_compensatory_criteria.map(c => '<tr><td>' + esc(c.criterion_id + ': ' + c.description) + '</td><td>≥ ' + c.required_milestone + '</td><td>' + esc(c.rater_scores.join(', ')) + ' (avg ' + c.avg_score + ')</td><td>' + (c.criterion_met ? 'YES' : 'NO') + '</td></tr>').join('') +
-        '</tbody></table></div>' +
-        '<div class="card" style="background:#fff;margin-bottom:10px"><strong>Live Artifact &amp; Blind Rater Submission</strong>' +
-        '<div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:6px"><select id="art-stu"><option value="stu:1001">Maya Lin (stu:1001)</option><option value="stu:1002">Jordan Reyes (stu:1002)</option></select>' +
-        '<input id="art-title" value="IV Titration & Safety Check" style="flex:1;min-width:180px">' +
-        '<select id="art-scores"><option value="4,4">Scores: [4, 4] (Pass)</option><option value="1,4">Scores: [1, 4] (Fail Non-Compensatory C1)</option></select>' +
-        '<button class="btn" id="btn-submit-art">Submit &amp; Score Live</button></div><p id="art-msg" style="font-size:0.84rem;margin:6px 0 0"></p></div>' +
-        '<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:8px;margin-bottom:10px">' +
-        vars.map(x => '<div class="card" style="margin-bottom:0"><strong>' + esc(x.label) + '</strong><div style="font-size:0.81rem;color:#4b5c54">' + esc(x.target_audience) + '</div></div>').join('') +
-        '</div>' +
-        '<div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn" id="run-adv">Test Syllabus Advocate</button><button class="btn sec" id="run-ghost">Test Anti-Ghostwriting</button><button class="btn sec" id="run-align">Test Anti-Shortcut Alignment</button></div><p id="comp-msg" style="font-size:0.88rem;margin-top:8px"></p>';
-    }
-    if (v === 'beacon') {
-      const [aud, obs] = await Promise.all([
-        fetch('/api/pathway/audit?student=stu:1001&courses=MATH-090,NUR-201').then(r => r.json()),
-        fetch('/api/rings/observatory').then(r => r.json()),
-      ]);
-      document.getElementById('panel-beacon').innerHTML = '<h2>CCRC Guided Pathways &amp; Support-Only Beacon</h2>' +
-        aud.flags.map(f => '<div class="card" style="margin-bottom:8px"><span class="badge blk">' + esc(f.code) + '</span> <strong>' + esc(f.message) + '</strong><div style="font-size:0.83rem;color:#4b5c54">' + esc(f.recommendation) + '</div></div>').join('') +
-        '<div class="card" style="background:#f8faf9;margin-top:10px"><strong>Dispatch Live Support-Only Early Alert</strong><div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:6px">' +
-        '<select id="bcn-stu"><option value="stu:1003">Carlos Vega (stu:1003)</option><option value="stu:1001">Maya Lin (stu:1001)</option><option value="stu:1005">Elena Rostova (stu:1005)</option></select>' +
-        '<select id="bcn-bar"><option value="childcare shift change">Childcare / Shift Change</option><option value="dosage math coreq">Dosage Math Coreq</option><option value="car transport emergency">Transport / Financial</option></select>' +
-        '<button class="btn" id="btn-bcn-go">Dispatch Action Plan</button></div><p id="bcn-msg" style="font-size:0.84rem;margin:6px 0 0"></p></div>' +
-        '<p style="font-size:0.85rem">Observatory PII-Free Interventions Logged: <strong id="obs-cnt">' + obs.total_interventions + '</strong></p>';
-    }
-    if (v === 'exec') {
-      const [pkt, twin, bursar] = await Promise.all([
-        fetch('/api/pulse/packet').then(r => r.json()),
-        fetch('/api/rings/twin').then(r => r.json()),
-        fetch('/api/bursar/account?student=stu:1001').then(r => r.json()),
-      ]);
-      document.getElementById('panel-exec').innerHTML = '<h2>Executive, Bursar (Credit/CE/Pell), Board &amp; Pulse Compliance</h2>' +
-        '<table><tbody><tr><th>ACEN / State Board IRR (Krippendorff α)</th><td><strong>' + pkt.assessment_metrology_irr.alpha + ' (' + pkt.assessment_metrology_irr.calibration_status + ')</strong></td></tr>' +
-        '<tr><th>Clinically Cleared Students (HIPAA Isolated)</th><td>' + pkt.clinical_and_facilities.clinically_cleared_count + ' / ' + pkt.clinical_and_facilities.enrolled_students + '</td></tr>' +
-        '<tr><th>Digital Twin Sim-Lab Capacity Projection</th><td>' + twin.baseline_sim_seats + ' → ' + twin.projected_sim_seats + ' seats (+' + twin.projected_capacity_gain_pct + '%)</td></tr>' +
-        '<tr><th>Maya Lin Unified Bursar (Credit + CEU)</th><td id="bursar-bal">Charges: $' + (bursar.charges_cents/100).toFixed(2) + ' · Paid (Pell/Sponsor): $' + (bursar.payments_cents/100).toFixed(2) + ' · <strong>Balance: $' + (bursar.balance_cents/100).toFixed(2) + '</strong></td></tr></tbody></table>' +
-        '<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:10px;margin-top:12px">' +
-        '<div class="card" style="background:#f8faf9;margin:0"><strong>Unified Enrollment (Credit / CE / CEU / Workforce)</strong><div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:6px"><select id="enr-mod"><option value="continuing_ed">Continuing Ed</option><option value="ceu_clock_hour">CEU / Clock-Hr</option><option value="workforce_apprenticeship">Workforce</option><option value="credit">Credit</option></select><input id="enr-code" value="CE-BLS-10" style="width:95px"><input id="enr-fee" type="number" value="150" style="width:70px" aria-label="Fee Dollars"><button class="btn" id="btn-enroll">Enroll &amp; Charge</button></div><p id="enr-msg" style="font-size:0.82rem;margin:6px 0 0"></p></div>' +
-        '<div class="card" style="background:#f8faf9;margin:0"><strong>Apply Payment / Pell / Sponsor Voucher</strong><div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:6px"><select id="pay-src"><option value="tuition_card_ach">Card / ACH</option><option value="pell_title_iv">Pell (SAP-Gated)</option><option value="workforce_sponsor">Workforce Sponsor</option><option value="scholarship_grant">Scholarship</option></select><input id="pay-amt" type="number" value="240" style="width:80px" aria-label="Payment Dollars"><button class="btn" id="btn-pay">Post Payment</button></div><p id="pay-msg" style="font-size:0.82rem;margin:6px 0 0"></p></div>' +
-        '<div class="card" style="background:#f8faf9;margin:0"><strong>Live Title IV SAP 3-Check Oracle</strong><div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:6px"><input id="sap-gpa" type="number" step="0.1" value="1.85" style="width:80px" aria-label="GPA"><input id="sap-att" type="number" value="24" style="width:70px" aria-label="Attempted"><input id="sap-ear" type="number" value="18" style="width:70px" aria-label="Earned"><button class="btn" id="btn-sap">Evaluate SAP</button></div><p id="sap-msg" style="font-size:0.82rem;margin:6px 0 0"></p></div>' +
-        '<div class="card" style="background:#f8faf9;margin:0"><strong>Submit Nursing PO (BUD-NUR-FY27)</strong><div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:6px"><input id="po-ven" value="Laerdal" style="width:100px" aria-label="Vendor"><input id="po-amt" type="number" value="1200" style="width:90px" aria-label="Amount Dollars"><button class="btn" id="btn-po">Encumber PO ($)</button></div><p id="po-msg" style="font-size:0.82rem;margin:6px 0 0"></p></div></div>';
-    }
-    if (v === 'union') {
-      const u = await fetch('/api/union/load').then(r => r.json());
-      document.getElementById('panel-union').innerHTML = '<h2>Union Contract &amp; FLAC Load Compliance</h2>' +
-        '<table><tbody><tr><th>Faculty</th><td>' + esc(u.faculty_id) + ' (' + esc(u.faculty_type) + ')</td></tr>' +
-        '<tr><th>Total Contract Load (Lecture + 0.75×Lab + Release)</th><td><strong>' + u.total_load_hours + ' hrs</strong></td></tr>' +
-        '<tr><th>Overload Pay &amp; Over-Cap Stipend</th><td>$' + (u.overload_pay_cents/100).toFixed(2) + ' overload · $' + (u.over_cap_stipend_cents/100).toFixed(2) + ' over-cap</td></tr>' +
-        '<tr><th>Compliance Status</th><td><span class="badge">' + esc(u.compliance_status) + '</span></td></tr></tbody></table>';
-    }
-    if (v === 'community') {
-      const c = await fetch('/api/community/portal').then(r => r.json());
-      document.getElementById('panel-community').innerHTML = '<h2>Program Advisory Boards, Public BoardDocs &amp; Taxpayer ROI</h2>' +
-        '<table><tbody><tr><th>ADN Net Tuition vs. Starting RN Wage</th><td>$' + (c.taxpayer_roi.net_tuition_out_of_pocket_cents/100).toLocaleString() + ' net cost → $' + (c.taxpayer_roi.median_graduate_wage_cents/100).toLocaleString() + '/yr (' + c.taxpayer_roi.tuition_payback_years + ' yr payback)</td></tr>' +
-        '<tr><th>Open BoardDocs Motions</th><td>' + c.board_docs_agendas.map(a => esc(a.meeting_date + ': ' + a.title + ' (' + a.vote_result + ')')).join('<br>') + '</td></tr>' +
-        '<tr><th>Employer Advisory Feed</th><td>' + c.workforce_advisory_feed.map(f => esc(f.employer_partner + ': ' + f.skill_gap)).join('<br>') + '</td></tr></tbody></table>';
-    }
-    if (v === 'workforce') {
-      const wf = await fetch('/api/workforce').then(r => r.json());
-      document.getElementById('panel-workforce').innerHTML = '<h2>Workforce Boards, Apprenticeships &amp; Micro-Credential Stacking</h2>' +
-        '<table><thead><tr><th>Track</th><th>Mode</th><th>Credential</th><th>OJT Req</th><th>Bridges To</th><th>Sponsor</th></tr></thead><tbody>' +
-        wf.tracks.map(t => '<tr><td><strong>' + esc(t.title) + '</strong></td><td><span class="badge">' + esc(t.sector_mode) + '</span></td><td>' + esc(t.industry_credential) + '</td><td>' + t.required_ojt_hours + 'h</td><td><code>' + esc(t.stackable_canon_course_id) + '</code></td><td>' + esc(t.employer_sponsor) + '</td></tr>').join('') +
-        '</tbody></table>';
-    }
-  }
+  if (nav) { await renderView(nav.dataset.view); return; }
   const sub = e.target.closest('[data-sub]');
   if (sub) {
     workSub = sub.dataset.sub;
     document.querySelectorAll('[data-sub]').forEach(b => b.setAttribute('aria-selected', String(b === sub)));
     renderWork();
+    return;
   }
   const card = e.target.closest('[data-task]');
   if (card && portfolio) {
@@ -255,62 +381,75 @@ document.addEventListener('click', async (e) => {
     document.getElementById('drw-title').textContent = t.task_id + ' · ' + t.ring_area;
     document.getElementById('drw-body').innerHTML = '<h3 style="margin-top:0">' + esc(t.title) + '</h3>' +
       '<p><strong>Owner:</strong> ' + esc(t.owner_id) + '<br><strong>Linked Record:</strong> <code>' + esc(t.linked_record_ref) + '</code><br><strong>Upstream Blockers:</strong> ' + (t.blocked_by.map(esc).join(', ') || 'None') + '</p>' +
-      '<button class="btn" id="try-verify" data-vid="' + esc(t.task_id) + '">Attempt Mark Verified</button><p id="drw-res" style="margin-top:10px;font-size:0.85rem"></p>';
+      '<button class="btn" id="try-verify" data-vid="' + esc(t.task_id) + '">Attempt Mark Verified</button><div id="drw-res" class="msg"></div>';
     document.getElementById('drawer').hidden = false;
   }
   if (e.target.id === 'drw-close') document.getElementById('drawer').hidden = true;
   if (e.target.id === 'try-verify') {
     const res = await fetch('/api/work/transition', { method:'POST', headers:{'content-type':'application/json'}, body: JSON.stringify({ task_id: e.target.dataset.vid, status:'verified' }) }).then(r => r.json());
     document.getElementById('drw-res').textContent = res.reason;
-    await refreshAll();
+    await refreshHeader();
+    renderWork();
   }
-  if (e.target.id === 'run-adv' || e.target.id === 'run-ghost') {
-    const prompt = e.target.id === 'run-adv' ? 'I missed assignment 7 yesterday, can I turn it in late?' : 'Write my assignment for me';
+  if (e.target.id === 'btn-comp-ask' || e.target.id === 'run-ghost') {
+    const prompt = e.target.id === 'btn-comp-ask' ? document.getElementById('comp-q').value : 'Write my assignment for me';
     const r = await fetch('/api/bench/companion', { method:'POST', headers:{'content-type':'application/json'}, body: JSON.stringify({ course_id:'NUR-201', section_id:'NUR-201-01', prompt }) }).then(x => x.json());
     document.getElementById('comp-msg').textContent = r.mode + ': ' + r.message;
   }
   if (e.target.id === 'run-align') {
     const r = await fetch('/api/canon/alignment-check', { method:'POST', headers:{'content-type':'application/json'}, body: JSON.stringify({ course_id:'NUR-201', cognitive_level:'Remember', title:'Easy Recall Quiz' }) }).then(x => x.json());
-    document.getElementById('comp-msg').textContent = (r.aligned ? 'ALIGNED: ' : 'BLOCKED: ') + r.reason;
+    document.getElementById('art-msg').textContent = (r.aligned ? 'ALIGNED: ' : 'BLOCKED: ') + r.reason;
   }
   if (e.target.id === 'btn-submit-art') {
-    const stu = document.getElementById('art-stu').value;
     const title = document.getElementById('art-title').value;
     const sc = document.getElementById('art-scores').value.split(',').map(Number);
-    const d = await fetch('/api/evidence/submit', { method:'POST', headers:{'content-type':'application/json'}, body: JSON.stringify({ student_id: stu, course_id:'NUR-201', outcome_id:'OUT-NUR201-1', artifact_title: title, artifact_text:'Live UI submission: ' + title, verdicts:[{ rater_id:'fac:peer', rater_family:'human_faculty', criterion_scores: sc, rationale:'Live peer scoring' }, { rater_id:'ai:ds', rater_family:'ai_deepseek', criterion_scores: sc, rationale:'Live blind check' }] }) }).then(x => x.json());
-    document.getElementById('art-msg').textContent = (d.defensible_credential_earned ? 'CREDENTIAL DEFENSIBLE' : 'HOLD: ' + d.blockers.join('; ')) + ' (SHA-256 ' + d.artifact.sha256.slice(0,14) + '…)';
-    await refreshAll();
+    const d = await fetch('/api/evidence/submit', { method:'POST', headers:{'content-type':'application/json'}, body: JSON.stringify({ student_id: stuId(), course_id:'NUR-201', outcome_id:'OUT-NUR201-1', artifact_title: title, artifact_text:'Live UI submission: ' + title, verdicts:[{ rater_id:'fac:peer', rater_family:'human_faculty', criterion_scores: sc, rationale:'Live peer scoring' }, { rater_id:'ai:ds', rater_family:'ai_deepseek', criterion_scores: sc, rationale:'Live blind check' }] }) }).then(x => x.json());
+    const msg = (d.defensible_credential_earned ? 'CREDENTIAL DEFENSIBLE' : 'HOLD: ' + d.blockers.join('; ')) + ' (SHA-256 ' + d.artifact.sha256.slice(0,14) + '…)';
+    await refreshHeader();
+    await renderFaculty();
+    document.getElementById('art-msg').textContent = msg;
   }
   if (e.target.id === 'btn-bcn-go') {
-    const stu = document.getElementById('bcn-stu').value;
     const bar = document.getElementById('bcn-bar').value;
-    const r = await fetch('/api/beacon/alert', { method:'POST', headers:{'content-type':'application/json'}, body: JSON.stringify({ student_id: stu, barrier: bar, missed_count: 1 }) }).then(x => x.json());
-    document.getElementById('bcn-msg').textContent = 'Plan ' + r.plan_id + ' -> ' + (r.matched_resource?.name || 'Advisor') + ' (auto_drop_or_gate_permitted=' + r.auto_drop_or_gate_permitted + ')';
-    await refreshAll();
+    const r = await fetch('/api/beacon/alert', { method:'POST', headers:{'content-type':'application/json'}, body: JSON.stringify({ student_id: stuId(), barrier: bar, missed_count: 1 }) }).then(x => x.json());
+    const msg = 'Plan ' + r.plan_id + ' → ' + (r.matched_resource?.name || 'Advisor') + ' (auto_drop_or_gate_permitted=' + r.auto_drop_or_gate_permitted + ')';
+    await refreshHeader();
+    await renderAdvisor();
+    document.getElementById('bcn-msg').textContent = msg;
   }
   if (e.target.id === 'btn-sap') {
     const r = await fetch('/api/registrar/sap', { method:'POST', headers:{'content-type':'application/json'}, body: JSON.stringify({ gpa: Number(document.getElementById('sap-gpa').value), attempted_credits: Number(document.getElementById('sap-att').value), earned_credits: Number(document.getElementById('sap-ear').value) }) }).then(x => x.json());
     document.getElementById('sap-msg').textContent = r.new_status + ' (pace ' + r.pace_pct + '%, max ' + r.max_timeframe_credits + ' cr)' + (r.failures.length ? ' · ' + r.failures.join('; ') : '');
   }
   if (e.target.id === 'btn-enroll') {
-    const r = await fetch('/api/enroll', { method:'POST', headers:{'content-type':'application/json'}, body: JSON.stringify({ student_id:'stu:1001', modality: document.getElementById('enr-mod').value, offering_code: document.getElementById('enr-code').value, offering_title:'Live Enrolled Offering', campus_id:'MAIN', contact_hours:10, tuition_cents: Math.round(Number(document.getElementById('enr-fee').value)*100) }) }).then(x => x.json());
-    document.getElementById('enr-msg').textContent = 'Enrolled ' + r.enrollment_id + ' · New Balance: $' + (r.balance_cents/100).toFixed(2);
-    await refreshAll();
+    const r = await fetch('/api/enroll', { method:'POST', headers:{'content-type':'application/json'}, body: JSON.stringify({ student_id: stuId(), modality: document.getElementById('enr-mod').value, offering_code: document.getElementById('enr-code').value, offering_title:'Live Enrolled Offering', campus_id:'MAIN', contact_hours:10, tuition_cents: Math.round(Number(document.getElementById('enr-fee').value)*100) }) }).then(x => x.json());
+    const msg = 'Enrolled ' + r.enrollment_id + ' · New Balance: ' + fmt$(r.balance_cents);
+    await refreshHeader();
+    await renderStudent();
+    document.getElementById('enr-msg').textContent = msg;
   }
   if (e.target.id === 'btn-pay') {
-    const r = await fetch('/api/bursar/pay', { method:'POST', headers:{'content-type':'application/json'}, body: JSON.stringify({ student_id:'stu:1001', source: document.getElementById('pay-src').value, amount_cents: Math.round(Number(document.getElementById('pay-amt').value)*100) }) }).then(x => x.json());
-    document.getElementById('pay-msg').textContent = r.reason + ' · Balance: $' + (r.balance_after_cents/100).toFixed(2);
-    await refreshAll();
+    const r = await fetch('/api/bursar/pay', { method:'POST', headers:{'content-type':'application/json'}, body: JSON.stringify({ student_id: stuId(), source: document.getElementById('pay-src').value, amount_cents: Math.round(Number(document.getElementById('pay-amt').value)*100) }) }).then(x => x.json());
+    const msg = r.reason + ' · Balance: ' + fmt$(r.balance_after_cents);
+    await refreshHeader();
+    await renderBursar();
+    document.getElementById('pay-msg').textContent = msg;
   }
   if (e.target.id === 'btn-po') {
     const cents = Math.round(Number(document.getElementById('po-amt').value) * 100);
     const r = await fetch('/api/purchasing/po', { method:'POST', headers:{'content-type':'application/json'}, body: JSON.stringify({ budget_id:'BUD-NUR-FY27', unit_id:'DEPT-NURSING', vendor: document.getElementById('po-ven').value, description:'UI Requisition', amount_cents: cents }) }).then(x => x.json());
-    document.getElementById('po-msg').textContent = r.reason + ' (Remaining: $' + (r.available_after_cents/100).toLocaleString() + ')';
-    await refreshAll();
+    const msg = r.reason + ' (Remaining: ' + fmt$(r.available_after_cents) + ')';
+    await refreshHeader();
+    await renderBursar();
+    document.getElementById('po-msg').textContent = msg;
+  }
+  if (e.target.id === 'btn-ops-sched') {
+    const r = await fetch('/api/ops/schedule', { method:'POST', headers:{'content-type':'application/json'}, body: JSON.stringify({ course_id:'NUR-201', campus_id:'MAIN', enrolled_count: Number(document.getElementById('ops-cnt').value) }) }).then(x => x.json());
+    document.getElementById('ops-msg').textContent = JSON.stringify(r);
   }
 });
 
-refreshAll();
+refreshHeader().then(() => renderView('student'));
 </script>
 </body>
 </html>`;
@@ -326,6 +465,7 @@ export function createEduServer(port = Number(process.env['PORT'] || 3080)) {
       return;
     }
     if (url.pathname === '/health') return json(200, { status: 'ok', ledger: core.verifyLedgerIntegrity() });
+    if (url.pathname === '/api/personas') return json(200, PERSONAS_DATA);
     if (url.pathname === '/api/work/portfolio') return json(200, getPortfolioSummary(core));
     if (url.pathname === '/api/canon/catalog') return json(200, generateCatalogFromCanon(core));
     if (url.pathname === '/api/evidence/defense') {
