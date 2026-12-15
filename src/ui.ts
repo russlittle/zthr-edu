@@ -105,7 +105,8 @@ const APPS = {
   home: {
     label: 'College Operations Portal',
     pages: [
-      ['launchpad', 'Operations Overview'],
+      ['launchpad', 'Operations & Guided Demo'],
+      ['glassbox', 'Glass Box, Evidence & Adoption'],
     ],
   },
   student: {
@@ -225,16 +226,72 @@ async function render() {
   const needsStudentContext = app === 'student' || page === 'accounts' || page === 'titleiv';
 
   if (page === 'launchpad') {
-    const lp = await api('/api/launchpad?student_id=' + encodeURIComponent(sid));
+    const [lp, gb] = await Promise.all([api('/api/launchpad?student_id=' + encodeURIComponent(sid)), api('/api/enablement/glass-box')]);
+    const prf = gb.value_story.live_proof;
     el.innerHTML =
-      '<div class="page-head"><div><h1>ZTHR EDU · College Operations Portal</h1><p>Unified institutional workspace across Academics, Finance, Payroll, Campus Operations, and Statutory Compliance</p></div>' +
-      '<button class="btn primary" id="btn-lp-sync">Sync Institutional State</button></div>' +
+      '<div class="page-head"><div><h1>ZTHR EDU · College Operations &amp; Guided Demo</h1><p>' + esc(gb.value_story.headline) + '</p></div>' +
+      '<div class="row"><button class="btn sec" data-go="home:glassbox">Open Glass Box &amp; Adoption</button><button class="btn primary" id="btn-lp-sync">Sync Institutional State</button></div></div>' +
+      '<div class="grid4">' +
+      '<div class="card stat"><div class="lbl">Factory-Locked Scope</div><div class="val">' + prf.factory_locked_features + '</div><div class="sub">Replaces 8+ legacy silos</div></div>' +
+      '<div class="card stat"><div class="lbl">GASB 34/35 Ledger</div><div class="val">' + (prf.gl_balanced ? 'Balanced' : 'Drift') + '</div><div class="sub">' + prf.gl_journals + ' double-entry journals</div></div>' +
+      '<div class="card stat"><div class="lbl">Audit &amp; Compliance</div><div class="val">' + esc(prf.ipeds_freshness) + '</div><div class="sub">' + prf.ledger_events + ' immutable ledger events</div></div>' +
+      '<div class="card stat"><div class="lbl">Adoption &amp; Outcomes</div><div class="val">' + gb.adoption_scorecard.targets_met + ' / ' + gb.adoption_scorecard.total_targets + '</div><div class="sub">' + esc(gb.adoption_scorecard.status) + '</div></div>' +
+      '</div>' +
+      '<div class="card"><h2>Interactive Guided Product Demo — Watch Systems Connect Live <span class="pill blue">What · How · Why</span></h2>' +
+      '<p style="font-size:0.84rem;color:var(--muted);margin:0 0 12px">Click any story below to execute a real end-to-end transaction across SQLite, double-entry GASB GL, IPEDS hooks, and System Docs — and inspect the exact downstream trace.</p>' +
+      '<div class="grid3">' +
+      gb.guided_demos.map(d =>
+        '<div class="card" style="margin-bottom:0;background:var(--soft);display:flex;flex-direction:column;justify-content:space-between">' +
+        '<div><h3 style="margin:0 0 6px">' + esc(d.title) + '</h3>' +
+        '<p style="font-size:0.8rem;margin:0 0 6px"><strong>What:</strong> ' + esc(d.what) + '</p>' +
+        '<p style="font-size:0.78rem;color:var(--blue);margin:0 0 6px"><strong>How:</strong> ' + esc(d.how) + '</p>' +
+        '<p style="font-size:0.78rem;color:var(--muted);margin:0 0 12px"><strong>Why:</strong> ' + esc(d.why) + '</p></div>' +
+        '<button class="btn primary" id="' + esc(d.button_id) + '">Run Guided Story →</button></div>'
+      ).join('') +
+      '</div><div id="demo-trace" class="notice"></div></div>' +
+      '<div class="grid2">' +
       '<div class="card"><h3>Action Inbox (' + lp.action_inbox.length + ' Items Requiring Attention)</h3>' +
       lp.action_inbox.map(a => '<div style="display:flex;justify-content:space-between;align-items:center;gap:12px;padding:8px 0;border-bottom:1px solid var(--border)"><div><span class="pill ' + (a.severity==='HIGH'?'red':'') + '">' + esc(a.severity) + '</span> <strong>' + esc(a.title) + '</strong><div style="font-size:0.8rem;color:var(--muted)">' + esc(a.detail) + '</div></div><button class="btn" data-go="' + esc(a.go) + '">Open →</button></div>').join('') +
       '</div>' +
+      '<div class="card"><h3>Live Cross-System Story Feed</h3>' +
+      gb.story_feed.slice(0, 5).map(s => '<div style="padding:7px 0;border-bottom:1px solid var(--border);font-size:0.81rem"><strong>#' + s.seq + ' ' + esc(s.action) + '</strong><div style="color:var(--blue)">' + esc(s.story) + '</div></div>').join('') +
+      '</div></div>' +
       '<div class="grid4">' +
       lp.cards.map(c => '<div class="card" style="display:flex;flex-direction:column;justify-content:space-between"><div><span class="pill blue">' + esc(c.badge) + '</span><h3 style="margin:8px 0 4px">' + esc(c.title) + '</h3><p style="font-size:0.8rem;color:var(--muted);margin:0 0 12px">' + esc(c.subtitle) + '</p></div><button class="btn primary" data-go="' + esc(c.go) + '">Open Workspace</button></div>').join('') +
       '</div>';
+  }
+
+  if (page === 'glassbox') {
+    const gb = await api('/api/enablement/glass-box');
+    const prf = gb.value_story.live_proof;
+    el.innerHTML =
+      '<div class="page-head"><div><h1>Glass Box Proof, Capabilities &amp; Adoption Scorecard</h1><p>Verifiable operational evidence, legacy silo replacement map, and role-level proficiency toward institutional outcomes</p></div>' +
+      '<div class="row"><button class="btn sec" data-go="exec:parity250">250 Core Features</button><button class="btn sec" data-go="exec:uncovered500">500 Specialized Features</button></div></div>' +
+      '<div class="grid4">' +
+      '<div class="card stat"><div class="lbl">Students / CRNs</div><div class="val">' + prf.students + ' / ' + prf.sections + '</div><div class="sub">Live SQLite SIS</div></div>' +
+      '<div class="card stat"><div class="lbl">GASB Double-Entry</div><div class="val">' + prf.gl_journals + ' Journals</div><div class="sub">' + (prf.gl_balanced ? '100% Balanced' : 'Attention') + '</div></div>' +
+      '<div class="card stat"><div class="lbl">IPEDS &amp; Auto-Docs</div><div class="val">' + esc(prf.ipeds_freshness) + '</div><div class="sub">Docs: ' + esc(prf.docs_freshness) + '</div></div>' +
+      '<div class="card stat"><div class="lbl">Adoption Gate</div><div class="val">' + gb.adoption_scorecard.targets_met + ' / ' + gb.adoption_scorecard.total_targets + '</div><div class="sub">' + esc(gb.adoption_scorecard.status) + '</div></div>' +
+      '</div>' +
+      '<div class="card"><h2>Adoption, Proficiency &amp; Outcome Scorecard <span class="pill ' + (gb.adoption_scorecard.status==='ADOPTION_PROVEN'?'':'amber') + '">' + esc(gb.adoption_scorecard.status) + '</span></h2>' +
+      '<p style="font-size:0.83rem;color:var(--muted);margin:0 0 10px">Software delivery is only complete when users complete intents at predefined proficiency &amp; adoption targets that unlock real institutional outcomes.</p>' +
+      '<div id="adopt-msg" class="notice"></div>' +
+      '<table><thead><tr><th>Role</th><th>Core Intent</th><th>Proficiency</th><th>Progress vs Target</th><th>Outcome Supported</th><th>Enablement</th></tr></thead><tbody>' +
+      gb.adoption_scorecard.metrics.map(m =>
+        '<tr><td><strong>' + esc(m.role) + '</strong></td><td>' + esc(m.intent) + '</td><td>' + m.proficient_users + '/' + m.active_users + ' (' + m.current_pct + '%)</td>' +
+        '<td><div class="progress" style="min-width:110px"><div style="width:' + m.current_pct + '%"></div></div><span style="font-size:0.75rem;color:var(--muted)">Target: ' + m.target_pct + '%</span></td>' +
+        '<td style="font-size:0.8rem">' + esc(m.outcome_supported) + '</td>' +
+        '<td><button class="btn sm" data-adopt-inc="' + esc(m.metric_id) + '">+1 Proficient</button></td></tr>'
+      ).join('') +
+      '</tbody></table></div>' +
+      '<div class="grid2">' +
+      '<div class="card"><h3>8 Legacy Silos Replaced by One Spine</h3><div class="row">' +
+      gb.value_story.replaces.map(s => '<span class="pill blue">' + esc(s) + '</span>').join('') +
+      '</div></div>' +
+      '<div class="card"><h3>Recent Cross-System Ripple Events</h3>' +
+      '<table><thead><tr><th>Seq</th><th>Action</th><th>Cross-System Chain</th></tr></thead><tbody>' +
+      gb.story_feed.map(s => '<tr><td><code>#' + s.seq + '</code></td><td>' + esc(s.action) + '</td><td style="color:var(--blue)">' + esc(s.story) + '</td></tr>').join('') +
+      '</tbody></table></div></div>';
   }
 
   if (page === 'overview') {
@@ -1488,6 +1545,27 @@ document.addEventListener('click', async (e) => {
       } catch (ex) {
         const m = document.getElementById('cad-msg'); if (m) { m.className = 'notice warn'; m.textContent = ex.message || 'CAD resolve failed'; }
       }
+    }
+    if (bid === 'btn-demo-stu') {
+      const r = await api('/api/workflows/student-lifecycle', { student_id: stuId(), crn: '41201', hs_gpa: 3.2 });
+      await refreshMeta(); await render();
+      const m = document.getElementById('demo-trace'); if (m) { m.className = 'notice ok'; m.textContent = 'Story 1 Complete: Placement + CRN Reg + Pell ' + fmt$(r.pell_award.term_disbursable_pell_cents) + ' + LMS LDA + IPEDS ' + r.ipeds_snapshot_id + ' + Docs ' + r.docs_snapshot_id; }
+    }
+    if (bid === 'btn-demo-cur') {
+      const r = await api('/api/workflows/curriculum-to-lms', {});
+      await refreshMeta(); await render();
+      const m = document.getElementById('demo-trace'); if (m) { m.className = 'notice ok'; m.textContent = 'Story 2 Complete: 34 CFR 600.2 Check + Section ' + r.section.crn + ' + OER Tag + LMS Blueprint + Docs ' + r.docs_snapshot_id; }
+    }
+    if (bid === 'btn-demo-fac') {
+      const r = await api('/api/workflows/facility-to-board', {});
+      await refreshMeta(); await render();
+      const m = document.getElementById('demo-trace'); if (m) { m.className = 'notice ok'; m.textContent = 'Story 3 Complete: CMMS ' + r.work_order_opened + ' -> GL Closed -> ' + r.gasb_journals + ' GASB Journals -> IPEDS ' + r.ipeds_snapshot_id; }
+    }
+    const adpBtn = e.target.closest('[data-adopt-inc]');
+    if (adpBtn) {
+      const r = await api('/api/enablement/adoption', { metric_id: adpBtn.dataset.adoptInc, delta_proficient: 1 });
+      await refreshMeta(); await render();
+      const m = document.getElementById('adopt-msg'); if (m) { m.className = 'notice ok'; m.textContent = r.role + ': ' + r.proficient_users + '/' + r.active_users + ' proficient (' + r.current_pct + '% / target ' + r.target_pct + '%)'; }
     }
   } catch (err) {
     alert(err.message || 'Operation failed');

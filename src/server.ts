@@ -1,5 +1,6 @@
 import { readFileSync } from 'node:fs';
 import { createServer } from 'node:http';
+import { getPlatformGlassBoxSnapshot, recordAdoptionProgress } from './product_enablement.ts';
 import { computeKrippendorffAlpha, evaluateGenericCpl, getThreeCourseVariants, runStudentCompanion } from './bench.ts';
 import { generateCatalogFromCanon, getCanonCourses, validateConstructiveAlignment, type BloomCognitive } from './canon.ts';
 import { getPublicCommunityAndVoterPortal } from './boards_community.ts';
@@ -330,6 +331,9 @@ export function createEduServer(port = Number(process.env['PORT'] || 3080)) {
     }
     if (req.method === 'GET' && url.pathname === '/api/wave4/snapshot') {
       return json(200, getWave4OperationsSnapshot(core));
+    }
+    if (req.method === 'GET' && url.pathname === '/api/enablement/glass-box') {
+      return json(200, getPlatformGlassBoxSnapshot(core));
     }
 
     if (req.method === 'POST') {
@@ -1337,6 +1341,16 @@ export function createEduServer(port = Number(process.env['PORT'] || 3080)) {
           return json(200, resolvePoliceCadIncident(core, COMMITTEE_CTX, {
             cad_id: String(body['cad_id'] || ''),
             disposition: (String(body['disposition'] || 'CLOSED_CLEARED') as 'CLOSED_CLEARED' | 'REFERRED_CONDUCT' | 'MUTUAL_AID_HANDOFF'),
+          }));
+        } catch (err) {
+          return json(400, { error: (err as Error).message });
+        }
+      }
+      if (url.pathname === '/api/enablement/adoption') {
+        try {
+          return json(200, recordAdoptionProgress(core, COMMITTEE_CTX, {
+            metric_id: String(body['metric_id'] || ''),
+            delta_proficient: Number(body['delta_proficient'] ?? 1),
           }));
         } catch (err) {
           return json(400, { error: (err as Error).message });

@@ -1,9 +1,9 @@
 {
   "foreman": "AutonomousCoordinator",
   "cycle_id": 1,
-  "store_hash": "333ef84e70ed166318cc95b35fa06654a338d0bf0c8d1f528bdfc47877980c46",
-  "spec_id": "spec:zthr-edu:wave4-full-crud-and-exports-v1",
-  "target_repo": "russlittle/zthr-edu",
-  "issued_at": "2026-12-15T22:18:38.700Z",
-  "receipt_sha256": "cd84ba8e0b877de0f018053b1ee7130e9e027c21b9325237f5c1caf4b41b1dcc"
+  "store_hash": "95d3c944f4975148e542c45231fc5d5472217b4c1e97c18d27d14df01bdfcb0e",
+  "spec_id": "spec:zthr-edu:wave5-product-enablement-and-story-v1",
+  "target_repo": "zthr-edu",
+  "issued_at": "2026-12-15T23:16:39.237Z",
+  "receipt_sha256": "37d3275b44e1af895147b5ebdaf4aa81c303ebb1f6115a5fdc13a5d436cef4fe"
 }
