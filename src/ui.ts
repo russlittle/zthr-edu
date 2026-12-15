@@ -69,17 +69,16 @@ export const HTML = `<!doctype html>
 </head>
 <body>
 <header class="app-bar">
-  <div class="brand"><div class="brand-mark">Z</div><span>ZTHR EDU · College SIS &amp; ERP</span></div>
-  <nav class="app-tabs" aria-label="College Applications">
+  <div class="brand"><div class="brand-mark">Z</div><span>ZTHR EDU · College Operations Suite</span></div>
+  <nav class="app-tabs" aria-label="College Business Functions">
     <button class="app-tab" aria-selected="true" data-app="home">Home</button>
-    <button class="app-tab" data-app="student">Student</button>
-    <button class="app-tab" data-app="advising">Advising</button>
-    <button class="app-tab" data-app="faculty">Faculty</button>
-    <button class="app-tab" data-app="finance">Finance &amp; HR</button>
-    <button class="app-tab" data-app="exec">Operations &amp; Admin</button>
+    <button class="app-tab" data-app="student">Student &amp; Advising</button>
+    <button class="app-tab" data-app="faculty">Faculty &amp; Curriculum</button>
+    <button class="app-tab" data-app="finance">Finance, AP &amp; Payroll</button>
+    <button class="app-tab" data-app="campus">Campus Ops &amp; Safety</button>
+    <button class="app-tab" data-app="exec">Governance &amp; Compliance</button>
   </nav>
   <div class="app-right">
-    <select id="stu-picker" aria-label="Active Student Record" style="background:#1f2937;color:#fff;border-color:#374151;padding:4px 8px;font-size:0.8rem"></select>
     <span class="pill" id="sys-health" style="background:#1f2937;color:#34d399">Ledger Verified</span>
   </div>
 </header>
@@ -87,7 +86,7 @@ export const HTML = `<!doctype html>
 <div class="shell">
   <aside class="side" id="side-nav" aria-label="Section Navigation"></aside>
   <main class="main">
-    <div id="spine-bar" class="card" style="padding:8px 12px;margin-bottom:12px;display:flex;gap:12px;flex-wrap:wrap;align-items:center;font-size:0.78rem;background:#f8fafc">Loading unified college spine…</div>
+    <div id="spine-bar" class="card" style="padding:8px 12px;margin-bottom:12px;display:flex;gap:12px;flex-wrap:wrap;align-items:center;font-size:0.78rem;background:#f8fafc">Loading institutional status…</div>
     <div id="content"></div>
     <footer class="footer-bar">
       <span>ZTHR EDU · Apache-2.0 Community College SIS, ERP &amp; LMS</span>
@@ -99,28 +98,26 @@ export const HTML = `<!doctype html>
 <script>
 const APPS = {
   home: {
-    label: 'College Launchpad',
+    label: 'College Operations Portal',
     pages: [
-      ['launchpad', 'College Launchpad Front Door'],
+      ['launchpad', 'Operations Overview'],
     ],
   },
   student: {
-    label: 'Student Self-Service',
+    label: 'Student & Advising',
     pages: [
       ['overview', 'Student Profile & Schedule'],
       ['audit', 'Degree Audit & Transcript'],
       ['register', 'Term Schedule & CRN Add/Drop'],
       ['billing', 'Financial Aid & Bursar'],
       ['coach', 'Course Modules & Coach'],
-    ],
-  },
-  advising: {
-    label: 'Advising & Student Success',
-    pages: [
-      ['caseload', 'Caseload & Early Alerts'],
+      ['caseload', 'Advising Caseload & Early Alerts'],
       ['admissions', 'Admissions, Transfer & Dual-Enroll'],
       ['whatif', 'What-If Audit & Substitutions'],
+      ['wave1', 'Placement, Residency & VA/SEVIS'],
       ['leave', 'Protected Student Leave'],
+      ['holds', 'Holds & Student Records'],
+      ['census', 'Census, Conferral & NSC'],
     ],
   },
   faculty: {
@@ -129,51 +126,39 @@ const APPS = {
       ['roster', 'Section Roster & Grade Entry'],
       ['shells', 'Course Shells & Canon'],
       ['grading', 'Competency Evidence & IRR'],
-      ['flac', 'Workload (FLAC) & Leave'],
+      ['clinical', 'Clinical & Lab Scheduling'],
+      ['sections', 'Schedule & CRN Builder'],
     ],
   },
   finance: {
-    label: 'Bursar, FinAid & Purchasing',
+    label: 'Finance, AP & Payroll',
     pages: [
+      ['purchasing', 'Purchasing & Three-Way Match'],
+      ['poqueue', 'PO Receiving & AP Queue'],
+      ['wave2', 'GASB Funds, COD & Advising'],
+      ['flac', 'Payroll, FLAC Load & Leave'],
       ['accounts', 'Student Subledger & Aid'],
       ['titleiv', 'Title IV SAP & R2T4'],
-      ['purchasing', 'Purchasing & Three-Way Match'],
-      ['wave2', 'GASB Funds, COD & Advising'],
     ],
   },
-  exec: {
-    label: 'Operations, Governance & Admin',
+  campus: {
+    label: 'Campus Ops & Safety',
     pages: [
-      ['workflows', 'College Workflows, Docs & Training'],
-      ['ipeds', 'IPEDS, State & Hooked Compliance'],
-      ['wave1', 'Admissions, Placement & VA/SEVIS'],
       ['facilities', 'Facilities CMMS & Rooms'],
       ['campusaux', 'Bookstore, Print & Library'],
       ['specialized', 'Clinics, Childcare, ABE & Box Office'],
       ['wave3', 'SBDC, Police, Foundation & Basic Needs'],
-      ['clinical', 'Clinical & Lab Scheduling'],
-      ['census', 'Census, Conferral & NSC'],
       ['workforce', 'Workforce & Apprenticeships'],
-      ['board', 'Executive, Board Agenda & ROI'],
-      ['projects', 'Accreditation Milestones'],
-      ['sections', 'Schedule & CRN Builder'],
-      ['holds', 'Holds & Student Records'],
-      ['poqueue', 'PO Receiving & AP Queue'],
       ['licenses', 'Resources Admin, Licenses & Directory'],
-      ['auditlog', 'Security & Audit Ledger'],
-      ['parity250', '250-Feature SIS Intent Matrix'],
-      ['uncovered500', '10-Area 500-Feature Catalog'],
     ],
   },
-  admin: {
-    label: 'Operations, Governance & Admin',
+  exec: {
+    label: 'Governance & Compliance',
     pages: [
       ['workflows', 'College Workflows, Docs & Training'],
-      ['sections', 'Schedule & CRN Builder'],
-      ['wave1', 'Admissions, Placement & VA/SEVIS'],
-      ['holds', 'Holds & Student Records'],
-      ['poqueue', 'PO Receiving & AP Queue'],
-      ['licenses', 'Resources Admin, Licenses & Directory'],
+      ['ipeds', 'IPEDS & Statutory Reporting'],
+      ['board', 'Executive, Board Agenda & ROI'],
+      ['projects', 'Accreditation Milestones'],
       ['auditlog', 'Security & Audit Ledger'],
       ['parity250', '250-Feature SIS Intent Matrix'],
       ['uncovered500', '10-Area 500-Feature Catalog'],
@@ -187,7 +172,9 @@ let catFilter = 'all';
 let catQuery = '';
 let activeCrn = '41201';
 let whatIfProg = 'AA-GENED';
-const stuId = () => document.getElementById('stu-picker').value || 'stu:1001';
+let activeStudentId = 'stu:1001';
+let stuListCache = [];
+const stuId = () => document.getElementById('stu-picker')?.value || activeStudentId || 'stu:1001';
 const esc = (s) => String(s ?? '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
 const fmt$ = (c) => '$' + ((Number(c) || 0) / 100).toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 });
 
@@ -206,48 +193,46 @@ function renderSidebar() {
 }
 
 async function refreshMeta() {
-  const picker = document.getElementById('stu-picker');
-  if (picker && picker.options.length === 0) {
+  if (stuListCache.length === 0) {
     const list = await api('/api/sis/students');
-    const stus = Array.isArray(list) ? list : (list.students || []);
-    picker.innerHTML = stus.map(s => '<option value="' + esc(s.student_id) + '">' + esc(s.full_name) + ' (' + esc(s.banner_id) + ')</option>').join('');
+    stuListCache = Array.isArray(list) ? list : (list.students || []);
   }
   const [health, lock, spine] = await Promise.all([api('/health'), api('/api/intent/lock'), api('/api/spine/snapshot?student_id=' + encodeURIComponent(stuId()))]);
   document.getElementById('sys-health').textContent = health.ledger?.valid ? 'Ledger Verified (' + health.ledger.count + ')' : 'Ledger Attention';
   document.getElementById('foot-lock').textContent = lock.persona_count + ' Role Contracts Locked · Intent Studio SHA ' + esc((lock.lock_sha256 || '').slice(0, 12));
   const sb = document.getElementById('spine-bar');
-  if (sb && spine && spine.student) {
+  if (sb && spine) {
     sb.innerHTML =
-      '<span><strong>Unified Spine:</strong> ' + esc(spine.student.full_name) + ' (' + esc(spine.student.banner_id) + ' · ' + esc(spine.student.program_code) + ')</span>' +
-      '<span>Enrolled Cr: <strong>' + spine.student.enrolled_credits + '</strong></span>' +
-      '<span>Bursar Bal: <strong>' + fmt$(spine.student.bursar_balance_cents) + '</strong></span>' +
+      '<span><strong>Institutional Spine:</strong> Term <strong>2026FA</strong></span>' +
       '<span>GASB GL: <span class="pill ' + (spine.finance_spine.gl_balanced ? '' : 'red') + '">' + (spine.finance_spine.gl_balanced ? 'Balanced (' + spine.finance_spine.gl_journals + ')' : 'Unbalanced') + '</span></span>' +
       '<span>IPEDS Hooks: <span class="pill ' + (spine.governance_and_hooks.ipeds_freshness === 'VERIFIED_FRESH' ? '' : 'amber') + '">' + esc(spine.governance_and_hooks.ipeds_freshness) + '</span></span>' +
-      '<span>Docs &amp; Training: <span class="pill ' + (spine.governance_and_hooks.docs_freshness === 'VERIFIED_FRESH' ? '' : 'amber') + '">' + esc(spine.governance_and_hooks.docs_freshness) + '</span></span>';
+      '<span>Docs &amp; Training: <span class="pill ' + (spine.governance_and_hooks.docs_freshness === 'VERIFIED_FRESH' ? '' : 'amber') + '">' + esc(spine.governance_and_hooks.docs_freshness) + '</span></span>' +
+      '<span>Open CMMS: <strong>' + spine.operations_spine.open_work_orders + '</strong></span>';
   }
 }
 
 async function render() {
+  if (!APPS[app]) app = 'home';
   document.querySelectorAll('.app-tab').forEach(b => b.setAttribute('aria-selected', String(b.dataset.app === app)));
   renderSidebar();
   const el = document.getElementById('content');
   const sid = stuId();
+  const needsStudentContext = app === 'student' || page === 'accounts' || page === 'titleiv';
 
-  if (app === 'home' && page === 'launchpad') {
+  if (page === 'launchpad') {
     const lp = await api('/api/launchpad?student_id=' + encodeURIComponent(sid));
-    const st = lp.spine.student;
     el.innerHTML =
-      '<div class="page-head"><div><h1>ZTHR EDU · Community College Launchpad</h1><p>Server-driven front door for ' + esc(st.full_name) + ' (' + esc(st.banner_id) + ' · ' + esc(st.program_code) + ') — zero out-of-phase client state</p></div>' +
-      '<button class="btn primary" id="btn-lp-sync">Push &amp; Sync Server State</button></div>' +
+      '<div class="page-head"><div><h1>ZTHR EDU · College Operations Portal</h1><p>Unified institutional workspace across Academics, Finance, Payroll, Campus Operations, and Statutory Compliance</p></div>' +
+      '<button class="btn primary" id="btn-lp-sync">Sync Institutional State</button></div>' +
       '<div class="card"><h3>Action Inbox (' + lp.action_inbox.length + ' Items Requiring Attention)</h3>' +
       lp.action_inbox.map(a => '<div style="display:flex;justify-content:space-between;align-items:center;gap:12px;padding:8px 0;border-bottom:1px solid var(--border)"><div><span class="pill ' + (a.severity==='HIGH'?'red':'') + '">' + esc(a.severity) + '</span> <strong>' + esc(a.title) + '</strong><div style="font-size:0.8rem;color:var(--muted)">' + esc(a.detail) + '</div></div><button class="btn" data-go="' + esc(a.go) + '">Open →</button></div>').join('') +
       '</div>' +
       '<div class="grid4">' +
-      lp.cards.map(c => '<div class="card" style="display:flex;flex-direction:column;justify-content:space-between"><div><span class="pill blue">' + esc(c.badge) + '</span><h3 style="margin:8px 0 4px">' + esc(c.title) + '</h3><p style="font-size:0.8rem;color:var(--muted);margin:0 0 12px">' + esc(c.subtitle) + '</p></div><button class="btn primary" data-go="' + esc(c.go) + '">Launch Workspace</button></div>').join('') +
+      lp.cards.map(c => '<div class="card" style="display:flex;flex-direction:column;justify-content:space-between"><div><span class="pill blue">' + esc(c.badge) + '</span><h3 style="margin:8px 0 4px">' + esc(c.title) + '</h3><p style="font-size:0.8rem;color:var(--muted);margin:0 0 12px">' + esc(c.subtitle) + '</p></div><button class="btn primary" data-go="' + esc(c.go) + '">Open Workspace</button></div>').join('') +
       '</div>';
   }
 
-  if (app === 'student' && page === 'overview') {
+  if (page === 'overview') {
     const [rec, holds] = await Promise.all([
       api('/api/sis/student?student=' + encodeURIComponent(sid)),
       api('/api/student/holds?student=' + encodeURIComponent(sid)),
@@ -274,7 +259,7 @@ async function render() {
       '</div></div>';
   }
 
-  if (app === 'student' && page === 'audit') {
+  if (page === 'audit') {
     const rec = await api('/api/sis/student?student=' + encodeURIComponent(sid));
     const st = rec.student;
     el.innerHTML =
@@ -289,7 +274,7 @@ async function render() {
       '</tbody></table></div>';
   }
 
-  if (app === 'student' && page === 'register') {
+  if (page === 'register') {
     const data = await api('/api/sis/schedule?q=' + encodeURIComponent(catQuery) + '&modality=' + encodeURIComponent(catFilter));
     el.innerHTML =
       '<div class="page-head"><div><h1>Term Schedule &amp; CRN Registration (2026FA)</h1><p>Live seat counts, prerequisite enforcement, and residency-based tuition assessment</p></div></div>' +
@@ -302,7 +287,7 @@ async function render() {
       '</tbody></table><div id="reg-msg" class="notice"></div></div>';
   }
 
-  if (app === 'student' && page === 'billing') {
+  if (page === 'billing') {
     const rec = await api('/api/sis/student?student=' + encodeURIComponent(sid));
     const bursar = rec.bursar;
     el.innerHTML =
@@ -318,7 +303,7 @@ async function render() {
       '<div class="card"><h2>Direct Payment</h2><div style="display:flex;flex-direction:column;gap:10px"><select id="pay-src"><option value="tuition_card_ach">Credit / Debit Card or ACH</option><option value="workforce_sponsor">Employer / WIOA Voucher</option><option value="scholarship_grant">Scholarship</option></select><input id="pay-amt" type="number" value="' + Math.max(0, Math.round(bursar.balance_cents/100)) + '"><button class="btn" id="btn-pay">Post Payment</button></div><div id="pay-msg" class="notice"></div></div></div>';
   }
 
-  if (app === 'student' && page === 'coach') {
+  if (page === 'coach') {
     const lms = await api('/api/lms/course?course=NUR-201&student=' + encodeURIComponent(sid));
     el.innerHTML =
       '<div class="page-head"><div><h1>NUR-201 · Clinical Pharmacology Course Modules &amp; Coach</h1><p>Structured unit readings, clinical dosage assignments, and syllabus-aware coaching</p></div></div>' +
@@ -329,7 +314,7 @@ async function render() {
       '<h3 style="margin-top:14px">Adaptive Mastery Check (NCLEX / Dosage)</h3><div class="row"><select id="qz-ans"><option value="1,1,1,1">4/4 Correct (100% Mastery)</option><option value="1,0,1,0">2/4 Correct (50% -> Unlock Remediation)</option></select><button class="btn" id="btn-quiz">Score Quiz</button></div><div id="qz-msg" class="notice"></div></div></div>';
   }
 
-  if (app === 'advising' && page === 'caseload') {
+  if (page === 'caseload') {
     const [stus, rec, obs] = await Promise.all([
       api('/api/sis/students'),
       api('/api/sis/student?student=' + encodeURIComponent(sid)),
@@ -343,7 +328,7 @@ async function render() {
       '<div class="card"><h2>Dispatch Support Action Plan</h2><div style="display:flex;flex-direction:column;gap:10px"><select id="bcn-bar"><option value="childcare shift change">Childcare or Work Shift Conflict</option><option value="dosage math coreq">Dosage Math Corequisite Support</option><option value="car transport emergency">Transportation / Emergency Aid</option></select><button class="btn" id="btn-bcn">Match Resource &amp; Dispatch</button></div><div id="bcn-msg" class="notice"></div></div></div>';
   }
 
-  if (app === 'advising' && page === 'admissions') {
+  if (page === 'admissions') {
     el.innerHTML =
       '<div class="page-head"><div><h1>Admissions, Transfer Equivalency &amp; Dual-Enrollment</h1><p>Open-access &amp; selective admissions, transfer articulation, and 4-party high school CCP consent</p></div></div>' +
       '<div class="grid3">' +
@@ -362,7 +347,7 @@ async function render() {
       '<button class="btn" id="btn-ccp">Verify &amp; Route District Billing</button></div><div id="ccp-msg" class="notice"></div></div></div>';
   }
 
-  if (app === 'advising' && page === 'whatif') {
+  if (page === 'whatif') {
     const [wi, refs] = await Promise.all([
       api('/api/advising/whatif?student=' + encodeURIComponent(sid) + '&program=' + encodeURIComponent(whatIfProg)),
       api('/api/advising/referrals?student=' + encodeURIComponent(sid)),
@@ -377,13 +362,13 @@ async function render() {
       (refs.referrals.length ? '<table><thead><tr><th>Resource</th><th>Status</th><th></th></tr></thead><tbody>' + refs.referrals.map(r => '<tr><td>' + esc(r.resource_name) + '</td><td><span class="pill blue">' + esc(r.status) + '</span></td><td>' + (r.status!=='resolved'?'<button class="btn sec sm" data-adv-ref="' + esc(r.referral_id) + '">Mark Resolved</button>':'') + '</td></tr>').join('') + '</tbody></table>' : '<p style="font-size:0.82rem;color:var(--muted)">No referrals yet.</p>') + '</div></div>';
   }
 
-  if (app === 'advising' && page === 'leave') {
+  if (page === 'leave') {
     el.innerHTML =
       '<div class="page-head"><div><h1>Protected Student Leave &amp; Withdrawals</h1><p>Medical, military deployment, and bereavement protections with guaranteed seat return</p></div></div>' +
       '<div class="card"><div class="row"><select id="slv-type"><option value="medical_withdrawal">Medical Withdrawal</option><option value="military_deployment">Military Deployment (100% Refund)</option><option value="bereavement_incomplete">Bereavement Incomplete (90d)</option></select><button class="btn" id="btn-stu-lv">Approve Protected Leave</button></div><div id="slv-msg" class="notice"></div></div>';
   }
 
-  if (app === 'faculty' && page === 'roster') {
+  if (page === 'roster') {
     const [sched, rost] = await Promise.all([
       api('/api/sis/schedule'),
       api('/api/sis/roster?crn=' + encodeURIComponent(activeCrn)),
@@ -397,7 +382,7 @@ async function render() {
       '</tbody></table><div id="rost-msg" class="notice"></div></div>';
   }
 
-  if (app === 'faculty' && page === 'shells') {
+  if (page === 'shells') {
     const [vars, cat, lms, props] = await Promise.all([
       api('/api/bench/variants?course=NUR-201'),
       api('/api/canon/catalog'),
@@ -417,7 +402,7 @@ async function render() {
       (props.proposals.length ? '<table style="margin-top:10px"><thead><tr><th>Course</th><th>Title</th><th>Prereq</th><th>Stage</th><th>Action</th></tr></thead><tbody>' + props.proposals.map(p => '<tr><td><strong>' + esc(p.course_code) + '</strong></td><td>' + esc(p.title) + '</td><td>' + esc(p.prereq_code || 'None') + '</td><td><span class="pill blue">' + esc(p.stage) + '</span></td><td>' + (p.stage==='docketed'?'<button class="btn sm" data-ratify="' + esc(p.proposal_id) + '">Ratify (4–1 Quorum)</button>':'Propagated') + '</td></tr>').join('') + '</tbody></table>' : '') + '</div>';
   }
 
-  if (app === 'faculty' && page === 'grading') {
+  if (page === 'grading') {
     const def = await api('/api/evidence/defense?student=' + encodeURIComponent(sid) + '&course=NUR-201');
     el.innerHTML =
       '<div class="page-head"><div><h1>Competency Evidence &amp; Blind IRR</h1><p>Krippendorff α = ' + def.rater_triangulation.krippendorff_alpha + '</p></div><span class="pill">' + (def.defensible_credential_earned ? 'Credential Verified' : 'Hold') + '</span></div>' +
@@ -426,7 +411,7 @@ async function render() {
       '</tbody></table><div class="row" style="margin-top:12px"><input id="art-title" value="IV Titration & Safety Check" style="flex:1"><select id="art-scores"><option value="4,4">Score [4, 4]</option><option value="1,4">Score [1, 4]</option></select><button class="btn" id="btn-art">Record</button></div><div id="art-msg" class="notice"></div></div>';
   }
 
-  if (app === 'faculty' && page === 'flac') {
+  if (page === 'flac') {
     const u = await api('/api/union/load');
     el.innerHTML =
       '<div class="page-head"><div><h1>Faculty Workload (FLAC), Credentialing, Leave &amp; Payroll</h1><p>Total Load: ' + u.total_load_hours + ' hrs · ' + fmt$(u.overload_pay_cents) + ' overload</p></div><span class="pill">' + esc(u.compliance_status.replace(/_/g,' ')) + '</span></div>' +
@@ -437,7 +422,7 @@ async function render() {
       '<div class="row"><label style="font-size:0.78rem">Hours <input id="pr-hrs" type="number" value="80" style="width:64px"></label><label style="font-size:0.78rem">Rate $ <input id="pr-rate" type="number" value="52" style="width:64px"></label><button class="btn" id="btn-payroll">Run Payroll</button></div><div id="hr-msg" class="notice"></div></div></div>';
   }
 
-  if (app === 'finance' && page === 'accounts') {
+  if (page === 'accounts') {
     const [rec, f1098] = await Promise.all([
       api('/api/sis/student?student=' + encodeURIComponent(sid)),
       api('/api/bursar/1098t?student=' + encodeURIComponent(sid)),
@@ -452,7 +437,7 @@ async function render() {
       '</tbody></table></div>';
   }
 
-  if (app === 'finance' && page === 'titleiv') {
+  if (page === 'titleiv') {
     const cpos = await api('/api/finaid/cpos?student=' + encodeURIComponent(sid));
     el.innerHTML =
       '<div class="page-head"><div><h1>Title IV SAP, CPoS, Direct Loans &amp; R2T4</h1><p>CPoS Eligible Credits: ' + cpos.eligible_credits + ' cr (' + esc(cpos.pell_intensity) + ') · Out-of-Program: ' + cpos.ineligible_credits + ' cr</p></div></div>' +
@@ -462,7 +447,7 @@ async function render() {
       '<div class="card"><h2>Direct Loan Origination &amp; COD/G5 Reconciliation</h2><div class="row"><select id="dl-type"><option value="subsidized">Direct Subsidized</option><option value="unsubsidized">Direct Unsubsidized</option></select><input id="dl-amt" type="number" value="3500" style="width:92px"><button class="btn" id="btn-dl">Originate Loan</button></div><div id="dl-msg" class="notice"></div></div>';
   }
 
-  if (app === 'finance' && page === 'purchasing') {
+  if (page === 'purchasing') {
     const exec = await api('/api/exec/board');
     el.innerHTML =
       '<div class="page-head"><div><h1>Purchasing &amp; Three-Way Match</h1><p>Available Nursing Budget: ' + fmt$(exec.financial_stewardship.available_cents) + '</p></div></div>' +
@@ -471,14 +456,14 @@ async function render() {
       '<div class="card"><h2>AP Three-Way Match</h2><div class="row"><input id="m-po" type="number" value="1200" style="width:74px"><input id="m-rec" type="number" value="1200" style="width:74px"><input id="m-inv" type="number" value="1200" style="width:74px"><button class="btn" id="btn-match">Authorize AP</button></div><div id="match-msg" class="notice"></div></div></div>';
   }
 
-  if (app === 'exec' && page === 'clinical') {
+  if (page === 'clinical') {
     el.innerHTML =
       '<div class="page-head"><div><h1>Clinical &amp; Lab Scheduling</h1><p>MOU dates, CPR/immunization clearance, and 1:8 state board ratios</p></div></div>' +
       '<div class="grid2"><div class="card"><h2>Clinical Site Gate</h2><div class="row"><input id="clin-site" value="Miami Valley Hospital ICU" style="flex:1"><input id="clin-mou" value="2027-06-30" style="width:115px"><button class="btn" id="btn-clin">Verify</button></div><div id="clin-msg" class="notice"></div></div>' +
       '<div class="card"><h2>Lab Assignment</h2><div class="row"><input id="ops-cnt" type="number" value="10" style="width:76px"><button class="btn" id="btn-ops">Assign Bay</button></div><div id="ops-msg" class="notice"></div></div></div>';
   }
 
-  if (app === 'exec' && page === 'census') {
+  if (page === 'census') {
     const nsc = await api('/api/registrar/nsc?term=2026FA');
     el.innerHTML =
       '<div class="page-head"><div><h1>Census Purge, Degree Conferral &amp; NSC Export</h1><p>14th-day non-attendance purge, graduation conferral, and National Student Clearinghouse enrollment status</p></div></div>' +
@@ -489,7 +474,7 @@ async function render() {
       '</tbody></table></div></div>';
   }
 
-  if (app === 'exec' && page === 'workforce') {
+  if (page === 'workforce') {
     const wf = await api('/api/workforce');
     el.innerHTML =
       '<div class="page-head"><div><h1>Workforce &amp; Apprenticeships</h1></div></div>' +
@@ -498,7 +483,7 @@ async function render() {
       '</tbody></table></div>';
   }
 
-  if (app === 'exec' && page === 'board') {
+  if (page === 'board') {
     const [msr, comm, twin] = await Promise.all([api('/api/measure'), api('/api/community/portal'), api('/api/rings/twin')]);
     el.innerHTML =
       '<div class="page-head"><div><h1>Executive, Board Agenda &amp; Taxpayer ROI</h1></div><span class="pill">' + (msr.double_entry_gl.balanced ? 'GL Reconciled' : 'Check GL') + '</span></div>' +
@@ -506,7 +491,7 @@ async function render() {
       '<div class="card"><h2>Sim-Lab Capacity Modeler</h2><div class="row"><input id="tw-sec" type="number" value="4" style="width:68px"><button class="btn" id="btn-twin">Update Projection</button></div></div>';
   }
 
-  if (app === 'exec' && page === 'projects') {
+  if (page === 'projects') {
     const port = await api('/api/work/portfolio');
     el.innerHTML =
       '<div class="page-head"><div><h1>Accreditation Milestones</h1><p>' + port.verified_count + '/' + port.total_tasks + ' verified</p></div></div>' +
@@ -516,7 +501,7 @@ async function render() {
       '</tbody></table></div>';
   }
 
-  if ((app === 'admin' || app === 'exec') && page === 'sections') {
+  if (page === 'sections') {
     const sched = await api('/api/sis/schedule');
     el.innerHTML =
       '<div class="page-head"><div><h1>Admin · Schedule &amp; CRN Builder</h1><p>Create live 2026FA sections immediately available for Student Registration &amp; Faculty Rosters</p></div></div>' +
@@ -529,7 +514,7 @@ async function render() {
       '</tbody></table></div>';
   }
 
-  if ((app === 'admin' || app === 'exec') && page === 'holds') {
+  if (page === 'holds') {
     const stus = await api('/api/sis/students');
     el.innerHTML =
       '<div class="page-head"><div><h1>Admin · Holds &amp; Student Records</h1><p>Place or clear registration &amp; transcript holds with immutable audit logging</p></div></div>' +
@@ -540,7 +525,7 @@ async function render() {
       '</tbody></table></div>';
   }
 
-  if ((app === 'admin' || app === 'exec') && page === 'poqueue') {
+  if (page === 'poqueue') {
     const pos = await api('/api/admin/pos');
     el.innerHTML =
       '<div class="page-head"><div><h1>Admin · Purchase Order Receiving &amp; AP Queue</h1><p>Track requisitions from encumbrance through receiving inspection and Three-Way Match settlement</p></div></div>' +
@@ -549,7 +534,7 @@ async function render() {
       '</tbody></table><div id="poq-msg" class="notice"></div></div>';
   }
 
-  if ((app === 'admin' || app === 'exec') && page === 'auditlog') {
+  if (page === 'auditlog') {
     const log = await api('/api/admin/ledger');
     el.innerHTML =
       '<div class="page-head"><div><h1>Admin · Hash-Chained Security &amp; Audit Ledger</h1><p>Immutable chronological record across FERPA, HIPAA, GL, and Operational transitions</p></div></div>' +
@@ -558,7 +543,7 @@ async function render() {
       '</tbody></table></div>';
   }
 
-  if (app === 'exec' && page === 'workflows') {
+  if (page === 'workflows') {
     const docSt = await api('/api/docs/system-training');
     const snap = docSt.latest_snapshot;
     el.innerHTML =
@@ -582,7 +567,7 @@ async function render() {
       '<div style="margin-top:6px;font-size:0.75rem;color:var(--muted)">Doc ID: <code>' + esc(snap.doc_id) + '</code> · SHA-256: <code>' + esc(snap.source_digest.slice(0,16)) + '…</code></div></div></div>';
   }
 
-  if (app === 'exec' && page === 'ipeds') {
+  if (page === 'ipeds') {
     const st = await api('/api/compliance/ipeds-hooks');
     const snap = st.latest_snapshot;
     const ip = snap.ipeds;
@@ -608,7 +593,7 @@ async function render() {
       '</tbody></table></div>';
   }
 
-  if (app === 'exec' && page === 'facilities') {
+  if (page === 'facilities') {
     const [aux, w4] = await Promise.all([api('/api/campus-aux/snapshot'), api('/api/wave4/snapshot')]);
     el.innerHTML =
       '<div class="page-head"><div><h1>Facilities CMMS, Room Bookings &amp; Satellite Campuses</h1><p>Track physical lab attributes, 15-minute turnover room reservations, and CMMS work orders</p></div><span class="pill blue">' + aux.rooms.length + ' Rooms · ' + w4.roomBookings.length + ' Bookings · ' + aux.workOrders.length + ' Work Orders</span></div>' +
@@ -633,7 +618,7 @@ async function render() {
       '</tbody></table></div>';
   }
 
-  if (app === 'exec' && page === 'campusaux') {
+  if (page === 'campusaux') {
     const aux = await api('/api/campus-aux/snapshot');
     el.innerHTML =
       '<div class="page-head"><div><h1>Bookstore (HEOA), Duplicating Print Shop &amp; Library</h1><p>Unified auxiliary services with double-entry GL chargebacks, HEOA opt-out credits, and Bursar fine holds</p></div></div>' +
@@ -650,7 +635,7 @@ async function render() {
       '</tbody></table></div>';
   }
 
-  if (app === 'exec' && page === 'specialized') {
+  if (page === 'specialized') {
     const sp = await api('/api/specialized-ops/snapshot');
     el.innerHTML =
       '<div class="page-head"><div><h1>Instructional Clinics, Academies, Childcare (CCAMPIS), ABE/NRS &amp; Box Office</h1><p>Real operational workflows across specialized community college service lines</p></div></div>' +
@@ -673,7 +658,7 @@ async function render() {
       '</tbody></table></div></div>';
   }
 
-  if (app === 'exec' && page === 'wave3') {
+  if (page === 'wave3') {
     const w4 = await api('/api/wave4/snapshot');
     el.innerHTML =
       '<div class="page-head"><div><h1>HR/Aux, SBDC, Police CAD/Clery, Foundation 501(c)(3), Basic Needs &amp; IR</h1><p>Complete Factory-locked operational controls with live SQLite persistence and stewardship gates</p></div><span class="pill blue">Factory Locked</span></div>' +
@@ -718,7 +703,7 @@ async function render() {
       '</tbody></table></div>';
   }
 
-  if (app === 'finance' && page === 'wave2') {
+  if (page === 'wave2') {
     const [tb, sto] = await Promise.all([api('/api/finance/gasb-trial-balance'), api('/api/advising/stop-outs')]);
     const fundRows = Object.entries(tb.funds || {}).map(([f, v]) => '<tr><td><span class="pill blue">' + esc(f) + '</span></td><td>' + fmt$(v.debits_cents) + '</td><td>' + fmt$(v.credits_cents) + '</td><td>' + (v.debits_cents===v.credits_cents?'<span class="pill">Balanced</span>':'<span class="pill red">Drift</span>') + '</td></tr>').join('');
     el.innerHTML =
@@ -733,7 +718,7 @@ async function render() {
       '</tbody></table></div></div>';
   }
 
-  if ((app === 'admin' || app === 'exec') && page === 'wave1') {
+  if (page === 'wave1') {
     const [imp, rev] = await Promise.all([api('/api/curriculum/impact?course_code=NUR-201'), api('/api/sis/reverse-transfer')]);
     el.innerHTML =
       '<div class="page-head"><div><h1>Wave 1: World-Class SIS &amp; CMT Curriculum Governance</h1><p>Multiple-Measures, Tax-District Residency, VA GI Bill SCO, SEVIS F-1, Selective Health Ranking, Ripple Impact &amp; 34 CFR 600.2</p></div><span class="pill blue">Factory Locked</span></div>' +
@@ -753,7 +738,7 @@ async function render() {
       '<div id="w1-cmt-msg" style="margin-top:8px"></div></div></div>';
   }
 
-  if ((app === 'admin' || app === 'exec') && page === 'licenses') {
+  if (page === 'licenses') {
     const [aux, sp] = await Promise.all([api('/api/campus-aux/snapshot'), api('/api/specialized-ops/snapshot')]);
     el.innerHTML =
       '<div class="page-head"><div><h1>Software License Inventory, Campus Directory &amp; Legal/FOIA</h1><p>Track campus seat allocations, org directory, and FOIA/Clery compliance logs</p></div></div>' +
@@ -775,7 +760,7 @@ async function render() {
       '</tbody></table></div>';
   }
 
-  if ((app === 'admin' || app === 'exec') && page === 'uncovered500') {
+  if (page === 'uncovered500') {
     const u = await api('/api/uncovered/500');
     el.innerHTML =
       '<div class="page-head"><div><h1>10-Area 500-Feature Operational Catalog (#1501–#2000)</h1><p>' + u.total + ' features across ' + u.areas + ' specialized college operational areas locked via zthr-factory spec ' + esc(u.spec) + '</p></div><span class="pill blue">500 Features</span></div>' +
@@ -784,7 +769,7 @@ async function render() {
       '</tbody></table><div class="notice" style="margin-top:10px">Showing first 120 of ' + u.total + ' cataloged features (#1501–#2000). Full manifest available at <code>/api/uncovered/500</code>.</div></div>';
   }
 
-  if ((app === 'admin' || app === 'exec') && page === 'parity250') {
+  if (page === 'parity250') {
     const p = await api('/api/parity/250');
     el.innerHTML =
       '<div class="page-head"><div><h1>250-Feature Factory-Locked SIS &amp; Admin Matrix</h1><p>' + p.total_features + ' features locked in zthr-factory across core Community College SIS &amp; Admin domains</p></div><span class="pill">Default = Success</span></div>' +
@@ -793,11 +778,21 @@ async function render() {
       '</tbody></table></div>';
   }
 
+  if (needsStudentContext) {
+    const opts = stuListCache.map(s => '<option value="' + esc(s.student_id) + '"' + (s.student_id === sid ? ' selected' : '') + '>' + esc(s.full_name) + ' (' + esc(s.banner_id) + ' · ' + esc(s.program_code) + ')</option>').join('');
+    el.insertAdjacentHTML('afterbegin',
+      '<div class="card" style="padding:10px 14px;margin-bottom:14px;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;background:#f8fafc">' +
+      '<div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap"><strong>Active Student Record:</strong>' +
+      '<select id="stu-picker" aria-label="Active Student Record">' + opts + '</select></div>' +
+      '<span style="font-size:0.8rem;color:var(--muted)">Context-scoped to Student, Advising &amp; Subledger views</span></div>'
+    );
+  }
+
   // Factory Requirement: Attach top-right ⓘ Provenance & Control Icon to every .card
   document.querySelectorAll('#content .card, #spine-bar').forEach((card, idx) => {
     if (card.querySelector('.card-info-btn')) return;
     const h = card.querySelector('h2, h3, h4, .lbl');
-    const title = h ? h.textContent.trim() : 'Unified College Spine';
+    const title = h ? h.textContent.trim() : 'Institutional Spine';
     const btn = document.createElement('button');
     btn.className = 'card-info-btn';
     btn.type = 'button';
@@ -809,26 +804,29 @@ async function render() {
   });
 }
 
-document.getElementById('stu-picker').addEventListener('change', async () => {
-  await api('/api/launchpad/active-student', { student_id: stuId() });
-  await refreshMeta();
-  await render();
-});
 document.addEventListener('input', (e) => { if (e.target.id === 'cat-q') { catQuery = e.target.value; render(); } });
-document.addEventListener('change', (e) => {
+document.addEventListener('change', async (e) => {
+  if (e.target.id === 'stu-picker') {
+    activeStudentId = e.target.value;
+    await api('/api/launchpad/active-student', { student_id: activeStudentId });
+    await refreshMeta();
+    await render();
+  }
   if (e.target.id === 'cat-f') { catFilter = e.target.value; render(); }
   if (e.target.id === 'crn-pick') { activeCrn = e.target.value; render(); }
   if (e.target.id === 'wi-prog') { whatIfProg = e.target.value; render(); }
 });
 document.addEventListener('click', async (e) => {
+  const clickedBtn = e.target.closest('button');
+  const bid = clickedBtn ? clickedBtn.id : e.target.id;
   const tab = e.target.closest('[data-app]');
   if (tab) { app = tab.dataset.app; page = APPS[app].pages[0][0]; await render(); return; }
   const snav = e.target.closest('[data-page]');
   if (snav) { page = snav.dataset.page; await render(); return; }
   const go = e.target.closest('[data-go]');
-  if (go) { const [a, p] = go.dataset.go.split(':'); app = a; page = p; await render(); return; }
+  if (go) { const [a, p] = go.dataset.go.split(':'); app = APPS[a] ? a : 'home'; page = p || APPS[app].pages[0][0]; await render(); return; }
   const pick = e.target.closest('[data-pick-stu]');
-  if (pick) { document.getElementById('stu-picker').value = pick.dataset.pickStu; await render(); return; }
+  if (pick) { activeStudentId = pick.dataset.pickStu; app = 'student'; page = 'overview'; await api('/api/launchpad/active-student', { student_id: activeStudentId }); await refreshMeta(); await render(); return; }
 
   try {
     const reg = e.target.closest('[data-reg]');
@@ -869,7 +867,7 @@ document.addEventListener('click', async (e) => {
       el.className = r.posted ? 'notice ok' : 'notice warn';
       el.textContent = r.reason;
     }
-    if (e.target.id === 'btn-pay') {
+    if (bid === 'btn-pay') {
       const r = await api('/api/bursar/pay', { student_id: stuId(), source: document.getElementById('pay-src').value, amount_cents: Math.round(Number(document.getElementById('pay-amt').value) * 100) });
       await refreshMeta();
       await render();
@@ -877,13 +875,13 @@ document.addEventListener('click', async (e) => {
       el.className = r.applied ? 'notice ok' : 'notice warn';
       el.textContent = r.reason + ' New balance: ' + fmt$(r.balance_after_cents) + '.';
     }
-    if (e.target.id === 'btn-coach') {
+    if (bid === 'btn-coach') {
       const r = await api('/api/bench/companion', { course_id: 'NUR-201', section_id: 'NUR-201-01', prompt: document.getElementById('coach-q').value });
       const el = document.getElementById('coach-msg');
       el.className = 'notice ok';
       el.textContent = r.message;
     }
-    if (e.target.id === 'btn-bcn') {
+    if (bid === 'btn-bcn') {
       const r = await api('/api/beacon/alert', { student_id: stuId(), barrier: document.getElementById('bcn-bar').value, missed_count: 1 });
       await refreshMeta();
       await render();
@@ -891,14 +889,14 @@ document.addEventListener('click', async (e) => {
       el.className = 'notice ok';
       el.textContent = 'Action plan matched to ' + (r.matched_resource?.name || 'Advisor') + '.';
     }
-    if (e.target.id === 'btn-stu-lv') {
+    if (bid === 'btn-stu-lv') {
       const r = await api('/api/hr/leave', { kind:'student', student_id: stuId(), leave_type: document.getElementById('slv-type').value, has_documentation:true, term_progress_pct:40, tuition_paid_cents:74000 });
       await refreshMeta();
       const el = document.getElementById('slv-msg');
       el.className = 'notice ok';
       el.textContent = r.reason;
     }
-    if (e.target.id === 'btn-art') {
+    if (bid === 'btn-art') {
       const title = document.getElementById('art-title').value;
       const sc = document.getElementById('art-scores').value.split(',').map(Number);
       const d = await api('/api/evidence/submit', { student_id: stuId(), course_id:'NUR-201', outcome_id:'OUT-NUR201-1', artifact_title: title, artifact_text: title, verdicts:[{ rater_id:'fac:peer', rater_family:'human_faculty', criterion_scores: sc, rationale:'Peer review' }, { rater_id:'ai:ds', rater_family:'ai_deepseek', criterion_scores: sc, rationale:'Blind check' }] });
@@ -908,76 +906,76 @@ document.addEventListener('click', async (e) => {
       el.className = d.defensible_credential_earned ? 'notice ok' : 'notice warn';
       el.textContent = d.defensible_credential_earned ? 'Evaluation recorded.' : 'Hold: ' + d.blockers.join('; ');
     }
-    if (e.target.id === 'btn-emp-lv') {
+    if (bid === 'btn-emp-lv') {
       const r = await api('/api/hr/leave', { kind:'employee', employee_id:'fac:keller', employee_type:'full_time_faculty', years_of_service:7, leave_type: document.getElementById('lv-type').value, hours_requested: Number(document.getElementById('lv-hrs').value) });
       await refreshMeta();
       const el = document.getElementById('lv-msg');
       el.className = r.approved ? 'notice ok' : 'notice warn';
       el.textContent = r.reason;
     }
-    if (e.target.id === 'btn-sap') {
+    if (bid === 'btn-sap') {
       const r = await api('/api/registrar/sap', { gpa: Number(document.getElementById('sap-gpa').value), attempted_credits: Number(document.getElementById('sap-att').value), earned_credits: Number(document.getElementById('sap-ear').value) });
       const el = document.getElementById('sap-msg');
       el.className = r.new_status === 'GOOD' ? 'notice ok' : 'notice warn';
       el.textContent = 'SAP: ' + r.new_status + ' (' + r.pace_pct + '% pace)';
     }
-    if (e.target.id === 'btn-r2t4') {
+    if (bid === 'btn-r2t4') {
       const r = await api('/api/bursar/r2t4', { days_completed: Number(document.getElementById('r2-days').value), total_term_days: Number(document.getElementById('r2-term').value), title_iv_disbursed_cents: Math.round(Number(document.getElementById('r2-aid').value)*100) });
       const el = document.getElementById('r2-msg');
       el.className = 'notice ok';
       el.textContent = 'Earned ' + (r.pct_earned*100).toFixed(1) + '% · Return Required: ' + fmt$(r.return_required_cents);
     }
-    if (e.target.id === 'btn-po') {
+    if (bid === 'btn-po') {
       const r = await api('/api/purchasing/po', { budget_id:'BUD-NUR-FY27', unit_id:'DEPT-NURSING', vendor: document.getElementById('po-ven').value, description:'Department Requisition', amount_cents: Math.round(Number(document.getElementById('po-amt').value)*100) });
       await refreshMeta();
       const el = document.getElementById('po-msg');
       el.className = r.approved ? 'notice ok' : 'notice warn';
       el.textContent = r.reason;
     }
-    if (e.target.id === 'btn-match') {
+    if (bid === 'btn-match') {
       const r = await api('/api/purchasing/match', { po_id:'po:seed-1', budget_id:'BUD-NUR-FY27', unit_id:'DEPT-NURSING', po_cents: Math.round(Number(document.getElementById('m-po').value)*100), received_cents: Math.round(Number(document.getElementById('m-rec').value)*100), invoice_cents: Math.round(Number(document.getElementById('m-inv').value)*100) });
       await refreshMeta();
       const el = document.getElementById('match-msg');
       el.className = r.paid ? 'notice ok' : 'notice warn';
       el.textContent = r.reason;
     }
-    if (e.target.id === 'btn-clin') {
+    if (bid === 'btn-clin') {
       const r = await api('/api/ops/clinical-gate', { site_name: document.getElementById('clin-site').value, mou_expires_iso: document.getElementById('clin-mou').value, student_ids: [stuId()] });
       const el = document.getElementById('clin-msg');
       el.className = r.approved ? 'notice ok' : 'notice warn';
       el.textContent = r.approved ? 'Cleared (max ' + r.max_allowed_students + ' students).' : r.reasons.join('; ');
     }
-    if (e.target.id === 'btn-ops') {
+    if (bid === 'btn-ops') {
       const r = await api('/api/ops/schedule', { course_id:'NUR-201', campus_id:'MAIN', enrolled_count: Number(document.getElementById('ops-cnt').value) });
       const el = document.getElementById('ops-msg');
       el.className = r.scheduled ? 'notice ok' : 'notice warn';
       el.textContent = r.scheduled ? 'Assigned ' + (r.room_id || 'Lab') : (r.reason || 'Unavailable');
     }
-    if (e.target.id === 'btn-twin') {
+    if (bid === 'btn-twin') {
       const r = await api('/api/rings/twin', { additional_evening_sim_sections: Number(document.getElementById('tw-sec').value), seats_per_section:12, microgrant_budget_cents:500000, avg_grant_cents:25000 });
       document.getElementById('twin-out').textContent = r.baseline_sim_seats + ' → ' + r.projected_sim_seats;
     }
-    if (e.target.id === 'btn-task') {
+    if (bid === 'btn-task') {
       const title = document.getElementById('new-task-title').value.trim();
       if (!title) return;
       await api('/api/work/create', { title, owner_id: 'chair:nursing' });
       await render();
     }
-    if (e.target.id === 'btn-adm') {
+    if (bid === 'btn-adm') {
       const r = await api('/api/admissions/apply', { full_name: document.getElementById('adm-name').value, residency: document.getElementById('adm-res').value, program_code: document.getElementById('adm-prog').value, hs_gpa: Number(document.getElementById('adm-gpa').value) });
       await refreshMeta();
       const el = document.getElementById('adm-msg');
       el.className = r.decision === 'admitted' ? 'notice ok' : 'notice warn';
       el.textContent = 'Decision: ' + r.decision + ' · College ID ' + r.banner_id;
     }
-    if (e.target.id === 'btn-tr') {
+    if (bid === 'btn-tr') {
       const r = await api('/api/admissions/transfer', { student_id: stuId(), source_institution: document.getElementById('tr-inst').value, source_course: document.getElementById('tr-crs').value, source_grade: document.getElementById('tr-grd').value });
       await refreshMeta();
       const el = document.getElementById('tr-msg');
       el.className = r.accepted ? 'notice ok' : 'notice warn';
       el.textContent = r.reason;
     }
-    if (e.target.id === 'btn-ccp') {
+    if (bid === 'btn-ccp') {
       const signed = document.getElementById('ccp-all').checked;
       const r = await api('/api/admissions/dual-enroll', { student_id: stuId(), high_school: document.getElementById('ccp-hs').value, course_id: document.getElementById('ccp-crs').value, credits: 3, student_signed: signed, parent_signed: signed, counselor_signed: signed, college_signed: signed });
       await refreshMeta();
@@ -985,7 +983,7 @@ document.addEventListener('click', async (e) => {
       el.className = r.approved ? 'notice ok' : 'notice warn';
       el.textContent = r.reason;
     }
-    if (e.target.id === 'btn-sub') {
+    if (bid === 'btn-sub') {
       const r = await api('/api/advising/substitute', { student_id: stuId(), required_course_id: document.getElementById('sub-req').value, substitute_course_id: document.getElementById('sub-alt').value, rationale: 'Advisor approved substitution' });
       await refreshMeta();
       await render();
@@ -993,7 +991,7 @@ document.addEventListener('click', async (e) => {
       el.className = 'notice ok';
       el.textContent = r.reason;
     }
-    if (e.target.id === 'btn-ref') {
+    if (bid === 'btn-ref') {
       await api('/api/advising/referrals', { student_id: stuId(), resource_name: document.getElementById('ref-res').value, notes: 'Advisor closed-loop referral' });
       await refreshMeta();
       await render();
@@ -1004,54 +1002,54 @@ document.addEventListener('click', async (e) => {
       await refreshMeta();
       await render();
     }
-    if (e.target.id === 'btn-pkg') {
+    if (bid === 'btn-pkg') {
       const r = await api('/api/finaid/package', { student_id: stuId(), sai_cents: Math.round(Number(document.getElementById('pkg-sai').value)*100), residency: 'in_district' });
       await refreshMeta();
       const el = document.getElementById('pkg-msg');
       el.className = 'notice ok';
       el.textContent = 'Packaged Pell ' + fmt$(r.pell_offered_cents) + ' + State ' + fmt$(r.state_grant_cents) + ' (Total Need ' + fmt$(r.financial_need_cents) + ').';
     }
-    if (e.target.id === 'btn-pp') {
+    if (bid === 'btn-pp') {
       const r = await api('/api/bursar/payment-plan', { student_id: stuId(), installments: Number(document.getElementById('pp-n').value) });
       await refreshMeta();
       const el = document.getElementById('pp-msg');
       el.className = r.created ? 'notice ok' : 'notice warn';
       el.textContent = r.created ? 'Plan ' + r.plan_id + ' created (' + r.schedule.length + ' installments of ~' + fmt$(r.schedule[0].amount_cents) + ').' : r.reason;
     }
-    if (e.target.id === 'btn-hlc') {
+    if (bid === 'btn-hlc') {
       const r = await api('/api/hr/credential-check', { faculty_id:'fac:keller', discipline:'Nursing', highest_degree: document.getElementById('hlc-deg').value, grad_discipline_credits: Number(document.getElementById('hlc-cr').value), tested_experience_years: Number(document.getElementById('hlc-exp').value) });
       const el = document.getElementById('hr-msg');
       el.className = r.qualified ? 'notice ok' : 'notice warn';
       el.textContent = r.reason;
     }
-    if (e.target.id === 'btn-payroll') {
+    if (bid === 'btn-payroll') {
       const r = await api('/api/hr/payroll', { employee_id:'fac:keller', pay_period:'2026-PP24', hours_worked: Number(document.getElementById('pr-hrs').value), hourly_rate_cents: Math.round(Number(document.getElementById('pr-rate').value)*100), unit_id:'DEPT-NURSING' });
       await refreshMeta();
       const el = document.getElementById('hr-msg');
       el.className = 'notice ok';
       el.textContent = 'Payroll ' + r.pay_id + ': Gross ' + fmt$(r.gross_cents) + ' · Tax ' + fmt$(r.tax_withheld_cents) + ' · Retirement ' + fmt$(r.retirement_cents) + ' · Net ' + fmt$(r.net_cents);
     }
-    if (e.target.id === 'btn-census') {
+    if (bid === 'btn-census') {
       const r = await api('/api/registrar/census-purge', { term:'2026FA' });
       await refreshMeta();
       const el = document.getElementById('cen-msg');
       el.className = 'notice ok';
       el.textContent = 'Snapshot ' + r.snapshot_id + ': ' + r.headcount + ' headcount · ' + r.fte_15 + ' FTE · ' + r.purged_count + ' purged.';
     }
-    if (e.target.id === 'btn-confer') {
+    if (bid === 'btn-confer') {
       const r = await api('/api/registrar/confer', { student_id: stuId(), min_credits: 20 });
       await refreshMeta();
       const el = document.getElementById('cen-msg');
       el.className = r.conferred ? 'notice ok' : 'notice warn';
       el.textContent = r.conferred ? 'Conferred ' + r.diploma_id + ' (' + r.honors + ', GPA ' + r.gpa.toFixed(2) + ')' : r.reason;
     }
-    if (e.target.id === 'btn-align') {
+    if (bid === 'btn-align') {
       const r = await api('/api/canon/alignment-check', { course_id:'NUR-201', cognitive_level: document.getElementById('al-lvl').value, title:'Proposed Assessment' });
       const el = document.getElementById('al-msg');
       el.className = r.aligned ? 'notice ok' : 'notice warn';
       el.textContent = (r.aligned ? 'Aligned: ' : 'Blocked: ') + r.reason;
     }
-    if (e.target.id === 'btn-lms-sub') {
+    if (bid === 'btn-lms-sub') {
       const r = await api('/api/lms/submit', { course_id:'NUR-201', module_id: document.getElementById('lms-mod').value, student_id: stuId(), submission_text: document.getElementById('lms-txt').value });
       await refreshMeta();
       await render();
@@ -1070,7 +1068,7 @@ document.addEventListener('click', async (e) => {
       el.className = 'notice ok';
       el.textContent = 'Saved score ' + r.score + '/100 for ' + r.submission_id + '.';
     }
-    if (e.target.id === 'btn-add-sec') {
+    if (bid === 'btn-add-sec') {
       const r = await api('/api/admin/section', { crn: document.getElementById('sec-crn').value, term:'2026FA', course_code: document.getElementById('sec-code').value, section_no:'01', title: document.getElementById('sec-title').value, modality: document.getElementById('sec-mod').value, instr_method:'CLI', credits:4, contact_hours:8, days_times:'MW 08:00-12:00', room:'HS-220', campus:'Main Campus', instructor:'Prof. Okafor', capacity: Number(document.getElementById('sec-cap').value) });
       await refreshMeta();
       await render();
@@ -1078,8 +1076,8 @@ document.addEventListener('click', async (e) => {
       el.className = r.created ? 'notice ok' : 'notice warn';
       el.textContent = r.reason;
     }
-    if (e.target.id === 'btn-hld-place' || e.target.id === 'btn-hld-clear') {
-      const action = e.target.id === 'btn-hld-place' ? 'place' : 'clear';
+    if (bid === 'btn-hld-place' || bid === 'btn-hld-clear') {
+      const action = bid === 'btn-hld-place' ? 'place' : 'clear';
       const r = await api('/api/admin/hold', { student_id: stuId(), action, hold_code: document.getElementById('hld-code').value, reason: document.getElementById('hld-rsn').value });
       await refreshMeta();
       await render();
@@ -1097,7 +1095,7 @@ document.addEventListener('click', async (e) => {
       el.className = r.paid ? 'notice ok' : 'notice warn';
       el.textContent = r.reason;
     }
-    if (e.target.id === 'btn-quiz') {
+    if (bid === 'btn-quiz') {
       const items = document.getElementById('qz-ans').value.split(',').map(x => x === '1');
       const r = await api('/api/lms/quiz', { course_id:'NUR-201', student_id: stuId(), correct_items: items });
       await refreshMeta();
@@ -1105,7 +1103,7 @@ document.addEventListener('click', async (e) => {
       el.className = r.passed ? 'notice ok' : 'notice warn';
       el.textContent = 'Score: ' + r.score_pct + '% · ' + (r.passed ? 'Next module unlocked.' : r.remediation_micro_lesson + (r.early_alert_triggered ? ' (Advising alerted)' : ''));
     }
-    if (e.target.id === 'btn-cur-prop') {
+    if (bid === 'btn-cur-prop') {
       const r = await api('/api/curriculum/propose', { course_code: document.getElementById('cur-code').value, title: document.getElementById('cur-title').value, credits:4, prereq_code: document.getElementById('cur-pre').value || null, bloom_level:'Evaluate' });
       await refreshMeta();
       await render();
@@ -1122,14 +1120,14 @@ document.addEventListener('click', async (e) => {
       el.className = r.ratified ? 'notice ok' : 'notice warn';
       el.textContent = r.reason;
     }
-    if (e.target.id === 'btn-dl') {
+    if (bid === 'btn-dl') {
       const r = await api('/api/finaid/loan', { student_id: stuId(), loan_type: document.getElementById('dl-type').value, amount_cents: Math.round(Number(document.getElementById('dl-amt').value)*100), grade_level:2 });
       await refreshMeta();
       const el = document.getElementById('dl-msg');
       el.className = r.originated ? 'notice ok' : 'notice warn';
       el.textContent = r.reason;
     }
-    if (e.target.id === 'btn-wo-open') {
+    if (bid === 'btn-wo-open') {
       const r = await api('/api/campus-aux/work-order', { room_id: document.getElementById('wo-room').value, asset_tag: document.getElementById('wo-asset').value, priority: document.getElementById('wo-pri').value, summary: document.getElementById('wo-sum').value });
       await refreshMeta(); await render();
       const el = document.getElementById('wo-msg'); if (el) { el.className = 'notice ok'; el.textContent = 'Opened work order ' + r.wo_id; }
@@ -1146,12 +1144,12 @@ document.addEventListener('click', async (e) => {
       await refreshMeta(); await render();
       const el = document.getElementById('bk-msg'); if (el) { el.className = 'notice ok'; el.textContent = 'Bookstore ' + r.action + ' posted (' + fmt$(r.amount_cents) + ')'; }
     }
-    if (e.target.id === 'btn-prt-go') {
+    if (bid === 'btn-prt-go') {
       const r = await api('/api/campus-aux/print-job', { dept_code: document.getElementById('prt-dept').value, job_title: document.getElementById('prt-title').value, pages: Number(document.getElementById('prt-pages').value), copies: Number(document.getElementById('prt-copies').value), binding: true });
       await refreshMeta(); await render();
       const el = document.getElementById('prt-msg'); if (el) { el.className = 'notice ok'; el.textContent = 'Print job ' + r.job_id + ' charged ' + fmt$(r.total_cents) + ' (' + r.journal_id + ')'; }
     }
-    if (e.target.id === 'btn-lib-out') {
+    if (bid === 'btn-lib-out') {
       const r = await api('/api/campus-aux/library/checkout', { barcode: document.getElementById('lib-bc').value, title: document.getElementById('lib-ttl').value, borrower_id: stuId(), item_type: 'RESERVE' });
       await refreshMeta(); await render();
       const el = document.getElementById('lib-msg'); if (el) { el.className = 'notice ok'; el.textContent = 'Checked out ' + r.loan_id; }
@@ -1167,27 +1165,27 @@ document.addEventListener('click', async (e) => {
       await refreshMeta(); await render();
       const el = document.getElementById('lib-msg'); if (el) { el.className = 'notice warn'; el.textContent = 'Posted ' + fmt$(r.fine_cents) + ' Bursar hold & GL ' + r.journal_id; }
     }
-    if (e.target.id === 'btn-cln-go') {
+    if (bid === 'btn-cln-go') {
       const r = await api('/api/specialized-ops/clinic', { clinic_type: document.getElementById('cln-type').value, patient_alias: document.getElementById('cln-pat').value, fee_cents: Math.round(Number(document.getElementById('cln-fee').value)*100) });
       await refreshMeta(); await render();
       const el = document.getElementById('cln-msg'); if (el) { el.className = 'notice ok'; el.textContent = 'Settled clinic visit ' + r.appt_id; }
     }
-    if (e.target.id === 'btn-cc-in') {
+    if (bid === 'btn-cc-in') {
       const r = await api('/api/specialized-ops/childcare', { room_name: document.getElementById('cc-room').value, child_alias: document.getElementById('cc-child').value, parent_student_id: stuId() });
       await refreshMeta(); await render();
       const el = document.getElementById('cc-msg'); if (el) { el.className = 'notice ok'; el.textContent = 'Checked in (' + r.occupancy + '/' + r.capacity + ')'; }
     }
-    if (e.target.id === 'btn-abe-go') {
+    if (bid === 'btn-abe-go') {
       const r = await api('/api/specialized-ops/abe', { learner_id: document.getElementById('abe-id').value, domain: document.getElementById('abe-dom').value, scale_score: Number(document.getElementById('abe-sc').value), test_stage: 'POST_TEST', instructional_hours: 40 });
       await refreshMeta(); await render();
       const el = document.getElementById('abe-msg'); if (el) { el.className = 'notice ok'; el.textContent = 'Recorded EFL ' + r.efl_level + (r.msg_earned ? ' · MSG Earned!' : ''); }
     }
-    if (e.target.id === 'btn-box-go') {
+    if (bid === 'btn-box-go') {
       const r = await api('/api/specialized-ops/box-office', { seat_code: document.getElementById('box-seat').value, patron_name: document.getElementById('box-pat').value, price_cents: 1500 });
       await refreshMeta(); await render();
       const el = document.getElementById('box-msg'); if (el) { el.className = 'notice ok'; el.textContent = 'Issued ticket ' + r.qr_token; }
     }
-    if (e.target.id === 'btn-acd-go') {
+    if (bid === 'btn-acd-go') {
       const r = await api('/api/specialized-ops/academy', { academy_type: 'CDL_ELDT', cadet_id: 'stu:1006', hour_category: 'Range Backing', hours: 4, medical_clearance_valid: true });
       await refreshMeta(); await render();
       const el = document.getElementById('box-msg'); if (el) { el.className = 'notice ok'; el.textContent = 'Logged CDL hours · Total: ' + r.total_hours + ' hrs'; }
@@ -1221,7 +1219,7 @@ document.addEventListener('click', async (e) => {
       await api('/api/directory/delete', { entry_id: dDel.dataset.dirDel });
       await refreshMeta(); await render();
     }
-    if (e.target.id === 'btn-dir-save') {
+    if (bid === 'btn-dir-save') {
       const r = await api('/api/directory/upsert', {
         entry_id: document.getElementById('dir-id').value || undefined,
         full_name: document.getElementById('dir-name').value,
@@ -1252,28 +1250,28 @@ document.addEventListener('click', async (e) => {
       dlg.style.display = 'grid';
       return;
     }
-    if (e.target.id === 'btn-close-info') {
+    if (bid === 'btn-close-info') {
       const dlg = document.getElementById('zthr-card-info-dlg');
       if (dlg) dlg.style.display = 'none';
       return;
     }
-    if (e.target.id === 'btn-lp-sync') {
+    if (bid === 'btn-lp-sync') {
       await api('/api/launchpad/active-student', { student_id: stuId() });
       await refreshMeta();
       await render();
       return;
     }
-    if (e.target.id === 'btn-cmp-go') {
+    if (bid === 'btn-cmp-go') {
       const r = await api('/api/specialized-ops/compliance', { category: 'FOIA_REQUEST', title: document.getElementById('cmp-ttl').value, redaction_reason: 'FERPA / Trade Secret Review' });
       await refreshMeta(); await render();
       const el = document.getElementById('cmp-msg'); if (el) { el.className = 'notice ok'; el.textContent = 'Logged ' + r.record_id + ' in ' + r.compartment; }
     }
-    if (e.target.id === 'btn-ipeds-run') {
+    if (bid === 'btn-ipeds-run') {
       const r = await api('/api/compliance/ipeds-hooks/run', { author_kind: 'system_hook' });
       await refreshMeta(); await render();
       const el = document.getElementById('ipeds-msg'); if (el) { el.className = 'notice ok'; el.textContent = 'Generated & verified ' + r.snapshot_id + ' (' + r.verification.checks.length + '/' + r.verification.checks.length + ' checks passed)'; }
     }
-    if (e.target.id === 'btn-res-add') {
+    if (bid === 'btn-res-add') {
       const ptype = document.getElementById('res-ptype').value;
       const r = await api('/api/resources/admin', { name: document.getElementById('res-name').value, provider_type: ptype, college_administered: ptype === 'COLLEGE_OPERATED', barrier_tags: ['support', 'basic_needs'] });
       await refreshMeta(); await render();
@@ -1284,148 +1282,148 @@ document.addEventListener('click', async (e) => {
       await api('/api/resources/admin', { resource_id: rtg.dataset.resToggle, toggle_active: true });
       await refreshMeta(); await render();
     }
-    if (e.target.id === 'btn-w1-mm') {
+    if (bid === 'btn-w1-mm') {
       const r = await api('/api/sis/placement', { student_id: stuId(), hs_gpa: 3.1 });
       await refreshMeta(); const m = document.getElementById('w1-sis-msg'); if (m) { m.className = 'notice ok'; m.textContent = 'Placement: Math=' + r.math_level + ', Eng=' + r.eng_level + ' (' + r.rule_applied + ')'; }
     }
-    if (e.target.id === 'btn-w1-res') {
+    if (bid === 'btn-w1-res') {
       const r = await api('/api/sis/residency-verify', { student_id: stuId(), county: 'MONTGOMERY', tax_parcel_id: 'R72-104-08' });
       await refreshMeta(); const m = document.getElementById('w1-sis-msg'); if (m) { m.className = 'notice ok'; m.textContent = 'Residency verified: ' + r.residency + ' (Parcel ' + r.tax_parcel_id + ')'; }
     }
-    if (e.target.id === 'btn-w1-va') {
+    if (bid === 'btn-w1-va') {
       const r = await api('/api/sis/va-certify', { student_id: stuId() });
       await refreshMeta(); const m = document.getElementById('w1-sis-msg'); if (m) { m.className = 'notice ok'; m.textContent = 'VA SCO ' + r.cert_id + ': ' + r.certified_credits + ' cr (' + r.rate_of_pursuit + ')'; }
     }
-    if (e.target.id === 'btn-w1-sevis') {
+    if (bid === 'btn-w1-sevis') {
       const r = await api('/api/sis/sevis-check', { total_credits: 12, online_credits: 3 });
       const m = document.getElementById('w1-sis-msg'); if (m) { m.className = r.compliant ? 'notice ok' : 'notice warn'; m.textContent = r.reason; }
     }
-    if (e.target.id === 'btn-w1-rank') {
+    if (bid === 'btn-w1-rank') {
       const r = await api('/api/sis/selective-score', { student_id: stuId(), teas_score: 86, gpa: 3.7, healthcare_hours: 250 });
       await refreshMeta(); const m = document.getElementById('w1-sis-msg'); if (m) { m.className = 'notice ok'; m.textContent = 'Selective Score: ' + r.composite_score + '/100 -> ' + r.decision; }
     }
-    if (e.target.id === 'btn-w1-cr') {
+    if (bid === 'btn-w1-cr') {
       const r = await api('/api/curriculum/credit-hour-check', { credits: 4, lecture_hours_per_week: 3, lab_hours_per_week: 2 });
       const m = document.getElementById('w1-cmt-msg'); if (m) { m.className = r.compliant ? 'notice ok' : 'notice warn'; m.textContent = r.reason + ' (' + r.computed_federal_credit_equiv + ' cr equiv)'; }
     }
-    if (e.target.id === 'btn-w1-pr') {
+    if (bid === 'btn-w1-pr') {
       const r = await api('/api/curriculum/program-review', { program_code: 'AAS-NURS', five_yr_completers: 160, job_placement_pct: 95 });
       await refreshMeta(); const m = document.getElementById('w1-cmt-msg'); if (m) { m.className = 'notice ok'; m.textContent = '5-Yr Review ' + r.review_id + ': ' + r.viability_tier + ' (Margin ' + fmt$(r.net_margin_cents) + ')'; }
     }
-    if (e.target.id === 'btn-w1-art') {
+    if (bid === 'btn-w1-art') {
       const r = await api('/api/curriculum/articulation', {});
       await refreshMeta(); const m = document.getElementById('w1-cmt-msg'); if (m) { m.className = 'notice ok'; m.textContent = 'Mapped 2+2 Pathway ' + r.pathway_id + ' (' + r.credits_transferred + ' cr -> ' + r.university_partner + ')'; }
     }
-    if (e.target.id === 'btn-w2-pell') {
+    if (bid === 'btn-w2-pell') {
       const r = await api('/api/finaid/pell-simplification', { sai_cents: 150000, enrolled_credits: 9 });
       const m = document.getElementById('w2-fin-msg'); if (m) { m.className = 'notice ok'; m.textContent = 'Intensity ' + r.enrollment_intensity_pct + '% -> Term Pell ' + fmt$(r.term_disbursable_pell_cents); }
     }
-    if (e.target.id === 'btn-w2-cod') {
+    if (bid === 'btn-w2-cod') {
       const r = await api('/api/finaid/cod-batch', {});
       await refreshMeta(); const m = document.getElementById('w2-fin-msg'); if (m) { m.className = 'notice ok'; m.textContent = 'Exported COD XML Batch ' + r.batch_id + ' (' + r.award_count + ' students)'; }
     }
-    if (e.target.id === 'btn-w2-fws') {
+    if (bid === 'btn-w2-fws') {
       const r = await api('/api/finaid/fws-split', { student_id: stuId(), gross_cents: 40000 });
       await refreshMeta(); await render();
       const m = document.getElementById('w2-fin-msg'); if (m) { m.className = 'notice ok'; m.textContent = 'FWS 75/25 posted: Fed ' + fmt$(r.federal_share_cents) + ' / Inst ' + fmt$(r.inst_share_cents); }
     }
-    if (e.target.id === 'btn-w2-w9') {
+    if (bid === 'btn-w2-w9') {
       const r = await api('/api/purchasing/w9-sam', { vendor_id: 'VND-MEDTECH' });
       await refreshMeta(); const m = document.getElementById('w2-fin-msg'); if (m) { m.className = 'notice ok'; m.textContent = 'Vendor ' + r.vendor_id + ' W-9 & SAM.gov cleared: ' + r.cleared_for_ap; }
     }
-    if (e.target.id === 'btn-w2-lti') {
+    if (bid === 'btn-w2-lti') {
       const r = await api('/api/lms/lti-register', {});
       await refreshMeta(); const m = document.getElementById('w2-lms-msg'); if (m) { m.className = 'notice ok'; m.textContent = 'Registered LTI 1.3 ' + r.deployment_id + ' (' + r.tool_name + ')'; }
     }
-    if (e.target.id === 'btn-w2-wcag') {
+    if (bid === 'btn-w2-wcag') {
       const r = await api('/api/lms/wcag-check', {});
       const m = document.getElementById('w2-lms-msg'); if (m) { m.className = r.wcag_21_aa_passed ? 'notice ok' : 'notice warn'; m.textContent = 'WCAG 2.1 AA (' + r.asset_name + '): ' + (r.wcag_21_aa_passed ? 'PASS' : r.issues.join(', ')); }
     }
-    if (e.target.id === 'btn-w2-ada') {
+    if (bid === 'btn-w2-ada') {
       const r = await api('/api/lms/ada-multiplier', { student_id: stuId(), multiplier: 1.5, base_minutes: 60 });
       await refreshMeta(); const m = document.getElementById('w2-lms-msg'); if (m) { m.className = 'notice ok'; m.textContent = 'ADA 1.5x applied -> ' + r.effective_minutes + ' min effective timer'; }
     }
-    if (e.target.id === 'btn-w2-sms') {
+    if (bid === 'btn-w2-sms') {
       const r = await api('/api/advising/sms-nudge', { student_id: stuId() });
       await refreshMeta(); const m = document.getElementById('w2-lms-msg'); if (m) { m.className = 'notice ok'; m.textContent = 'SMS Nudge ' + r.sms_id + ': ' + r.status; }
     }
-    if (e.target.id === 'btn-w2-job') {
+    if (bid === 'btn-w2-job') {
       const r = await api('/api/advising/apprenticeship-match', { student_id: stuId() });
       await refreshMeta(); const m = document.getElementById('w2-lms-msg'); if (m) { m.className = 'notice ok'; m.textContent = 'Matched ' + r.match_id + ' -> ' + r.employer_name + ' ($' + (r.wage_cents_hr/100).toFixed(2) + '/hr)'; }
     }
-    if (e.target.id === 'btn-w3-sbdc') {
+    if (bid === 'btn-w3-sbdc') {
       const r = await api('/api/sbdc/impact', {});
       await refreshMeta(); const m = document.getElementById('w3-ops-msg'); if (m) { m.className = 'notice ok'; m.textContent = 'SBDC ' + r.sbdc_id + ': ' + fmt$(r.capital_cents) + ' SBA capital, ' + r.jobs_created + ' jobs'; }
     }
-    if (e.target.id === 'btn-w3-cad') {
+    if (bid === 'btn-w3-cad') {
       const r = await api('/api/police/cad-clery', {});
       await refreshMeta(); const m = document.getElementById('w3-ops-msg'); if (m) { m.className = 'notice ok'; m.textContent = 'Police ' + r.cad_id + ': ' + r.status; }
     }
-    if (e.target.id === 'btn-w3-foia') {
+    if (bid === 'btn-w3-foia') {
       const r = await api('/api/legal/foia-redact', {});
       const m = document.getElementById('w3-ops-msg'); if (m) { m.className = 'notice ok'; m.textContent = r.request_id + ': ' + r.redactions_applied + ' PII patterns redacted (Source Isolated)'; }
     }
-    if (e.target.id === 'btn-w3-ats') {
+    if (bid === 'btn-w3-ats') {
       const r = await api('/api/hr/ats-blind', {});
       await refreshMeta(); const m = document.getElementById('w3-ops-msg'); if (m) { m.className = 'notice ok'; m.textContent = 'ATS ' + r.app_id + ': ' + r.status; }
     }
-    if (e.target.id === 'btn-w3-aca') {
+    if (bid === 'btn-w3-aca') {
       const r = await api('/api/hr/aca-check', { avg_weekly_hours: 28 });
       const m = document.getElementById('w3-ops-msg'); if (m) { m.className = 'notice ok'; m.textContent = r.alert; }
     }
-    if (e.target.id === 'btn-w3-pm') {
+    if (bid === 'btn-w3-pm') {
       const r = await api('/api/aux/pm-schedule', {});
       await refreshMeta(); const m = document.getElementById('w3-ops-msg'); if (m) { m.className = 'notice ok'; m.textContent = 'Scheduled PM ' + r.wo_id + ' (' + r.interval_days + 'd)'; }
     }
-    if (e.target.id === 'btn-w3-con') {
+    if (bid === 'btn-w3-con') {
       const r = await api('/api/consortium/settle', { student_id: stuId() });
       await refreshMeta(); const m = document.getElementById('w3-ops-msg'); if (m) { m.className = 'notice ok'; m.textContent = r.settle_id + ': ' + r.status; }
     }
-    if (e.target.id === 'btn-w3-pantry') {
+    if (bid === 'btn-w3-pantry') {
       const r = await api('/api/studentlife/pantry', {});
       await refreshMeta(); const m = document.getElementById('w3-cc-msg'); if (m) { m.className = 'notice ok'; m.textContent = 'Basic Needs ' + r.visit_id + ' logged (Anonymous Dignity Preserved)'; }
     }
-    if (e.target.id === 'btn-w3-njcaa') {
+    if (bid === 'btn-w3-njcaa') {
       const r = await api('/api/studentlife/njcaa', { student_id: stuId() });
       const m = document.getElementById('w3-cc-msg'); if (m) { m.className = r.eligible ? 'notice ok' : 'notice warn'; m.textContent = r.reason; }
     }
-    if (e.target.id === 'btn-w3-fnd') {
+    if (bid === 'btn-w3-fnd') {
       const r = await api('/api/foundation/gift-endowment', {});
       await refreshMeta(); const m = document.getElementById('w3-cc-msg'); if (m) { m.className = 'notice ok'; m.textContent = '501(c)(3) ' + r.fg_id + ': Spendable Payout ' + fmt$(r.endowment_spendable_cents); }
     }
-    if (e.target.id === 'btn-w3-sch') {
+    if (bid === 'btn-w3-sch') {
       const r = await api('/api/foundation/scholarship-match', { student_id: stuId() });
       const m = document.getElementById('w3-cc-msg'); if (m) { m.className = 'notice ok'; m.textContent = r.matched_scholarships.length + ' scholarships matched (' + r.stewardship_gate + ')'; }
     }
-    if (e.target.id === 'btn-w3-fvt') {
+    if (bid === 'btn-w3-fvt') {
       const r = await api('/api/ir/fvt-ge', {});
       const m = document.getElementById('w3-cc-msg'); if (m) { m.className = r.passes_federal_fvt_ge ? 'notice ok' : 'notice warn'; m.textContent = 'Federal FVT/GE Debt-to-Earnings: ' + r.debt_to_earnings_pct + '% (PASS)'; }
     }
-    if (e.target.id === 'btn-w3-hlc') {
+    if (bid === 'btn-w3-hlc') {
       const r = await api('/api/ir/hlc-evidence', {});
       await refreshMeta(); const m = document.getElementById('w3-cc-msg'); if (m) { m.className = 'notice ok'; m.textContent = 'Mapped HLC ' + r.criterion_code + ': ' + r.artifact_title; }
     }
-    if (e.target.id === 'btn-docs-regen') {
+    if (bid === 'btn-docs-regen') {
       const r = await api('/api/docs/system-training/run', { author_kind: 'system_hook' });
       await refreshMeta(); await render();
       const m = document.getElementById('flow-msg'); if (m) { m.className = 'notice ok'; m.textContent = 'System Docs & 6 Role Playbooks regenerated & verified (' + r.doc_id + ')'; }
     }
-    if (e.target.id === 'btn-flow-stu') {
+    if (bid === 'btn-flow-stu') {
       const r = await api('/api/workflows/student-lifecycle', { student_id: stuId(), crn: '41201', hs_gpa: 3.2 });
       await refreshMeta(); await render();
       const m = document.getElementById('flow-msg'); if (m) { m.className = 'notice ok'; m.textContent = 'Pipeline 1 Complete (6 steps): Placement + Reg + Pell ' + fmt$(r.pell_award.term_disbursable_pell_cents) + ' + LMS LDA + IPEDS ' + r.ipeds_snapshot_id + ' + Docs ' + r.docs_snapshot_id; }
     }
-    if (e.target.id === 'btn-flow-cur') {
+    if (bid === 'btn-flow-cur') {
       const r = await api('/api/workflows/curriculum-to-lms', {});
       await refreshMeta(); await render();
       const m = document.getElementById('flow-msg'); if (m) { m.className = 'notice ok'; m.textContent = 'Pipeline 2 Complete (5 steps): 34 CFR 600.2 + Section ' + r.section.crn + ' + OER Adoption + LMS Blueprint + Docs ' + r.docs_snapshot_id; }
     }
-    if (e.target.id === 'btn-flow-fac') {
+    if (bid === 'btn-flow-fac') {
       const r = await api('/api/workflows/facility-to-board', {});
       await refreshMeta(); await render();
       const m = document.getElementById('flow-msg'); if (m) { m.className = 'notice ok'; m.textContent = 'Pipeline 3 Complete (5 steps): CMMS ' + r.work_order_opened + ' -> GL Closed -> ' + r.gasb_journals + ' GASB Journals -> IPEDS ' + r.ipeds_snapshot_id; }
     }
-    if (e.target.id === 'btn-room-book') {
+    if (bid === 'btn-room-book') {
       try {
         const r = await api('/api/campus-aux/room-book', {
           room_id: document.getElementById('rb-room').value,
@@ -1453,7 +1451,7 @@ document.addEventListener('click', async (e) => {
         const m = document.getElementById('pantry-msg'); if (m) { m.className = 'notice warn'; m.textContent = ex.message || 'Inventory update blocked'; }
       }
     }
-    if (e.target.id === 'btn-sch-award') {
+    if (bid === 'btn-sch-award') {
       try {
         const r = await api('/api/foundation/award-scholarship', {
           student_id: stuId(),

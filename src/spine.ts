@@ -102,7 +102,7 @@ export function getBannerWorkdayLaunchpad(core: ZthrEduCore, studentId = 'stu:10
       severity: 'HIGH',
       title: `${spine.student.active_holds} Active Hold(s) on ${spine.student.full_name}`,
       detail: 'Registration or transcript hold requires Advisor/Bursar clearance',
-      go: 'exec:holds',
+      go: 'student:holds',
     });
   }
   if (spine.operations_spine.open_work_orders > 0) {
@@ -111,7 +111,7 @@ export function getBannerWorkdayLaunchpad(core: ZthrEduCore, studentId = 'stu:10
       severity: 'HIGH',
       title: `${spine.operations_spine.open_work_orders} Open Facilities CMMS Work Order(s)`,
       detail: 'Lab/room maintenance awaiting technician closeout & GL posting',
-      go: 'exec:facilities',
+      go: 'campus:facilities',
     });
   }
   if (spine.governance_and_hooks.ipeds_freshness !== 'VERIFIED_FRESH') {
@@ -146,11 +146,11 @@ export function getBannerWorkdayLaunchpad(core: ZthrEduCore, studentId = 'stu:10
     { title: 'Academics & Degree Audit', subtitle: `${spine.student.program_code} · ${spine.student.enrolled_credits} active cr`, badge: 'Student', go: 'student:audit' },
     { title: 'Registration & Term Schedule', subtitle: `${secCount} active CRN sections · Prereq & hold gates`, badge: `${secCount} CRNs`, go: 'student:register' },
     { title: 'Financial Aid & Bursar', subtitle: `Bal ${spine.student.bursar_balance_cents < 0 ? '-' : ''}$${(Math.abs(spine.student.bursar_balance_cents) / 100).toFixed(2)} · Title IV SAP ${spine.student.sap_status}`, badge: 'Title IV', go: 'student:billing' },
-    { title: 'Advising, Resources & Basic Needs', subtitle: `${stuCount} students · College & Community Resource Guide`, badge: 'Advising', go: 'advising:caseload' },
-    { title: 'Faculty, LMS & CMT Curriculum', subtitle: '34 CFR 600.2, Blueprints, Rubric IRR & FLAC Load', badge: 'Faculty', go: 'faculty:shells' },
-    { title: 'Finance (GASB 34/35), HR & ATS', subtitle: `${spine.finance_spine.gl_journals} GL journals · Balanced=${spine.finance_spine.gl_balanced}`, badge: 'GASB GL', go: 'finance:wave2' },
-    { title: 'Campus Operations, Aux & Foundation', subtitle: `CMMS, Bookstore, Clinics, CCAMPIS, Police, Directory (${dirCount})`, badge: `${spine.operations_spine.textbook_adoptions} Texts`, go: 'exec:facilities' },
-    { title: 'IPEDS, Workflows & Auto-Docs', subtitle: `IPEDS: ${spine.governance_and_hooks.ipeds_freshness} · Docs: ${spine.governance_and_hooks.docs_freshness}`, badge: 'Hooks', go: 'exec:workflows' },
+    { title: 'Advising, Resources & Basic Needs', subtitle: `${stuCount} students · College & Community Resource Guide`, badge: 'Advising', go: 'student:caseload' },
+    { title: 'Faculty, LMS & Curriculum', subtitle: '34 CFR 600.2, Blueprints, Rubric IRR & Gradebook', badge: 'Faculty', go: 'faculty:shells' },
+    { title: 'Finance (GASB 34/35), AP & Payroll', subtitle: `${spine.finance_spine.gl_journals} GL journals · Balanced=${spine.finance_spine.gl_balanced}`, badge: 'Finance', go: 'finance:purchasing' },
+    { title: 'Campus Operations, Aux & Safety', subtitle: `CMMS, Bookstore, Clinics, Childcare, Police, Directory (${dirCount})`, badge: `${spine.operations_spine.textbook_adoptions} Texts`, go: 'campus:facilities' },
+    { title: 'Governance, IPEDS & Auto-Docs', subtitle: `IPEDS: ${spine.governance_and_hooks.ipeds_freshness} · Docs: ${spine.governance_and_hooks.docs_freshness}`, badge: 'Compliance', go: 'exec:workflows' },
   ];
 
   return { spine, action_inbox: actionInbox, cards };
