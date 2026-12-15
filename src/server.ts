@@ -1,6 +1,8 @@
 import { createServer } from 'node:http';
 import { computeKrippendorffAlpha, evaluateGenericCpl, getThreeCourseVariants, runStudentCompanion } from './bench.ts';
 import { generateCatalogFromCanon } from './canon.ts';
+import { getExecutiveBoardPacket, getOrgChartAndDirectory } from './governance_purchasing_exec.ts';
+import { generateHookedDocsAndTraining, verifyHookFreshness } from './hooks_and_flow.ts';
 import { auditPathwayPlan, scheduleSectionToFacility, triggerSupportEarlyAlert } from './pathway_beacon.ts';
 import { generateAccreditationAndStatutoryPacket } from './pulse.ts';
 import { issueLearningPassport } from './rings_2_to_5.ts';
@@ -119,6 +121,12 @@ export function createEduServer(port = Number(process.env['PORT'] || 3080)) {
     if (url.pathname === '/api/rings/observatory') return json(200, aggregateObservatoryTelemetry(core));
     if (url.pathname === '/api/rings/twin') {
       return json(200, simulatePolicyTwin(core, { additional_evening_sim_sections: 2, seats_per_section: 12, microgrant_budget_cents: 500000, avg_grant_cents: 25000 }));
+    }
+    if (url.pathname === '/api/exec/board') return json(200, getExecutiveBoardPacket(core));
+    if (url.pathname === '/api/gov/org') return json(200, getOrgChartAndDirectory(core));
+    if (url.pathname === '/api/hooks/verify') {
+      const hook = generateHookedDocsAndTraining('canon-nursing', 'NUR-201 Evaluate dosage safety', 'generator');
+      return json(200, verifyHookFreshness(hook, 'NUR-201 Evaluate dosage safety'));
     }
 
     if (req.method === 'POST') {

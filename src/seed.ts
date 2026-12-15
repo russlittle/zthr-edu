@@ -1,6 +1,7 @@
 import { saveFacultyShell } from './bench.ts';
 import { seedNursingCanon } from './canon.ts';
 import { ZthrEduCore, type CallerContext } from './core.ts';
+import { initGovernanceAndOrgTables } from './governance_purchasing_exec.ts';
 import { initLedgerAndInfraTables, postDoubleEntry } from './ledger_infra.ts';
 
 export const COMMITTEE_CTX: CallerContext = { user_id: 'chair:nursing', role: 'canon_committee', campus_id: 'MAIN' };
@@ -72,6 +73,23 @@ export function createSeededNursingCollege(govPath = ':memory:', workPath = ':me
     { account: 'AR:STUDENT:TUITION', debit_cents: 185000, credit_cents: 0, fund: 'GENERAL', campus_id: 'MAIN' },
     { account: 'REV:TUITION:ADN', debit_cents: 0, credit_cents: 185000, fund: 'GENERAL', campus_id: 'MAIN' },
   ]);
+
+  initGovernanceAndOrgTables(core);
+  core.gov
+    .prepare(`INSERT OR IGNORE INTO org_unit (unit_id, parent_unit_id, unit_type, name, campus_id) VALUES (?, ?, ?, ?, ?)`)
+    .run('DIV-HEALTH', 'COLLEGE', 'division', 'Health Sciences Division', 'MAIN');
+  core.gov
+    .prepare(`INSERT OR IGNORE INTO org_unit (unit_id, parent_unit_id, unit_type, name, campus_id) VALUES (?, ?, ?, ?, ?)`)
+    .run('DEPT-NURSING', 'DIV-HEALTH', 'department', 'Department of Nursing', 'MAIN');
+  core.gov
+    .prepare(`INSERT OR IGNORE INTO org_unit (unit_id, parent_unit_id, unit_type, name, campus_id) VALUES (?, ?, ?, ?, ?)`)
+    .run('SENATE-FACULTY', 'COLLEGE', 'senate', 'Faculty Senate & Curriculum Committee', 'MAIN');
+  core.gov
+    .prepare(`INSERT OR IGNORE INTO org_position (position_id, unit_id, title, rank, holder_id, holder_name, fte) VALUES (?, ?, ?, ?, ?, ?, ?)`)
+    .run('POS-NUR-CHAIR', 'DEPT-NURSING', 'Nursing Chair', 'professor', 'chair:nursing', 'Dr. Elena Vance', 1.0);
+  core.gov
+    .prepare(`INSERT OR IGNORE INTO dept_budget (budget_id, unit_id, fiscal_year, allocated_cents, encumbered_cents, spent_cents) VALUES (?, ?, ?, ?, ?, ?)`)
+    .run('BUD-NUR-FY27', 'DEPT-NURSING', 'FY27', 2500000, 0, 0);
 
   return core;
 }
