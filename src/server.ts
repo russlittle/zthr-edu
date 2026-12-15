@@ -38,6 +38,9 @@ import { runBiweeklyPayroll, verifyHlcFacultyCredential, type FacultyCredentialC
 import { evaluateStandingAndConferral, generateNscVerificationExport, postDepartmentalChargeback, runCensusNonAttendancePurge } from './registrar_census_graduation.ts';
 import { createScheduleSection, listPurchaseOrders, manageStudentHold, queryAuditLedger } from './admin_controls.ts';
 import { getCourseModulesAndSubmissions, gradeCourseSubmission, submitCourseAssignment } from './course_content.ts';
+import { listCurriculumProposals, proposeCurriculumAction, ratifyCurriculumProposal } from './curriculum_engine.ts';
+import { evaluateCposEligibility, ingestIsirRecord, originateDirectLoanAndCheckG5 } from './finaid_engine_ext.ts';
+import { recordQrAttendanceAndSyncLda, scoreDosageQuizAndAdaptivePath } from './lms_engine_ext.ts';
 import {
   approveSapAppeal,
   computeStopOutRisk,
@@ -117,6 +120,8 @@ export function createEduServer(port = Number(process.env['PORT'] || 3080)) {
     if (url.pathname === '/api/parity/250') return json(200, get250FeatureManifest());
     if (url.pathname === '/api/advising/risk') return json(200, computeStopOutRisk(core, url.searchParams.get('student') || 'stu:1001'));
     if (url.pathname === '/api/canon/impact') return json(200, runCurriculumImpactAnalysis(core, url.searchParams.get('course') || 'NUR-201'));
+    if (url.pathname === '/api/curriculum/proposals') return json(200, { proposals: listCurriculumProposals(core) });
+    if (url.pathname === '/api/finaid/cpos') return json(200, evaluateCposEligibility(core, url.searchParams.get('student') || 'stu:1001'));
     if (url.pathname === '/api/work/portfolio') return json(200, getPortfolioSummary(core));
     if (url.pathname === '/api/canon/catalog') return json(200, generateCatalogFromCanon(core));
     if (url.pathname === '/api/evidence/defense') {
@@ -623,6 +628,71 @@ export function createEduServer(port = Number(process.env['PORT'] || 3080)) {
       }
       if (url.pathname === '/api/bursar/refund') {
         return json(200, issueTitleIvCreditBalanceRefund(core, ADVISOR_CTX, String(body['student_id'] || 'stu:1001')));
+      }
+      if (url.pathname === '/api/curriculum/propose') {
+        return json(
+          200,
+          proposeCurriculumAction(core, COMMITTEE_CTX, {
+            course_code: String(body['course_code'] || 'NUR-230'),
+            title: String(body['title'] || 'Maternal & Newborn Nursing'),
+            credits: Number(body['credits'] ?? 4),
+            prereq_code: body['prereq_code'] ? String(body['prereq_code']) : null,
+            bloom_level: String(body['bloom_level'] || 'Evaluate'),
+          })
+        );
+      }
+      if (url.pathname === '/api/curriculum/ratify') {
+        return json(
+          200,
+          ratifyCurriculumProposal(core, COMMITTEE_CTX, {
+            proposal_id: String(body['proposal_id'] || ''),
+            votes_for: Number(body['votes_for'] ?? 4),
+            votes_against: Number(body['votes_against'] ?? 1),
+          })
+        );
+      }
+      if (url.pathname === '/api/finaid/isir') {
+        return json(
+          200,
+          ingestIsirRecord(core, ADVISOR_CTX, {
+            student_id: String(body['student_id'] || 'stu:1001'),
+            sai_cents: Number(body['sai_cents'] ?? 150000),
+            verification_group: (String(body['verification_group'] || 'NONE') as 'NONE' | 'V1' | 'V4' | 'V5'),
+            c_flags: Array.isArray(body['c_flags']) ? body['c_flags'].map(String) : [],
+          })
+        );
+      }
+      if (url.pathname === '/api/finaid/loan') {
+        return json(
+          200,
+          originateDirectLoanAndCheckG5(core, ADVISOR_CTX, {
+            student_id: String(body['student_id'] || 'stu:1001'),
+            loan_type: (String(body['loan_type'] || 'subsidized') as 'subsidized' | 'unsubsidized'),
+            amount_cents: Number(body['amount_cents'] ?? 350000),
+            grade_level: (Number(body['grade_level'] ?? 2) as 1 | 2),
+          })
+        );
+      }
+      if (url.pathname === '/api/lms/quiz') {
+        return json(
+          200,
+          scoreDosageQuizAndAdaptivePath(core, FACULTY_CTX, {
+            course_id: String(body['course_id'] || 'NUR-201'),
+            student_id: String(body['student_id'] || 'stu:1001'),
+            correct_items: Array.isArray(body['correct_items']) ? body['correct_items'].map(Boolean) : [true, true, true, true],
+          })
+        );
+      }
+      if (url.pathname === '/api/lms/attendance') {
+        return json(
+          200,
+          recordQrAttendanceAndSyncLda(core, FACULTY_CTX, {
+            crn: String(body['crn'] || '41201'),
+            student_id: String(body['student_id'] || 'stu:1001'),
+            session_date: String(body['session_date'] || new Date().toISOString().slice(0, 10)),
+            present: body['present'] !== false,
+          })
+        );
       }
     }
     json(404, { error: 'Not found' });

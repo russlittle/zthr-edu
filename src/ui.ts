@@ -271,7 +271,8 @@ async function render() {
       '<div class="grid3">' + lms.modules.map(m => '<div class="card"><h2>Week ' + m.week_no + ': ' + esc(m.title) + '</h2><p style="font-size:0.81rem;color:var(--muted);margin:0 0 6px"><strong>Objectives:</strong> ' + esc(m.objectives) + '</p><p style="font-size:0.8rem;color:var(--muted);margin:0 0 8px"><strong>Readings:</strong> ' + esc(m.reading_summary) + '</p><div style="font-size:0.82rem;background:var(--soft);padding:8px;border-radius:6px;border:1px solid var(--border)"><strong>' + esc(m.assignment_title) + ' (' + m.points_possible + ' pts)</strong><div style="margin-top:3px">' + esc(m.assignment_prompt) + '</div></div></div>').join('') + '</div>' +
       '<div class="grid2"><div class="card"><h2>Submit Coursework</h2><select id="lms-mod" style="width:100%;margin-bottom:8px">' + lms.modules.map(m => '<option value="' + esc(m.module_id) + '">' + esc(m.assignment_title) + '</option>').join('') + '</select><textarea id="lms-txt" rows="3" style="width:100%;margin-bottom:8px" placeholder="Enter your dosage calculation & clinical rationale…"></textarea><button class="btn" id="btn-lms-sub">Submit Assignment</button><div id="lms-msg" class="notice"></div>' +
       (lms.submissions.length ? '<table style="margin-top:10px"><thead><tr><th>Module</th><th>Status</th><th>Score</th></tr></thead><tbody>' + lms.submissions.map(s => '<tr><td>' + esc(s.module_id) + '</td><td><span class="pill blue">' + esc(s.status) + '</span></td><td>' + (s.score !== null ? s.score + '/100' : 'Pending') + '</td></tr>').join('') + '</tbody></table>' : '') + '</div>' +
-      '<div class="card"><h2>NUR-201 Study Coach</h2><textarea id="coach-q" rows="3" style="width:100%;margin-bottom:8px">I missed assignment 7 yesterday, can I turn it in late?</textarea><button class="btn sec" id="btn-coach">Ask Study Coach</button><div id="coach-msg" class="notice"></div></div></div>';
+      '<div class="card"><h2>NUR-201 Study Coach</h2><textarea id="coach-q" rows="3" style="width:100%;margin-bottom:8px">I missed assignment 7 yesterday, can I turn it in late?</textarea><button class="btn sec" id="btn-coach">Ask Study Coach</button><div id="coach-msg" class="notice"></div>' +
+      '<h3 style="margin-top:14px">Adaptive Mastery Check (NCLEX / Dosage)</h3><div class="row"><select id="qz-ans"><option value="1,1,1,1">4/4 Correct (100% Mastery)</option><option value="1,0,1,0">2/4 Correct (50% -> Unlock Remediation)</option></select><button class="btn" id="btn-quiz">Score Quiz</button></div><div id="qz-msg" class="notice"></div></div></div>';
   }
 
   if (app === 'advising' && page === 'caseload') {
@@ -343,10 +344,11 @@ async function render() {
   }
 
   if (app === 'faculty' && page === 'shells') {
-    const [vars, cat, lms] = await Promise.all([
+    const [vars, cat, lms, props] = await Promise.all([
       api('/api/bench/variants?course=NUR-201'),
       api('/api/canon/catalog'),
       api('/api/lms/course?course=NUR-201'),
+      api('/api/curriculum/proposals'),
     ]);
     el.innerHTML =
       '<div class="page-head"><div><h1>Course Shells, Curriculum Canon &amp; Submissions</h1><p>' + (cat.courses?.length || 0) + ' locked Canon courses driving Catalog, Schedule &amp; LMS</p></div></div>' +
@@ -355,7 +357,10 @@ async function render() {
       (cat.courses || []).map(c => '<tr><td><strong>' + esc(c.course_id) + '</strong></td><td>' + esc(c.title) + '</td><td>' + c.credits + '</td><td>' + c.clinical_hours + 'h</td><td>' + esc(c.outcomes?.[0]?.statement || 'Outcome locked') + ' <span class="pill blue">' + esc(c.outcomes?.[0]?.bloom_level || 'Analyze') + '</span></td></tr>').join('') +
       '</tbody></table><div class="row" style="margin-top:12px"><select id="al-lvl"><option value="Remember">Remember (Low-Level Recall)</option><option value="Evaluate">Evaluate (Clinical Mastery)</option></select><button class="btn sec" id="btn-align">Check Constructive Alignment</button></div><div id="al-msg" class="notice"></div></div>' +
       '<div class="card"><h2>Student Coursework Grading Queue (NUR-201)</h2>' +
-      (lms.submissions.length ? '<table><thead><tr><th>Student</th><th>Module</th><th>Response</th><th>Status</th><th>Grade</th></tr></thead><tbody>' + lms.submissions.map(s => '<tr><td><code>' + esc(s.student_id) + '</code></td><td>' + esc(s.module_id) + '</td><td>' + esc(s.submission_text.slice(0,80)) + '</td><td><span class="pill blue">' + esc(s.status) + '</span></td><td><div class="row"><input data-sub-sc="' + esc(s.submission_id) + '" type="number" value="' + (s.score ?? 94) + '" style="width:66px"><button class="btn sm" data-grade-sub="' + esc(s.submission_id) + '">Save Score</button></div></td></tr>').join('') + '</tbody></table><div id="lms-g-msg" class="notice"></div>' : '<p style="color:var(--muted)">No student submissions queued yet.</p>') + '</div>';
+      (lms.submissions.length ? '<table><thead><tr><th>Student</th><th>Module</th><th>Response</th><th>Status</th><th>Grade</th></tr></thead><tbody>' + lms.submissions.map(s => '<tr><td><code>' + esc(s.student_id) + '</code></td><td>' + esc(s.module_id) + '</td><td>' + esc(s.submission_text.slice(0,80)) + '</td><td><span class="pill blue">' + esc(s.status) + '</span></td><td><div class="row"><input data-sub-sc="' + esc(s.submission_id) + '" type="number" value="' + (s.score ?? 94) + '" style="width:66px"><button class="btn sm" data-grade-sub="' + esc(s.submission_id) + '">Save Score</button></div></td></tr>').join('') + '</tbody></table><div id="lms-g-msg" class="notice"></div>' : '<p style="color:var(--muted)">No student submissions queued yet.</p>') + '</div>' +
+      '<div class="card"><h2>Curriculum Governance &amp; Senate Quorum (Drives Catalog &amp; Schedule)</h2>' +
+      '<div class="row" style="margin-bottom:10px"><input id="cur-code" value="NUR-230" style="width:92px"><input id="cur-title" value="Maternal & Newborn Nursing" style="flex:1;min-width:180px"><input id="cur-pre" value="NUR-101" style="width:92px"><button class="btn" id="btn-cur-prop">Propose Course</button></div><div id="cur-msg" class="notice"></div>' +
+      (props.proposals.length ? '<table style="margin-top:10px"><thead><tr><th>Course</th><th>Title</th><th>Prereq</th><th>Stage</th><th>Action</th></tr></thead><tbody>' + props.proposals.map(p => '<tr><td><strong>' + esc(p.course_code) + '</strong></td><td>' + esc(p.title) + '</td><td>' + esc(p.prereq_code || 'None') + '</td><td><span class="pill blue">' + esc(p.stage) + '</span></td><td>' + (p.stage==='docketed'?'<button class="btn sm" data-ratify="' + esc(p.proposal_id) + '">Ratify (4–1 Quorum)</button>':'Propagated') + '</td></tr>').join('') + '</tbody></table>' : '') + '</div>';
   }
 
   if (app === 'faculty' && page === 'grading') {
@@ -394,11 +399,13 @@ async function render() {
   }
 
   if (app === 'finance' && page === 'titleiv') {
+    const cpos = await api('/api/finaid/cpos?student=' + encodeURIComponent(sid));
     el.innerHTML =
-      '<div class="page-head"><div><h1>Title IV SAP &amp; R2T4</h1><p>Federal Satisfactory Academic Progress and Return of Title IV Funds</p></div></div>' +
+      '<div class="page-head"><div><h1>Title IV SAP, CPoS, Direct Loans &amp; R2T4</h1><p>CPoS Eligible Credits: ' + cpos.eligible_credits + ' cr (' + esc(cpos.pell_intensity) + ') · Out-of-Program: ' + cpos.ineligible_credits + ' cr</p></div></div>' +
       '<div class="grid2">' +
       '<div class="card"><h2>SAP 3-Check</h2><div class="row"><input id="sap-gpa" type="number" step="0.1" value="1.85" style="width:74px"><input id="sap-att" type="number" value="24" style="width:70px"><input id="sap-ear" type="number" value="18" style="width:70px"><button class="btn" id="btn-sap">Evaluate</button></div><div id="sap-msg" class="notice"></div></div>' +
-      '<div class="card"><h2>R2T4 Return</h2><div class="row"><input id="r2-days" type="number" value="30" style="width:68px"><input id="r2-term" type="number" value="100" style="width:68px"><input id="r2-aid" type="number" value="3000" style="width:82px"><button class="btn" id="btn-r2t4">Calculate</button></div><div id="r2-msg" class="notice"></div></div></div>';
+      '<div class="card"><h2>R2T4 Return</h2><div class="row"><input id="r2-days" type="number" value="30" style="width:68px"><input id="r2-term" type="number" value="100" style="width:68px"><input id="r2-aid" type="number" value="3000" style="width:82px"><button class="btn" id="btn-r2t4">Calculate</button></div><div id="r2-msg" class="notice"></div></div></div>' +
+      '<div class="card"><h2>Direct Loan Origination &amp; COD/G5 Reconciliation</h2><div class="row"><select id="dl-type"><option value="subsidized">Direct Subsidized</option><option value="unsubsidized">Direct Unsubsidized</option></select><input id="dl-amt" type="number" value="3500" style="width:92px"><button class="btn" id="btn-dl">Originate Loan</button></div><div id="dl-msg" class="notice"></div></div>';
   }
 
   if (app === 'finance' && page === 'purchasing') {
@@ -789,6 +796,38 @@ document.addEventListener('click', async (e) => {
       await render();
       const el = document.getElementById('poq-msg');
       el.className = r.paid ? 'notice ok' : 'notice warn';
+      el.textContent = r.reason;
+    }
+    if (e.target.id === 'btn-quiz') {
+      const items = document.getElementById('qz-ans').value.split(',').map(x => x === '1');
+      const r = await api('/api/lms/quiz', { course_id:'NUR-201', student_id: stuId(), correct_items: items });
+      await refreshMeta();
+      const el = document.getElementById('qz-msg');
+      el.className = r.passed ? 'notice ok' : 'notice warn';
+      el.textContent = 'Score: ' + r.score_pct + '% · ' + (r.passed ? 'Next module unlocked.' : r.remediation_micro_lesson + (r.early_alert_triggered ? ' (Advising alerted)' : ''));
+    }
+    if (e.target.id === 'btn-cur-prop') {
+      const r = await api('/api/curriculum/propose', { course_code: document.getElementById('cur-code').value, title: document.getElementById('cur-title').value, credits:4, prereq_code: document.getElementById('cur-pre').value || null, bloom_level:'Evaluate' });
+      await refreshMeta();
+      await render();
+      const el = document.getElementById('cur-msg');
+      el.className = r.docketed ? 'notice ok' : 'notice warn';
+      el.textContent = r.docketed ? 'Proposal ' + r.proposal_id + ' docketed.' : r.reason;
+    }
+    const rat = e.target.closest('[data-ratify]');
+    if (rat) {
+      const r = await api('/api/curriculum/ratify', { proposal_id: rat.dataset.ratify, votes_for:4, votes_against:1 });
+      await refreshMeta();
+      await render();
+      const el = document.getElementById('cur-msg');
+      el.className = r.ratified ? 'notice ok' : 'notice warn';
+      el.textContent = r.reason;
+    }
+    if (e.target.id === 'btn-dl') {
+      const r = await api('/api/finaid/loan', { student_id: stuId(), loan_type: document.getElementById('dl-type').value, amount_cents: Math.round(Number(document.getElementById('dl-amt').value)*100), grade_level:2 });
+      await refreshMeta();
+      const el = document.getElementById('dl-msg');
+      el.className = r.originated ? 'notice ok' : 'notice warn';
       el.textContent = r.reason;
     }
   } catch (err) {
