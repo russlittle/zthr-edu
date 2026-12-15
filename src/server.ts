@@ -36,6 +36,17 @@ import { advanceReferralStatus, approveCourseSubstitution, createClosedLoopRefer
 import { createInstallmentPaymentPlan, generate1098TStatement, packageFinancialAidFromIsir } from './finaid_packaging_1098t.ts';
 import { runBiweeklyPayroll, verifyHlcFacultyCredential, type FacultyCredentialCheck } from './hr_credentialing_payroll.ts';
 import { evaluateStandingAndConferral, generateNscVerificationExport, postDepartmentalChargeback, runCensusNonAttendancePurge } from './registrar_census_graduation.ts';
+import { createScheduleSection, listPurchaseOrders, manageStudentHold, queryAuditLedger } from './admin_controls.ts';
+import { getCourseModulesAndSubmissions, gradeCourseSubmission, submitCourseAssignment } from './course_content.ts';
+import {
+  approveSapAppeal,
+  computeStopOutRisk,
+  get250FeatureManifest,
+  issueRegistrationOverride,
+  issueTitleIvCreditBalanceRefund,
+  rollForwardTermSchedule,
+  runCurriculumImpactAnalysis,
+} from './parity_core_ops.ts';
 import { HTML } from './ui.ts';
 
 const core = createSeededNursingCollege(
@@ -97,6 +108,14 @@ export function createEduServer(port = Number(process.env['PORT'] || 3080)) {
     if (url.pathname === '/api/registrar/nsc') {
       return json(200, { records: generateNscVerificationExport(core, url.searchParams.get('term') || '2026FA') });
     }
+    if (url.pathname === '/api/admin/pos') return json(200, { purchase_orders: listPurchaseOrders(core) });
+    if (url.pathname === '/api/admin/ledger') return json(200, { entries: queryAuditLedger(core, 40) });
+    if (url.pathname === '/api/lms/course') {
+      return json(200, getCourseModulesAndSubmissions(core, url.searchParams.get('course') || 'NUR-201', url.searchParams.get('student') || undefined));
+    }
+    if (url.pathname === '/api/parity/250') return json(200, get250FeatureManifest());
+    if (url.pathname === '/api/advising/risk') return json(200, computeStopOutRisk(core, url.searchParams.get('student') || 'stu:1001'));
+    if (url.pathname === '/api/canon/impact') return json(200, runCurriculumImpactAnalysis(core, url.searchParams.get('course') || 'NUR-201'));
     if (url.pathname === '/api/work/portfolio') return json(200, getPortfolioSummary(core));
     if (url.pathname === '/api/canon/catalog') return json(200, generateCatalogFromCanon(core));
     if (url.pathname === '/api/evidence/defense') {
@@ -529,6 +548,80 @@ export function createEduServer(port = Number(process.env['PORT'] || 3080)) {
             unit_id: String(body['unit_id'] || 'DEPT-NURSING'),
           })
         );
+      }
+      if (url.pathname === '/api/admin/section') {
+        return json(
+          200,
+          createScheduleSection(core, COMMITTEE_CTX, {
+            crn: String(body['crn'] || '41299'),
+            term: String(body['term'] || '2026FA'),
+            course_code: String(body['course_code'] || 'NUR-215'),
+            section_no: String(body['section_no'] || '01'),
+            title: String(body['title'] || 'Pediatric Nursing Clinical'),
+            modality: (String(body['modality'] || 'credit') as 'credit' | 'continuing_ed' | 'ceu_clock_hour' | 'workforce_apprenticeship'),
+            instr_method: String(body['instr_method'] || 'CLI'),
+            credits: Number(body['credits'] ?? 4),
+            contact_hours: Number(body['contact_hours'] ?? 8),
+            days_times: String(body['days_times'] || 'MW 08:00-12:00'),
+            room: String(body['room'] || 'HS-220'),
+            campus: String(body['campus'] || 'Main Campus'),
+            instructor: String(body['instructor'] || 'Prof. Okafor'),
+            prereq_code: body['prereq_code'] ? String(body['prereq_code']) : null,
+            capacity: Number(body['capacity'] ?? 12),
+          })
+        );
+      }
+      if (url.pathname === '/api/admin/hold') {
+        return json(
+          200,
+          manageStudentHold(core, ADVISOR_CTX, {
+            student_id: String(body['student_id'] || 'stu:1001'),
+            action: (String(body['action'] || 'clear') as 'place' | 'clear'),
+            hold_code: String(body['hold_code'] || 'HOLD_ADV_SAP'),
+            reason: String(body['reason'] || 'Admin hold update'),
+          })
+        );
+      }
+      if (url.pathname === '/api/lms/submit') {
+        return json(
+          200,
+          submitCourseAssignment(core, ADVISOR_CTX, {
+            course_id: String(body['course_id'] || 'NUR-201'),
+            module_id: String(body['module_id'] || 'mod:nur201-w1'),
+            student_id: String(body['student_id'] || 'stu:1001'),
+            submission_text: String(body['submission_text'] || ''),
+          })
+        );
+      }
+      if (url.pathname === '/api/lms/grade') {
+        return json(
+          200,
+          gradeCourseSubmission(core, FACULTY_CTX, {
+            submission_id: String(body['submission_id'] || ''),
+            score: Number(body['score'] ?? 95),
+            feedback: String(body['feedback'] || 'Meets clinical standard'),
+          })
+        );
+      }
+      if (url.pathname === '/api/admin/roll-forward') {
+        return json(200, rollForwardTermSchedule(core, COMMITTEE_CTX, String(body['from_term'] || '2026FA'), String(body['to_term'] || '2027SP')));
+      }
+      if (url.pathname === '/api/registrar/override') {
+        return json(
+          200,
+          issueRegistrationOverride(core, ADVISOR_CTX, {
+            student_id: String(body['student_id'] || 'stu:1002'),
+            crn: String(body['crn'] || '41201'),
+            override_type: (String(body['override_type'] || 'prereq') as 'prereq' | 'capacity' | 'overload'),
+            rationale: String(body['rationale'] || 'Advisor/Dean Override'),
+          })
+        );
+      }
+      if (url.pathname === '/api/finaid/sap-appeal') {
+        return json(200, approveSapAppeal(core, ADVISOR_CTX, String(body['student_id'] || 'stu:1003')));
+      }
+      if (url.pathname === '/api/bursar/refund') {
+        return json(200, issueTitleIvCreditBalanceRefund(core, ADVISOR_CTX, String(body['student_id'] || 'stu:1001')));
       }
     }
     json(404, { error: 'Not found' });

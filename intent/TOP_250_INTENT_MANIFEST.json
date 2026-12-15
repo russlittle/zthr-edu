@@ -1,0 +1,3299 @@
+{
+  "schema": "zthr.edu.parity250/1",
+  "total_features": 250,
+  "features": [
+    {
+      "id": 1,
+      "tier": "6/6",
+      "name": "Unified Person Bio/Demo Record",
+      "description": "Master person entity storing legal/preferred name, DOB, SSN/TIN, gender, ethnicity, citizenship, and contact history across roles.",
+      "parent_intent": "root:intent:zthr-edu:dual-enrollment",
+      "bound_blocks": [
+        "audit",
+        "validate"
+      ],
+      "default_to_success": "Deterministic rule-gated default keeps learner/institution compliant without manual reconciliation"
+    },
+    {
+      "id": 2,
+      "tier": "6/6",
+      "name": "Institutional Student ID Generation",
+      "description": "Automatic unique ID assignment (`A00...` / `000...`) with barcode/SSO/LMS key mapping.",
+      "parent_intent": "root:intent:zthr-edu:dual-enrollment",
+      "bound_blocks": [
+        "audit",
+        "validate",
+        "rbac"
+      ],
+      "default_to_success": "Deterministic rule-gated default keeps learner/institution compliant without manual reconciliation"
+    },
+    {
+      "id": 3,
+      "tier": "6/6",
+      "name": "Duplicate Person Matching & Merge",
+      "description": "Probabilistic matching on name/DOB/SSN/email to prevent duplicate records and merge split histories safely.",
+      "parent_intent": "root:intent:zthr-edu:dual-enrollment",
+      "bound_blocks": [
+        "audit",
+        "validate",
+        "notify"
+      ],
+      "default_to_success": "Deterministic rule-gated default keeps learner/institution compliant without manual reconciliation"
+    },
+    {
+      "id": 4,
+      "tier": "6/6",
+      "name": "Multi-Term Application Intake",
+      "description": "Web admission applications supporting degree-seeking, non-degree, certificate, dual-enrollment, and returning applicants.",
+      "parent_intent": "root:intent:zthr-edu:dual-enrollment",
+      "bound_blocks": [
+        "audit",
+        "validate",
+        "costmeter",
+        "reports"
+      ],
+      "default_to_success": "Deterministic rule-gated default keeps learner/institution compliant without manual reconciliation"
+    },
+    {
+      "id": 5,
+      "tier": "6/6",
+      "name": "Application Fee & Waiver Processing",
+      "description": "Collects application fees or applies deterministic fee waivers (veteran, Pell-eligible, promo code) before submission.",
+      "parent_intent": "root:intent:zthr-edu:dual-enrollment",
+      "bound_blocks": [
+        "audit",
+        "validate",
+        "costmeter",
+        "reports"
+      ],
+      "default_to_success": "Deterministic rule-gated default keeps learner/institution compliant without manual reconciliation"
+    },
+    {
+      "id": 6,
+      "tier": "6/6",
+      "name": "Residency Classification Engine",
+      "description": "Determines In-District, Out-of-District, Out-of-State, and Reciprocity tuition tiers from address, duration, and tax/lease proof.",
+      "parent_intent": "root:intent:zthr-edu:dual-enrollment",
+      "bound_blocks": [
+        "audit",
+        "validate",
+        "costmeter"
+      ],
+      "default_to_success": "Deterministic rule-gated default keeps learner/institution compliant without manual reconciliation"
+    },
+    {
+      "id": 7,
+      "tier": "6/6",
+      "name": "Residency Reclassification & Appeals",
+      "description": "Tracks petitions and supporting documentation to update residency effective for a target term.",
+      "parent_intent": "root:intent:zthr-edu:dual-enrollment",
+      "bound_blocks": [
+        "audit",
+        "validate",
+        "workflow",
+        "costmeter"
+      ],
+      "default_to_success": "Deterministic rule-gated default keeps learner/institution compliant without manual reconciliation"
+    },
+    {
+      "id": 8,
+      "tier": "6/6",
+      "name": "Supplemental Admission Checklists",
+      "description": "Dynamic per-program requirement lists (HS transcript, immunization, background check, essay) with missing-item alerts.",
+      "parent_intent": "root:intent:zthr-edu:dual-enrollment",
+      "bound_blocks": [
+        "audit",
+        "validate",
+        "reports",
+        "notify"
+      ],
+      "default_to_success": "Deterministic rule-gated default keeps learner/institution compliant without manual reconciliation"
+    },
+    {
+      "id": 9,
+      "tier": "6/6",
+      "name": "Automated Admit Decision Rules",
+      "description": "Rule engine for open-access auto-admit vs. selective allied-health hold/review queues.",
+      "parent_intent": "root:intent:zthr-edu:dual-enrollment",
+      "bound_blocks": [
+        "audit",
+        "validate",
+        "rbac",
+        "workflow"
+      ],
+      "default_to_success": "Deterministic rule-gated default keeps learner/institution compliant without manual reconciliation"
+    },
+    {
+      "id": 10,
+      "tier": "6/6",
+      "name": "Selective Program Ranking / Points",
+      "description": "Scores competitive cohorts (e.g., Nursing, Dental Hygiene) using prerequisite GPA, TEAS/HESI scores, and residency weights.",
+      "parent_intent": "root:intent:zthr-edu:dual-enrollment",
+      "bound_blocks": [
+        "audit",
+        "validate",
+        "costmeter",
+        "reports"
+      ],
+      "default_to_success": "Deterministic rule-gated default keeps learner/institution compliant without manual reconciliation"
+    },
+    {
+      "id": 11,
+      "tier": "6/6",
+      "name": "Admission Deferral & Term Roll",
+      "description": "Moves an admitted applicant's start term forward without re-entering biographical or checklist data.",
+      "parent_intent": "root:intent:zthr-edu:dual-enrollment",
+      "bound_blocks": [
+        "audit",
+        "validate",
+        "reports"
+      ],
+      "default_to_success": "Deterministic rule-gated default keeps learner/institution compliant without manual reconciliation"
+    },
+    {
+      "id": 12,
+      "tier": "6/6",
+      "name": "High School & Prior College Lookup",
+      "description": "Standardized CEEB/OPEID institution code tables for accurate transcript and feeder-school tracking.",
+      "parent_intent": "root:intent:zthr-edu:dual-enrollment",
+      "bound_blocks": [
+        "audit",
+        "validate",
+        "costmeter",
+        "reports",
+        "search"
+      ],
+      "default_to_success": "Deterministic rule-gated default keeps learner/institution compliant without manual reconciliation"
+    },
+    {
+      "id": 13,
+      "tier": "6/6",
+      "name": "Placement Test Score Ingestion",
+      "description": "Imports ACT, SAT, ACCUPLACER, ALEKS, and TOEFL/IELTS scores with expiration-date rules.",
+      "parent_intent": "root:intent:zthr-edu:dual-enrollment",
+      "bound_blocks": [
+        "audit",
+        "validate",
+        "costmeter"
+      ],
+      "default_to_success": "Deterministic rule-gated default keeps learner/institution compliant without manual reconciliation"
+    },
+    {
+      "id": 14,
+      "tier": "6/6",
+      "name": "Multiple Measures Placement Rules",
+      "description": "Places students into gateway Math/English using HS GPA + coursework rather than single high-stakes tests.",
+      "parent_intent": "root:intent:zthr-edu:dual-enrollment",
+      "bound_blocks": [
+        "audit",
+        "validate",
+        "costmeter"
+      ],
+      "default_to_success": "Deterministic rule-gated default keeps learner/institution compliant without manual reconciliation"
+    },
+    {
+      "id": 15,
+      "tier": "6/6",
+      "name": "Transfer Credit Equivalency Tables",
+      "description": "Maps external institution courses (`BIOL-1113`) to internal equivalents (`BIO-151`) with effective dates.",
+      "parent_intent": "root:intent:zthr-edu:dual-enrollment",
+      "bound_blocks": [
+        "audit",
+        "validate"
+      ],
+      "default_to_success": "Deterministic rule-gated default keeps learner/institution compliant without manual reconciliation"
+    },
+    {
+      "id": 16,
+      "tier": "6/6",
+      "name": "Transfer Credit Evaluation & Posting",
+      "description": "Evaluates incoming transcripts, enforces minimum grade (`C` or better), and posts non-GPA transfer (`TR`/`P`) credits.",
+      "parent_intent": "root:intent:zthr-edu:dual-enrollment",
+      "bound_blocks": [
+        "audit",
+        "validate",
+        "costmeter",
+        "reports"
+      ],
+      "default_to_success": "Deterministic rule-gated default keeps learner/institution compliant without manual reconciliation"
+    },
+    {
+      "id": 17,
+      "tier": "6/6",
+      "name": "Credit for Prior Learning (CPL/PLA)",
+      "description": "Evaluates military JST, AP/IB/CLEP, industry certifications, and portfolio assessments for degree credit.",
+      "parent_intent": "root:intent:zthr-edu:dual-enrollment",
+      "bound_blocks": [
+        "audit",
+        "validate",
+        "costmeter"
+      ],
+      "default_to_success": "Deterministic rule-gated default keeps learner/institution compliant without manual reconciliation"
+    },
+    {
+      "id": 18,
+      "tier": "6/6",
+      "name": "Readmission / Stop-Out Reactivation",
+      "description": "Re-activates returning students after 1+ year absence while updating catalog year and residency checks.",
+      "parent_intent": "root:intent:zthr-edu:dual-enrollment",
+      "bound_blocks": [
+        "audit",
+        "validate",
+        "reports",
+        "search"
+      ],
+      "default_to_success": "Deterministic rule-gated default keeps learner/institution compliant without manual reconciliation"
+    },
+    {
+      "id": 19,
+      "tier": "6/6",
+      "name": "Emergency Contact & Proxy Access",
+      "description": "Stores emergency contacts and FERPA-authorized parent/third-party portal delegates with granular view scopes.",
+      "parent_intent": "root:intent:zthr-edu:dual-enrollment",
+      "bound_blocks": [
+        "audit",
+        "validate",
+        "rbac",
+        "costmeter"
+      ],
+      "default_to_success": "Deterministic rule-gated default keeps learner/institution compliant without manual reconciliation"
+    },
+    {
+      "id": 20,
+      "tier": "6/6",
+      "name": "FERPA Directory Opt-Out Flag",
+      "description": "Suppresses directory information from public lookups, rosters, and commencement programs when flagged.",
+      "parent_intent": "root:intent:zthr-edu:dual-enrollment",
+      "bound_blocks": [
+        "audit",
+        "validate",
+        "rbac",
+        "search"
+      ],
+      "default_to_success": "Deterministic rule-gated default keeps learner/institution compliant without manual reconciliation"
+    },
+    {
+      "id": 21,
+      "tier": "6/6",
+      "name": "Veteran & Military Benefit Coding",
+      "description": "Tracks GI Bill chapter (`Ch. 33`, `31`, `35`), active duty, and yellow-ribbon eligibility for VA certifying officials.",
+      "parent_intent": "root:intent:zthr-edu:dual-enrollment",
+      "bound_blocks": [
+        "audit",
+        "validate"
+      ],
+      "default_to_success": "Deterministic rule-gated default keeps learner/institution compliant without manual reconciliation"
+    },
+    {
+      "id": 22,
+      "tier": "6/6",
+      "name": "International Student Visa & SEVIS",
+      "description": "Tracks F-1/J-1 visa status, I-20 dates, full-time enrollment compliance, and SEVIS reporting exports.",
+      "parent_intent": "root:intent:zthr-edu:dual-enrollment",
+      "bound_blocks": [
+        "audit",
+        "validate",
+        "costmeter",
+        "booking",
+        "reports"
+      ],
+      "default_to_success": "Deterministic rule-gated default keeps learner/institution compliant without manual reconciliation"
+    },
+    {
+      "id": 23,
+      "tier": "6/6",
+      "name": "Prospect / Inquiry CRM Capture",
+      "description": "Captures campus visit, web inquiry, and recruitment fair leads with automated counselor assignment.",
+      "parent_intent": "root:intent:zthr-edu:dual-enrollment",
+      "bound_blocks": [
+        "audit",
+        "validate"
+      ],
+      "default_to_success": "Deterministic rule-gated default keeps learner/institution compliant without manual reconciliation"
+    },
+    {
+      "id": 24,
+      "tier": "6/6",
+      "name": "Admissions Funnel Analytics",
+      "description": "Tracks Inquiry -> Applicant -> Admitted -> Deposited -> Enrolled yield and summer-melt cohorts.",
+      "parent_intent": "root:intent:zthr-edu:dual-enrollment",
+      "bound_blocks": [
+        "audit",
+        "validate",
+        "costmeter",
+        "reports"
+      ],
+      "default_to_success": "Deterministic rule-gated default keeps learner/institution compliant without manual reconciliation"
+    },
+    {
+      "id": 25,
+      "tier": "6/6",
+      "name": "Dual-Enrollment / HS CCP Intake",
+      "description": "Manages minor high school learners with school district, counselor sign-off, and state credit-cap tracking.",
+      "parent_intent": "root:intent:zthr-edu:dual-enrollment",
+      "bound_blocks": [
+        "audit",
+        "validate"
+      ],
+      "default_to_success": "Deterministic rule-gated default keeps learner/institution compliant without manual reconciliation"
+    },
+    {
+      "id": 26,
+      "tier": "6/6",
+      "name": "Academic Calendar & Term Setup",
+      "description": "Defines academic years, terms (`2026FA`), parts-of-term (`16-wk`, `8-wk1`, `8-wk2`), and census/grade deadlines.",
+      "parent_intent": "root:intent:zthr-edu:canon-curriculum-governance",
+      "bound_blocks": [
+        "audit",
+        "validate",
+        "booking"
+      ],
+      "default_to_success": "Deterministic rule-gated default keeps learner/institution compliant without manual reconciliation"
+    },
+    {
+      "id": 27,
+      "tier": "6/6",
+      "name": "Subject & Course Inventory Master",
+      "description": "Stores subject codes, course numbers, titles, credit/contact hours, CIP codes, and repeatability limits.",
+      "parent_intent": "root:intent:zthr-edu:canon-curriculum-governance",
+      "bound_blocks": [
+        "audit",
+        "validate"
+      ],
+      "default_to_success": "Deterministic rule-gated default keeps learner/institution compliant without manual reconciliation"
+    },
+    {
+      "id": 28,
+      "tier": "6/6",
+      "name": "Course Description & Outcomes",
+      "description": "Versioned catalog descriptions, institutional/program learning outcomes, and Bloom taxonomy alignment.",
+      "parent_intent": "root:intent:zthr-edu:canon-curriculum-governance",
+      "bound_blocks": [
+        "audit",
+        "validate",
+        "costmeter",
+        "search"
+      ],
+      "default_to_success": "Deterministic rule-gated default keeps learner/institution compliant without manual reconciliation"
+    },
+    {
+      "id": 29,
+      "tier": "6/6",
+      "name": "Instructional Method Codes",
+      "description": "Defines `LEC`, `LAB`, `CLI`, `ONL`, `HYB`, `OJT`, and `CEU` delivery modes with contact-hour ratios.",
+      "parent_intent": "root:intent:zthr-edu:canon-curriculum-governance",
+      "bound_blocks": [
+        "audit",
+        "validate"
+      ],
+      "default_to_success": "Deterministic rule-gated default keeps learner/institution compliant without manual reconciliation"
+    },
+    {
+      "id": 30,
+      "tier": "6/6",
+      "name": "Boolean Prerequisite Rules",
+      "description": "Enforces compound prerequisite expressions (`(BIO-151 AND MTH-118) OR Placement >= 3`) with minimum grade thresholds.",
+      "parent_intent": "root:intent:zthr-edu:canon-curriculum-governance",
+      "bound_blocks": [
+        "audit",
+        "validate",
+        "rbac",
+        "costmeter"
+      ],
+      "default_to_success": "Deterministic rule-gated default keeps learner/institution compliant without manual reconciliation"
+    },
+    {
+      "id": 31,
+      "tier": "6/6",
+      "name": "Corequisite & Linked-Course Rules",
+      "description": "Requires simultaneous enrollment in paired lecture/lab or co-requisite developmental support courses.",
+      "parent_intent": "root:intent:zthr-edu:canon-curriculum-governance",
+      "bound_blocks": [
+        "audit",
+        "validate",
+        "costmeter"
+      ],
+      "default_to_success": "Deterministic rule-gated default keeps learner/institution compliant without manual reconciliation"
+    },
+    {
+      "id": 32,
+      "tier": "6/6",
+      "name": "Course Restriction Rules",
+      "description": "Restricts registration by major, class standing, cohort, campus, or instructor permission.",
+      "parent_intent": "root:intent:zthr-edu:canon-curriculum-governance",
+      "bound_blocks": [
+        "audit",
+        "validate",
+        "reports"
+      ],
+      "default_to_success": "Deterministic rule-gated default keeps learner/institution compliant without manual reconciliation"
+    },
+    {
+      "id": 33,
+      "tier": "6/6",
+      "name": "Special Course & Lab Fee Rules",
+      "description": "Attaches per-course or per-credit lab, clinical, insurance, and malpractice fees automatically at registration.",
+      "parent_intent": "root:intent:zthr-edu:canon-curriculum-governance",
+      "bound_blocks": [
+        "audit",
+        "validate",
+        "costmeter",
+        "booking"
+      ],
+      "default_to_success": "Deterministic rule-gated default keeps learner/institution compliant without manual reconciliation"
+    },
+    {
+      "id": 34,
+      "tier": "6/6",
+      "name": "Program / Degree / Certificate Master",
+      "description": "Defines AAS, AA, AS, Certificate, and Micro-Credential structures with CIP/HEGIS codes and total credit rules.",
+      "parent_intent": "root:intent:zthr-edu:canon-curriculum-governance",
+      "bound_blocks": [
+        "audit",
+        "validate"
+      ],
+      "default_to_success": "Deterministic rule-gated default keeps learner/institution compliant without manual reconciliation"
+    },
+    {
+      "id": 35,
+      "tier": "6/6",
+      "name": "Catalog Year Versioning",
+      "description": "Locks continuing students to their entry-term degree requirements while allowing new students updated curricula.",
+      "parent_intent": "root:intent:zthr-edu:canon-curriculum-governance",
+      "bound_blocks": [
+        "audit",
+        "validate",
+        "search"
+      ],
+      "default_to_success": "Deterministic rule-gated default keeps learner/institution compliant without manual reconciliation"
+    },
+    {
+      "id": 36,
+      "tier": "6/6",
+      "name": "Effective-Term Course Dating",
+      "description": "Controls when courses become active or inactive/retired without breaking historical transcripts.",
+      "parent_intent": "root:intent:zthr-edu:canon-curriculum-governance",
+      "bound_blocks": [
+        "audit",
+        "validate",
+        "reports"
+      ],
+      "default_to_success": "Deterministic rule-gated default keeps learner/institution compliant without manual reconciliation"
+    },
+    {
+      "id": 37,
+      "tier": "6/6",
+      "name": "Cross-Listed Course Equivalence",
+      "description": "Links equivalent courses across departments (e.g., `PSY-210` / `SOC-210`) sharing seats and degree credit.",
+      "parent_intent": "root:intent:zthr-edu:canon-curriculum-governance",
+      "bound_blocks": [
+        "audit",
+        "validate"
+      ],
+      "default_to_success": "Deterministic rule-gated default keeps learner/institution compliant without manual reconciliation"
+    },
+    {
+      "id": 38,
+      "tier": "6/6",
+      "name": "Transfer Guarantee / State Tagging",
+      "description": "Tags courses with state transfer module codes (`OT36`, `TAG`, `IAI`) for automated statewide articulation.",
+      "parent_intent": "root:intent:zthr-edu:canon-curriculum-governance",
+      "bound_blocks": [
+        "audit",
+        "validate"
+      ],
+      "default_to_success": "Deterministic rule-gated default keeps learner/institution compliant without manual reconciliation"
+    },
+    {
+      "id": 39,
+      "tier": "6/6",
+      "name": "Curriculum Proposal Workflow",
+      "description": "Routes new courses/revisions through Faculty -> Chair -> Curriculum Committee -> Senate -> Provost -> Catalog.",
+      "parent_intent": "root:intent:zthr-edu:canon-curriculum-governance",
+      "bound_blocks": [
+        "audit",
+        "validate",
+        "workflow",
+        "costmeter",
+        "search"
+      ],
+      "default_to_success": "Deterministic rule-gated default keeps learner/institution compliant without manual reconciliation"
+    },
+    {
+      "id": 40,
+      "tier": "6/6",
+      "name": "Curriculum Impact Analysis",
+      "description": "Identifies every degree, prerequisite chain, and schedule affected before modifying or retiring a course.",
+      "parent_intent": "root:intent:zthr-edu:canon-curriculum-governance",
+      "bound_blocks": [
+        "audit",
+        "validate",
+        "workflow",
+        "booking"
+      ],
+      "default_to_success": "Deterministic rule-gated default keeps learner/institution compliant without manual reconciliation"
+    },
+    {
+      "id": 41,
+      "tier": "6/6",
+      "name": "Automated Catalog Publishing",
+      "description": "Generates web and PDF academic catalogs directly from approved curriculum records.",
+      "parent_intent": "root:intent:zthr-edu:canon-curriculum-governance",
+      "bound_blocks": [
+        "audit",
+        "validate",
+        "workflow",
+        "search"
+      ],
+      "default_to_success": "Deterministic rule-gated default keeps learner/institution compliant without manual reconciliation"
+    },
+    {
+      "id": 42,
+      "tier": "6/6",
+      "name": "Grading Mode Eligibility",
+      "description": "Configures which courses allow `Standard A-F`, `Pass/Fail`, `Audit`, or `CEU Satisfactory`.",
+      "parent_intent": "root:intent:zthr-edu:canon-curriculum-governance",
+      "bound_blocks": [
+        "audit",
+        "validate"
+      ],
+      "default_to_success": "Deterministic rule-gated default keeps learner/institution compliant without manual reconciliation"
+    },
+    {
+      "id": 43,
+      "tier": "6/6",
+      "name": "Course Repeatability Rules",
+      "description": "Sets max repeats allowed and whether repeated attempts average or replace prior grades in GPA.",
+      "parent_intent": "root:intent:zthr-edu:canon-curriculum-governance",
+      "bound_blocks": [
+        "audit",
+        "validate"
+      ],
+      "default_to_success": "Deterministic rule-gated default keeps learner/institution compliant without manual reconciliation"
+    },
+    {
+      "id": 44,
+      "tier": "6/6",
+      "name": "Campus & Site Hierarchy",
+      "description": "Models main campus, satellite centers, high school sites, clinical hospitals, and online virtual campuses.",
+      "parent_intent": "root:intent:zthr-edu:canon-curriculum-governance",
+      "bound_blocks": [
+        "audit",
+        "validate",
+        "booking"
+      ],
+      "default_to_success": "Deterministic rule-gated default keeps learner/institution compliant without manual reconciliation"
+    },
+    {
+      "id": 45,
+      "tier": "6/6",
+      "name": "Division & Department Org Tree",
+      "description": "Maps academic divisions, departments, cost centers, and chair/dean approval hierarchies.",
+      "parent_intent": "root:intent:zthr-edu:canon-curriculum-governance",
+      "bound_blocks": [
+        "audit",
+        "validate",
+        "workflow"
+      ],
+      "default_to_success": "Deterministic rule-gated default keeps learner/institution compliant without manual reconciliation"
+    },
+    {
+      "id": 46,
+      "tier": "6/6",
+      "name": "Academic Honors & Dean's List Rules",
+      "description": "Configures term GPA and minimum credit-hour thresholds for Dean's List and Latin honors.",
+      "parent_intent": "root:intent:zthr-edu:canon-curriculum-governance",
+      "bound_blocks": [
+        "audit",
+        "validate",
+        "rbac"
+      ],
+      "default_to_success": "Deterministic rule-gated default keeps learner/institution compliant without manual reconciliation"
+    },
+    {
+      "id": 47,
+      "tier": "6/6",
+      "name": "Credit-Hour to Contact-Hour Rules",
+      "description": "Enforces state/accreditor lecture (`1:1`), lab (`2:1`/`3:1`), and clinical clock-hour compliance.",
+      "parent_intent": "root:intent:zthr-edu:canon-curriculum-governance",
+      "bound_blocks": [
+        "audit",
+        "validate",
+        "booking"
+      ],
+      "default_to_success": "Deterministic rule-gated default keeps learner/institution compliant without manual reconciliation"
+    },
+    {
+      "id": 48,
+      "tier": "6/6",
+      "name": "Program Teach-Out Tracking",
+      "description": "Tracks remaining enrolled students in sunsetted programs to ensure completion before closure.",
+      "parent_intent": "root:intent:zthr-edu:canon-curriculum-governance",
+      "bound_blocks": [
+        "audit",
+        "validate"
+      ],
+      "default_to_success": "Deterministic rule-gated default keeps learner/institution compliant without manual reconciliation"
+    },
+    {
+      "id": 49,
+      "tier": "6/6",
+      "name": "CRN / Section Schedule Builder",
+      "description": "Creates term-specific sections with CRN, section number, meeting days/times, capacity, and instructional method.",
+      "parent_intent": "root:intent:zthr-edu:clinical-and-space-ops",
+      "bound_blocks": [
+        "audit",
+        "validate",
+        "booking"
+      ],
+      "default_to_success": "Deterministic rule-gated default keeps learner/institution compliant without manual reconciliation"
+    },
+    {
+      "id": 50,
+      "tier": "6/6",
+      "name": "Term Schedule Roll-Forward",
+      "description": "Copies prior fall/spring schedule into a new term while clearing student counts and updating calendar dates.",
+      "parent_intent": "root:intent:zthr-edu:clinical-and-space-ops",
+      "bound_blocks": [
+        "audit",
+        "validate",
+        "booking"
+      ],
+      "default_to_success": "Deterministic rule-gated default keeps learner/institution compliant without manual reconciliation"
+    },
+    {
+      "id": 51,
+      "tier": "6/6",
+      "name": "Room & Building Inventory",
+      "description": "Tracks campus buildings, rooms, seat capacities, ADA accessibility, and installed lab/AV equipment.",
+      "parent_intent": "root:intent:zthr-edu:clinical-and-space-ops",
+      "bound_blocks": [
+        "audit",
+        "validate",
+        "booking"
+      ],
+      "default_to_success": "Deterministic rule-gated default keeps learner/institution compliant without manual reconciliation"
+    },
+    {
+      "id": 52,
+      "tier": "6/6",
+      "name": "Room Time-Conflict Detection",
+      "description": "Prevents double-booking a physical room across overlapping part-of-term date/time patterns.",
+      "parent_intent": "root:intent:zthr-edu:clinical-and-space-ops",
+      "bound_blocks": [
+        "audit",
+        "validate",
+        "booking"
+      ],
+      "default_to_success": "Deterministic rule-gated default keeps learner/institution compliant without manual reconciliation"
+    },
+    {
+      "id": 53,
+      "tier": "6/6",
+      "name": "Instructor Time-Conflict Check",
+      "description": "Prevents assigning one faculty member to two overlapping sections or impossible cross-campus commutes.",
+      "parent_intent": "root:intent:zthr-edu:clinical-and-space-ops",
+      "bound_blocks": [
+        "audit",
+        "validate",
+        "costmeter",
+        "booking"
+      ],
+      "default_to_success": "Deterministic rule-gated default keeps learner/institution compliant without manual reconciliation"
+    },
+    {
+      "id": 54,
+      "tier": "6/6",
+      "name": "Section Capacity & Reserve Seats",
+      "description": "Sets total max enrollment plus reserved seat quotas (e.g., 5 seats held for incoming nursing cohort).",
+      "parent_intent": "root:intent:zthr-edu:clinical-and-space-ops",
+      "bound_blocks": [
+        "audit",
+        "validate",
+        "reports"
+      ],
+      "default_to_success": "Deterministic rule-gated default keeps learner/institution compliant without manual reconciliation"
+    },
+    {
+      "id": 55,
+      "tier": "6/6",
+      "name": "Section Cross-Listing Seat Pool",
+      "description": "Shares one physical room capacity across multiple cross-listed course numbers.",
+      "parent_intent": "root:intent:zthr-edu:clinical-and-space-ops",
+      "bound_blocks": [
+        "audit",
+        "validate",
+        "costmeter",
+        "booking"
+      ],
+      "default_to_success": "Deterministic rule-gated default keeps learner/institution compliant without manual reconciliation"
+    },
+    {
+      "id": 56,
+      "tier": "6/6",
+      "name": "Linked Lecture + Lab Binding",
+      "description": "Pairs specific lecture CRNs with specific lab/recitation CRNs for mandatory co-registration.",
+      "parent_intent": "root:intent:zthr-edu:clinical-and-space-ops",
+      "bound_blocks": [
+        "audit",
+        "validate"
+      ],
+      "default_to_success": "Deterministic rule-gated default keeps learner/institution compliant without manual reconciliation"
+    },
+    {
+      "id": 57,
+      "tier": "6/6",
+      "name": "Waitlist Configuration & Queue",
+      "description": "Enables ordered waitlists per section with max waitlist cap and FIFO position tracking.",
+      "parent_intent": "root:intent:zthr-edu:clinical-and-space-ops",
+      "bound_blocks": [
+        "audit",
+        "validate",
+        "costmeter"
+      ],
+      "default_to_success": "Deterministic rule-gated default keeps learner/institution compliant without manual reconciliation"
+    },
+    {
+      "id": 58,
+      "tier": "6/6",
+      "name": "Section Cancellation & Merge Workflow",
+      "description": "Cancels low-enrollment sections, drops/notifies enrolled students, and logs reasons for Dean review.",
+      "parent_intent": "root:intent:zthr-edu:clinical-and-space-ops",
+      "bound_blocks": [
+        "audit",
+        "validate",
+        "workflow"
+      ],
+      "default_to_success": "Deterministic rule-gated default keeps learner/institution compliant without manual reconciliation"
+    },
+    {
+      "id": 59,
+      "tier": "6/6",
+      "name": "Course Attribute & ZTC Tagging",
+      "description": "Tags sections as Zero-Textbook-Cost (OER), Honors, Writing-Intensive, or Evening/Weekend for student search.",
+      "parent_intent": "root:intent:zthr-edu:clinical-and-space-ops",
+      "bound_blocks": [
+        "audit",
+        "validate",
+        "search"
+      ],
+      "default_to_success": "Deterministic rule-gated default keeps learner/institution compliant without manual reconciliation"
+    },
+    {
+      "id": 60,
+      "tier": "6/6",
+      "name": "Final Exam Schedule Matrix",
+      "description": "Assigns conflict-free final exam blocks and rooms based on standard lecture meeting patterns.",
+      "parent_intent": "root:intent:zthr-edu:clinical-and-space-ops",
+      "bound_blocks": [
+        "audit",
+        "validate",
+        "booking"
+      ],
+      "default_to_success": "Deterministic rule-gated default keeps learner/institution compliant without manual reconciliation"
+    },
+    {
+      "id": 61,
+      "tier": "6/6",
+      "name": "Non-Academic Event Room Booking",
+      "description": "Schedules campus events, orientations, and external rentals around academic class blocks.",
+      "parent_intent": "root:intent:zthr-edu:clinical-and-space-ops",
+      "bound_blocks": [
+        "audit",
+        "validate",
+        "booking"
+      ],
+      "default_to_success": "Deterministic rule-gated default keeps learner/institution compliant without manual reconciliation"
+    },
+    {
+      "id": 62,
+      "tier": "6/6",
+      "name": "Classroom Utilization Analytics",
+      "description": "Reports seat-fill %, room-hour utilization by day/time band, and bottleneck sections.",
+      "parent_intent": "root:intent:zthr-edu:clinical-and-space-ops",
+      "bound_blocks": [
+        "audit",
+        "validate",
+        "costmeter",
+        "booking",
+        "reports"
+      ],
+      "default_to_success": "Deterministic rule-gated default keeps learner/institution compliant without manual reconciliation"
+    },
+    {
+      "id": 63,
+      "tier": "6/6",
+      "name": "Instructor Assignment & % Split",
+      "description": "Assigns primary/co-instructors with load percentage split (`50%/50%`) and grade-entry permissions.",
+      "parent_intent": "root:intent:zthr-edu:clinical-and-space-ops",
+      "bound_blocks": [
+        "audit",
+        "validate",
+        "reports"
+      ],
+      "default_to_success": "Deterministic rule-gated default keeps learner/institution compliant without manual reconciliation"
+    },
+    {
+      "id": 64,
+      "tier": "6/6",
+      "name": "Clinical Site & Preceptor Tracking",
+      "description": "Binds clinical sections to external hospital/clinic sites with active MOU expiration and ratio caps.",
+      "parent_intent": "root:intent:zthr-edu:clinical-and-space-ops",
+      "bound_blocks": [
+        "audit",
+        "validate",
+        "booking"
+      ],
+      "default_to_success": "Deterministic rule-gated default keeps learner/institution compliant without manual reconciliation"
+    },
+    {
+      "id": 65,
+      "tier": "6/6",
+      "name": "Equipment-Matched Lab Scheduling",
+      "description": "Matches specialized courses (CNC, Simulation, BSL-2) exclusively to rooms carrying required hardware.",
+      "parent_intent": "root:intent:zthr-edu:clinical-and-space-ops",
+      "bound_blocks": [
+        "audit",
+        "validate",
+        "booking"
+      ],
+      "default_to_success": "Deterministic rule-gated default keeps learner/institution compliant without manual reconciliation"
+    },
+    {
+      "id": 66,
+      "tier": "6/6",
+      "name": "Registration Eligibility & Time-Tickets",
+      "description": "Controls when students can register based on earned credits, honors, veteran status, and term activation.",
+      "parent_intent": "root:intent:zthr-edu:registrar-integrity",
+      "bound_blocks": [
+        "audit",
+        "validate",
+        "booking"
+      ],
+      "default_to_success": "Deterministic rule-gated default keeps learner/institution compliant without manual reconciliation"
+    },
+    {
+      "id": 67,
+      "tier": "6/6",
+      "name": "Class Schedule Search & Browse",
+      "description": "Student-facing search by term, subject, modality, campus, days/times, instructor, and open seats.",
+      "parent_intent": "root:intent:zthr-edu:registrar-integrity",
+      "bound_blocks": [
+        "audit",
+        "validate",
+        "booking",
+        "search"
+      ],
+      "default_to_success": "Deterministic rule-gated default keeps learner/institution compliant without manual reconciliation"
+    },
+    {
+      "id": 68,
+      "tier": "6/6",
+      "name": "CRN Add / Drop Self-Service",
+      "description": "Real-time cart and CRN registration with instant validation of all academic and financial rules.",
+      "parent_intent": "root:intent:zthr-edu:registrar-integrity",
+      "bound_blocks": [
+        "audit",
+        "validate",
+        "booking"
+      ],
+      "default_to_success": "Deterministic rule-gated default keeps learner/institution compliant without manual reconciliation"
+    },
+    {
+      "id": 69,
+      "tier": "6/6",
+      "name": "Hold Management & Enforcement",
+      "description": "Places and clears registration, transcript, and diploma holds (Bursar, Advising, Immunization, Library, Conduct).",
+      "parent_intent": "root:intent:zthr-edu:registrar-integrity",
+      "bound_blocks": [
+        "audit",
+        "validate",
+        "rbac",
+        "reports"
+      ],
+      "default_to_success": "Deterministic rule-gated default keeps learner/institution compliant without manual reconciliation"
+    },
+    {
+      "id": 70,
+      "tier": "6/6",
+      "name": "Prerequisite & Corequisite Gate",
+      "description": "Blocks registration in real time unless required courses are completed or concurrently enrolled.",
+      "parent_intent": "root:intent:zthr-edu:registrar-integrity",
+      "bound_blocks": [
+        "audit",
+        "validate",
+        "booking"
+      ],
+      "default_to_success": "Deterministic rule-gated default keeps learner/institution compliant without manual reconciliation"
+    },
+    {
+      "id": 71,
+      "tier": "6/6",
+      "name": "Time-Conflict & Duplicate Gate",
+      "description": "Blocks overlapping meeting times and duplicate enrollment in the same course in one term.",
+      "parent_intent": "root:intent:zthr-edu:registrar-integrity",
+      "bound_blocks": [
+        "audit",
+        "validate",
+        "booking"
+      ],
+      "default_to_success": "Deterministic rule-gated default keeps learner/institution compliant without manual reconciliation"
+    },
+    {
+      "id": 72,
+      "tier": "6/6",
+      "name": "Max Credit Overload Gate",
+      "description": "Enforces term credit-hour caps (e.g., 18 cr) unless an advisor/dean overload override is recorded.",
+      "parent_intent": "root:intent:zthr-edu:registrar-integrity",
+      "bound_blocks": [
+        "audit",
+        "validate",
+        "workflow"
+      ],
+      "default_to_success": "Deterministic rule-gated default keeps learner/institution compliant without manual reconciliation"
+    },
+    {
+      "id": 73,
+      "tier": "6/6",
+      "name": "Override / Permit Issuance",
+      "description": "Allows authorized staff/faculty to grant student-specific prerequisite, capacity, or time-conflict overrides.",
+      "parent_intent": "root:intent:zthr-edu:registrar-integrity",
+      "bound_blocks": [
+        "audit",
+        "validate",
+        "rbac",
+        "workflow",
+        "booking"
+      ],
+      "default_to_success": "Deterministic rule-gated default keeps learner/institution compliant without manual reconciliation"
+    },
+    {
+      "id": 74,
+      "tier": "6/6",
+      "name": "Waitlist Auto-Offer & Expiration",
+      "description": "Notifies the next waitlisted student when a seat opens and expires the offer after a 24–48h window.",
+      "parent_intent": "root:intent:zthr-edu:registrar-integrity",
+      "bound_blocks": [
+        "audit",
+        "validate"
+      ],
+      "default_to_success": "Deterministic rule-gated default keeps learner/institution compliant without manual reconciliation"
+    },
+    {
+      "id": 75,
+      "tier": "6/6",
+      "name": "Add / Drop / Withdrawal Deadlines",
+      "description": "Applies part-of-term rules: 100% refund drop -> partial refund -> `W` grade withdrawal -> deadline lock.",
+      "parent_intent": "root:intent:zthr-edu:registrar-integrity",
+      "bound_blocks": [
+        "audit",
+        "validate",
+        "costmeter"
+      ],
+      "default_to_success": "Deterministic rule-gated default keeps learner/institution compliant without manual reconciliation"
+    },
+    {
+      "id": 76,
+      "tier": "6/6",
+      "name": "Non-Attendance Census Purge",
+      "description": "Administratively drops students reported as never-attended before census to protect Title IV compliance.",
+      "parent_intent": "root:intent:zthr-edu:registrar-integrity",
+      "bound_blocks": [
+        "audit",
+        "validate",
+        "costmeter",
+        "reports"
+      ],
+      "default_to_success": "Deterministic rule-gated default keeps learner/institution compliant without manual reconciliation"
+    },
+    {
+      "id": 77,
+      "tier": "6/6",
+      "name": "Administrative / Medical Withdrawal",
+      "description": "Processes excused non-punitive withdrawals (`WE`) across all term sections with documentation audit.",
+      "parent_intent": "root:intent:zthr-edu:registrar-integrity",
+      "bound_blocks": [
+        "audit",
+        "validate"
+      ],
+      "default_to_success": "Deterministic rule-gated default keeps learner/institution compliant without manual reconciliation"
+    },
+    {
+      "id": 78,
+      "tier": "6/6",
+      "name": "Faculty Grade Roster Entry",
+      "description": "Web gradebook for midterm and final grades (`A–F`, `P/NP`, `W`, `I`, `AU`) per CRN roster.",
+      "parent_intent": "root:intent:zthr-edu:registrar-integrity",
+      "bound_blocks": [
+        "audit",
+        "validate"
+      ],
+      "default_to_success": "Deterministic rule-gated default keeps learner/institution compliant without manual reconciliation"
+    },
+    {
+      "id": 79,
+      "tier": "6/6",
+      "name": "Last Date of Attendance (LDA) Capture",
+      "description": "Requires LDA whenever posting `F`, `W`, or `WN` grades to drive Title IV R2T4 calculations.",
+      "parent_intent": "root:intent:zthr-edu:registrar-integrity",
+      "bound_blocks": [
+        "audit",
+        "validate",
+        "costmeter"
+      ],
+      "default_to_success": "Deterministic rule-gated default keeps learner/institution compliant without manual reconciliation"
+    },
+    {
+      "id": 80,
+      "tier": "6/6",
+      "name": "Missing Grade & Roster Tracking",
+      "description": "Dashboard for Registrar/Deans showing unsubmitted faculty grade rosters past deadline.",
+      "parent_intent": "root:intent:zthr-edu:registrar-integrity",
+      "bound_blocks": [
+        "audit",
+        "validate",
+        "reports"
+      ],
+      "default_to_success": "Deterministic rule-gated default keeps learner/institution compliant without manual reconciliation"
+    },
+    {
+      "id": 81,
+      "tier": "6/6",
+      "name": "Grade Change Workflow & Audit",
+      "description": "Routes post-submission grade corrections through instructor -> chair -> registrar with immutable reason logs.",
+      "parent_intent": "root:intent:zthr-edu:registrar-integrity",
+      "bound_blocks": [
+        "audit",
+        "validate",
+        "workflow",
+        "costmeter",
+        "reports"
+      ],
+      "default_to_success": "Deterministic rule-gated default keeps learner/institution compliant without manual reconciliation"
+    },
+    {
+      "id": 82,
+      "tier": "6/6",
+      "name": "Incomplete (`I`) Contract & Lapse",
+      "description": "Tracks incomplete agreements and automatically converts unresolved `I` grades to `F` after policy deadline.",
+      "parent_intent": "root:intent:zthr-edu:registrar-integrity",
+      "bound_blocks": [
+        "audit",
+        "validate",
+        "costmeter"
+      ],
+      "default_to_success": "Deterministic rule-gated default keeps learner/institution compliant without manual reconciliation"
+    },
+    {
+      "id": 83,
+      "tier": "6/6",
+      "name": "Term & Cumulative GPA Engine",
+      "description": "Deterministic quality-point calculation excluding `W`, `P`, `AU`, `I`, and forgiven repeats.",
+      "parent_intent": "root:intent:zthr-edu:registrar-integrity",
+      "bound_blocks": [
+        "audit",
+        "validate",
+        "costmeter"
+      ],
+      "default_to_success": "Deterministic rule-gated default keeps learner/institution compliant without manual reconciliation"
+    },
+    {
+      "id": 84,
+      "tier": "6/6",
+      "name": "Repeat-Course Forgiveness Engine",
+      "description": "Flags earlier low attempts as excluded from GPA while preserving full historical attempt visibility.",
+      "parent_intent": "root:intent:zthr-edu:registrar-integrity",
+      "bound_blocks": [
+        "audit",
+        "validate"
+      ],
+      "default_to_success": "Deterministic rule-gated default keeps learner/institution compliant without manual reconciliation"
+    },
+    {
+      "id": 85,
+      "tier": "6/6",
+      "name": "Academic Standing Evaluation",
+      "description": "Evaluates Good Standing, Warning, Probation, Suspension, and Dismissal at end-of-term grade roll.",
+      "parent_intent": "root:intent:zthr-edu:registrar-integrity",
+      "bound_blocks": [
+        "audit",
+        "validate",
+        "reports"
+      ],
+      "default_to_success": "Deterministic rule-gated default keeps learner/institution compliant without manual reconciliation"
+    },
+    {
+      "id": 86,
+      "tier": "6/6",
+      "name": "Academic Fresh Start / Forgiveness",
+      "description": "Masks eligible older poor-performing terms from GPA calculation upon approved petition.",
+      "parent_intent": "root:intent:zthr-edu:registrar-integrity",
+      "bound_blocks": [
+        "audit",
+        "validate",
+        "workflow",
+        "costmeter"
+      ],
+      "default_to_success": "Deterministic rule-gated default keeps learner/institution compliant without manual reconciliation"
+    },
+    {
+      "id": 87,
+      "tier": "6/6",
+      "name": "Official & Unofficial Transcripts",
+      "description": "Generates formatted academic history sorted by term with transfer credit, degrees, and honors.",
+      "parent_intent": "root:intent:zthr-edu:registrar-integrity",
+      "bound_blocks": [
+        "audit",
+        "validate",
+        "reports"
+      ],
+      "default_to_success": "Deterministic rule-gated default keeps learner/institution compliant without manual reconciliation"
+    },
+    {
+      "id": 88,
+      "tier": "6/6",
+      "name": "Transcript Request & Fulfillment",
+      "description": "Tracks student transcript orders, hold checks, fees, and electronic/PDF delivery status.",
+      "parent_intent": "root:intent:zthr-edu:registrar-integrity",
+      "bound_blocks": [
+        "audit",
+        "validate",
+        "rbac",
+        "costmeter",
+        "reports"
+      ],
+      "default_to_success": "Deterministic rule-gated default keeps learner/institution compliant without manual reconciliation"
+    },
+    {
+      "id": 89,
+      "tier": "6/6",
+      "name": "Enrollment Verification (NSC)",
+      "description": "Generates National Student Clearinghouse status files (`F`, `Q`, `H`, `L`, `W`, `G`) for loan deferments.",
+      "parent_intent": "root:intent:zthr-edu:registrar-integrity",
+      "bound_blocks": [
+        "audit",
+        "validate",
+        "reports"
+      ],
+      "default_to_success": "Deterministic rule-gated default keeps learner/institution compliant without manual reconciliation"
+    },
+    {
+      "id": 90,
+      "tier": "6/6",
+      "name": "Degree Verification & Conferral",
+      "description": "Posts earned degrees/certificates, conferral dates, and honors to the permanent academic record.",
+      "parent_intent": "root:intent:zthr-edu:registrar-integrity",
+      "bound_blocks": [
+        "audit",
+        "validate",
+        "costmeter"
+      ],
+      "default_to_success": "Deterministic rule-gated default keeps learner/institution compliant without manual reconciliation"
+    },
+    {
+      "id": 91,
+      "tier": "6/6",
+      "name": "Graduation Application & Review",
+      "description": "Student intent-to-graduate intake, fee assessment, diploma name check, and commencement tracking.",
+      "parent_intent": "root:intent:zthr-edu:registrar-integrity",
+      "bound_blocks": [
+        "audit",
+        "validate",
+        "costmeter"
+      ],
+      "default_to_success": "Deterministic rule-gated default keeps learner/institution compliant without manual reconciliation"
+    },
+    {
+      "id": 92,
+      "tier": "6/6",
+      "name": "Census Snapshot Freeze",
+      "description": "Freezes 14th-day enrollment, headcount, and FTE tables for state subsidy and federal IPEDS reporting.",
+      "parent_intent": "root:intent:zthr-edu:registrar-integrity",
+      "bound_blocks": [
+        "audit",
+        "validate",
+        "costmeter",
+        "reports"
+      ],
+      "default_to_success": "Deterministic rule-gated default keeps learner/institution compliant without manual reconciliation"
+    },
+    {
+      "id": 93,
+      "tier": "6/6",
+      "name": "Student Name / Demographic Change",
+      "description": "Audited workflow for legal name changes, preferred names, pronouns, and address updates.",
+      "parent_intent": "root:intent:zthr-edu:registrar-integrity",
+      "bound_blocks": [
+        "audit",
+        "validate",
+        "workflow"
+      ],
+      "default_to_success": "Deterministic rule-gated default keeps learner/institution compliant without manual reconciliation"
+    },
+    {
+      "id": 94,
+      "tier": "6/6",
+      "name": "Cohort & Student Attribute Coding",
+      "description": "Tags students as First-Gen, Athlete, Honors, TRIO, Pell-Eligible, or Dual-Enrollment for reporting.",
+      "parent_intent": "root:intent:zthr-edu:registrar-integrity",
+      "bound_blocks": [
+        "audit",
+        "validate",
+        "costmeter",
+        "reports"
+      ],
+      "default_to_success": "Deterministic rule-gated default keeps learner/institution compliant without manual reconciliation"
+    },
+    {
+      "id": 95,
+      "tier": "6/6",
+      "name": "Audit & Pass/Fail Election Rules",
+      "description": "Lets students switch grading mode before term cutoff and prevents credit/GPA distortion.",
+      "parent_intent": "root:intent:zthr-edu:registrar-integrity",
+      "bound_blocks": [
+        "audit",
+        "validate"
+      ],
+      "default_to_success": "Deterministic rule-gated default keeps learner/institution compliant without manual reconciliation"
+    },
+    {
+      "id": 96,
+      "tier": "6/6",
+      "name": "Degree Audit Requirement Blocks",
+      "description": "Evaluates student transcripts against Gen-Ed, Pre-Major, Major Core, and Elective blocks in real time.",
+      "parent_intent": "root:intent:zthr-edu:student-success-ssp",
+      "bound_blocks": [
+        "audit",
+        "validate",
+        "booking",
+        "reports"
+      ],
+      "default_to_success": "Deterministic rule-gated default keeps learner/institution compliant without manual reconciliation"
+    },
+    {
+      "id": 97,
+      "tier": "6/6",
+      "name": "Minimum Grade & Residency Checks",
+      "description": "Verifies institutional residency credits (e.g., 15+ cr at college) and minimum `C` in major courses.",
+      "parent_intent": "root:intent:zthr-edu:student-success-ssp",
+      "bound_blocks": [
+        "audit",
+        "validate"
+      ],
+      "default_to_success": "Deterministic rule-gated default keeps learner/institution compliant without manual reconciliation"
+    },
+    {
+      "id": 98,
+      "tier": "6/6",
+      "name": "\"What-If\" Major Change Audit",
+      "description": "Simulates how existing credits apply toward a different degree or certificate before switching programs.",
+      "parent_intent": "root:intent:zthr-edu:student-success-ssp",
+      "bound_blocks": [
+        "audit",
+        "validate"
+      ],
+      "default_to_success": "Deterministic rule-gated default keeps learner/institution compliant without manual reconciliation"
+    },
+    {
+      "id": 99,
+      "tier": "6/6",
+      "name": "Course Substitution & Waiver Tool",
+      "description": "Allows advisors/chairs to substitute an alternate course or waive a block requirement with audit rationale.",
+      "parent_intent": "root:intent:zthr-edu:student-success-ssp",
+      "bound_blocks": [
+        "audit",
+        "validate"
+      ],
+      "default_to_success": "Deterministic rule-gated default keeps learner/institution compliant without manual reconciliation"
+    },
+    {
+      "id": 100,
+      "tier": "6/6",
+      "name": "Multi-Term Academic Planner (MAP)",
+      "description": "Term-by-term sequence plan ordering prerequisites and balancing credit loads through graduation.",
+      "parent_intent": "root:intent:zthr-edu:student-success-ssp",
+      "bound_blocks": [
+        "audit",
+        "validate"
+      ],
+      "default_to_success": "Deterministic rule-gated default keeps learner/institution compliant without manual reconciliation"
+    },
+    {
+      "id": 101,
+      "tier": "6/6",
+      "name": "Plan-to-Registration Bridge",
+      "description": "Lets students register directly into scheduled CRNs from their approved multi-term plan.",
+      "parent_intent": "root:intent:zthr-edu:student-success-ssp",
+      "bound_blocks": [
+        "audit",
+        "validate",
+        "booking"
+      ],
+      "default_to_success": "Deterministic rule-gated default keeps learner/institution compliant without manual reconciliation"
+    },
+    {
+      "id": 102,
+      "tier": "6/6",
+      "name": "Advisor Plan Lock & Sign-Off",
+      "description": "Records advisor review stamp and flags off-plan course selections before registration.",
+      "parent_intent": "root:intent:zthr-edu:student-success-ssp",
+      "bound_blocks": [
+        "audit",
+        "validate"
+      ],
+      "default_to_success": "Deterministic rule-gated default keeps learner/institution compliant without manual reconciliation"
+    },
+    {
+      "id": 103,
+      "tier": "6/6",
+      "name": "Advisor Caseload Assignment",
+      "description": "Assigns students to primary, faculty, and specialized advisors (TRIO, Veteran, Nursing).",
+      "parent_intent": "root:intent:zthr-edu:student-success-ssp",
+      "bound_blocks": [
+        "audit",
+        "validate"
+      ],
+      "default_to_success": "Deterministic rule-gated default keeps learner/institution compliant without manual reconciliation"
+    },
+    {
+      "id": 104,
+      "tier": "6/6",
+      "name": "Early Alert Raising (Faculty/LMS)",
+      "description": "Lets instructors flag attendance, missing work, or low quiz scores to trigger student outreach.",
+      "parent_intent": "root:intent:zthr-edu:student-success-ssp",
+      "bound_blocks": [
+        "audit",
+        "validate",
+        "reports",
+        "notify"
+      ],
+      "default_to_success": "Deterministic rule-gated default keeps learner/institution compliant without manual reconciliation"
+    },
+    {
+      "id": 105,
+      "tier": "6/6",
+      "name": "Early Alert Triage & Case Queue",
+      "description": "Prioritizes alerts by severity and assigns follow-up tasks to advisors or success coaches.",
+      "parent_intent": "root:intent:zthr-edu:student-success-ssp",
+      "bound_blocks": [
+        "audit",
+        "validate",
+        "notify"
+      ],
+      "default_to_success": "Deterministic rule-gated default keeps learner/institution compliant without manual reconciliation"
+    },
+    {
+      "id": 106,
+      "tier": "6/6",
+      "name": "Advising Notes & Contact Log",
+      "description": "Chronological record of advising meetings, action items, and email/SMS outreach.",
+      "parent_intent": "root:intent:zthr-edu:student-success-ssp",
+      "bound_blocks": [
+        "audit",
+        "validate",
+        "notify"
+      ],
+      "default_to_success": "Deterministic rule-gated default keeps learner/institution compliant without manual reconciliation"
+    },
+    {
+      "id": 107,
+      "tier": "6/6",
+      "name": "Student Appointment Scheduling",
+      "description": "Calendar booking for 1:1 advising, tutoring, and FinAid counseling with reminder notifications.",
+      "parent_intent": "root:intent:zthr-edu:student-success-ssp",
+      "bound_blocks": [
+        "audit",
+        "validate",
+        "costmeter",
+        "booking"
+      ],
+      "default_to_success": "Deterministic rule-gated default keeps learner/institution compliant without manual reconciliation"
+    },
+    {
+      "id": 108,
+      "tier": "6/6",
+      "name": "Campus Resource Referral Matrix",
+      "description": "Matches student barriers (food, childcare, transit, tutoring, emergency aid) to verified campus/community supports.",
+      "parent_intent": "root:intent:zthr-edu:student-success-ssp",
+      "bound_blocks": [
+        "audit",
+        "validate",
+        "costmeter"
+      ],
+      "default_to_success": "Deterministic rule-gated default keeps learner/institution compliant without manual reconciliation"
+    },
+    {
+      "id": 109,
+      "tier": "6/6",
+      "name": "Closed-Loop Referral Tracking",
+      "description": "Tracks referrals through `Referred -> Contacted -> Completed/Resolved` to ensure no drop-offs.",
+      "parent_intent": "root:intent:zthr-edu:student-success-ssp",
+      "bound_blocks": [
+        "audit",
+        "validate"
+      ],
+      "default_to_success": "Deterministic rule-gated default keeps learner/institution compliant without manual reconciliation"
+    },
+    {
+      "id": 110,
+      "tier": "6/6",
+      "name": "Hold-Resolution Guided Actions",
+      "description": "Shows students plain-language steps and links to resolve each active hold.",
+      "parent_intent": "root:intent:zthr-edu:student-success-ssp",
+      "bound_blocks": [
+        "audit",
+        "validate",
+        "rbac"
+      ],
+      "default_to_success": "Deterministic rule-gated default keeps learner/institution compliant without manual reconciliation"
+    },
+    {
+      "id": 111,
+      "tier": "6/6",
+      "name": "Momentum & Gateway Tracking",
+      "description": "Monitors Guided Pathways milestones (15/30 credits, gateway Math/English in Year 1).",
+      "parent_intent": "root:intent:zthr-edu:student-success-ssp",
+      "bound_blocks": [
+        "audit",
+        "validate",
+        "costmeter"
+      ],
+      "default_to_success": "Deterministic rule-gated default keeps learner/institution compliant without manual reconciliation"
+    },
+    {
+      "id": 112,
+      "tier": "6/6",
+      "name": "Excess / Stranded Credit Alerts",
+      "description": "Flags courses outside the active degree plan that risk Title IV aid ineligibility or wasted tuition.",
+      "parent_intent": "root:intent:zthr-edu:student-success-ssp",
+      "bound_blocks": [
+        "audit",
+        "validate",
+        "costmeter",
+        "notify"
+      ],
+      "default_to_success": "Deterministic rule-gated default keeps learner/institution compliant without manual reconciliation"
+    },
+    {
+      "id": 113,
+      "tier": "6/6",
+      "name": "Student Action Plan Tasks",
+      "description": "Assigns mutually agreed student milestones with due dates and automated nudges.",
+      "parent_intent": "root:intent:zthr-edu:student-success-ssp",
+      "bound_blocks": [
+        "audit",
+        "validate",
+        "notify"
+      ],
+      "default_to_success": "Deterministic rule-gated default keeps learner/institution compliant without manual reconciliation"
+    },
+    {
+      "id": 114,
+      "tier": "6/6",
+      "name": "Counseling / HIPAA Privacy Split",
+      "description": "Isolates sensitive mental-health/disability/clinical notes from general academic advising views.",
+      "parent_intent": "root:intent:zthr-edu:student-success-ssp",
+      "bound_blocks": [
+        "audit",
+        "validate",
+        "rbac",
+        "booking"
+      ],
+      "default_to_success": "Deterministic rule-gated default keeps learner/institution compliant without manual reconciliation"
+    },
+    {
+      "id": 115,
+      "tier": "6/6",
+      "name": "ISIR / FAFSA Record Import",
+      "description": "Ingests federal ISIR files, Student Aid Index (SAI), dependency status, and C-flags.",
+      "parent_intent": "root:intent:zthr-edu:title-iv-compliance",
+      "bound_blocks": [
+        "audit",
+        "validate",
+        "costmeter"
+      ],
+      "default_to_success": "Deterministic rule-gated default keeps learner/institution compliant without manual reconciliation"
+    },
+    {
+      "id": 116,
+      "tier": "6/6",
+      "name": "Cost of Attendance (COA) Budgets",
+      "description": "Builds aid budgets by residency, enrollment intensity, and living arrangement (on-campus, commuter, with parent).",
+      "parent_intent": "root:intent:zthr-edu:title-iv-compliance",
+      "bound_blocks": [
+        "audit",
+        "validate",
+        "costmeter"
+      ],
+      "default_to_success": "Deterministic rule-gated default keeps learner/institution compliant without manual reconciliation"
+    },
+    {
+      "id": 117,
+      "tier": "6/6",
+      "name": "Need Analysis Calculation",
+      "description": "Computes `Financial Need = COA - SAI - Other Estimated Financial Assistance (EFA)`.",
+      "parent_intent": "root:intent:zthr-edu:title-iv-compliance",
+      "bound_blocks": [
+        "audit",
+        "validate"
+      ],
+      "default_to_success": "Deterministic rule-gated default keeps learner/institution compliant without manual reconciliation"
+    },
+    {
+      "id": 118,
+      "tier": "6/6",
+      "name": "Federal Verification Tracking",
+      "description": "Manages V1/V4/V5 verification checklists (tax transcripts, identity, household size) before aid disbursement.",
+      "parent_intent": "root:intent:zthr-edu:title-iv-compliance",
+      "bound_blocks": [
+        "audit",
+        "validate",
+        "rbac",
+        "costmeter",
+        "reports"
+      ],
+      "default_to_success": "Deterministic rule-gated default keeps learner/institution compliant without manual reconciliation"
+    },
+    {
+      "id": 119,
+      "tier": "6/6",
+      "name": "Automated Aid Packaging Rules",
+      "description": "Packages Pell Grant, FSEOG, State Grants, Scholarships, Work-Study, and Direct Loans up to COA/Need limits.",
+      "parent_intent": "root:intent:zthr-edu:title-iv-compliance",
+      "bound_blocks": [
+        "audit",
+        "validate",
+        "costmeter"
+      ],
+      "default_to_success": "Deterministic rule-gated default keeps learner/institution compliant without manual reconciliation"
+    },
+    {
+      "id": 120,
+      "tier": "6/6",
+      "name": "Satisfactory Academic Progress (SAP)",
+      "description": "Evaluates qualitative (GPA), quantitative (`>=67%` pace), and maximum timeframe (`<=150%`) rules.",
+      "parent_intent": "root:intent:zthr-edu:title-iv-compliance",
+      "bound_blocks": [
+        "audit",
+        "validate",
+        "booking"
+      ],
+      "default_to_success": "Deterministic rule-gated default keeps learner/institution compliant without manual reconciliation"
+    },
+    {
+      "id": 121,
+      "tier": "6/6",
+      "name": "SAP Appeal & Academic Plan Gate",
+      "description": "Places students on SAP Probation with term-by-term grade/pace conditions upon approved appeal.",
+      "parent_intent": "root:intent:zthr-edu:title-iv-compliance",
+      "bound_blocks": [
+        "audit",
+        "validate",
+        "costmeter"
+      ],
+      "default_to_success": "Deterministic rule-gated default keeps learner/institution compliant without manual reconciliation"
+    },
+    {
+      "id": 122,
+      "tier": "6/6",
+      "name": "Pell Lifetime Eligibility (600% LEU)",
+      "description": "Tracks cumulative Pell usage and blocks awards exceeding the federal 600% ceiling.",
+      "parent_intent": "root:intent:zthr-edu:title-iv-compliance",
+      "bound_blocks": [
+        "audit",
+        "validate",
+        "costmeter",
+        "booking"
+      ],
+      "default_to_success": "Deterministic rule-gated default keeps learner/institution compliant without manual reconciliation"
+    },
+    {
+      "id": 123,
+      "tier": "6/6",
+      "name": "Enrollment Intensity Recalculation",
+      "description": "Adjusts Pell/grant awards at census freeze based on actual credit hours (Full-Time, 3/4, Half-Time, Less-Than-Half).",
+      "parent_intent": "root:intent:zthr-edu:title-iv-compliance",
+      "bound_blocks": [
+        "audit",
+        "validate",
+        "costmeter",
+        "booking"
+      ],
+      "default_to_success": "Deterministic rule-gated default keeps learner/institution compliant without manual reconciliation"
+    },
+    {
+      "id": 124,
+      "tier": "6/6",
+      "name": "Course-Program-of-Study (CPoS) Aid Gate",
+      "description": "Excludes courses not counting toward the student's declared degree from Title IV credit-hour eligibility.",
+      "parent_intent": "root:intent:zthr-edu:title-iv-compliance",
+      "bound_blocks": [
+        "audit",
+        "validate",
+        "costmeter"
+      ],
+      "default_to_success": "Deterministic rule-gated default keeps learner/institution compliant without manual reconciliation"
+    },
+    {
+      "id": 125,
+      "tier": "6/6",
+      "name": "Award Offer Letter & Acceptance",
+      "description": "Presents net-price financial aid offer online where students accept, reduce, or decline loans/aid.",
+      "parent_intent": "root:intent:zthr-edu:title-iv-compliance",
+      "bound_blocks": [
+        "audit",
+        "validate"
+      ],
+      "default_to_success": "Deterministic rule-gated default keeps learner/institution compliant without manual reconciliation"
+    },
+    {
+      "id": 126,
+      "tier": "6/6",
+      "name": "Direct Loan Origination & MPN/EC",
+      "description": "Verifies Entrance Counseling and Master Promissory Note (MPN) before originating Subsidized/Unsubsidized/PLUS loans.",
+      "parent_intent": "root:intent:zthr-edu:title-iv-compliance",
+      "bound_blocks": [
+        "audit",
+        "validate",
+        "rbac",
+        "reports"
+      ],
+      "default_to_success": "Deterministic rule-gated default keeps learner/institution compliant without manual reconciliation"
+    },
+    {
+      "id": 127,
+      "tier": "6/6",
+      "name": "Aid Disbursement Authorization",
+      "description": "Checks attendance, SAP, holds, and census eligibility before releasing aid to the Bursar subledger.",
+      "parent_intent": "root:intent:zthr-edu:title-iv-compliance",
+      "bound_blocks": [
+        "audit",
+        "validate",
+        "rbac"
+      ],
+      "default_to_success": "Deterministic rule-gated default keeps learner/institution compliant without manual reconciliation"
+    },
+    {
+      "id": 128,
+      "tier": "6/6",
+      "name": "Return of Title IV Funds (R2T4)",
+      "description": "Calculates earned vs. unearned Title IV % from LDA when a student withdraws (`<=60%` pro-rata, `>60%` 100%).",
+      "parent_intent": "root:intent:zthr-edu:title-iv-compliance",
+      "bound_blocks": [
+        "audit",
+        "validate"
+      ],
+      "default_to_success": "Deterministic rule-gated default keeps learner/institution compliant without manual reconciliation"
+    },
+    {
+      "id": 129,
+      "tier": "6/6",
+      "name": "Post-Withdrawal Disbursement (PWD)",
+      "description": "Identifies earned aid not yet disbursed at withdrawal and tracks 30/45-day student notification windows.",
+      "parent_intent": "root:intent:zthr-edu:title-iv-compliance",
+      "bound_blocks": [
+        "audit",
+        "validate",
+        "costmeter"
+      ],
+      "default_to_success": "Deterministic rule-gated default keeps learner/institution compliant without manual reconciliation"
+    },
+    {
+      "id": 130,
+      "tier": "6/6",
+      "name": "COD / NSLDS CommonLine Reporting",
+      "description": "Exports federal Common Origination and Disbursement (COD) batches and ingests acknowledgements.",
+      "parent_intent": "root:intent:zthr-edu:title-iv-compliance",
+      "bound_blocks": [
+        "audit",
+        "validate",
+        "costmeter",
+        "reports"
+      ],
+      "default_to_success": "Deterministic rule-gated default keeps learner/institution compliant without manual reconciliation"
+    },
+    {
+      "id": 131,
+      "tier": "6/6",
+      "name": "Scholarship Fund Management",
+      "description": "Tracks foundation/donor scholarships, GPA/major criteria, renewal rules, and remaining fund balances.",
+      "parent_intent": "root:intent:zthr-edu:title-iv-compliance",
+      "bound_blocks": [
+        "audit",
+        "validate"
+      ],
+      "default_to_success": "Deterministic rule-gated default keeps learner/institution compliant without manual reconciliation"
+    },
+    {
+      "id": 132,
+      "tier": "6/6",
+      "name": "Federal Work-Study (FWS) Tracking",
+      "description": "Tracks student work-study award limits, job placements, and payroll earnings caps.",
+      "parent_intent": "root:intent:zthr-edu:title-iv-compliance",
+      "bound_blocks": [
+        "audit",
+        "validate",
+        "costmeter"
+      ],
+      "default_to_success": "Deterministic rule-gated default keeps learner/institution compliant without manual reconciliation"
+    },
+    {
+      "id": 133,
+      "tier": "6/6",
+      "name": "Consortium Agreement Aid",
+      "description": "Coordinates Title IV aid when a home-institution student takes eligible courses at a host college.",
+      "parent_intent": "root:intent:zthr-edu:title-iv-compliance",
+      "bound_blocks": [
+        "audit",
+        "validate"
+      ],
+      "default_to_success": "Deterministic rule-gated default keeps learner/institution compliant without manual reconciliation"
+    },
+    {
+      "id": 134,
+      "tier": "6/6",
+      "name": "Professional Judgment Overrides",
+      "description": "Audited FinAid officer adjustments to SAI or COA for special circumstances (job loss, medical costs).",
+      "parent_intent": "root:intent:zthr-edu:title-iv-compliance",
+      "bound_blocks": [
+        "audit",
+        "validate",
+        "workflow"
+      ],
+      "default_to_success": "Deterministic rule-gated default keeps learner/institution compliant without manual reconciliation"
+    },
+    {
+      "id": 135,
+      "tier": "6/6",
+      "name": "Rule-Based Tuition & Fee Engine",
+      "description": "Assesses tuition by residency, credit hours, plateau/banded rates, course fees, and CEU flat fees.",
+      "parent_intent": "root:intent:zthr-edu:unified-bursar-erp",
+      "bound_blocks": [
+        "audit",
+        "validate",
+        "costmeter"
+      ],
+      "default_to_success": "Deterministic rule-gated default keeps learner/institution compliant without manual reconciliation"
+    },
+    {
+      "id": 136,
+      "tier": "6/6",
+      "name": "Real-Time Add/Drop Recalculation",
+      "description": "Recomputes charges and refund percentages immediately when sections are added, dropped, or withdrawn.",
+      "parent_intent": "root:intent:zthr-edu:unified-bursar-erp",
+      "bound_blocks": [
+        "audit",
+        "validate",
+        "costmeter",
+        "booking"
+      ],
+      "default_to_success": "Deterministic rule-gated default keeps learner/institution compliant without manual reconciliation"
+    },
+    {
+      "id": 137,
+      "tier": "6/6",
+      "name": "Unified Student Account Subledger",
+      "description": "Tracks all charges, pending aid memos, payments, refunds, and current net balance by term.",
+      "parent_intent": "root:intent:zthr-edu:unified-bursar-erp",
+      "bound_blocks": [
+        "audit",
+        "validate",
+        "costmeter"
+      ],
+      "default_to_success": "Deterministic rule-gated default keeps learner/institution compliant without manual reconciliation"
+    },
+    {
+      "id": 138,
+      "tier": "6/6",
+      "name": "Online Card / ACH Payment Checkout",
+      "description": "Accepts student/parent payments with tokenized PCI-compliant gateway posting to the ledger.",
+      "parent_intent": "root:intent:zthr-edu:unified-bursar-erp",
+      "bound_blocks": [
+        "audit",
+        "validate",
+        "costmeter"
+      ],
+      "default_to_success": "Deterministic rule-gated default keeps learner/institution compliant without manual reconciliation"
+    },
+    {
+      "id": 139,
+      "tier": "6/6",
+      "name": "Installment Payment Plans",
+      "description": "Splits term balances into scheduled monthly payments with down-payment and late-fee rules.",
+      "parent_intent": "root:intent:zthr-edu:unified-bursar-erp",
+      "bound_blocks": [
+        "audit",
+        "validate",
+        "costmeter",
+        "booking"
+      ],
+      "default_to_success": "Deterministic rule-gated default keeps learner/institution compliant without manual reconciliation"
+    },
+    {
+      "id": 140,
+      "tier": "6/6",
+      "name": "Third-Party / Employer Sponsor Billing",
+      "description": "Transfers covered student charges to employer, WIOA, VA, or district AR invoices.",
+      "parent_intent": "root:intent:zthr-edu:unified-bursar-erp",
+      "bound_blocks": [
+        "audit",
+        "validate",
+        "costmeter"
+      ],
+      "default_to_success": "Deterministic rule-gated default keeps learner/institution compliant without manual reconciliation"
+    },
+    {
+      "id": 141,
+      "tier": "6/6",
+      "name": "Title IV Credit-Balance Refunds",
+      "description": "Disburses excess aid refunds to students via ACH/check within the federal 14-day window.",
+      "parent_intent": "root:intent:zthr-edu:unified-bursar-erp",
+      "bound_blocks": [
+        "audit",
+        "validate",
+        "costmeter"
+      ],
+      "default_to_success": "Deterministic rule-gated default keeps learner/institution compliant without manual reconciliation"
+    },
+    {
+      "id": 142,
+      "tier": "6/6",
+      "name": "Cashiering & Daily Deposit Close",
+      "description": "Manages campus cashier drawers, tender totals, and end-of-day bank deposit reconciliation.",
+      "parent_intent": "root:intent:zthr-edu:unified-bursar-erp",
+      "bound_blocks": [
+        "audit",
+        "validate",
+        "costmeter"
+      ],
+      "default_to_success": "Deterministic rule-gated default keeps learner/institution compliant without manual reconciliation"
+    },
+    {
+      "id": 143,
+      "tier": "6/6",
+      "name": "AR Aging, Dunning & Collections",
+      "description": "Tracks 30/60/90/120+ day receivables, late fees, payment-plan defaults, and external collections handoff.",
+      "parent_intent": "root:intent:zthr-edu:unified-bursar-erp",
+      "bound_blocks": [
+        "audit",
+        "validate",
+        "costmeter"
+      ],
+      "default_to_success": "Deterministic rule-gated default keeps learner/institution compliant without manual reconciliation"
+    },
+    {
+      "id": 144,
+      "tier": "6/6",
+      "name": "IRS Form 1098-T Generation",
+      "description": "Computes Box 1 (Payments Received) and Box 5 (Scholarships/Grants) and generates IRS electronic/PDF forms.",
+      "parent_intent": "root:intent:zthr-edu:unified-bursar-erp",
+      "bound_blocks": [
+        "audit",
+        "validate",
+        "costmeter"
+      ],
+      "default_to_success": "Deterministic rule-gated default keeps learner/institution compliant without manual reconciliation"
+    },
+    {
+      "id": 145,
+      "tier": "6/6",
+      "name": "Fund Accounting Chart of Accounts",
+      "description": "Multi-segment GL (Fund, Org/Unit, Account, Program, Activity, Location) supporting public/non-profit GASB rules.",
+      "parent_intent": "root:intent:zthr-edu:unified-bursar-erp",
+      "bound_blocks": [
+        "audit",
+        "validate",
+        "costmeter"
+      ],
+      "default_to_success": "Deterministic rule-gated default keeps learner/institution compliant without manual reconciliation"
+    },
+    {
+      "id": 146,
+      "tier": "6/6",
+      "name": "Immutable Double-Entry GL",
+      "description": "Enforces balanced debits === credits across all student, AP, payroll, and journal transactions.",
+      "parent_intent": "root:intent:zthr-edu:unified-bursar-erp",
+      "bound_blocks": [
+        "audit",
+        "validate",
+        "costmeter"
+      ],
+      "default_to_success": "Deterministic rule-gated default keeps learner/institution compliant without manual reconciliation"
+    },
+    {
+      "id": 147,
+      "tier": "6/6",
+      "name": "Departmental Budget & Transfers",
+      "description": "Allocates fiscal-year budgets by org/account and enforces approval rules for budget transfers.",
+      "parent_intent": "root:intent:zthr-edu:unified-bursar-erp",
+      "bound_blocks": [
+        "audit",
+        "validate",
+        "workflow",
+        "costmeter"
+      ],
+      "default_to_success": "Deterministic rule-gated default keeps learner/institution compliant without manual reconciliation"
+    },
+    {
+      "id": 148,
+      "tier": "6/6",
+      "name": "Pre-Encumbrance & PO Encumbrance",
+      "description": "Reserves available departmental budget immediately when a requisition or PO is approved.",
+      "parent_intent": "root:intent:zthr-edu:unified-bursar-erp",
+      "bound_blocks": [
+        "audit",
+        "validate",
+        "costmeter"
+      ],
+      "default_to_success": "Deterministic rule-gated default keeps learner/institution compliant without manual reconciliation"
+    },
+    {
+      "id": 149,
+      "tier": "6/6",
+      "name": "Purchase Requisition & Approval",
+      "description": "Multi-tier dollar-threshold routing (Chair -> Dean -> Purchasing -> CFO) for departmental spending.",
+      "parent_intent": "root:intent:zthr-edu:unified-bursar-erp",
+      "bound_blocks": [
+        "audit",
+        "validate",
+        "rbac",
+        "workflow"
+      ],
+      "default_to_success": "Deterministic rule-gated default keeps learner/institution compliant without manual reconciliation"
+    },
+    {
+      "id": 150,
+      "tier": "6/6",
+      "name": "Receiving Inspection & 3-Way Match",
+      "description": "Blocks Accounts Payable disbursement unless PO === Receiving Inspection === Vendor Invoice.",
+      "parent_intent": "root:intent:zthr-edu:unified-bursar-erp",
+      "bound_blocks": [
+        "audit",
+        "validate",
+        "costmeter"
+      ],
+      "default_to_success": "Deterministic rule-gated default keeps learner/institution compliant without manual reconciliation"
+    },
+    {
+      "id": 151,
+      "tier": "6/6",
+      "name": "Accounts Payable & 1099 Disbursement",
+      "description": "Processes vendor ACH/check runs, credit memos, and annual IRS 1099-NEC/MISC reporting.",
+      "parent_intent": "root:intent:zthr-edu:unified-bursar-erp",
+      "bound_blocks": [
+        "audit",
+        "validate",
+        "costmeter",
+        "reports"
+      ],
+      "default_to_success": "Deterministic rule-gated default keeps learner/institution compliant without manual reconciliation"
+    },
+    {
+      "id": 152,
+      "tier": "6/6",
+      "name": "Grant & Restricted Fund Accounting",
+      "description": "Enforces grant start/end dates, budget categories, cost-share match, and 2 CFR 200 allowability.",
+      "parent_intent": "root:intent:zthr-edu:unified-bursar-erp",
+      "bound_blocks": [
+        "audit",
+        "validate",
+        "costmeter"
+      ],
+      "default_to_success": "Deterministic rule-gated default keeps learner/institution compliant without manual reconciliation"
+    },
+    {
+      "id": 153,
+      "tier": "6/6",
+      "name": "Fixed Assets & Depreciation",
+      "description": "Tracks capitalized equipment, buildings, serial tags, custody, and GASB depreciation schedules.",
+      "parent_intent": "root:intent:zthr-edu:unified-bursar-erp",
+      "bound_blocks": [
+        "audit",
+        "validate",
+        "booking"
+      ],
+      "default_to_success": "Deterministic rule-gated default keeps learner/institution compliant without manual reconciliation"
+    },
+    {
+      "id": 154,
+      "tier": "6/6",
+      "name": "Travel & Expense Reimbursements",
+      "description": "Processes mileage, per-diem, and conference receipts against departmental travel budgets.",
+      "parent_intent": "root:intent:zthr-edu:unified-bursar-erp",
+      "bound_blocks": [
+        "audit",
+        "validate",
+        "costmeter"
+      ],
+      "default_to_success": "Deterministic rule-gated default keeps learner/institution compliant without manual reconciliation"
+    },
+    {
+      "id": 155,
+      "tier": "6/6",
+      "name": "Bank Reconciliation",
+      "description": "Matches cleared bank statement lines against GL cash ledger entries to identify outstanding items.",
+      "parent_intent": "root:intent:zthr-edu:unified-bursar-erp",
+      "bound_blocks": [
+        "audit",
+        "validate",
+        "costmeter"
+      ],
+      "default_to_success": "Deterministic rule-gated default keeps learner/institution compliant without manual reconciliation"
+    },
+    {
+      "id": 156,
+      "tier": "6/6",
+      "name": "Fiscal Period & Year-End Close",
+      "description": "Locks closed accounting periods and rolls fund balances forward into the new fiscal year.",
+      "parent_intent": "root:intent:zthr-edu:unified-bursar-erp",
+      "bound_blocks": [
+        "audit",
+        "validate"
+      ],
+      "default_to_success": "Deterministic rule-gated default keeps learner/institution compliant without manual reconciliation"
+    },
+    {
+      "id": 157,
+      "tier": "6/6",
+      "name": "Automated Subledger-to-GL Feed",
+      "description": "Posts summarized or detailed Bursar, FinAid, AP, and Payroll journal entries to the General Ledger.",
+      "parent_intent": "root:intent:zthr-edu:unified-bursar-erp",
+      "bound_blocks": [
+        "audit",
+        "validate",
+        "costmeter"
+      ],
+      "default_to_success": "Deterministic rule-gated default keeps learner/institution compliant without manual reconciliation"
+    },
+    {
+      "id": 158,
+      "tier": "6/6",
+      "name": "Financial Aid Bookstore Chargeback",
+      "description": "Authorizes eligible students to charge textbooks/supplies against excess FinAid up to a capped limit.",
+      "parent_intent": "root:intent:zthr-edu:unified-bursar-erp",
+      "bound_blocks": [
+        "audit",
+        "validate",
+        "rbac"
+      ],
+      "default_to_success": "Deterministic rule-gated default keeps learner/institution compliant without manual reconciliation"
+    },
+    {
+      "id": 159,
+      "tier": "6/6",
+      "name": "Position Control & Org Hierarchy",
+      "description": "Ties every authorized FTE/adjunct/staff position to a budgeted slot and reporting supervisor.",
+      "parent_intent": "root:intent:zthr-edu:hr-union-flac",
+      "bound_blocks": [
+        "audit",
+        "validate",
+        "rbac",
+        "costmeter",
+        "reports"
+      ],
+      "default_to_success": "Deterministic rule-gated default keeps learner/institution compliant without manual reconciliation"
+    },
+    {
+      "id": 160,
+      "tier": "6/6",
+      "name": "Employee Onboarding & Separation",
+      "description": "Automates I-9/background checks, account provisioning, and access revocation upon termination.",
+      "parent_intent": "root:intent:zthr-edu:hr-union-flac",
+      "bound_blocks": [
+        "audit",
+        "validate",
+        "costmeter"
+      ],
+      "default_to_success": "Deterministic rule-gated default keeps learner/institution compliant without manual reconciliation"
+    },
+    {
+      "id": 161,
+      "tier": "6/6",
+      "name": "Time & Attendance Clocking",
+      "description": "Captures hourly staff and student-worker timecards with supervisor approval before payroll run.",
+      "parent_intent": "root:intent:zthr-edu:hr-union-flac",
+      "bound_blocks": [
+        "audit",
+        "validate",
+        "workflow",
+        "costmeter",
+        "booking"
+      ],
+      "default_to_success": "Deterministic rule-gated default keeps learner/institution compliant without manual reconciliation"
+    },
+    {
+      "id": 162,
+      "tier": "6/6",
+      "name": "Leave Accrual & Absence Requests",
+      "description": "Tracks sick, vacation, personal, bereavement, jury, and FMLA balances with accrual caps and approvals.",
+      "parent_intent": "root:intent:zthr-edu:hr-union-flac",
+      "bound_blocks": [
+        "audit",
+        "validate",
+        "workflow"
+      ],
+      "default_to_success": "Deterministic rule-gated default keeps learner/institution compliant without manual reconciliation"
+    },
+    {
+      "id": 163,
+      "tier": "6/6",
+      "name": "Biweekly / Monthly Payroll Engine",
+      "description": "Computes gross pay, federal/state/local taxes, FICA, public retirement (OPERS/STRS), and net ACH.",
+      "parent_intent": "root:intent:zthr-edu:hr-union-flac",
+      "bound_blocks": [
+        "audit",
+        "validate",
+        "costmeter"
+      ],
+      "default_to_success": "Deterministic rule-gated default keeps learner/institution compliant without manual reconciliation"
+    },
+    {
+      "id": 164,
+      "tier": "6/6",
+      "name": "W-2 & Payroll Tax Reporting",
+      "description": "Generates quarterly 941s, state unemployment filings, and annual employee W-2 statements.",
+      "parent_intent": "root:intent:zthr-edu:hr-union-flac",
+      "bound_blocks": [
+        "audit",
+        "validate",
+        "costmeter",
+        "reports"
+      ],
+      "default_to_success": "Deterministic rule-gated default keeps learner/institution compliant without manual reconciliation"
+    },
+    {
+      "id": 165,
+      "tier": "6/6",
+      "name": "Faculty Load Assignment (FLAC)",
+      "description": "Calculates lecture, lab, clinical, release time, and overload compensation per term.",
+      "parent_intent": "root:intent:zthr-edu:hr-union-flac",
+      "bound_blocks": [
+        "audit",
+        "validate",
+        "booking"
+      ],
+      "default_to_success": "Deterministic rule-gated default keeps learner/institution compliant without manual reconciliation"
+    },
+    {
+      "id": 166,
+      "tier": "6/6",
+      "name": "Role-Based Access Control (RBAC)",
+      "description": "Restricts screen, API, and row-level data access by institutional role and org/campus scope.",
+      "parent_intent": "root:intent:zthr-edu:hr-union-flac",
+      "bound_blocks": [
+        "audit",
+        "validate",
+        "rbac"
+      ],
+      "default_to_success": "Deterministic rule-gated default keeps learner/institution compliant without manual reconciliation"
+    },
+    {
+      "id": 167,
+      "tier": "6/6",
+      "name": "SSO (SAML / OIDC) & MFA",
+      "description": "Integrates institutional identity providers for single sign-on across SIS, LMS, and Portal.",
+      "parent_intent": "root:intent:zthr-edu:hr-union-flac",
+      "bound_blocks": [
+        "audit",
+        "validate",
+        "rbac",
+        "costmeter"
+      ],
+      "default_to_success": "Deterministic rule-gated default keeps learner/institution compliant without manual reconciliation"
+    },
+    {
+      "id": 168,
+      "tier": "6/6",
+      "name": "Immutable Data Audit Logging",
+      "description": "Records who viewed or changed sensitive student, grade, or financial records with timestamps.",
+      "parent_intent": "root:intent:zthr-edu:hr-union-flac",
+      "bound_blocks": [
+        "audit",
+        "validate",
+        "booking"
+      ],
+      "default_to_success": "Deterministic rule-gated default keeps learner/institution compliant without manual reconciliation"
+    },
+    {
+      "id": 169,
+      "tier": "6/6",
+      "name": "IPEDS Federal Reporting Extracts",
+      "description": "Generates Fall Enrollment, Completions, 12-Month Enrollment, FinAid, HR, and Finance files.",
+      "parent_intent": "root:intent:zthr-edu:hr-union-flac",
+      "bound_blocks": [
+        "audit",
+        "validate",
+        "costmeter",
+        "reports"
+      ],
+      "default_to_success": "Deterministic rule-gated default keeps learner/institution compliant without manual reconciliation"
+    },
+    {
+      "id": 170,
+      "tier": "6/6",
+      "name": "State MIS / FTE Subsidy Extracts",
+      "description": "Produces state higher-ed agency extracts for headcount, credit FTE, and completion funding.",
+      "parent_intent": "root:intent:zthr-edu:hr-union-flac",
+      "bound_blocks": [
+        "audit",
+        "validate",
+        "reports"
+      ],
+      "default_to_success": "Deterministic rule-gated default keeps learner/institution compliant without manual reconciliation"
+    },
+    {
+      "id": 171,
+      "tier": "5/6",
+      "name": "Non-Credit / CE Registration",
+      "description": "Fast-checkout registration without full degree admissions for community ed and workforce courses.",
+      "parent_intent": "root:intent:zthr-edu:faculty-teaching-freedom",
+      "bound_blocks": [
+        "audit",
+        "validate",
+        "reports"
+      ],
+      "default_to_success": "Deterministic rule-gated default keeps learner/institution compliant without manual reconciliation"
+    },
+    {
+      "id": 172,
+      "tier": "5/6",
+      "name": "Deterministic CEU / Clock-Hour",
+      "description": "Converts verified instructional contact hours (`10h = 1.0 CEU`) onto a lifelong CE transcript.",
+      "parent_intent": "root:intent:zthr-edu:ce-workforce",
+      "bound_blocks": [
+        "audit",
+        "validate",
+        "reports"
+      ],
+      "default_to_success": "Deterministic rule-gated default keeps learner/institution compliant without manual reconciliation"
+    },
+    {
+      "id": 173,
+      "tier": "5/6",
+      "name": "Corporate Contract Training",
+      "description": "Manages custom employer cohorts, negotiated flat pricing, and single-payer corporate invoicing.",
+      "parent_intent": "root:intent:zthr-edu:security-and-it-ops",
+      "bound_blocks": [
+        "audit",
+        "validate",
+        "costmeter",
+        "reports"
+      ],
+      "default_to_success": "Deterministic rule-gated default keeps learner/institution compliant without manual reconciliation"
+    },
+    {
+      "id": 174,
+      "tier": "5/6",
+      "name": "Apprenticeship / OJT Hour Logs",
+      "description": "Tracks employer-supervised on-the-job training hours and competency sign-offs (`DOL RAPIDS`).",
+      "parent_intent": "root:intent:zthr-edu:ce-workforce",
+      "bound_blocks": [
+        "audit",
+        "validate"
+      ],
+      "default_to_success": "Deterministic rule-gated default keeps learner/institution compliant without manual reconciliation"
+    },
+    {
+      "id": 175,
+      "tier": "5/6",
+      "name": "Stackable Micro-Credentials",
+      "description": "Bridges non-credit certificates and industry badges directly into credit-bearing degrees via CPL.",
+      "parent_intent": "root:intent:zthr-edu:ce-workforce",
+      "bound_blocks": [
+        "audit",
+        "validate"
+      ],
+      "default_to_success": "Deterministic rule-gated default keeps learner/institution compliant without manual reconciliation"
+    },
+    {
+      "id": 176,
+      "tier": "5/6",
+      "name": "Multi-Campus Travel Buffer",
+      "description": "Enforces minimum commute minutes between campuses when scheduling faculty or cohorts.",
+      "parent_intent": "root:intent:zthr-edu:ce-workforce",
+      "bound_blocks": [
+        "audit",
+        "validate",
+        "reports"
+      ],
+      "default_to_success": "Deterministic rule-gated default keeps learner/institution compliant without manual reconciliation"
+    },
+    {
+      "id": 177,
+      "tier": "5/6",
+      "name": "Low-Enrollment Auto-Flag",
+      "description": "Alerts Deans 10–14 days pre-term when section fill falls below configurable break-even thresholds.",
+      "parent_intent": "root:intent:zthr-edu:security-and-it-ops",
+      "bound_blocks": [
+        "audit",
+        "validate",
+        "rbac",
+        "notify"
+      ],
+      "default_to_success": "Deterministic rule-gated default keeps learner/institution compliant without manual reconciliation"
+    },
+    {
+      "id": 178,
+      "tier": "5/6",
+      "name": "Course Substitution Batch Rules",
+      "description": "Applies department-wide substitution equivalencies across cohorts automatically.",
+      "parent_intent": "root:intent:zthr-edu:faculty-teaching-freedom",
+      "bound_blocks": [
+        "audit",
+        "validate",
+        "reports"
+      ],
+      "default_to_success": "Deterministic rule-gated default keeps learner/institution compliant without manual reconciliation"
+    },
+    {
+      "id": 179,
+      "tier": "5/6",
+      "name": "Automated Census Freeze Daemon",
+      "description": "Scheduled job locking official term census tables at midnight on the 14th calendar day.",
+      "parent_intent": "root:intent:zthr-edu:ce-workforce",
+      "bound_blocks": [
+        "audit",
+        "validate",
+        "booking"
+      ],
+      "default_to_success": "Deterministic rule-gated default keeps learner/institution compliant without manual reconciliation"
+    },
+    {
+      "id": 180,
+      "tier": "5/6",
+      "name": "Predictive Stop-Out Risk Score",
+      "description": "Combines LMS activity, midterm grades, and financial holds into an advisor risk tier.",
+      "parent_intent": "root:intent:zthr-edu:faculty-teaching-freedom",
+      "bound_blocks": [
+        "audit",
+        "validate",
+        "rbac"
+      ],
+      "default_to_success": "Deterministic rule-gated default keeps learner/institution compliant without manual reconciliation"
+    },
+    {
+      "id": 181,
+      "tier": "5/6",
+      "name": "Kiosk / Queue Walk-In Check-In",
+      "description": "Campus front-desk check-in routing walk-in students to available Advising or FinAid staff.",
+      "parent_intent": "root:intent:zthr-edu:security-and-it-ops",
+      "bound_blocks": [
+        "audit",
+        "validate"
+      ],
+      "default_to_success": "Deterministic rule-gated default keeps learner/institution compliant without manual reconciliation"
+    },
+    {
+      "id": 182,
+      "tier": "5/6",
+      "name": "SMS / Email Campaign Nudges",
+      "description": "Targeted two-way text/email campaigns for FAFSA renewal, holds, and registration deadlines.",
+      "parent_intent": "root:intent:zthr-edu:security-and-it-ops",
+      "bound_blocks": [
+        "audit",
+        "validate",
+        "rbac",
+        "notify"
+      ],
+      "default_to_success": "Deterministic rule-gated default keeps learner/institution compliant without manual reconciliation"
+    },
+    {
+      "id": 183,
+      "tier": "5/6",
+      "name": "Automated SAP Batch Evaluation",
+      "description": "End-of-term batch job recalculating GPA/pace/timeframe and emailing SAP status letters.",
+      "parent_intent": "root:intent:zthr-edu:ce-workforce",
+      "bound_blocks": [
+        "audit",
+        "validate",
+        "booking",
+        "notify"
+      ],
+      "default_to_success": "Deterministic rule-gated default keeps learner/institution compliant without manual reconciliation"
+    },
+    {
+      "id": 184,
+      "tier": "5/6",
+      "name": "State Grant Roster Reconciliation",
+      "description": "Reconciles state-agency scholarship/grant rosters against term enrollment before drawdown.",
+      "parent_intent": "root:intent:zthr-edu:security-and-it-ops",
+      "bound_blocks": [
+        "audit",
+        "validate"
+      ],
+      "default_to_success": "Deterministic rule-gated default keeps learner/institution compliant without manual reconciliation"
+    },
+    {
+      "id": 185,
+      "tier": "5/6",
+      "name": "Dual-Enrollment District Billing",
+      "description": "Separates high school district / state CCP tuition shares from student personal charges.",
+      "parent_intent": "root:intent:zthr-edu:security-and-it-ops",
+      "bound_blocks": [
+        "audit",
+        "validate",
+        "costmeter"
+      ],
+      "default_to_success": "Deterministic rule-gated default keeps learner/institution compliant without manual reconciliation"
+    },
+    {
+      "id": 186,
+      "tier": "5/6",
+      "name": "Automated Write-Off & Bad Debt",
+      "description": "Moves uncollectible aged balances through CFO approval into allowance/bad-debt GL accounts.",
+      "parent_intent": "root:intent:zthr-edu:ce-workforce",
+      "bound_blocks": [
+        "audit",
+        "validate",
+        "workflow",
+        "costmeter"
+      ],
+      "default_to_success": "Deterministic rule-gated default keeps learner/institution compliant without manual reconciliation"
+    },
+    {
+      "id": 187,
+      "tier": "5/6",
+      "name": "Departmental Chargeback Journal",
+      "description": "Bills internal services (duplicating, IT, fleet, facilities) across departmental budgets.",
+      "parent_intent": "root:intent:zthr-edu:ce-workforce",
+      "bound_blocks": [
+        "audit",
+        "validate",
+        "costmeter"
+      ],
+      "default_to_success": "Deterministic rule-gated default keeps learner/institution compliant without manual reconciliation"
+    },
+    {
+      "id": 188,
+      "tier": "5/6",
+      "name": "Effort Reporting (2 CFR 200)",
+      "description": "Certifies faculty/staff salary % charged to federal NSF/DOL/Perkins grants.",
+      "parent_intent": "root:intent:zthr-edu:ce-workforce",
+      "bound_blocks": [
+        "audit",
+        "validate",
+        "costmeter",
+        "reports"
+      ],
+      "default_to_success": "Deterministic rule-gated default keeps learner/institution compliant without manual reconciliation"
+    },
+    {
+      "id": 189,
+      "tier": "5/6",
+      "name": "Adjunct Seniority Bidding",
+      "description": "Orders part-time faculty section preferences by seniority, qualification, and CBA rules.",
+      "parent_intent": "root:intent:zthr-edu:ce-workforce",
+      "bound_blocks": [
+        "audit",
+        "validate",
+        "booking"
+      ],
+      "default_to_success": "Deterministic rule-gated default keeps learner/institution compliant without manual reconciliation"
+    },
+    {
+      "id": 190,
+      "tier": "5/6",
+      "name": "Cross-Dept Adjunct ACA Guard",
+      "description": "Aggregates weekly teaching/clock hours across all departments/campuses to prevent >29h ACA breaches.",
+      "parent_intent": "root:intent:zthr-edu:security-and-it-ops",
+      "bound_blocks": [
+        "audit",
+        "validate"
+      ],
+      "default_to_success": "Deterministic rule-gated default keeps learner/institution compliant without manual reconciliation"
+    },
+    {
+      "id": 191,
+      "tier": "5/6",
+      "name": "Over-Cap Per-Student Stipends",
+      "description": "Calculates CBA-mandated per-student overload stipends when section enrollment exceeds contract cap.",
+      "parent_intent": "root:intent:zthr-edu:ce-workforce",
+      "bound_blocks": [
+        "audit",
+        "validate"
+      ],
+      "default_to_success": "Deterministic rule-gated default keeps learner/institution compliant without manual reconciliation"
+    },
+    {
+      "id": 192,
+      "tier": "5/6",
+      "name": "HLC Faculty Qualification Audit",
+      "description": "Verifies master's + 18 graduate discipline credits or documented tested experience before assignment.",
+      "parent_intent": "root:intent:zthr-edu:ce-workforce",
+      "bound_blocks": [
+        "audit",
+        "validate"
+      ],
+      "default_to_success": "Deterministic rule-gated default keeps learner/institution compliant without manual reconciliation"
+    },
+    {
+      "id": 193,
+      "tier": "5/6",
+      "name": "Faculty Sabbatical & Tenure Track",
+      "description": "Tracks years of FT service (`>=6 yrs`), sabbatical proposals, and promotion/tenure portfolios.",
+      "parent_intent": "root:intent:zthr-edu:ce-workforce",
+      "bound_blocks": [
+        "audit",
+        "validate",
+        "costmeter"
+      ],
+      "default_to_success": "Deterministic rule-gated default keeps learner/institution compliant without manual reconciliation"
+    },
+    {
+      "id": 194,
+      "tier": "5/6",
+      "name": "Union Release Time Accounting",
+      "description": "Deducts senate/union officer course-release hours from teaching load and bills release pools.",
+      "parent_intent": "root:intent:zthr-edu:faculty-teaching-freedom",
+      "bound_blocks": [
+        "audit",
+        "validate",
+        "costmeter",
+        "booking"
+      ],
+      "default_to_success": "Deterministic rule-gated default keeps learner/institution compliant without manual reconciliation"
+    },
+    {
+      "id": 195,
+      "tier": "5/6",
+      "name": "Applicant Tracking & Recruiting",
+      "description": "Manages job requisitions, search committees, EEO tracking, and offer letters.",
+      "parent_intent": "root:intent:zthr-edu:security-and-it-ops",
+      "bound_blocks": [
+        "audit",
+        "validate",
+        "search"
+      ],
+      "default_to_success": "Deterministic rule-gated default keeps learner/institution compliant without manual reconciliation"
+    },
+    {
+      "id": 196,
+      "tier": "5/6",
+      "name": "Hospital MOU & Ratio Enforcement",
+      "description": "Blocks clinical placement if site MOU expires pre-term or student:faculty ratio exceeds state cap.",
+      "parent_intent": "root:intent:zthr-edu:ce-workforce",
+      "bound_blocks": [
+        "audit",
+        "validate",
+        "booking"
+      ],
+      "default_to_success": "Deterministic rule-gated default keeps learner/institution compliant without manual reconciliation"
+    },
+    {
+      "id": 197,
+      "tier": "5/6",
+      "name": "Immunization / CPR / BG Tracking",
+      "description": "Tracks TB, Hep-B, flu, BLS/CPR expiration dates, and background checks behind HIPAA isolation.",
+      "parent_intent": "root:intent:zthr-edu:security-and-it-ops",
+      "bound_blocks": [
+        "audit",
+        "validate",
+        "rbac"
+      ],
+      "default_to_success": "Deterministic rule-gated default keeps learner/institution compliant without manual reconciliation"
+    },
+    {
+      "id": 198,
+      "tier": "5/6",
+      "name": "LMS Course Shell Auto-Provision",
+      "description": "Creates Canvas/D2L/native shells from CRN schedule and syncs add/drop rosters in real time.",
+      "parent_intent": "root:intent:zthr-edu:faculty-teaching-freedom",
+      "bound_blocks": [
+        "audit",
+        "validate",
+        "booking"
+      ],
+      "default_to_success": "Deterministic rule-gated default keeps learner/institution compliant without manual reconciliation"
+    },
+    {
+      "id": 199,
+      "tier": "5/6",
+      "name": "Outcomes Assessment Mapping",
+      "description": "Links graded rubric criteria directly to institutional/program accreditation outcomes.",
+      "parent_intent": "root:intent:zthr-edu:faculty-teaching-freedom",
+      "bound_blocks": [
+        "audit",
+        "validate"
+      ],
+      "default_to_success": "Deterministic rule-gated default keeps learner/institution compliant without manual reconciliation"
+    },
+    {
+      "id": 200,
+      "tier": "5/6",
+      "name": "Course Evaluation Surveys",
+      "description": "Administers end-of-term student course evaluations with anonymous reporting to chairs/faculty.",
+      "parent_intent": "root:intent:zthr-edu:faculty-teaching-freedom",
+      "bound_blocks": [
+        "audit",
+        "validate",
+        "costmeter",
+        "reports"
+      ],
+      "default_to_success": "Deterministic rule-gated default keeps learner/institution compliant without manual reconciliation"
+    },
+    {
+      "id": 201,
+      "tier": "5/6",
+      "name": "Shared Governance / Senate Ledger",
+      "description": "Tracks committee rosters, quorums, curriculum votes, and formal faculty senate resolutions.",
+      "parent_intent": "root:intent:zthr-edu:ce-workforce",
+      "bound_blocks": [
+        "audit",
+        "validate",
+        "workflow"
+      ],
+      "default_to_success": "Deterministic rule-gated default keeps learner/institution compliant without manual reconciliation"
+    },
+    {
+      "id": 202,
+      "tier": "5/6",
+      "name": "Program Advisory Board Portal",
+      "description": "Captures employer skill-gap feedback and annual curriculum currency sign-offs for CTE programs.",
+      "parent_intent": "root:intent:zthr-edu:ir-statutory-observatory",
+      "bound_blocks": [
+        "audit",
+        "validate",
+        "workflow",
+        "costmeter"
+      ],
+      "default_to_success": "Deterministic rule-gated default keeps learner/institution compliant without manual reconciliation"
+    },
+    {
+      "id": 203,
+      "tier": "5/6",
+      "name": "Equity-Gap & DFW Course Analytics",
+      "description": "Breaks down D/F/W rates and retention by Pell, first-gen, race/ethnicity, and modality.",
+      "parent_intent": "root:intent:zthr-edu:faculty-teaching-freedom",
+      "bound_blocks": [
+        "audit",
+        "validate",
+        "costmeter",
+        "reports"
+      ],
+      "default_to_success": "Deterministic rule-gated default keeps learner/institution compliant without manual reconciliation"
+    },
+    {
+      "id": 204,
+      "tier": "5/6",
+      "name": "Cohort Retention & Grad Tracking",
+      "description": "Tracks fall-to-fall retention and 150%/200% IPEDS graduation cohorts over multi-year windows.",
+      "parent_intent": "root:intent:zthr-edu:ir-statutory-observatory",
+      "bound_blocks": [
+        "audit",
+        "validate",
+        "reports"
+      ],
+      "default_to_success": "Deterministic rule-gated default keeps learner/institution compliant without manual reconciliation"
+    },
+    {
+      "id": 205,
+      "tier": "5/6",
+      "name": "Perkins V & WIOA Core Indicators",
+      "description": "Generates federal CTE and workforce placement, credential attainment, and wage-gain reports.",
+      "parent_intent": "root:intent:zthr-edu:ce-workforce",
+      "bound_blocks": [
+        "audit",
+        "validate",
+        "costmeter",
+        "reports"
+      ],
+      "default_to_success": "Deterministic rule-gated default keeps learner/institution compliant without manual reconciliation"
+    },
+    {
+      "id": 206,
+      "tier": "5/6",
+      "name": "Row-Level FERPA Campus/Dept RLS",
+      "description": "Enforces kernel-level data scoping so staff only view records within authorized caseloads/sections.",
+      "parent_intent": "root:intent:zthr-edu:ce-workforce",
+      "bound_blocks": [
+        "audit",
+        "validate",
+        "rbac"
+      ],
+      "default_to_success": "Deterministic rule-gated default keeps learner/institution compliant without manual reconciliation"
+    },
+    {
+      "id": 207,
+      "tier": "5/6",
+      "name": "Data Retention & Legal Hold",
+      "description": "Automates record archival/purge schedules while freezing records under active litigation hold.",
+      "parent_intent": "root:intent:zthr-edu:security-and-it-ops",
+      "bound_blocks": [
+        "audit",
+        "validate",
+        "rbac",
+        "booking"
+      ],
+      "default_to_success": "Deterministic rule-gated default keeps learner/institution compliant without manual reconciliation"
+    },
+    {
+      "id": 208,
+      "tier": "5/6",
+      "name": "Auxiliary Bookstore / Testing Fees",
+      "description": "Integrates campus bookstore POS, testing center fees, and parking fines into student AR.",
+      "parent_intent": "root:intent:zthr-edu:ce-workforce",
+      "bound_blocks": [
+        "audit",
+        "validate",
+        "costmeter"
+      ],
+      "default_to_success": "Deterministic rule-gated default keeps learner/institution compliant without manual reconciliation"
+    },
+    {
+      "id": 209,
+      "tier": "5/6",
+      "name": "Dormitory / Campus Housing Billing",
+      "description": "Assigns room/meal-plan contracts and posts housing charges for residential community colleges.",
+      "parent_intent": "root:intent:zthr-edu:security-and-it-ops",
+      "bound_blocks": [
+        "audit",
+        "validate",
+        "costmeter",
+        "booking"
+      ],
+      "default_to_success": "Deterministic rule-gated default keeps learner/institution compliant without manual reconciliation"
+    },
+    {
+      "id": 210,
+      "tier": "5/6",
+      "name": "Student Conduct & Care Tracking",
+      "description": "Logs behavioral/conduct cases, sanctions, and Title IX compliance workflows separately from grades.",
+      "parent_intent": "root:intent:zthr-edu:ce-workforce",
+      "bound_blocks": [
+        "audit",
+        "validate",
+        "workflow"
+      ],
+      "default_to_success": "Deterministic rule-gated default keeps learner/institution compliant without manual reconciliation"
+    },
+    {
+      "id": 211,
+      "tier": "5/6",
+      "name": "Document Imaging & OCR Indexing",
+      "description": "Captures scanned transcripts, residency proofs, and FinAid forms linked directly to student IDs.",
+      "parent_intent": "root:intent:zthr-edu:security-and-it-ops",
+      "bound_blocks": [
+        "audit",
+        "validate",
+        "reports"
+      ],
+      "default_to_success": "Deterministic rule-gated default keeps learner/institution compliant without manual reconciliation"
+    },
+    {
+      "id": 212,
+      "tier": "5/6",
+      "name": "Communication Templates & Batch",
+      "description": "Central template engine for award letters, hold notices, bills, and admission decisions.",
+      "parent_intent": "root:intent:zthr-edu:ce-workforce",
+      "bound_blocks": [
+        "audit",
+        "validate",
+        "rbac",
+        "workflow",
+        "reports"
+      ],
+      "default_to_success": "Deterministic rule-gated default keeps learner/institution compliant without manual reconciliation"
+    },
+    {
+      "id": 213,
+      "tier": "5/6",
+      "name": "Workflow Approval Escalation",
+      "description": "Auto-escalates stalled approvals (POs, grade changes, curriculum) after configurable SLA days.",
+      "parent_intent": "root:intent:zthr-edu:security-and-it-ops",
+      "bound_blocks": [
+        "audit",
+        "validate",
+        "workflow",
+        "costmeter"
+      ],
+      "default_to_success": "Deterministic rule-gated default keeps learner/institution compliant without manual reconciliation"
+    },
+    {
+      "id": 214,
+      "tier": "5/6",
+      "name": "Alumni & Foundation Giving Sync",
+      "description": "Links graduated students to donor/alumni constituent records without exposing FERPA grades.",
+      "parent_intent": "root:intent:zthr-edu:security-and-it-ops",
+      "bound_blocks": [
+        "audit",
+        "validate",
+        "rbac",
+        "costmeter"
+      ],
+      "default_to_success": "Deterministic rule-gated default keeps learner/institution compliant without manual reconciliation"
+    },
+    {
+      "id": 215,
+      "tier": "5/6",
+      "name": "Public BoardDocs & Taxpayer ROI",
+      "description": "Publishes board agendas, resolutions, and regional wage/levy ROI metrics to district voters.",
+      "parent_intent": "root:intent:zthr-edu:ir-statutory-observatory",
+      "bound_blocks": [
+        "audit",
+        "validate",
+        "costmeter"
+      ],
+      "default_to_success": "Deterministic rule-gated default keeps learner/institution compliant without manual reconciliation"
+    },
+    {
+      "id": 216,
+      "tier": "4/6",
+      "name": "Pre-Built Multi-Variant Course Shells",
+      "description": "Provides Standard, Accelerated, and Hybrid starter shells locked to Canon outcomes.",
+      "parent_intent": "root:intent:zthr-edu:faculty-teaching-freedom",
+      "bound_blocks": [
+        "audit",
+        "validate"
+      ],
+      "default_to_success": "Deterministic rule-gated default keeps learner/institution compliant without manual reconciliation"
+    },
+    {
+      "id": 217,
+      "tier": "4/6",
+      "name": "Non-Compensatory Safety Rubric Gate",
+      "description": "Fails a clinical/safety credential if a critical criterion falls below threshold regardless of total score.",
+      "parent_intent": "root:intent:zthr-edu:faculty-teaching-freedom",
+      "bound_blocks": [
+        "audit",
+        "validate",
+        "rbac",
+        "booking"
+      ],
+      "default_to_success": "Deterministic rule-gated default keeps learner/institution compliant without manual reconciliation"
+    },
+    {
+      "id": 218,
+      "tier": "4/6",
+      "name": "Blind Multi-Rater IRR Calibration",
+      "description": "Computes Krippendorff's alpha across blinded human/AI raters to defend assessment rigor.",
+      "parent_intent": "root:intent:zthr-edu:security-and-it-ops",
+      "bound_blocks": [
+        "audit",
+        "validate"
+      ],
+      "default_to_success": "Deterministic rule-gated default keeps learner/institution compliant without manual reconciliation"
+    },
+    {
+      "id": 219,
+      "tier": "4/6",
+      "name": "Anti-Ghostwriting Study Coach",
+      "description": "Gives syllabus advocacy and rubric proofreading while structurally refusing to write graded prose.",
+      "parent_intent": "root:intent:zthr-edu:faculty-teaching-freedom",
+      "bound_blocks": [
+        "audit",
+        "validate"
+      ],
+      "default_to_success": "Deterministic rule-gated default keeps learner/institution compliant without manual reconciliation"
+    },
+    {
+      "id": 220,
+      "tier": "4/6",
+      "name": "Cryptographic Learning Passport",
+      "description": "Issues signed W3C/CLR digital credentials portable across employers and transfer colleges.",
+      "parent_intent": "root:intent:zthr-edu:security-and-it-ops",
+      "bound_blocks": [
+        "audit",
+        "validate",
+        "costmeter"
+      ],
+      "default_to_success": "Deterministic rule-gated default keeps learner/institution compliant without manual reconciliation"
+    },
+    {
+      "id": 221,
+      "tier": "4/6",
+      "name": "Barrier-to-Resource Auto-Match",
+      "description": "Maps student-reported life barriers directly to local food, transit, childcare, and micro-grant funds.",
+      "parent_intent": "root:intent:zthr-edu:ce-workforce",
+      "bound_blocks": [
+        "audit",
+        "validate",
+        "costmeter",
+        "reports"
+      ],
+      "default_to_success": "Deterministic rule-gated default keeps learner/institution compliant without manual reconciliation"
+    },
+    {
+      "id": 222,
+      "tier": "4/6",
+      "name": "Non-Punitive Early Alert Guard",
+      "description": "Ensures alerts trigger supportive outreach and structurally prevents automated drops/grade cuts.",
+      "parent_intent": "root:intent:zthr-edu:security-and-it-ops",
+      "bound_blocks": [
+        "audit",
+        "validate",
+        "costmeter",
+        "notify"
+      ],
+      "default_to_success": "Deterministic rule-gated default keeps learner/institution compliant without manual reconciliation"
+    },
+    {
+      "id": 223,
+      "tier": "4/6",
+      "name": "ADA Extended-Time Room Solver",
+      "description": "Reserves quiet/accessible testing rooms with 1.5×/2.0× time buffers automatically.",
+      "parent_intent": "root:intent:zthr-edu:ce-workforce",
+      "bound_blocks": [
+        "audit",
+        "validate",
+        "booking"
+      ],
+      "default_to_success": "Deterministic rule-gated default keeps learner/institution compliant without manual reconciliation"
+    },
+    {
+      "id": 224,
+      "tier": "4/6",
+      "name": "Lab Turnover & Sanitation Buffer",
+      "description": "Enforces reset minutes between clinical/wet-lab sections when scheduling back-to-back cohorts.",
+      "parent_intent": "root:intent:zthr-edu:ce-workforce",
+      "bound_blocks": [
+        "audit",
+        "validate",
+        "booking",
+        "reports"
+      ],
+      "default_to_success": "Deterministic rule-gated default keeps learner/institution compliant without manual reconciliation"
+    },
+    {
+      "id": 225,
+      "tier": "4/6",
+      "name": "Exam Item Psychometrics",
+      "description": "Computes item difficulty ($p$-value) and point-biserial discrimination to flag flawed test questions.",
+      "parent_intent": "root:intent:zthr-edu:security-and-it-ops",
+      "bound_blocks": [
+        "audit",
+        "validate",
+        "costmeter"
+      ],
+      "default_to_success": "Deterministic rule-gated default keeps learner/institution compliant without manual reconciliation"
+    },
+    {
+      "id": 226,
+      "tier": "4/6",
+      "name": "Tokenized Multi-Account Split Pay",
+      "description": "Splits a single student checkout across tuition, lab fees, and auxiliary charges automatically.",
+      "parent_intent": "root:intent:zthr-edu:security-and-it-ops",
+      "bound_blocks": [
+        "audit",
+        "validate",
+        "costmeter"
+      ],
+      "default_to_success": "Deterministic rule-gated default keeps learner/institution compliant without manual reconciliation"
+    },
+    {
+      "id": 227,
+      "tier": "4/6",
+      "name": "Dynamic What-If Policy Twin",
+      "description": "Simulates seat capacity, retention, and budget impact of adding evening sections or micro-grants.",
+      "parent_intent": "root:intent:zthr-edu:security-and-it-ops",
+      "bound_blocks": [
+        "audit",
+        "validate",
+        "costmeter"
+      ],
+      "default_to_success": "Deterministic rule-gated default keeps learner/institution compliant without manual reconciliation"
+    },
+    {
+      "id": 228,
+      "tier": "4/6",
+      "name": "Real-Time Encumbrance Guard",
+      "description": "Hard-blocks PO approval at submit time if unencumbered departmental budget is insufficient.",
+      "parent_intent": "root:intent:zthr-edu:ce-workforce",
+      "bound_blocks": [
+        "audit",
+        "validate",
+        "workflow",
+        "costmeter",
+        "booking"
+      ],
+      "default_to_success": "Deterministic rule-gated default keeps learner/institution compliant without manual reconciliation"
+    },
+    {
+      "id": 229,
+      "tier": "4/6",
+      "name": "Incomplete Auto-Lapse Batch",
+      "description": "Scheduled job converting expired `I` grades to `F` while notifying instructor and student.",
+      "parent_intent": "root:intent:zthr-edu:security-and-it-ops",
+      "bound_blocks": [
+        "audit",
+        "validate",
+        "booking",
+        "notify"
+      ],
+      "default_to_success": "Deterministic rule-gated default keeps learner/institution compliant without manual reconciliation"
+    },
+    {
+      "id": 230,
+      "tier": "4/6",
+      "name": "Dual-Enrollment 4-Party Signoff",
+      "description": "Digital signature chain (Student, Parent, HS Counselor, College) required before seat lock.",
+      "parent_intent": "root:intent:zthr-edu:security-and-it-ops",
+      "bound_blocks": [
+        "audit",
+        "validate"
+      ],
+      "default_to_success": "Deterministic rule-gated default keeps learner/institution compliant without manual reconciliation"
+    },
+    {
+      "id": 231,
+      "tier": "4/6",
+      "name": "Protected Military Deployment Rule",
+      "description": "Automates 100% tuition refund and guaranteed seat-return readmission on military orders.",
+      "parent_intent": "root:intent:zthr-edu:security-and-it-ops",
+      "bound_blocks": [
+        "audit",
+        "validate",
+        "costmeter",
+        "reports"
+      ],
+      "default_to_success": "Deterministic rule-gated default keeps learner/institution compliant without manual reconciliation"
+    },
+    {
+      "id": 232,
+      "tier": "4/6",
+      "name": "Multi-Department Load Consolidation",
+      "description": "Sums credit + non-credit + release hours across all divisions onto one contract sheet.",
+      "parent_intent": "root:intent:zthr-edu:security-and-it-ops",
+      "bound_blocks": [
+        "audit",
+        "validate"
+      ],
+      "default_to_success": "Deterministic rule-gated default keeps learner/institution compliant without manual reconciliation"
+    },
+    {
+      "id": 233,
+      "tier": "4/6",
+      "name": "Union Grievance & Arbitration Log",
+      "description": "Tracks formal CBA grievance steps, contractual response deadlines, and arbitration outcomes.",
+      "parent_intent": "root:intent:zthr-edu:faculty-teaching-freedom",
+      "bound_blocks": [
+        "audit",
+        "validate",
+        "costmeter"
+      ],
+      "default_to_success": "Deterministic rule-gated default keeps learner/institution compliant without manual reconciliation"
+    },
+    {
+      "id": 234,
+      "tier": "4/6",
+      "name": "Guided Self-Placement Workflow",
+      "description": "Interactive student placement survey combining HS history and confidence into course recommendations.",
+      "parent_intent": "root:intent:zthr-edu:faculty-teaching-freedom",
+      "bound_blocks": [
+        "audit",
+        "validate",
+        "workflow"
+      ],
+      "default_to_success": "Deterministic rule-gated default keeps learner/institution compliant without manual reconciliation"
+    },
+    {
+      "id": 235,
+      "tier": "4/6",
+      "name": "Batch Transcript OCR Parsing",
+      "description": "Extracts external course codes, grades, and credits from uploaded PDFs into transfer queues.",
+      "parent_intent": "root:intent:zthr-edu:faculty-teaching-freedom",
+      "bound_blocks": [
+        "audit",
+        "validate",
+        "reports"
+      ],
+      "default_to_success": "Deterministic rule-gated default keeps learner/institution compliant without manual reconciliation"
+    },
+    {
+      "id": 236,
+      "tier": "4/6",
+      "name": "Residency Expiration & Re-Verify",
+      "description": "Flags temporary visa/reciprocity residencies for re-verification prior to next academic year.",
+      "parent_intent": "root:intent:zthr-edu:security-and-it-ops",
+      "bound_blocks": [
+        "audit",
+        "validate",
+        "costmeter"
+      ],
+      "default_to_success": "Deterministic rule-gated default keeps learner/institution compliant without manual reconciliation"
+    },
+    {
+      "id": 237,
+      "tier": "4/6",
+      "name": "Emergency Micro-Grant Disbursal",
+      "description": "Rapid $250–$500 retention grants bypassing full loan packaging with FinAid/EFA coordination.",
+      "parent_intent": "root:intent:zthr-edu:security-and-it-ops",
+      "bound_blocks": [
+        "audit",
+        "validate"
+      ],
+      "default_to_success": "Deterministic rule-gated default keeps learner/institution compliant without manual reconciliation"
+    },
+    {
+      "id": 238,
+      "tier": "4/6",
+      "name": "Title IV 14-Day Credit Alert",
+      "description": "Flags pending Title IV credit balances approaching the federal 14-day refund deadline.",
+      "parent_intent": "root:intent:zthr-edu:ce-workforce",
+      "bound_blocks": [
+        "audit",
+        "validate",
+        "costmeter",
+        "notify"
+      ],
+      "default_to_success": "Deterministic rule-gated default keeps learner/institution compliant without manual reconciliation"
+    },
+    {
+      "id": 239,
+      "tier": "4/6",
+      "name": "Satisfactory Pace Estimator",
+      "description": "Shows students exact credits needed next term to restore `>=67%` pace before losing Pell.",
+      "parent_intent": "root:intent:zthr-edu:ce-workforce",
+      "bound_blocks": [
+        "audit",
+        "validate",
+        "costmeter"
+      ],
+      "default_to_success": "Deterministic rule-gated default keeps learner/institution compliant without manual reconciliation"
+    },
+    {
+      "id": 240,
+      "tier": "4/6",
+      "name": "Mandatory SOP / Doc Sync Hooks",
+      "description": "Fails builds or configuration changes if operational documentation and training runbooks lag.",
+      "parent_intent": "root:intent:zthr-edu:security-and-it-ops",
+      "bound_blocks": [
+        "audit",
+        "validate"
+      ],
+      "default_to_success": "Deterministic rule-gated default keeps learner/institution compliant without manual reconciliation"
+    },
+    {
+      "id": 241,
+      "tier": "4/6",
+      "name": "SaaS Seat License Cap Guard",
+      "description": "Prevents assigning specialized software seats (CAD, EHR sim) beyond purchased campus licenses.",
+      "parent_intent": "root:intent:zthr-edu:ce-workforce",
+      "bound_blocks": [
+        "audit",
+        "validate"
+      ],
+      "default_to_success": "Deterministic rule-gated default keeps learner/institution compliant without manual reconciliation"
+    },
+    {
+      "id": 242,
+      "tier": "4/6",
+      "name": "API Webhook & Event Outbox",
+      "description": "Reliable at-least-once event delivery for external badge, library, and transit integrations.",
+      "parent_intent": "root:intent:zthr-edu:ce-workforce",
+      "bound_blocks": [
+        "audit",
+        "validate"
+      ],
+      "default_to_success": "Deterministic rule-gated default keeps learner/institution compliant without manual reconciliation"
+    },
+    {
+      "id": 243,
+      "tier": "4/6",
+      "name": "Sandbox / Test-Term Cloning",
+      "description": "Clones anonymized production config and schedules into staging for safe policy testing.",
+      "parent_intent": "root:intent:zthr-edu:security-and-it-ops",
+      "bound_blocks": [
+        "audit",
+        "validate",
+        "costmeter",
+        "booking"
+      ],
+      "default_to_success": "Deterministic rule-gated default keeps learner/institution compliant without manual reconciliation"
+    },
+    {
+      "id": 244,
+      "tier": "4/6",
+      "name": "Mobile Push / Nudge Center",
+      "description": "Unified mobile inbox for registration windows, hold alerts, assignment deadlines, and refunds.",
+      "parent_intent": "root:intent:zthr-edu:ce-workforce",
+      "bound_blocks": [
+        "audit",
+        "validate",
+        "rbac",
+        "costmeter",
+        "notify"
+      ],
+      "default_to_success": "Deterministic rule-gated default keeps learner/institution compliant without manual reconciliation"
+    },
+    {
+      "id": 245,
+      "tier": "4/6",
+      "name": "1098-T & Tax Document Vault",
+      "description": "Self-service download of historical 1098-T forms and itemized annual payment receipts.",
+      "parent_intent": "root:intent:zthr-edu:ce-workforce",
+      "bound_blocks": [
+        "audit",
+        "validate",
+        "costmeter"
+      ],
+      "default_to_success": "Deterministic rule-gated default keeps learner/institution compliant without manual reconciliation"
+    },
+    {
+      "id": 246,
+      "tier": "4/6",
+      "name": "Textbook / OER Cost Estimator",
+      "description": "Displays required ISBNs, OER free links, and inclusive-access charges directly in schedule search.",
+      "parent_intent": "root:intent:zthr-edu:ce-workforce",
+      "bound_blocks": [
+        "audit",
+        "validate",
+        "booking",
+        "search"
+      ],
+      "default_to_success": "Deterministic rule-gated default keeps learner/institution compliant without manual reconciliation"
+    },
+    {
+      "id": 247,
+      "tier": "4/6",
+      "name": "PII-Free / k-Anonymous Observatory",
+      "description": "Strips direct PII and suppresses small cells (`n < 10`) before exposing public/research dashboards.",
+      "parent_intent": "root:intent:zthr-edu:ce-workforce",
+      "bound_blocks": [
+        "audit",
+        "validate",
+        "costmeter",
+        "search"
+      ],
+      "default_to_success": "Deterministic rule-gated default keeps learner/institution compliant without manual reconciliation"
+    },
+    {
+      "id": 248,
+      "tier": "4/6",
+      "name": "Regional Employer Wage Linkage",
+      "description": "Links completer cohorts to quarterly UI wage records to compute real post-graduation ROI.",
+      "parent_intent": "root:intent:zthr-edu:ir-statutory-observatory",
+      "bound_blocks": [
+        "audit",
+        "validate",
+        "costmeter",
+        "reports"
+      ],
+      "default_to_success": "Deterministic rule-gated default keeps learner/institution compliant without manual reconciliation"
+    },
+    {
+      "id": 249,
+      "tier": "4/6",
+      "name": "Accreditation Evidence Auto-Pack",
+      "description": "Compiles hashed student artifacts, rubric stats, and faculty credentials into HLC/ACEN packets.",
+      "parent_intent": "root:intent:zthr-edu:faculty-teaching-freedom",
+      "bound_blocks": [
+        "audit",
+        "validate"
+      ],
+      "default_to_success": "Deterministic rule-gated default keeps learner/institution compliant without manual reconciliation"
+    },
+    {
+      "id": 250,
+      "tier": "4/6",
+      "name": "District Levy & Bond Stewardship",
+      "description": "Tracks voter-approved capital bond spend against promised workforce/facility outcomes.",
+      "parent_intent": "root:intent:zthr-edu:faculty-teaching-freedom",
+      "bound_blocks": [
+        "audit",
+        "validate",
+        "reports"
+      ],
+      "default_to_success": "Deterministic rule-gated default keeps learner/institution compliant without manual reconciliation"
+    }
+  ]
+}

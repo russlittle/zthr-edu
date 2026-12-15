@@ -73,6 +73,7 @@ export const HTML = `<!doctype html>
     <button class="app-tab" data-app="faculty">Faculty</button>
     <button class="app-tab" data-app="finance">Bursar</button>
     <button class="app-tab" data-app="exec">Operations</button>
+    <button class="app-tab" data-app="admin">Admin</button>
   </nav>
   <div class="app-right">
     <select id="stu-picker" aria-label="Select Student" style="background:#1f2937;color:#fff;border-color:#374151;padding:4px 8px;font-size:0.8rem">
@@ -105,7 +106,7 @@ const APPS = {
       ['audit', 'Degree Audit & Transcript'],
       ['register', 'Term Schedule & CRN Add/Drop'],
       ['billing', 'Financial Aid & Bursar'],
-      ['coach', 'Course Study Coach'],
+      ['coach', 'Course Modules & Coach'],
     ],
   },
   advising: {
@@ -142,6 +143,16 @@ const APPS = {
       ['workforce', 'Workforce & Apprenticeships'],
       ['board', 'Executive, BoardDocs & ROI'],
       ['projects', 'Accreditation Milestones'],
+    ],
+  },
+  admin: {
+    label: 'System & College Admin',
+    pages: [
+      ['sections', 'Schedule & CRN Builder'],
+      ['holds', 'Holds & Student Records'],
+      ['poqueue', 'PO Receiving & AP Queue'],
+      ['auditlog', 'Security & Audit Ledger'],
+      ['parity250', '250-Feature Intent Matrix'],
     ],
   },
 };
@@ -254,9 +265,13 @@ async function render() {
   }
 
   if (app === 'student' && page === 'coach') {
+    const lms = await api('/api/lms/course?course=NUR-201&student=' + encodeURIComponent(sid));
     el.innerHTML =
-      '<div class="page-head"><div><h1>Course Study Coach</h1><p>Syllabus late-policy guidance and pre-submission rubric feedback</p></div></div>' +
-      '<div class="card"><h2>NUR-201 Study Coach</h2><textarea id="coach-q" rows="3" style="width:100%;margin-bottom:8px">I missed assignment 7 yesterday, can I turn it in late?</textarea><button class="btn" id="btn-coach">Ask Study Coach</button><div id="coach-msg" class="notice"></div></div>';
+      '<div class="page-head"><div><h1>NUR-201 · Clinical Pharmacology Course Modules &amp; Coach</h1><p>Structured unit readings, clinical dosage assignments, and syllabus-aware coaching</p></div></div>' +
+      '<div class="grid3">' + lms.modules.map(m => '<div class="card"><h2>Week ' + m.week_no + ': ' + esc(m.title) + '</h2><p style="font-size:0.81rem;color:var(--muted);margin:0 0 6px"><strong>Objectives:</strong> ' + esc(m.objectives) + '</p><p style="font-size:0.8rem;color:var(--muted);margin:0 0 8px"><strong>Readings:</strong> ' + esc(m.reading_summary) + '</p><div style="font-size:0.82rem;background:var(--soft);padding:8px;border-radius:6px;border:1px solid var(--border)"><strong>' + esc(m.assignment_title) + ' (' + m.points_possible + ' pts)</strong><div style="margin-top:3px">' + esc(m.assignment_prompt) + '</div></div></div>').join('') + '</div>' +
+      '<div class="grid2"><div class="card"><h2>Submit Coursework</h2><select id="lms-mod" style="width:100%;margin-bottom:8px">' + lms.modules.map(m => '<option value="' + esc(m.module_id) + '">' + esc(m.assignment_title) + '</option>').join('') + '</select><textarea id="lms-txt" rows="3" style="width:100%;margin-bottom:8px" placeholder="Enter your dosage calculation & clinical rationale…"></textarea><button class="btn" id="btn-lms-sub">Submit Assignment</button><div id="lms-msg" class="notice"></div>' +
+      (lms.submissions.length ? '<table style="margin-top:10px"><thead><tr><th>Module</th><th>Status</th><th>Score</th></tr></thead><tbody>' + lms.submissions.map(s => '<tr><td>' + esc(s.module_id) + '</td><td><span class="pill blue">' + esc(s.status) + '</span></td><td>' + (s.score !== null ? s.score + '/100' : 'Pending') + '</td></tr>').join('') + '</tbody></table>' : '') + '</div>' +
+      '<div class="card"><h2>NUR-201 Study Coach</h2><textarea id="coach-q" rows="3" style="width:100%;margin-bottom:8px">I missed assignment 7 yesterday, can I turn it in late?</textarea><button class="btn sec" id="btn-coach">Ask Study Coach</button><div id="coach-msg" class="notice"></div></div></div>';
   }
 
   if (app === 'advising' && page === 'caseload') {
@@ -328,13 +343,19 @@ async function render() {
   }
 
   if (app === 'faculty' && page === 'shells') {
-    const [vars, cat] = await Promise.all([api('/api/bench/variants?course=NUR-201'), api('/api/canon/catalog')]);
+    const [vars, cat, lms] = await Promise.all([
+      api('/api/bench/variants?course=NUR-201'),
+      api('/api/canon/catalog'),
+      api('/api/lms/course?course=NUR-201'),
+    ]);
     el.innerHTML =
-      '<div class="page-head"><div><h1>Course Shells &amp; Curriculum Canon</h1><p>' + (cat.courses?.length || 0) + ' locked Canon courses driving Catalog, Schedule &amp; LMS</p></div></div>' +
+      '<div class="page-head"><div><h1>Course Shells, Curriculum Canon &amp; Submissions</h1><p>' + (cat.courses?.length || 0) + ' locked Canon courses driving Catalog, Schedule &amp; LMS</p></div></div>' +
       '<div class="grid3">' + vars.map(x => '<div class="card"><h2>' + esc(x.label) + '</h2><p style="font-size:0.84rem;color:var(--muted);margin:0">' + esc(x.target_audience) + '</p></div>').join('') + '</div>' +
       '<div class="card"><h2>Locked Canon Courses &amp; Outcomes</h2><table><thead><tr><th>Course</th><th>Title</th><th>Credits</th><th>Clinical Hrs</th><th>Primary Outcome &amp; Bloom Level</th></tr></thead><tbody>' +
       (cat.courses || []).map(c => '<tr><td><strong>' + esc(c.course_id) + '</strong></td><td>' + esc(c.title) + '</td><td>' + c.credits + '</td><td>' + c.clinical_hours + 'h</td><td>' + esc(c.outcomes?.[0]?.statement || 'Outcome locked') + ' <span class="pill blue">' + esc(c.outcomes?.[0]?.bloom_level || 'Analyze') + '</span></td></tr>').join('') +
-      '</tbody></table><div class="row" style="margin-top:12px"><select id="al-lvl"><option value="Remember">Remember (Low-Level Recall)</option><option value="Evaluate">Evaluate (Clinical Mastery)</option></select><button class="btn sec" id="btn-align">Check Constructive Alignment</button></div><div id="al-msg" class="notice"></div></div>';
+      '</tbody></table><div class="row" style="margin-top:12px"><select id="al-lvl"><option value="Remember">Remember (Low-Level Recall)</option><option value="Evaluate">Evaluate (Clinical Mastery)</option></select><button class="btn sec" id="btn-align">Check Constructive Alignment</button></div><div id="al-msg" class="notice"></div></div>' +
+      '<div class="card"><h2>Student Coursework Grading Queue (NUR-201)</h2>' +
+      (lms.submissions.length ? '<table><thead><tr><th>Student</th><th>Module</th><th>Response</th><th>Status</th><th>Grade</th></tr></thead><tbody>' + lms.submissions.map(s => '<tr><td><code>' + esc(s.student_id) + '</code></td><td>' + esc(s.module_id) + '</td><td>' + esc(s.submission_text.slice(0,80)) + '</td><td><span class="pill blue">' + esc(s.status) + '</span></td><td><div class="row"><input data-sub-sc="' + esc(s.submission_id) + '" type="number" value="' + (s.score ?? 94) + '" style="width:66px"><button class="btn sm" data-grade-sub="' + esc(s.submission_id) + '">Save Score</button></div></td></tr>').join('') + '</tbody></table><div id="lms-g-msg" class="notice"></div>' : '<p style="color:var(--muted)">No student submissions queued yet.</p>') + '</div>';
   }
 
   if (app === 'faculty' && page === 'grading') {
@@ -352,7 +373,9 @@ async function render() {
       '<div class="page-head"><div><h1>Faculty Workload (FLAC), Credentialing, Leave &amp; Payroll</h1><p>Total Load: ' + u.total_load_hours + ' hrs · ' + fmt$(u.overload_pay_cents) + ' overload</p></div><span class="pill">' + esc(u.compliance_status.replace(/_/g,' ')) + '</span></div>' +
       '<div class="grid2">' +
       '<div class="card"><h2>Request Leave or Sabbatical</h2><div class="row"><select id="lv-type"><option value="sabbatical">Sabbatical (≥6 yrs FT)</option><option value="sick">Sick Leave (120h)</option><option value="vacation">Vacation (80h)</option><option value="fmla">FMLA (480h)</option><option value="military_userra">Military (USERRA)</option><option value="union_release">Union Release</option></select><input id="lv-hrs" type="number" value="40" style="width:78px"><button class="btn" id="btn-emp-lv">Submit Request</button></div><div id="lv-msg" class="notice"></div></div>' +
-      '<div class="card"><h2>HLC Credentialing &amp; Biweekly Payroll</h2><div class="row" style="margin-bottom:8px"><button class="btn sec" id="btn-hlc">Verify MSN/24-Cr HLC Qualification</button><button class="btn" id="btn-payroll">Run Biweekly Payroll (80h)</button></div><div id="hr-msg" class="notice"></div></div></div>';
+      '<div class="card"><h2>HLC Credentialing &amp; Biweekly Payroll</h2>' +
+      '<div class="row" style="margin-bottom:8px"><select id="hlc-deg"><option value="MSN">MSN / MA / PhD</option><option value="BSN">BSN</option></select><label style="font-size:0.78rem">Grad Cr <input id="hlc-cr" type="number" value="24" style="width:60px"></label><label style="font-size:0.78rem">Exp Yrs <input id="hlc-exp" type="number" value="8" style="width:56px"></label><button class="btn sec" id="btn-hlc">Verify HLC</button></div>' +
+      '<div class="row"><label style="font-size:0.78rem">Hours <input id="pr-hrs" type="number" value="80" style="width:64px"></label><label style="font-size:0.78rem">Rate $ <input id="pr-rate" type="number" value="52" style="width:64px"></label><button class="btn" id="btn-payroll">Run Payroll</button></div><div id="hr-msg" class="notice"></div></div></div>';
   }
 
   if (app === 'finance' && page === 'accounts') {
@@ -429,6 +452,57 @@ async function render() {
       '<div class="card"><div class="row" style="margin-bottom:12px"><input id="new-task-title" placeholder="New milestone…" style="flex:1"><button class="btn" id="btn-task">Add Milestone</button></div>' +
       '<table><thead><tr><th>Milestone</th><th>Area</th><th>Owner</th><th>Status</th></tr></thead><tbody>' +
       port.tasks.map(t => '<tr><td><strong>' + esc(t.title) + '</strong></td><td>' + esc(t.ring_area) + '</td><td>' + esc(t.owner_id) + '</td><td>' + esc(t.status) + '</td></tr>').join('') +
+      '</tbody></table></div>';
+  }
+
+  if (app === 'admin' && page === 'sections') {
+    const sched = await api('/api/sis/schedule');
+    el.innerHTML =
+      '<div class="page-head"><div><h1>Admin · Schedule &amp; CRN Builder</h1><p>Create live 2026FA sections immediately available for Student Registration &amp; Faculty Rosters</p></div></div>' +
+      '<div class="card"><h2>Create New Section (CRN)</h2><div class="row" style="margin-bottom:8px">' +
+      '<input id="sec-crn" value="41299" style="width:82px" placeholder="CRN"><input id="sec-code" value="NUR-215" style="width:94px" placeholder="Course"><input id="sec-title" value="Pediatric Nursing Clinical" style="flex:1;min-width:180px">' +
+      '<select id="sec-mod"><option value="credit">Credit</option><option value="continuing_ed">Continuing Ed</option><option value="workforce_apprenticeship">Workforce</option></select>' +
+      '<input id="sec-cap" type="number" value="12" style="width:68px" aria-label="Capacity"><button class="btn" id="btn-add-sec">Publish CRN</button></div><div id="sec-msg" class="notice"></div></div>' +
+      '<div class="card"><h2>Active Term Schedule (' + sched.sections.length + ' CRNs)</h2><table><thead><tr><th>CRN</th><th>Course</th><th>Method</th><th>Schedule</th><th>Instructor</th><th>Enrolled</th></tr></thead><tbody>' +
+      sched.sections.map(s => '<tr><td><code>' + esc(s.crn) + '</code></td><td><strong>' + esc(s.course_code + '-' + s.section_no) + '</strong> ' + esc(s.title) + '</td><td>' + esc(s.instr_method) + '</td><td>' + esc(s.days_times) + '</td><td>' + esc(s.instructor) + '</td><td>' + s.enrolled_count + '/' + s.capacity + '</td></tr>').join('') +
+      '</tbody></table></div>';
+  }
+
+  if (app === 'admin' && page === 'holds') {
+    const stus = await api('/api/sis/students');
+    el.innerHTML =
+      '<div class="page-head"><div><h1>Admin · Holds &amp; Student Records</h1><p>Place or clear registration &amp; transcript holds with immutable audit logging</p></div></div>' +
+      '<div class="card"><h2>Manage Hold for Active Student</h2><div class="row"><select id="hld-code"><option value="HOLD_ADV_SAP">HOLD_ADV_SAP (Advising/SAP)</option><option value="HOLD_BURSAR_BAL">HOLD_BURSAR_BAL (Bursar)</option><option value="HOLD_CLINICAL_HIPAA">HOLD_CLINICAL_HIPAA</option><option value="HOLD_TRANSCRIPT">HOLD_TRANSCRIPT</option></select>' +
+      '<input id="hld-rsn" value="Verified by Registrar/Advisor" style="flex:1"><button class="btn sec" id="btn-hld-place">Place Hold</button><button class="btn" id="btn-hld-clear">Clear Hold</button></div><div id="hld-msg" class="notice"></div></div>' +
+      '<div class="card"><h2>Student Directory</h2><table><thead><tr><th>Banner ID</th><th>Name</th><th>Program</th><th>Residency</th><th>Active Holds</th></tr></thead><tbody>' +
+      stus.students.map(s => '<tr><td><code>' + esc(s.banner_id) + '</code></td><td><strong>' + esc(s.full_name) + '</strong></td><td>' + esc(s.program_code) + '</td><td>' + esc(s.residency) + '</td><td><code>' + esc(s.holds_json) + '</code></td></tr>').join('') +
+      '</tbody></table></div>';
+  }
+
+  if (app === 'admin' && page === 'poqueue') {
+    const pos = await api('/api/admin/pos');
+    el.innerHTML =
+      '<div class="page-head"><div><h1>Admin · Purchase Order Receiving &amp; AP Queue</h1><p>Track requisitions from encumbrance through receiving inspection and Three-Way Match settlement</p></div></div>' +
+      '<div class="card"><table><thead><tr><th>PO ID</th><th>Vendor</th><th>Description</th><th>Amount</th><th>Status</th><th>Action</th></tr></thead><tbody>' +
+      pos.purchase_orders.map(p => '<tr><td><code>' + esc(p.po_id) + '</code></td><td><strong>' + esc(p.vendor) + '</strong></td><td>' + esc(p.description) + '</td><td>' + fmt$(p.amount_cents) + '</td><td><span class="pill ' + (p.status==='received_posted'?'':'amber') + '">' + esc(p.status) + '</span></td><td>' + (p.status!=='received_posted'?'<button class="btn sm" data-settle-po="' + esc(p.po_id) + '" data-po-cents="' + p.amount_cents + '">Receive &amp; Settle AP</button>':'Settled') + '</td></tr>').join('') +
+      '</tbody></table><div id="poq-msg" class="notice"></div></div>';
+  }
+
+  if (app === 'admin' && page === 'auditlog') {
+    const log = await api('/api/admin/ledger');
+    el.innerHTML =
+      '<div class="page-head"><div><h1>Admin · Hash-Chained Security &amp; Audit Ledger</h1><p>Immutable chronological record across FERPA, HIPAA, GL, and Operational transitions</p></div></div>' +
+      '<div class="card"><table><thead><tr><th>Seq</th><th>Event</th><th>Actor</th><th>Role</th><th>Compartment</th><th>SHA-256</th></tr></thead><tbody>' +
+      log.entries.map(e => '<tr><td>' + e.seq + '</td><td><strong>' + esc(e.event_type) + '</strong></td><td>' + esc(e.actor_id) + '</td><td>' + esc(e.actor_role) + '</td><td><span class="pill blue">' + esc(e.compartment) + '</span></td><td><code>' + esc(String(e.entry_hash).slice(0,16)) + '…</code></td></tr>').join('') +
+      '</tbody></table></div>';
+  }
+
+  if (app === 'admin' && page === 'parity250') {
+    const p = await api('/api/parity/250');
+    el.innerHTML =
+      '<div class="page-head"><div><h1>250-Feature Factory-Locked SIS &amp; Admin Matrix</h1><p>' + p.total_features + ' features locked in zthr-factory across Banner, Colleague, Workday, PeopleSoft, Anthology &amp; Jenzabar</p></div><span class="pill">Default = Success</span></div>' +
+      '<div class="card"><table><thead><tr><th>#</th><th>Tier</th><th>Feature</th><th>Parent Intent</th><th>Bound Blocks</th><th>Description</th></tr></thead><tbody>' +
+      p.features.map(f => '<tr><td>' + f.id + '</td><td><span class="pill blue">' + esc(f.tier) + '</span></td><td><strong>' + esc(f.name) + '</strong></td><td><code>' + esc(f.parent_intent.replace('root:intent:zthr-edu:','')) + '</code></td><td>' + esc(f.bound_blocks.join(', ')) + '</td><td style="font-size:0.79rem;color:var(--muted)">' + esc(f.description) + '</td></tr>').join('') +
       '</tbody></table></div>';
   }
 }
@@ -639,13 +713,13 @@ document.addEventListener('click', async (e) => {
       el.textContent = r.created ? 'Plan ' + r.plan_id + ' created (' + r.schedule.length + ' installments of ~' + fmt$(r.schedule[0].amount_cents) + ').' : r.reason;
     }
     if (e.target.id === 'btn-hlc') {
-      const r = await api('/api/hr/credential-check', { faculty_id:'fac:keller', discipline:'Nursing', highest_degree:'MSN', grad_discipline_credits:24, tested_experience_years:8 });
+      const r = await api('/api/hr/credential-check', { faculty_id:'fac:keller', discipline:'Nursing', highest_degree: document.getElementById('hlc-deg').value, grad_discipline_credits: Number(document.getElementById('hlc-cr').value), tested_experience_years: Number(document.getElementById('hlc-exp').value) });
       const el = document.getElementById('hr-msg');
       el.className = r.qualified ? 'notice ok' : 'notice warn';
       el.textContent = r.reason;
     }
     if (e.target.id === 'btn-payroll') {
-      const r = await api('/api/hr/payroll', { employee_id:'fac:keller', pay_period:'2026-PP24', hours_worked:80, hourly_rate_cents:5200, unit_id:'DEPT-NURSING' });
+      const r = await api('/api/hr/payroll', { employee_id:'fac:keller', pay_period:'2026-PP24', hours_worked: Number(document.getElementById('pr-hrs').value), hourly_rate_cents: Math.round(Number(document.getElementById('pr-rate').value)*100), unit_id:'DEPT-NURSING' });
       await refreshMeta();
       const el = document.getElementById('hr-msg');
       el.className = 'notice ok';
@@ -670,6 +744,52 @@ document.addEventListener('click', async (e) => {
       const el = document.getElementById('al-msg');
       el.className = r.aligned ? 'notice ok' : 'notice warn';
       el.textContent = (r.aligned ? 'Aligned: ' : 'Blocked: ') + r.reason;
+    }
+    if (e.target.id === 'btn-lms-sub') {
+      const r = await api('/api/lms/submit', { course_id:'NUR-201', module_id: document.getElementById('lms-mod').value, student_id: stuId(), submission_text: document.getElementById('lms-txt').value });
+      await refreshMeta();
+      await render();
+      const el = document.getElementById('lms-msg');
+      el.className = r.submitted ? 'notice ok' : 'notice warn';
+      el.textContent = r.submitted ? 'Assignment submitted (' + r.submission_id + ').' : r.reason;
+    }
+    const grSub = e.target.closest('[data-grade-sub]');
+    if (grSub) {
+      const sidSub = grSub.dataset.gradeSub;
+      const sc = Number(document.querySelector('[data-sub-sc="' + sidSub + '"]').value);
+      const r = await api('/api/lms/grade', { submission_id: sidSub, score: sc, feedback: 'Graded in Faculty Shell' });
+      await refreshMeta();
+      await render();
+      const el = document.getElementById('lms-g-msg');
+      el.className = 'notice ok';
+      el.textContent = 'Saved score ' + r.score + '/100 for ' + r.submission_id + '.';
+    }
+    if (e.target.id === 'btn-add-sec') {
+      const r = await api('/api/admin/section', { crn: document.getElementById('sec-crn').value, term:'2026FA', course_code: document.getElementById('sec-code').value, section_no:'01', title: document.getElementById('sec-title').value, modality: document.getElementById('sec-mod').value, instr_method:'CLI', credits:4, contact_hours:8, days_times:'MW 08:00-12:00', room:'HS-220', campus:'Main Campus', instructor:'Prof. Okafor', capacity: Number(document.getElementById('sec-cap').value) });
+      await refreshMeta();
+      await render();
+      const el = document.getElementById('sec-msg');
+      el.className = r.created ? 'notice ok' : 'notice warn';
+      el.textContent = r.reason;
+    }
+    if (e.target.id === 'btn-hld-place' || e.target.id === 'btn-hld-clear') {
+      const action = e.target.id === 'btn-hld-place' ? 'place' : 'clear';
+      const r = await api('/api/admin/hold', { student_id: stuId(), action, hold_code: document.getElementById('hld-code').value, reason: document.getElementById('hld-rsn').value });
+      await refreshMeta();
+      await render();
+      const el = document.getElementById('hld-msg');
+      el.className = r.updated ? 'notice ok' : 'notice warn';
+      el.textContent = r.reason;
+    }
+    const sp = e.target.closest('[data-settle-po]');
+    if (sp) {
+      const cents = Number(sp.dataset.poCents);
+      const r = await api('/api/purchasing/match', { po_id: sp.dataset.settlePo, budget_id:'BUD-NUR-FY27', unit_id:'DEPT-NURSING', po_cents: cents, received_cents: cents, invoice_cents: cents });
+      await refreshMeta();
+      await render();
+      const el = document.getElementById('poq-msg');
+      el.className = r.paid ? 'notice ok' : 'notice warn';
+      el.textContent = r.reason;
     }
   } catch (err) {
     alert(err.message || 'Operation failed');
