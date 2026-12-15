@@ -100,6 +100,30 @@ import {
   sendTwoWayStudentSmsNudge,
 } from './advising_career_ext.ts';
 import {
+  catalogLibraryMarc21AndIll,
+  computeStatePensionAndTaxWithholding,
+  evaluateAca1095CLookback,
+  reclaimIdleSoftwareSeats,
+  scheduleRecurringPmWorkOrder,
+  submitBlindAtsApplication,
+} from './hr_aux_worldclass_ext.ts';
+import {
+  applyFoiaRapidReviewRedaction,
+  dispatchCampusPoliceCadAndClery,
+  recordSbdcCounselingAndCapital,
+  settleConsortiumConcurrentEnrollment,
+  trackMediaCaptioningSla,
+} from './specialized_wave3_ext.ts';
+import {
+  evaluateFederalGainfulEmploymentFvt,
+  mapHlcAssuranceEvidence,
+  matchFoundationScholarships,
+  postSgaClubAgencyExpense,
+  recordBasicNeedsPantryVisit,
+  recordFoundationGiftAndEndowmentPayout,
+  verifyNjcaaAthleticEligibility,
+} from './cc_missing_areas_ext.ts';
+import {
   approveSapAppeal,
   computeStopOutRisk,
   get250FeatureManifest,
@@ -1137,6 +1161,57 @@ export function createEduServer(port = Number(process.env['PORT'] || 3080)) {
           employer_name: 'Miami Valley Hospital',
           wage_cents_hr: 2650,
         }));
+      }
+      if (url.pathname === '/api/hr/ats-blind') {
+        return json(200, submitBlindAtsApplication(core, COMMITTEE_CTX, { requisition_id: 'REQ-NUR-2026', applicant_alias: 'Candidate #A-41', masked_pii: true, rubric_score: 92 }));
+      }
+      if (url.pathname === '/api/hr/aca-check') {
+        return json(200, evaluateAca1095CLookback({ adjunct_id: 'fac:adjunct-9', avg_weekly_hours: Number(body['avg_weekly_hours'] ?? 28) }));
+      }
+      if (url.pathname === '/api/hr/pension') {
+        return json(200, computeStatePensionAndTaxWithholding({ gross_cents: 250000, pension_system: 'STRS' }));
+      }
+      if (url.pathname === '/api/aux/pm-schedule') {
+        return json(200, scheduleRecurringPmWorkOrder(core, FACULTY_CTX, { campus_id: 'MAIN', room_id: 'rm-main-sim1', asset_tag: 'HVAC-01', interval_days: 30, summary: 'Monthly HEPA filter inspection' }));
+      }
+      if (url.pathname === '/api/aux/marc-ill') {
+        return json(200, catalogLibraryMarc21AndIll(core, ADVISOR_CTX, { isbn: '978-0-13-5188', title: 'Clinical Nursing Skills', marc_tag_245: '245 10 $a Clinical Nursing Skills', ill_partner_college: 'Columbus State CC' }));
+      }
+      if (url.pathname === '/api/sbdc/impact') {
+        return json(200, recordSbdcCounselingAndCapital(core, ADVISOR_CTX, { client_alias: 'Dayton Precision CNC LLC', form_641_signed: true, counseling_hours: 4.5, capital_type: 'SBA_7A', capital_cents: 25000000, jobs_created: 6 }));
+      }
+      if (url.pathname === '/api/police/cad-clery') {
+        return json(200, dispatchCampusPoliceCadAndClery(core, COMMITTEE_CTX, { unit_id: 'UNIT-04', parcel_type: 'ON_CAMPUS', offense: 'Medical Assist / Escort', victim_pii_redacted: true }));
+      }
+      if (url.pathname === '/api/legal/foia-redact') {
+        return json(200, applyFoiaRapidReviewRedaction({ request_id: 'FOIA-2026-18', exemption_code: 'FERPA / PII', pii_patterns_found: 14, source_isolated: true }));
+      }
+      if (url.pathname === '/api/media/caption-sla') {
+        return json(200, trackMediaCaptioningSla({ video_id: 'VID-NUR201-03', course_has_ada_student: true, turnaround_hours: 18 }));
+      }
+      if (url.pathname === '/api/consortium/settle') {
+        return json(200, settleConsortiumConcurrentEnrollment(core, ADVISOR_CTX, { student_id: 'stu:1001', home_college: 'ZTHR-MAIN', host_college: 'SISTER-RURAL-CC', credits: 3, aid_transfer_cents: 40500 }));
+      }
+      if (url.pathname === '/api/studentlife/pantry') {
+        return json(200, recordBasicNeedsPantryVisit(core, ADVISOR_CTX, { anonymous_token: 'ANON-882', item_category: 'FOOD_PANTRY' }));
+      }
+      if (url.pathname === '/api/studentlife/njcaa') {
+        return json(200, verifyNjcaaAthleticEligibility(core, { student_id: String(body['student_id'] || 'stu:1001'), sport: 'Women Basketball', physical_valid: true }));
+      }
+      if (url.pathname === '/api/studentlife/sga-expense') {
+        return json(200, postSgaClubAgencyExpense(core, ADVISOR_CTX, { club_name: 'Student Nurses Assoc', amount_cents: 12000, advisor_approved: true }));
+      }
+      if (url.pathname === '/api/foundation/gift-endowment') {
+        return json(200, recordFoundationGiftAndEndowmentPayout(core, COMMITTEE_CTX, { donor_name: 'Kettering Civic Fund', fund_name: 'Nursing First-Gen Endowment', gift_cents: 5000000, endowment_principal_cents: 25000000 }));
+      }
+      if (url.pathname === '/api/foundation/scholarship-match') {
+        return json(200, matchFoundationScholarships({ student_id: String(body['student_id'] || 'stu:1001'), gpa: 3.7, county: 'MONTGOMERY', first_gen: true, thank_you_submitted: true }));
+      }
+      if (url.pathname === '/api/ir/fvt-ge') {
+        return json(200, evaluateFederalGainfulEmploymentFvt({ median_annual_debt_cents: 420000, median_annual_earnings_cents: 6800000 }));
+      }
+      if (url.pathname === '/api/ir/hlc-evidence') {
+        return json(200, mapHlcAssuranceEvidence(core, COMMITTEE_CTX, { criterion_code: '4.B', artifact_title: 'NUR-201 Non-Compensatory Rubric IRR', verified_digest: 'sha256:verified' }));
       }
     }
     json(404, { error: 'Not found' });

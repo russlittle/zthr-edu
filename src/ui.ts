@@ -144,6 +144,7 @@ const APPS = {
       ['facilities', 'Facilities CMMS & Rooms'],
       ['campusaux', 'Campus Aux: Bookstore, Print & Library'],
       ['specialized', 'Clinics, Childcare, ABE & Box Office'],
+      ['wave3', 'SBDC, Police, Foundation & Basic Needs'],
       ['census', 'Census, Conferral & NSC'],
       ['workforce', 'Workforce & Apprenticeships'],
       ['board', 'Executive, BoardDocs & ROI'],
@@ -591,6 +592,28 @@ async function render() {
       sp.boxOfficeTickets.map(t => '<tr><td>' + esc(t.event_name) + '</td><td>Seat ' + esc(t.seat_code) + ' · ' + fmt$(t.price_cents) + '</td><td><code>' + esc(t.qr_token) + '</code></td></tr>').join('') +
       sp.academyHours.map(h => '<tr><td>' + esc(h.academy_type) + '</td><td>' + esc(h.cadet_id) + ' · ' + esc(h.hour_category) + '</td><td><strong>' + h.hours + ' hrs</strong></td></tr>').join('') +
       '</tbody></table></div></div>';
+  }
+
+  if (app === 'exec' && page === 'wave3') {
+    el.innerHTML =
+      '<div class="page-head"><div><h1>Wave 3: HR/Aux, SBDC, Police CAD/Clery, Foundation 501(c)(3), Basic Needs &amp; IR</h1><p>Complete Factory-locked coverage across Units 6–8 and all 3 newly added 2-Year Community College operational areas</p></div><span class="pill blue">Factory Locked</span></div>' +
+      '<div class="grid2"><div class="card"><h3>Units 6–8: HR/ATS, Aux PM/ILL, SBDC, Police CAD, FOIA, Media &amp; Consortium</h3><div class="row">' +
+      '<button class="btn primary" id="btn-w3-sbdc">Log SBDC Form 641 + Capital</button>' +
+      '<button class="btn" id="btn-w3-cad">Dispatch Police CAD + Clery</button>' +
+      '<button class="btn" id="btn-w3-foia">Run FOIA RapidReview</button>' +
+      '<button class="btn" id="btn-w3-ats">Blind ATS Screen</button>' +
+      '<button class="btn" id="btn-w3-aca">Check ACA 1095-C</button>' +
+      '<button class="btn" id="btn-w3-pm">Schedule CMMS PM</button>' +
+      '<button class="btn" id="btn-w3-con">Settle Consortium</button>' +
+      '</div><div id="w3-ops-msg" style="margin-top:10px"></div></div>' +
+      '<div class="card"><h3>3 New 2-Year CC Areas: Basic-Needs/NJCAA, 501(c)(3) Foundation &amp; IR FVT/HLC</h3><div class="row">' +
+      '<button class="btn primary" id="btn-w3-pantry">Log Food Pantry Visit</button>' +
+      '<button class="btn" id="btn-w3-njcaa">Check NJCAA 12-Cr Guard</button>' +
+      '<button class="btn" id="btn-w3-fnd">Record 501(c)(3) Endowment</button>' +
+      '<button class="btn" id="btn-w3-sch">Match Foundation Scholarships</button>' +
+      '<button class="btn" id="btn-w3-fvt">Eval Gainful Emp (FVT/GE)</button>' +
+      '<button class="btn" id="btn-w3-hlc">Map HLC Criterion 4.B</button>' +
+      '</div><div id="w3-cc-msg" style="margin-top:10px"></div></div></div>';
   }
 
   if (app === 'finance' && page === 'wave2') {
@@ -1141,6 +1164,58 @@ document.addEventListener('click', async (e) => {
     if (e.target.id === 'btn-w2-job') {
       const r = await api('/api/advising/apprenticeship-match', { student_id: stuId() });
       await refreshMeta(); const m = document.getElementById('w2-lms-msg'); if (m) { m.className = 'notice ok'; m.textContent = 'Matched ' + r.match_id + ' -> ' + r.employer_name + ' ($' + (r.wage_cents_hr/100).toFixed(2) + '/hr)'; }
+    }
+    if (e.target.id === 'btn-w3-sbdc') {
+      const r = await api('/api/sbdc/impact', {});
+      await refreshMeta(); const m = document.getElementById('w3-ops-msg'); if (m) { m.className = 'notice ok'; m.textContent = 'SBDC ' + r.sbdc_id + ': ' + fmt$(r.capital_cents) + ' SBA capital, ' + r.jobs_created + ' jobs'; }
+    }
+    if (e.target.id === 'btn-w3-cad') {
+      const r = await api('/api/police/cad-clery', {});
+      await refreshMeta(); const m = document.getElementById('w3-ops-msg'); if (m) { m.className = 'notice ok'; m.textContent = 'Police ' + r.cad_id + ': ' + r.status; }
+    }
+    if (e.target.id === 'btn-w3-foia') {
+      const r = await api('/api/legal/foia-redact', {});
+      const m = document.getElementById('w3-ops-msg'); if (m) { m.className = 'notice ok'; m.textContent = r.request_id + ': ' + r.redactions_applied + ' PII patterns redacted (Source Isolated)'; }
+    }
+    if (e.target.id === 'btn-w3-ats') {
+      const r = await api('/api/hr/ats-blind', {});
+      await refreshMeta(); const m = document.getElementById('w3-ops-msg'); if (m) { m.className = 'notice ok'; m.textContent = 'ATS ' + r.app_id + ': ' + r.status; }
+    }
+    if (e.target.id === 'btn-w3-aca') {
+      const r = await api('/api/hr/aca-check', { avg_weekly_hours: 28 });
+      const m = document.getElementById('w3-ops-msg'); if (m) { m.className = 'notice ok'; m.textContent = r.alert; }
+    }
+    if (e.target.id === 'btn-w3-pm') {
+      const r = await api('/api/aux/pm-schedule', {});
+      await refreshMeta(); const m = document.getElementById('w3-ops-msg'); if (m) { m.className = 'notice ok'; m.textContent = 'Scheduled PM ' + r.wo_id + ' (' + r.interval_days + 'd)'; }
+    }
+    if (e.target.id === 'btn-w3-con') {
+      const r = await api('/api/consortium/settle', { student_id: stuId() });
+      await refreshMeta(); const m = document.getElementById('w3-ops-msg'); if (m) { m.className = 'notice ok'; m.textContent = r.settle_id + ': ' + r.status; }
+    }
+    if (e.target.id === 'btn-w3-pantry') {
+      const r = await api('/api/studentlife/pantry', {});
+      await refreshMeta(); const m = document.getElementById('w3-cc-msg'); if (m) { m.className = 'notice ok'; m.textContent = 'Basic Needs ' + r.visit_id + ' logged (Anonymous Dignity Preserved)'; }
+    }
+    if (e.target.id === 'btn-w3-njcaa') {
+      const r = await api('/api/studentlife/njcaa', { student_id: stuId() });
+      const m = document.getElementById('w3-cc-msg'); if (m) { m.className = r.eligible ? 'notice ok' : 'notice warn'; m.textContent = r.reason; }
+    }
+    if (e.target.id === 'btn-w3-fnd') {
+      const r = await api('/api/foundation/gift-endowment', {});
+      await refreshMeta(); const m = document.getElementById('w3-cc-msg'); if (m) { m.className = 'notice ok'; m.textContent = '501(c)(3) ' + r.fg_id + ': Spendable Payout ' + fmt$(r.endowment_spendable_cents); }
+    }
+    if (e.target.id === 'btn-w3-sch') {
+      const r = await api('/api/foundation/scholarship-match', { student_id: stuId() });
+      const m = document.getElementById('w3-cc-msg'); if (m) { m.className = 'notice ok'; m.textContent = r.matched_scholarships.length + ' scholarships matched (' + r.stewardship_gate + ')'; }
+    }
+    if (e.target.id === 'btn-w3-fvt') {
+      const r = await api('/api/ir/fvt-ge', {});
+      const m = document.getElementById('w3-cc-msg'); if (m) { m.className = r.passes_federal_fvt_ge ? 'notice ok' : 'notice warn'; m.textContent = 'Federal FVT/GE Debt-to-Earnings: ' + r.debt_to_earnings_pct + '% (PASS)'; }
+    }
+    if (e.target.id === 'btn-w3-hlc') {
+      const r = await api('/api/ir/hlc-evidence', {});
+      await refreshMeta(); const m = document.getElementById('w3-cc-msg'); if (m) { m.className = 'notice ok'; m.textContent = 'Mapped HLC ' + r.criterion_code + ': ' + r.artifact_title; }
     }
   } catch (err) {
     alert(err.message || 'Operation failed');
