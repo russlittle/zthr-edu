@@ -35,8 +35,11 @@ export const HTML = `<!doctype html>
   .grid4 { display:grid; grid-template-columns:repeat(auto-fit, minmax(190px, 1fr)); gap:12px; margin-bottom:16px; }
   .grid3 { display:grid; grid-template-columns:repeat(auto-fit, minmax(260px, 1fr)); gap:12px; margin-bottom:16px; }
   .grid2 { display:grid; grid-template-columns:repeat(auto-fit, minmax(340px, 1fr)); gap:14px; margin-bottom:16px; }
-  .card { background:var(--surface); border:1px solid var(--border); border-radius:10px; padding:16px; margin-bottom:14px; box-shadow:0 1px 2px rgba(0,0,0,0.03); }
-  .card h2 { margin:0 0 12px; font-size:0.98rem; font-weight:650; display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap; }
+  .card { position:relative; background:var(--surface); border:1px solid var(--border); border-radius:10px; padding:16px; margin-bottom:14px; box-shadow:0 1px 2px rgba(0,0,0,0.03); }
+  .card-info-btn { position:absolute; top:10px; right:10px; width:22px; height:22px; border-radius:999px; border:1px solid var(--border); background:#f8fafc; color:var(--muted); font-size:0.75rem; font-weight:700; cursor:pointer; display:inline-flex; align-items:center; justify-content:center; z-index:5; }
+  .card-info-btn:hover { background:#e2e8f0; color:var(--ink); }
+  .card h2 { margin:0 28px 12px 0; font-size:0.98rem; font-weight:650; display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap; }
+  .card h3 { margin-right:28px; }
   .stat .lbl { font-size:0.74rem; font-weight:600; color:var(--muted); text-transform:uppercase; letter-spacing:0.04em; }
   .stat .val { font-size:1.3rem; font-weight:700; margin-top:4px; }
   .stat .sub { font-size:0.77rem; color:var(--muted); margin-top:2px; }
@@ -700,14 +703,16 @@ async function render() {
     el.innerHTML =
       '<div class="page-head"><div><h1>Software License Inventory, Campus Directory &amp; Legal/FOIA</h1><p>Track campus seat allocations, org directory, and FOIA/Clery compliance logs</p></div></div>' +
       '<div class="grid2"><div class="card"><h3>Software License Seat Pool</h3><div id="lic-msg" style="margin-bottom:8px"></div><table><thead><tr><th>Software</th><th>Campus</th><th>Seats</th><th>Action</th></tr></thead><tbody>' +
-      aux.licenses.map(l => '<tr><td><strong>' + esc(l.software_name) + '</strong></td><td>' + esc(l.campus_id) + '</td><td>' + l.assigned_seats + ' / ' + l.total_seats + '</td><td><button class="btn" data-lic-add="' + esc(l.license_id) + '">+1 Seat</button></td></tr>').join('') +
+      aux.licenses.map(l => '<tr><td><strong>' + esc(l.software_name) + '</strong></td><td>' + esc(l.campus_id) + '</td><td>' + l.assigned_seats + ' / ' + l.total_seats + '</td><td><button class="btn" data-lic-add="' + esc(l.license_id) + '">+1 Seat</button> <button class="btn" data-lic-sub="' + esc(l.license_id) + '">-1 Reclaim</button></td></tr>').join('') +
       '</tbody></table></div>' +
       '<div class="card"><h3>Legal FOIA &amp; Clery Compliance Log</h3><div class="row"><input id="cmp-ttl" value="FOIA #2026-15: Facilities Vendor Bid Tabulation" style="flex:1"><button class="btn primary" id="btn-cmp-go">Log FOIA Request</button></div><div id="cmp-msg" style="margin-top:8px"></div>' +
       '<table style="margin-top:8px"><thead><tr><th>Category</th><th>Title</th><th>Compartment</th></tr></thead><tbody>' +
       sp.complianceLogs.map(c => '<tr><td><span class="pill blue">' + esc(c.category) + '</span></td><td>' + esc(c.title) + '</td><td><code>' + esc(c.compartment) + '</code></td></tr>').join('') +
       '</tbody></table></div></div>' +
-      '<div class="card"><h3>Campus Intranet Directory</h3><table><thead><tr><th>Name</th><th>Title</th><th>Department</th><th>Campus</th><th>Contact</th></tr></thead><tbody>' +
-      sp.directory.map(d => '<tr><td><strong>' + esc(d.full_name) + '</strong></td><td>' + esc(d.title) + '</td><td>' + esc(d.department) + '</td><td><span class="pill">' + esc(d.campus_id) + '</span></td><td>' + esc(d.email + ' · ' + d.phone) + '</td></tr>').join('') +
+      '<div class="card"><h3>Campus Intranet Directory (Editable)</h3>' +
+      '<div class="row"><input id="dir-id" type="hidden"><input id="dir-name" placeholder="Full Name" value="Dr. Avery Brooks"><input id="dir-title" placeholder="Title" value="Dean of Workforce"><input id="dir-dept" placeholder="Department" value="Workforce & Apprenticeships"><input id="dir-campus" value="MAIN" style="width:90px"><input id="dir-phone" value="x3200" style="width:75px"><input id="dir-email" value="workforce@zthr.edu"><button class="btn primary" id="btn-dir-save">Save Entry</button></div><div id="dir-msg" style="margin-top:8px"></div>' +
+      '<table style="margin-top:8px"><thead><tr><th>Name</th><th>Title</th><th>Department</th><th>Campus</th><th>Contact</th><th>Actions</th></tr></thead><tbody>' +
+      sp.directory.map(d => '<tr><td><strong>' + esc(d.full_name) + '</strong></td><td>' + esc(d.title) + '</td><td>' + esc(d.department) + '</td><td><span class="pill">' + esc(d.campus_id) + '</span></td><td>' + esc(d.email + ' · ' + d.phone) + '</td><td><button class="btn" data-dir-edit=\'' + esc(JSON.stringify(d)) + '\'>Edit</button> <button class="btn" data-dir-del="' + esc(d.entry_id) + '">Remove</button></td></tr>').join('') +
       '</tbody></table></div>' +
       '<div class="card"><h3>Guide to Resources — College &amp; Community Program Administration</h3><div class="row"><input id="res-name" value="Evening Childcare Drop-In Fund" style="flex:1"><select id="res-ptype"><option value="COLLEGE_OPERATED">College-Operated</option><option value="COMMUNITY_PARTNER">Community Partner</option></select><button class="btn primary" id="btn-res-add">Add Resource Program</button></div><div id="res-msg" style="margin-top:8px"></div>' +
       '<table style="margin-top:8px"><thead><tr><th>Program</th><th>Type</th><th>Administered</th><th>Status</th><th>Action</th></tr></thead><tbody>' +
@@ -732,6 +737,21 @@ async function render() {
       p.features.map(f => '<tr><td>' + f.id + '</td><td><span class="pill blue">' + esc(f.tier) + '</span></td><td><strong>' + esc(f.name) + '</strong></td><td><code>' + esc(f.parent_intent.replace('root:intent:zthr-edu:','')) + '</code></td><td>' + esc(f.bound_blocks.join(', ')) + '</td><td style="font-size:0.79rem;color:var(--muted)">' + esc(f.description) + '</td></tr>').join('') +
       '</tbody></table></div>';
   }
+
+  // Factory Requirement: Attach top-right ⓘ Provenance & Control Icon to every .card
+  document.querySelectorAll('#content .card, #spine-bar').forEach((card, idx) => {
+    if (card.querySelector('.card-info-btn')) return;
+    const h = card.querySelector('h2, h3, h4, .lbl');
+    const title = h ? h.textContent.trim() : 'Unified College Spine';
+    const btn = document.createElement('button');
+    btn.className = 'card-info-btn';
+    btn.type = 'button';
+    btn.title = 'Factory Intent, Spec & Control Provenance';
+    btn.setAttribute('aria-label', 'Info: ' + title);
+    btn.dataset.cardInfo = title;
+    btn.textContent = 'i';
+    card.prepend(btn);
+  });
 }
 
 document.getElementById('stu-picker').addEventListener('change', () => render());
@@ -1118,6 +1138,65 @@ document.addEventListener('click', async (e) => {
       const r = await api('/api/campus-aux/license', { license_id: licAdd.dataset.licAdd, allocate_delta: 1 });
       await refreshMeta(); await render();
       const el = document.getElementById('lic-msg'); if (el) { el.className = 'notice ok'; el.textContent = 'Allocated seat (' + r.assigned_seats + '/' + r.total_seats + ')'; }
+    }
+    const licSub = e.target.closest('[data-lic-sub]');
+    if (licSub) {
+      const r = await api('/api/campus-aux/license', { license_id: licSub.dataset.licSub, allocate_delta: -1 });
+      await refreshMeta(); await render();
+      const el = document.getElementById('lic-msg'); if (el) { el.className = 'notice ok'; el.textContent = 'Reclaimed 1 idle seat (' + r.assigned_seats + '/' + r.total_seats + ')'; }
+    }
+    const dEdit = e.target.closest('[data-dir-edit]');
+    if (dEdit) {
+      const d = JSON.parse(dEdit.dataset.dirEdit);
+      document.getElementById('dir-id').value = d.entry_id;
+      document.getElementById('dir-name').value = d.full_name;
+      document.getElementById('dir-title').value = d.title;
+      document.getElementById('dir-dept').value = d.department;
+      document.getElementById('dir-campus').value = d.campus_id;
+      document.getElementById('dir-phone').value = d.phone;
+      document.getElementById('dir-email').value = d.email;
+      const m = document.getElementById('dir-msg'); if (m) { m.className = 'notice'; m.textContent = 'Editing ' + d.full_name + ' — click Save Entry to update.'; }
+    }
+    const dDel = e.target.closest('[data-dir-del]');
+    if (dDel) {
+      await api('/api/directory/delete', { entry_id: dDel.dataset.dirDel });
+      await refreshMeta(); await render();
+    }
+    if (e.target.id === 'btn-dir-save') {
+      const r = await api('/api/directory/upsert', {
+        entry_id: document.getElementById('dir-id').value || undefined,
+        full_name: document.getElementById('dir-name').value,
+        title: document.getElementById('dir-title').value,
+        department: document.getElementById('dir-dept').value,
+        campus_id: document.getElementById('dir-campus').value,
+        phone: document.getElementById('dir-phone').value,
+        email: document.getElementById('dir-email').value,
+      });
+      await refreshMeta(); await render();
+      const m = document.getElementById('dir-msg'); if (m) { m.className = 'notice ok'; m.textContent = 'Saved directory entry ' + r.entry_id + ' (' + r.full_name + ')'; }
+    }
+    const cInfo = e.target.closest('[data-card-info]');
+    if (cInfo) {
+      let dlg = document.getElementById('zthr-card-info-dlg');
+      if (!dlg) {
+        dlg = document.createElement('div');
+        dlg.id = 'zthr-card-info-dlg';
+        dlg.style.cssText = 'position:fixed;inset:0;background:rgba(15,23,42,0.45);display:grid;place-items:center;z-index:99';
+        document.body.appendChild(dlg);
+      }
+      dlg.innerHTML = '<div class="card" style="max-width:480px;margin:16px;box-shadow:0 20px 40px rgba(0,0,0,0.2)"><h3>' + esc(cInfo.dataset.cardInfo) + '</h3>' +
+        '<p style="font-size:0.84rem;color:var(--muted)"><strong>Workspace:</strong> ' + esc(APPS[app].label) + ' (' + esc(page) + ')<br>' +
+        '<strong>Governing Spec:</strong> <code>spec:zthr-edu:unified-college-spine-v1</code><br>' +
+        '<strong>Bound Factory Blocks:</strong> <code>auth-guard, rbac, accounts, validate, workflow, audit, reports</code><br>' +
+        '<strong>Enforcement:</strong> Double-Entry GL, Hash-Chained Audit Ledger &amp; System-Authored Docs/IPEDS Hooks</p>' +
+        '<button class="btn primary" id="btn-close-info">Close</button></div>';
+      dlg.style.display = 'grid';
+      return;
+    }
+    if (e.target.id === 'btn-close-info') {
+      const dlg = document.getElementById('zthr-card-info-dlg');
+      if (dlg) dlg.style.display = 'none';
+      return;
     }
     if (e.target.id === 'btn-cmp-go') {
       const r = await api('/api/specialized-ops/compliance', { category: 'FOIA_REQUEST', title: document.getElementById('cmp-ttl').value, redaction_reason: 'FERPA / Trade Secret Review' });

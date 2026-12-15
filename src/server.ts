@@ -54,11 +54,13 @@ import {
 import {
   bookAndSettleClinicAppointment,
   checkInChildcareWithRatioGuard,
+  deleteDirectoryEntry,
   getSpecializedOpsSnapshot,
   issueBoxOfficeTicket,
   logAcademySkillHours,
   logFoiaOrCleryEvent,
   recordAbeNrsAssessment,
+  upsertDirectoryEntry,
   upsertOrToggleSupportResource,
 } from './specialized_college_ops.ts';
 import { generateAndVerifyComplianceHooks, getComplianceHookStatus } from './ipeds_compliance_hooks.ts';
@@ -1254,6 +1256,20 @@ export function createEduServer(port = Number(process.env['PORT'] || 3080)) {
           summary: String(body['summary'] || 'Sterilizer gasket replacement & GL reconciliation'),
           cost_cents: Number(body['cost_cents'] ?? 6500),
         }));
+      }
+      if (url.pathname === '/api/directory/upsert') {
+        return json(200, upsertDirectoryEntry(core, COMMITTEE_CTX, {
+          entry_id: body['entry_id'] ? String(body['entry_id']) : undefined,
+          full_name: String(body['full_name'] || ''),
+          title: String(body['title'] || ''),
+          department: String(body['department'] || ''),
+          campus_id: String(body['campus_id'] || 'MAIN'),
+          phone: String(body['phone'] || ''),
+          email: String(body['email'] || ''),
+        }));
+      }
+      if (url.pathname === '/api/directory/delete') {
+        return json(200, deleteDirectoryEntry(core, COMMITTEE_CTX, String(body['entry_id'] || '')));
       }
     }
     json(404, { error: 'Not found' });

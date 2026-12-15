@@ -1,0 +1,9 @@
+{
+  "foreman": "AutonomousCoordinator",
+  "cycle_id": 1,
+  "store_hash": "c3cd0b6c9a51791c1ff25feaa7dbe35fd4924460bc84a38ca61c262010414b3d",
+  "spec_id": "spec:zthr-edu:unified-college-spine-v1",
+  "target_repo": "russlittle/zthr-edu",
+  "issued_at": "2026-12-15T21:56:55.810Z",
+  "receipt_sha256": "d2e5a7be6a5637a87b2c2ca305d7bbfb703fbd390873702644a08aceb13a9e88"
+}

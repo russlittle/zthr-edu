@@ -442,3 +442,28 @@ export function listSupportResourcesWithMeta(core: ZthrEduCore) {
     )
     .all();
 }
+
+export function upsertDirectoryEntry(
+  core: ZthrEduCore,
+  ctx: CallerContext,
+  args: { entry_id?: string; full_name: string; title: string; department: string; campus_id: string; phone: string; email: string }
+) {
+  initSpecializedCollegeTables(core);
+  if (!args.full_name.trim() || !args.email.trim()) throw new Error('Directory full_name and email are required');
+  const id = args.entry_id?.trim() || `dir-${randomUUID().slice(0, 8)}`;
+  core.gov
+    .prepare(
+      `INSERT OR REPLACE INTO campus_directory (entry_id, full_name, title, department, campus_id, phone, email)
+       VALUES (?, ?, ?, ?, ?, ?, ?)`
+    )
+    .run(id, args.full_name.trim(), args.title.trim(), args.department.trim(), args.campus_id.trim(), args.phone.trim(), args.email.trim());
+  core.recordLedger(ctx, 'directory.entry_upserted', 'OPS', { entry_id: id, full_name: args.full_name });
+  return { entry_id: id, ...args };
+}
+
+export function deleteDirectoryEntry(core: ZthrEduCore, ctx: CallerContext, entryId: string) {
+  initSpecializedCollegeTables(core);
+  const res = core.gov.prepare(`DELETE FROM campus_directory WHERE entry_id = ?`).run(entryId);
+  core.recordLedger(ctx, 'directory.entry_deleted', 'OPS', { entry_id: entryId, deleted: res.changes > 0 });
+  return { entry_id: entryId, deleted: res.changes > 0 };
+}

@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import { createSeededNursingCollege } from '../src/seed.ts';
+import { createSeededNursingCollege, COMMITTEE_CTX } from '../src/seed.ts';
+import { deleteDirectoryEntry, getSpecializedOpsSnapshot, upsertDirectoryEntry } from '../src/specialized_college_ops.ts';
 import { getUnifiedCollegeSpineSnapshot } from '../src/spine.ts';
 
 test('SPINE-01: Unified College Domain Spine joins Student, Finance GL, Campus Aux, IPEDS & Docs Freshness', () => {
@@ -14,4 +15,29 @@ test('SPINE-01: Unified College Domain Spine joins Student, Finance GL, Campus A
   assert.equal(spine.governance_and_hooks.ledger_valid, true);
   assert.equal(spine.governance_and_hooks.ipeds_freshness, 'VERIFIED_FRESH');
   assert.equal(spine.governance_and_hooks.docs_freshness, 'VERIFIED_FRESH');
+});
+
+test('DIR-CRUD-01: Campus Intranet Directory supports full Add, Update, and Delete controls', () => {
+  const core = createSeededNursingCollege();
+  const created = upsertDirectoryEntry(core, COMMITTEE_CTX, {
+    full_name: 'Dr. Avery Brooks',
+    title: 'Dean of Workforce',
+    department: 'Workforce',
+    campus_id: 'MAIN',
+    phone: 'x3200',
+    email: 'workforce@zthr.edu',
+  });
+  assert.ok((getSpecializedOpsSnapshot(core).directory as Array<{ entry_id: string }>).some((d) => d.entry_id === created.entry_id));
+
+  upsertDirectoryEntry(core, COMMITTEE_CTX, {
+    entry_id: created.entry_id,
+    full_name: 'Dr. Avery Brooks',
+    title: 'VP of Workforce',
+    department: 'Workforce',
+    campus_id: 'SAT-NORTH',
+    phone: 'x3200',
+    email: 'workforce@zthr.edu',
+  });
+  const del = deleteDirectoryEntry(core, COMMITTEE_CTX, created.entry_id);
+  assert.equal(del.deleted, true);
 });

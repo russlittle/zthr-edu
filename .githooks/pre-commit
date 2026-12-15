@@ -1,0 +1,4 @@
+#!/bin/sh
+set -e
+node scripts/verify_foreman_receipt.mjs
+node --experimental-sqlite --test test/*.test.ts
