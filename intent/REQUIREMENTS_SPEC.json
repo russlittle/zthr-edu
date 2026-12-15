@@ -43,7 +43,8 @@
       "root:intent:zthr-edu:ir-statutory-observatory",
       "root:intent:zthr-edu:security-and-it-ops",
       "root:intent:zthr-edu:executive-board-public-roi",
-      "root:intent:zthr-edu:employer-grants-civic"
+      "root:intent:zthr-edu:employer-grants-civic",
+      "root:intent:zthr-edu:leave-and-timeoff"
     ]
   }
 }

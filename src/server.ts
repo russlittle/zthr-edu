@@ -16,6 +16,7 @@ import { ADVISOR_CTX, createSeededNursingCollege, FACULTY_CTX } from './seed.ts'
 import { evaluateFacultyUnionLoad } from './union_flac.ts';
 import { createWorkTask, getPortfolioSummary, transitionWorkTask, type WorkStatus } from './work_engine.ts';
 import { getWorkforceSummary } from './workforce.ts';
+import { evaluateEmployeeLeave, evaluateStudentLeave, getIntentStudioLockStatus, type EmployeeLeaveType, type StudentLeaveType } from './leave_timeoff.ts';
 
 const core = createSeededNursingCollege(
   process.env['ZTHR_EDU_DATA_DIR'] ? `${process.env['ZTHR_EDU_DATA_DIR']}/governing.db` : ':memory:',
@@ -110,7 +111,7 @@ const HTML = `<!doctype html>
     <button class="navbtn" data-view="exec">Dean, Board &amp; Taxpayer ROI</button>
     <div class="rail-lbl">Architecture &amp; Governance</div>
     <button class="navbtn" data-view="work">Accreditation &amp; Project Ops</button>
-    <button class="navbtn" data-view="intents">16 Personas &amp; Intents</button>
+    <button class="navbtn" data-view="intents">17 Personas &amp; Intent Lock</button>
   </nav>
   <main class="main">
     <div class="topbar">
@@ -165,7 +166,7 @@ const VIEWS = {
   ops: ['Clinical, Lab Scheduling & Workforce Apprenticeships', 'Replaces 25Live/Ad Astra, CastleBranch, Destiny One & DOL RAPIDS'],
   exec: ['Dean, BoardDocs, IR Pulse & Public Taxpayer ROI', 'Replaces BoardDocs, Tableau, IPEDS Manual Extracts & Levy ROI Decks'],
   work: ['Accreditation & Program Operations · Dependency-Gated Execution', 'Asana-grade critical-path blocking across Canon, Clinical & FinAid'],
-  intents: ['16 Registered Community College Personas, Outcomes & Factory Intents', 'Locked in zthr-factory Intent Studio (root:intent:zthr-edu:*)'],
+  intents: ['17 Registered Community College Personas, Leave & Intent Studio Lock', 'Locked in zthr-factory Intent Studio (root:intent:zthr-edu:*)'],
 };
 let activeView = 'student';
 let workSub = 'board';
@@ -173,6 +174,12 @@ let portfolio = null;
 const stuId = () => document.getElementById('active-stu').value;
 const esc = (s) => String(s ?? '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
 const fmt$ = (c) => '$' + ((Number(c) || 0) / 100).toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+async function api(url, body) {
+  const r = await fetch(url, body ? { method:'POST', headers:{'content-type':'application/json'}, body: JSON.stringify(body) } : undefined);
+  const data = await r.json().catch(() => ({ error: 'Invalid response' }));
+  if (!r.ok) throw new Error(data.error || ('HTTP ' + r.status));
+  return data;
+}
 
 async function refreshHeader() {
   const [port, cat, exec, health] = await Promise.all([
@@ -256,7 +263,11 @@ async function renderFaculty() {
     '<div class="card"><h2>Union Contract &amp; FLAC Load Compliance <span class="badge">' + esc(union.compliance_status) + '</span></h2>' +
     '<table><tbody><tr><th>Faculty</th><td>' + esc(union.faculty_id) + ' (' + esc(union.faculty_type) + ')</td></tr>' +
     '<tr><th>Total Contract Load</th><td><strong>' + union.total_load_hours + ' hrs</strong> (Lecture + 0.75×Lab + Release)</td></tr>' +
-    '<tr><th>Overload &amp; Stipends</th><td>' + fmt$(union.overload_pay_cents) + ' overload · ' + fmt$(union.over_cap_stipend_cents) + ' over-cap</td></tr></tbody></table></div></div>';
+    '<tr><th>Overload &amp; Stipends</th><td>' + fmt$(union.overload_pay_cents) + ' overload · ' + fmt$(union.over_cap_stipend_cents) + ' over-cap</td></tr></tbody></table>' +
+    '<h3 style="margin-top:12px">CBA Time-Off, Sabbatical &amp; FMLA Gate</h3>' +
+    '<div class="row"><select id="lv-type"><option value="sabbatical">Sabbatical (>=6y FT)</option><option value="sick">Sick Leave (120h bal)</option><option value="vacation">Vacation (80h bal)</option><option value="personal">Personal (24h bal)</option><option value="fmla">FMLA (480h cap)</option><option value="military_userra">Military (USERRA)</option><option value="union_release">Union Release</option><option value="bereavement">Bereavement</option></select>' +
+    '<input id="lv-hrs" type="number" value="40" style="width:74px" aria-label="Leave Hours">' +
+    '<button class="btn" id="btn-emp-lv">Evaluate Leave</button></div><div id="lv-msg" class="msg"></div></div></div>';
 }
 
 async function renderAdvisor() {
@@ -270,7 +281,9 @@ async function renderAdvisor() {
     '<div class="card"><h2>SSP Casework · Support-Only Early Alert &amp; Barrier Matrix</h2>' +
     '<p style="font-size:0.83rem;color:var(--muted);margin-top:0">Early alerts dispatch verified campus/community resources and advisor outreach; automated punitive drops or grade penalties are structurally blocked.</p>' +
     '<div class="row"><select id="bcn-bar"><option value="childcare shift change">Childcare / Shift Change</option><option value="dosage math coreq">Dosage Math Coreq</option><option value="car transport emergency">Transport / Financial</option></select><button class="btn" id="btn-bcn-go">Dispatch Action Plan</button></div><div id="bcn-msg" class="msg"></div>' +
-    '<div style="font-size:0.83rem;margin-top:10px">Observatory PII-Free Interventions Logged: <strong id="obs-cnt">' + obs.total_interventions + '</strong></div></div>' +
+    '<div style="font-size:0.83rem;margin-top:10px">Observatory PII-Free Interventions Logged: <strong id="obs-cnt">' + obs.total_interventions + '</strong></div>' +
+    '<h3 style="margin-top:12px">Student Medical / Military Withdrawal &amp; Seat-Return</h3>' +
+    '<div class="row"><select id="slv-type"><option value="medical_withdrawal">Medical Withdrawal</option><option value="military_deployment">Military Deployment</option><option value="bereavement_incomplete">Bereavement Incomplete (90d)</option></select><button class="btn sec" id="btn-stu-lv">Process Protected Leave</button></div><div id="slv-msg" class="msg"></div></div>' +
     '<div class="card"><h2>Guided Pathways Momentum Flags (' + esc(s) + ')</h2>' +
     aud.flags.map(f => '<div style="margin-bottom:8px;padding:8px;background:var(--soft);border:1px solid var(--border);border-radius:6px"><span class="badge blk">' + esc(f.code) + '</span> <strong>' + esc(f.message) + '</strong><div style="font-size:0.81rem;color:var(--muted)">' + esc(f.recommendation) + '</div></div>').join('') +
     '</div></div>';
@@ -353,10 +366,11 @@ function renderWork() {
 }
 
 async function renderIntents() {
-  const data = await fetch('/api/personas').then(r => r.json());
+  const [data, lock] = await Promise.all([api('/api/personas'), api('/api/intent/lock')]);
   const list = data.personas || [];
   document.getElementById('panel-intents').innerHTML =
-    '<div class="card"><h2>16 Community College Personas, Replaced Commercial Tools &amp; Registered Factory Intents <span class="badge">' + list.length + ' locked</span></h2>' +
+    '<div class="card"><h2>' + list.length + ' Community College Personas, Replaced Commercial Tools &amp; Intent Studio Lock <span class="badge">' + (lock.locked ? 'LOCKED' : 'OPEN') + '</span></h2>' +
+    '<div style="font-size:0.82rem;color:var(--muted);margin-bottom:10px">Intent Studio: <strong>' + esc(lock.intent_studio_repo) + '</strong> · Root: <code>' + esc(lock.root_intent_id) + '</code> · Lock SHA-256: <code>' + esc((lock.lock_sha256 || '').slice(0, 24)) + '…</code></div>' +
     '<table><thead><tr><th>Persona</th><th>Replaces Commercial Tools</th><th>Measurable Outcomes</th><th>Hard Invariants &amp; Intent ID</th></tr></thead><tbody>' +
     list.map(p => '<tr><td><strong>' + esc(p.name) + '</strong><div style="font-size:0.78rem;color:var(--muted);margin-top:3px">' + esc(p.daily_friction) + '</div></td><td>' + esc((p.replaces_tools || []).join(', ')) + '</td><td><ul style="margin:0;padding-left:16px;font-size:0.8rem">' + (p.outcomes || []).map(o => '<li>' + esc(o) + '</li>').join('') + '</ul></td><td><code>' + esc(p.registered_intent?.intent_id) + '</code><ul style="margin:4px 0 0;padding-left:16px;font-size:0.78rem">' + (p.registered_intent?.invariants || []).map(i => '<li>' + esc(i) + '</li>').join('') + '</ul></td></tr>').join('') +
     '</tbody></table></div>';
@@ -444,8 +458,18 @@ document.addEventListener('click', async (e) => {
     document.getElementById('po-msg').textContent = msg;
   }
   if (e.target.id === 'btn-ops-sched') {
-    const r = await fetch('/api/ops/schedule', { method:'POST', headers:{'content-type':'application/json'}, body: JSON.stringify({ course_id:'NUR-201', campus_id:'MAIN', enrolled_count: Number(document.getElementById('ops-cnt').value) }) }).then(x => x.json());
+    const r = await api('/api/ops/schedule', { course_id:'NUR-201', campus_id:'MAIN', enrolled_count: Number(document.getElementById('ops-cnt').value) });
     document.getElementById('ops-msg').textContent = JSON.stringify(r);
+  }
+  if (e.target.id === 'btn-emp-lv') {
+    const r = await api('/api/hr/leave', { kind:'employee', employee_id:'fac:keller', employee_type:'full_time_faculty', years_of_service:7, leave_type: document.getElementById('lv-type').value, hours_requested: Number(document.getElementById('lv-hrs').value) });
+    document.getElementById('lv-msg').textContent = r.rule_citation + ': ' + r.reason;
+    await refreshHeader();
+  }
+  if (e.target.id === 'btn-stu-lv') {
+    const r = await api('/api/hr/leave', { kind:'student', student_id: stuId(), leave_type: document.getElementById('slv-type').value, has_documentation:true, term_progress_pct:40, tuition_paid_cents:74000 });
+    document.getElementById('slv-msg').textContent = r.rule_citation + ': ' + r.reason;
+    await refreshHeader();
   }
 });
 
@@ -466,6 +490,7 @@ export function createEduServer(port = Number(process.env['PORT'] || 3080)) {
     }
     if (url.pathname === '/health') return json(200, { status: 'ok', ledger: core.verifyLedgerIntegrity() });
     if (url.pathname === '/api/personas') return json(200, PERSONAS_DATA);
+    if (url.pathname === '/api/intent/lock') return json(200, getIntentStudioLockStatus());
     if (url.pathname === '/api/work/portfolio') return json(200, getPortfolioSummary(core));
     if (url.pathname === '/api/canon/catalog') return json(200, generateCatalogFromCanon(core));
     if (url.pathname === '/api/evidence/defense') {
@@ -670,6 +695,32 @@ export function createEduServer(port = Number(process.env['PORT'] || 3080)) {
             course_id: String(body['course_id'] || 'NUR-201'),
             evidence_source: 'military_jst',
             milestone_scores: Array.isArray(body['milestone_scores']) ? body['milestone_scores'].map(Number) : [4, 3],
+          })
+        );
+      }
+      if (url.pathname === '/api/hr/leave') {
+        if (body['kind'] === 'student') {
+          return json(
+            200,
+            evaluateStudentLeave(core, ADVISOR_CTX, {
+              student_id: String(body['student_id'] || 'stu:1001'),
+              leave_type: String(body['leave_type'] || 'medical_withdrawal') as StudentLeaveType,
+              has_documentation: body['has_documentation'] !== false,
+              term_progress_pct: Number(body['term_progress_pct'] ?? 40),
+              tuition_paid_cents: Number(body['tuition_paid_cents'] ?? 74000),
+            })
+          );
+        }
+        return json(
+          200,
+          evaluateEmployeeLeave(core, FACULTY_CTX, {
+            employee_id: String(body['employee_id'] || 'fac:keller'),
+            employee_type: (String(body['employee_type'] || 'full_time_faculty') as 'full_time_faculty' | 'adjunct_faculty' | 'classified_staff' | 'admin'),
+            years_of_service: Number(body['years_of_service'] ?? 7),
+            leave_type: String(body['leave_type'] || 'sabbatical') as EmployeeLeaveType,
+            hours_requested: Number(body['hours_requested'] ?? 16),
+            balances_hours: { sick: 120, vacation: 80, personal: 24, fmla_remaining: 480 },
+            has_medical_cert: body['has_medical_cert'] !== false,
           })
         );
       }

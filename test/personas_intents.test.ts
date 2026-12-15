@@ -24,7 +24,7 @@ test('INTENT-01: All 16 Community College Personas, Commercial Tool Mappings, Ou
   };
 
   assert.equal(personasDoc.schema, 'zthr.intent.personas/1');
-  assert.equal(personasDoc.personas.length, 16);
+  assert.equal(personasDoc.personas.length, 17);
 
   const seenPersonaIds = new Set<string>();
   const seenIntentIds = new Set<string>();

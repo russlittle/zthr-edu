@@ -398,6 +398,31 @@
         ],
         "failure_modes_blocked": ["Stale workforce curriculum", "Grant disallowances", "Unconsented PII sharing"]
       }
+    },
+    {
+      "persona_id": "persona:leave-timeoff-officer",
+      "name": "Leave, Sabbatical, FMLA & Student Withdrawal / Time-Off Officer",
+      "replaces_tools": ["Banner Leave & TimeClock Plus", "AbsenceSoft / FMLA Tracker", "Maxient Medical Withdrawal"],
+      "daily_friction": "Faculty sabbaticals, CBA sick/vacation/personal accruals, union release time, FMLA 480h tracking, USERRA military leave, and student medical/military withdrawals live in disconnected paper forms and HR silos, risking statutory violations and lost student seats.",
+      "outcomes": [
+        "100% deterministic CBA & statutory leave decisions (Sick, Vacation, Personal, Sabbatical >=6 yrs FT, FMLA 480h, USERRA Military, Jury, Bereavement, Union Release)",
+        "Non-punitive student Medical & Military Withdrawal with automatic tuition/refund calculation, Incomplete extensions, and guaranteed seat-return",
+        "Immutable governing ledger entry & CBA/statutory rule citation on every leave determination"
+      ],
+      "hard_needs": [
+        "Sabbatical gate enforcing Full-Time Faculty + >=6 years continuous service",
+        "FMLA gate enforcing >=1 yr service, medical certification, and 480h rolling cap",
+        "Student leave gate protecting seat-return and separating clinical/medical docs behind HIPAA isolation"
+      ],
+      "registered_intent": {
+        "intent_id": "root:intent:zthr-edu:leave-and-timeoff",
+        "invariants": [
+          "Employee leave approval requires verified accrual balance or statutory entitlement (FMLA/USERRA/CBA)",
+          "Sabbatical blocked unless Full-Time Faculty with >=6 years continuous service",
+          "Student medical/military withdrawal guarantees seat-return and computes non-punitive refund/Incomplete deterministically"
+        ],
+        "failure_modes_blocked": ["Illegal FMLA/USERRA denial", "Overdrawn leave accruals", "Lost student seats after medical/military leave"]
+      }
     }
   ]
 }
