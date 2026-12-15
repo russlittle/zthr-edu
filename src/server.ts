@@ -63,6 +63,23 @@ import {
 } from './specialized_college_ops.ts';
 import { generateAndVerifyComplianceHooks, getComplianceHookStatus } from './ipeds_compliance_hooks.ts';
 import {
+  certifyVaGiBillEnrollment,
+  checkScheduleTimeAndTravelConflict,
+  evaluateMultipleMeasuresPlacement,
+  runReverseTransferSweep,
+  scoreSelectiveAdmissionCandidate,
+  submitAndApproveGradeChange,
+  verifySevisCourseLoad,
+  verifyTaxDistrictResidency,
+} from './sis_worldclass_ext.ts';
+import {
+  analyzeCurriculumChangeImpact,
+  mapArticulationAndStackablePath,
+  runProgramReviewViability,
+  tagCourseOerAndTransferModule,
+  validateFederalCreditHourRatio,
+} from './curriculum_cmt_ext.ts';
+import {
   approveSapAppeal,
   computeStopOutRisk,
   get250FeatureManifest,
@@ -219,6 +236,13 @@ export function createEduServer(port = Number(process.env['PORT'] || 3080)) {
     }
     if (req.method === 'GET' && url.pathname === '/api/compliance/ipeds-hooks') {
       return json(200, getComplianceHookStatus(core));
+    }
+    if (req.method === 'GET' && url.pathname === '/api/curriculum/impact') {
+      const code = url.searchParams.get('course_code') || 'NUR-201';
+      return json(200, analyzeCurriculumChangeImpact(core, code));
+    }
+    if (req.method === 'GET' && url.pathname === '/api/sis/reverse-transfer') {
+      return json(200, runReverseTransferSweep(core, ADVISOR_CTX));
     }
 
     if (req.method === 'POST') {
@@ -901,6 +925,111 @@ export function createEduServer(port = Number(process.env['PORT'] || 3080)) {
             toggle_active: Boolean(body['toggle_active']),
           })
         );
+      }
+      if (url.pathname === '/api/sis/placement') {
+        return json(
+          200,
+          evaluateMultipleMeasuresPlacement(core, ADVISOR_CTX, {
+            student_id: String(body['student_id'] || 'stu:1003'),
+            hs_gpa: Number(body['hs_gpa'] ?? 2.85),
+            act_math: Number(body['act_math'] ?? 20),
+          })
+        );
+      }
+      if (url.pathname === '/api/sis/va-certify') {
+        return json(
+          200,
+          certifyVaGiBillEnrollment(core, ADVISOR_CTX, {
+            student_id: String(body['student_id'] || 'stu:1001'),
+            chapter: 'CH33_POST911',
+            term: '2026FA',
+          })
+        );
+      }
+      if (url.pathname === '/api/sis/selective-score') {
+        return json(
+          200,
+          scoreSelectiveAdmissionCandidate(core, ADVISOR_CTX, {
+            student_id: String(body['student_id'] || 'stu:1001'),
+            program_code: 'AAS-NURS',
+            teas_score: Number(body['teas_score'] ?? 84),
+            gpa: Number(body['gpa'] ?? 3.65),
+            healthcare_hours: Number(body['healthcare_hours'] ?? 250),
+            in_district: true,
+          })
+        );
+      }
+      if (url.pathname === '/api/curriculum/program-review') {
+        return json(
+          200,
+          runProgramReviewViability(core, COMMITTEE_CTX, {
+            program_code: String(body['program_code'] || 'AAS-NURS'),
+            five_yr_completers: Number(body['five_yr_completers'] ?? 140),
+            instructional_cost_cents: 42000000,
+            tuition_rev_cents: 58000000,
+            regional_job_placement_pct: Number(body['job_placement_pct'] ?? 94),
+          })
+        );
+      }
+      if (url.pathname === '/api/curriculum/credit-hour-check') {
+        return json(
+          200,
+          validateFederalCreditHourRatio({
+            credits: Number(body['credits'] ?? 4),
+            lecture_hours_per_week: Number(body['lecture_hours_per_week'] ?? 3),
+            lab_hours_per_week: Number(body['lab_hours_per_week'] ?? 2),
+            clinical_hours_per_week: Number(body['clinical_hours_per_week'] ?? 0),
+          })
+        );
+      }
+      if (url.pathname === '/api/sis/residency-verify') {
+        return json(
+          200,
+          verifyTaxDistrictResidency(core, ADVISOR_CTX, {
+            student_id: String(body['student_id'] || 'stu:1001'),
+            county: String(body['county'] || 'MONTGOMERY'),
+            tax_parcel_id: String(body['tax_parcel_id'] || 'R72-104-08'),
+            months_in_district: 24,
+            in_state: true,
+          })
+        );
+      }
+      if (url.pathname === '/api/sis/sevis-check') {
+        return json(200, verifySevisCourseLoad({ sevis_id: 'N00123456', total_credits: Number(body['total_credits'] ?? 12), online_credits: Number(body['online_credits'] ?? 3) }));
+      }
+      if (url.pathname === '/api/sis/grade-change') {
+        return json(
+          200,
+          submitAndApproveGradeChange(core, COMMITTEE_CTX, {
+            attempt_id: String(body['attempt_id'] || ''),
+            new_grade: String(body['new_grade'] || 'A'),
+            reason: 'Faculty/Dean verified rubric recalculation',
+            dean_approved: true,
+            registrar_approved: true,
+          })
+        );
+      }
+      if (url.pathname === '/api/sis/conflict-check') {
+        return json(200, checkScheduleTimeAndTravelConflict({
+          section_a: { campus: 'MAIN', days: 'MW', start_min: 540, end_min: 620 },
+          section_b: { campus: 'SAT-NORTH', days: 'MW', start_min: 640, end_min: 720 },
+        }));
+      }
+      if (url.pathname === '/api/curriculum/articulation') {
+        return json(200, mapArticulationAndStackablePath(core, COMMITTEE_CTX, {
+          cert_code: 'CERT-LPN',
+          associate_code: 'AAS-NURS',
+          university_partner: 'Wright State University',
+          bachelor_code: 'BSN-COMPLETION',
+          credits_transferred: 64,
+        }));
+      }
+      if (url.pathname === '/api/curriculum/oer-tag') {
+        return json(200, tagCourseOerAndTransferModule(core, COMMITTEE_CTX, {
+          course_code: String(body['course_code'] || 'ENG-101'),
+          ztc_oer: true,
+          state_transfer_tag: 'OT36-TME001',
+        }));
       }
     }
     json(404, { error: 'Not found' });

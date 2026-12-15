@@ -153,6 +153,7 @@ const APPS = {
     label: 'System & College Admin',
     pages: [
       ['sections', 'Schedule & CRN Builder'],
+      ['wave1', 'SIS Placement, VA/SEVIS & CMT'],
       ['holds', 'Holds & Student Records'],
       ['poqueue', 'PO Receiving & AP Queue'],
       ['licenses', 'Software Licenses & Directory'],
@@ -589,6 +590,26 @@ async function render() {
       sp.boxOfficeTickets.map(t => '<tr><td>' + esc(t.event_name) + '</td><td>Seat ' + esc(t.seat_code) + ' · ' + fmt$(t.price_cents) + '</td><td><code>' + esc(t.qr_token) + '</code></td></tr>').join('') +
       sp.academyHours.map(h => '<tr><td>' + esc(h.academy_type) + '</td><td>' + esc(h.cadet_id) + ' · ' + esc(h.hour_category) + '</td><td><strong>' + h.hours + ' hrs</strong></td></tr>').join('') +
       '</tbody></table></div></div>';
+  }
+
+  if (app === 'admin' && page === 'wave1') {
+    const [imp, rev] = await Promise.all([api('/api/curriculum/impact?course_code=NUR-201'), api('/api/sis/reverse-transfer')]);
+    el.innerHTML =
+      '<div class="page-head"><div><h1>Wave 1: World-Class SIS &amp; CMT Curriculum Governance</h1><p>Multiple-Measures, Tax-District Residency, VA GI Bill SCO, SEVIS F-1, Selective Health Ranking, Ripple Impact &amp; 34 CFR 600.2</p></div><span class="pill blue">Factory Locked</span></div>' +
+      '<div class="grid2"><div class="card"><h3>SIS Placement, Residency, VA SCO &amp; SEVIS</h3><div class="row">' +
+      '<button class="btn primary" id="btn-w1-mm">Run Multiple-Measures (GPA 3.1)</button>' +
+      '<button class="btn" id="btn-w1-res">Verify Tax-District</button>' +
+      '<button class="btn" id="btn-w1-va">Certify VA GI Bill</button>' +
+      '<button class="btn" id="btn-w1-sevis">Check SEVIS F-1</button>' +
+      '<button class="btn" id="btn-w1-rank">Score Selective Nursing</button>' +
+      '</div><div id="w1-sis-msg" style="margin-top:8px"></div>' +
+      '<h4 style="margin-top:12px">Automated Reverse-Transfer Sweep (' + rev.scanned + ' students)</h4><table><thead><tr><th>Student</th><th>Completed Cr</th><th>Eligibility</th></tr></thead><tbody>' +
+      rev.candidates.map(c => '<tr><td><code>' + esc(c.student_id) + '</code></td><td>' + c.completed_credits + '</td><td>' + esc(c.eligible_award) + '</td></tr>').join('') +
+      '</tbody></table></div>' +
+      '<div class="card"><h3>CMT Curriculum Ripple, 34 CFR 600.2 &amp; 5-Year Program Review</h3>' +
+      '<div class="notice warn" style="margin-bottom:8px"><strong>NUR-201 Ripple Impact:</strong> ' + imp.active_section_count + ' active sections, ' + imp.affected_enrolled_students + ' enrolled students, CPoS Aid Warning = ' + imp.cpos_aid_impact_warning + '</div>' +
+      '<div class="row"><button class="btn primary" id="btn-w1-cr">Validate 34 CFR 600.2 (4 Cr)</button><button class="btn" id="btn-w1-pr">Run 5-Yr Program Review</button><button class="btn" id="btn-w1-art">Map 2+2 Articulation</button></div>' +
+      '<div id="w1-cmt-msg" style="margin-top:8px"></div></div></div>';
   }
 
   if (app === 'admin' && page === 'licenses') {
@@ -1035,6 +1056,38 @@ document.addEventListener('click', async (e) => {
     if (rtg) {
       await api('/api/resources/admin', { resource_id: rtg.dataset.resToggle, toggle_active: true });
       await refreshMeta(); await render();
+    }
+    if (e.target.id === 'btn-w1-mm') {
+      const r = await api('/api/sis/placement', { student_id: stuId(), hs_gpa: 3.1 });
+      await refreshMeta(); const m = document.getElementById('w1-sis-msg'); if (m) { m.className = 'notice ok'; m.textContent = 'Placement: Math=' + r.math_level + ', Eng=' + r.eng_level + ' (' + r.rule_applied + ')'; }
+    }
+    if (e.target.id === 'btn-w1-res') {
+      const r = await api('/api/sis/residency-verify', { student_id: stuId(), county: 'MONTGOMERY', tax_parcel_id: 'R72-104-08' });
+      await refreshMeta(); const m = document.getElementById('w1-sis-msg'); if (m) { m.className = 'notice ok'; m.textContent = 'Residency verified: ' + r.residency + ' (Parcel ' + r.tax_parcel_id + ')'; }
+    }
+    if (e.target.id === 'btn-w1-va') {
+      const r = await api('/api/sis/va-certify', { student_id: stuId() });
+      await refreshMeta(); const m = document.getElementById('w1-sis-msg'); if (m) { m.className = 'notice ok'; m.textContent = 'VA SCO ' + r.cert_id + ': ' + r.certified_credits + ' cr (' + r.rate_of_pursuit + ')'; }
+    }
+    if (e.target.id === 'btn-w1-sevis') {
+      const r = await api('/api/sis/sevis-check', { total_credits: 12, online_credits: 3 });
+      const m = document.getElementById('w1-sis-msg'); if (m) { m.className = r.compliant ? 'notice ok' : 'notice warn'; m.textContent = r.reason; }
+    }
+    if (e.target.id === 'btn-w1-rank') {
+      const r = await api('/api/sis/selective-score', { student_id: stuId(), teas_score: 86, gpa: 3.7, healthcare_hours: 250 });
+      await refreshMeta(); const m = document.getElementById('w1-sis-msg'); if (m) { m.className = 'notice ok'; m.textContent = 'Selective Score: ' + r.composite_score + '/100 -> ' + r.decision; }
+    }
+    if (e.target.id === 'btn-w1-cr') {
+      const r = await api('/api/curriculum/credit-hour-check', { credits: 4, lecture_hours_per_week: 3, lab_hours_per_week: 2 });
+      const m = document.getElementById('w1-cmt-msg'); if (m) { m.className = r.compliant ? 'notice ok' : 'notice warn'; m.textContent = r.reason + ' (' + r.computed_federal_credit_equiv + ' cr equiv)'; }
+    }
+    if (e.target.id === 'btn-w1-pr') {
+      const r = await api('/api/curriculum/program-review', { program_code: 'AAS-NURS', five_yr_completers: 160, job_placement_pct: 95 });
+      await refreshMeta(); const m = document.getElementById('w1-cmt-msg'); if (m) { m.className = 'notice ok'; m.textContent = '5-Yr Review ' + r.review_id + ': ' + r.viability_tier + ' (Margin ' + fmt$(r.net_margin_cents) + ')'; }
+    }
+    if (e.target.id === 'btn-w1-art') {
+      const r = await api('/api/curriculum/articulation', {});
+      await refreshMeta(); const m = document.getElementById('w1-cmt-msg'); if (m) { m.className = 'notice ok'; m.textContent = 'Mapped 2+2 Pathway ' + r.pathway_id + ' (' + r.credits_transferred + ' cr -> ' + r.university_partner + ')'; }
     }
   } catch (err) {
     alert(err.message || 'Operation failed');
