@@ -2,6 +2,7 @@ import { readFileSync } from 'node:fs';
 import { createServer } from 'node:http';
 import { getPlatformGlassBoxSnapshot, recordAdoptionProgress } from './product_enablement.ts';
 import { PERSONAS_100, PRODUCT_GUIDE, reprocessFactoryLayoutFromPersonas } from './personas_100.ts';
+import { getTestingAndFeedsSnapshot, recordTestScore, resolveQuarantinedFeedRecord, syncExternalFeed, type ExamFamily } from './testing_and_feeds.ts';
 import { computeKrippendorffAlpha, evaluateGenericCpl, getThreeCourseVariants, runStudentCompanion } from './bench.ts';
 import { generateCatalogFromCanon, getCanonCourses, validateConstructiveAlignment, type BloomCognitive } from './canon.ts';
 import { getPublicCommunityAndVoterPortal } from './boards_community.ts';
@@ -341,6 +342,9 @@ export function createEduServer(port = Number(process.env['PORT'] || 3080)) {
     }
     if (req.method === 'GET' && url.pathname === '/api/enablement/personas-100') {
       return json(200, { schema: 'zthr.edu.personas_100/1', layout_reprocess: reprocessFactoryLayoutFromPersonas(PERSONAS_100), personas: PERSONAS_100 });
+    }
+    if (req.method === 'GET' && url.pathname === '/api/testing-feeds/snapshot') {
+      return json(200, getTestingAndFeedsSnapshot(core));
     }
 
     if (req.method === 'POST') {
@@ -1376,6 +1380,39 @@ export function createEduServer(port = Number(process.env['PORT'] || 3080)) {
             metric_id: String(body['metric_id'] || ''),
             delta_proficient: Number(body['delta_proficient'] ?? 1),
           }));
+        } catch (err) {
+          return json(400, { error: (err as Error).message });
+        }
+      }
+      if (url.pathname === '/api/testing/record-score') {
+        try {
+          return json(200, recordTestScore(core, ADVISOR_CTX, {
+            student_id: String(body['student_id'] || 'stu:1001'),
+            exam_family: String(body['exam_family'] || 'ACT') as ExamFamily,
+            subtest: String(body['subtest'] || 'Composite / Math'),
+            score_value: Number(body['score_value'] ?? 24),
+            verification_status: (String(body['verification_status'] || 'OFFICIAL_FEED') as 'OFFICIAL_FEED' | 'SELF_REPORTED' | 'PROCTORED_LOCAL'),
+            post_cpl_credit: Boolean(body['post_cpl_credit']),
+          }));
+        } catch (err) {
+          return json(400, { error: (err as Error).message });
+        }
+      }
+      if (url.pathname === '/api/feeds/sync') {
+        try {
+          return json(200, syncExternalFeed(core, COMMITTEE_CTX, String(body['connector_id'] || '')));
+        } catch (err) {
+          return json(400, { error: (err as Error).message });
+        }
+      }
+      if (url.pathname === '/api/feeds/quarantine-resolve') {
+        try {
+          return json(200, resolveQuarantinedFeedRecord(
+            core,
+            COMMITTEE_CTX,
+            String(body['quarantine_id'] || ''),
+            (body['action'] === 'REJECTED_INVALID' ? 'REJECTED_INVALID' : 'RESOLVED_POSTED')
+          ));
         } catch (err) {
           return json(400, { error: (err as Error).message });
         }

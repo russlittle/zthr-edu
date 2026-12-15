@@ -120,6 +120,7 @@ const APPS = {
       ['coach', 'Course Modules & Coach'],
       ['caseload', 'Advising Caseload & Early Alerts'],
       ['admissions', 'Admissions, Transfer & Dual-Enroll'],
+      ['testing', 'Testing & National Scores'],
       ['whatif', 'What-If Audit & Substitutions'],
       ['wave1', 'Placement, Residency & VA/SEVIS'],
       ['leave', 'Protected Student Leave'],
@@ -164,6 +165,7 @@ const APPS = {
     pages: [
       ['workflows', 'College Workflows, Docs & Training'],
       ['ipeds', 'IPEDS & Statutory Reporting'],
+      ['feeds', 'External APIs & Data Feeds'],
       ['board', 'Executive, Board Agenda & ROI'],
       ['projects', 'Accreditation Milestones'],
       ['auditlog', 'Security & Audit Ledger'],
@@ -264,6 +266,43 @@ async function render() {
       '<div class="grid4">' +
       lp.cards.map(c => '<div class="card" style="display:flex;flex-direction:column;justify-content:space-between"><div><span class="pill blue">' + esc(c.badge) + '</span><h3 style="margin:8px 0 4px">' + esc(c.title) + '</h3><p style="font-size:0.8rem;color:var(--muted);margin:0 0 12px">' + esc(c.subtitle) + '</p></div><button class="btn primary" data-go="' + esc(c.go) + '">Open Workspace</button></div>').join('') +
       '</div>';
+  }
+
+  if (page === 'testing') {
+    const tf = await api('/api/testing-feeds/snapshot');
+    el.innerHTML =
+      '<div class="page-head"><div><h1>Placement Testing &amp; National Score Exchange</h1><p>Record proctored placement exams and official national test scores (ACT, SAT, AP, CLEP, TEAS, GED, TOEFL) with verification gates</p></div></div>' +
+      '<div class="card"><h3>Record Placement or National Test Score</h3>' +
+      '<p style="font-size:0.8rem;color:var(--muted);margin:0 0 10px">Official transcript exam credit (AP &ge; 3, CLEP &ge; 50) requires an <strong>OFFICIAL_FEED</strong> report; self-reported scores grant provisional advising placement only.</p>' +
+      '<div class="row">' +
+      '<select id="tst-fam"><option value="AP">AP (1-5)</option><option value="CLEP">CLEP (20-80)</option><option value="ACT">ACT (1-36)</option><option value="SAT">SAT (400-1600)</option><option value="ACCUPLACER">Accuplacer (200-300)</option><option value="TEAS">ATI TEAS (0-100)</option><option value="GED">GED (100-200)</option><option value="TOEFL">TOEFL (0-120)</option></select>' +
+      '<input id="tst-sub" value="Biology / Quantitative" placeholder="Subtest">' +
+      '<input id="tst-val" type="number" value="4" style="width:85px" title="Score">' +
+      '<select id="tst-ver"><option value="OFFICIAL_FEED">Official Feed</option><option value="PROCTORED_LOCAL">Proctored Local</option><option value="SELF_REPORTED">Self-Reported</option></select>' +
+      '<label style="display:flex;align-items:center;gap:6px;font-size:0.84rem"><input type="checkbox" id="tst-cpl"> Post CPL Exam Credit</label>' +
+      '<button class="btn primary" id="btn-tst-save">Record Score</button></div><div id="tst-msg" class="notice"></div></div>' +
+      '<div class="card"><h3>Recorded Placement &amp; National Test Scores</h3><table><thead><tr><th>Score ID</th><th>Student</th><th>Exam</th><th>Subtest</th><th>Score</th><th>Verification</th><th>Placement / Credit</th></tr></thead><tbody>' +
+      (tf.testScores.length ? tf.testScores.map(t => '<tr><td><code>' + esc(t.score_id) + '</code></td><td>' + esc(t.student_id) + '</td><td><span class="pill blue">' + esc(t.exam_family) + '</span></td><td>' + esc(t.subtest) + '</td><td><strong>' + t.score_value + '</strong></td><td><span class="pill ' + (t.verification_status==='OFFICIAL_FEED'?'':'amber') + '">' + esc(t.verification_status) + '</span></td><td>' + esc(t.placement_result) + (t.cpl_credit_posted ? ' <span class="pill">CPL Posted</span>' : '') + '</td></tr>').join('') : '<tr><td colspan="7" style="color:var(--muted)">No placement or national scores recorded yet</td></tr>') +
+      '</tbody></table></div>';
+  }
+
+  if (page === 'feeds') {
+    const tf = await api('/api/testing-feeds/snapshot');
+    el.innerHTML =
+      '<div class="page-head"><div><h1>Standard External APIs, Data Feeds &amp; Quarantine</h1><p>Manage federal/state reporting feeds, national testing exchanges, labor market APIs, privacy contracts, and quarantined exceptions</p></div></div>' +
+      '<div class="card"><h3>Operational Feed Governance Controls</h3><div class="row">' +
+      tf.management_controls.map(c => '<span class="pill">' + esc(c) + '</span>').join('') +
+      '</div></div>' +
+      '<div class="card"><h3>Connected College External APIs &amp; Data Feeds (' + tf.connectors.length + ')</h3><div id="feed-msg" class="notice"></div>' +
+      '<table><thead><tr><th>Provider</th><th>Domain</th><th>Protocol &amp; Direction</th><th>Privacy Guard</th><th>Synced</th><th>Action</th></tr></thead><tbody>' +
+      tf.connectors.map(c => '<tr><td><strong>' + esc(c.provider_name) + '</strong><div style="font-size:0.75rem;color:var(--muted)">Cadence: ' + esc(c.cadence) + '</div></td><td>' + esc(c.domain_area) + '</td><td><span class="pill blue">' + esc(c.direction) + '</span> ' + esc(c.protocol) + '</td><td style="font-size:0.8rem">' + esc(c.privacy_guard) + '</td><td><strong>' + c.records_synced + '</strong></td><td><button class="btn sm" data-feed-sync="' + esc(c.connector_id) + '">Sync Now</button></td></tr>').join('') +
+      '</tbody></table></div>' +
+      '<div class="card"><h3>Inbound Feed Quarantine &amp; Exception Queue</h3><div id="quar-msg" class="notice"></div>' +
+      '<table><thead><tr><th>Ref</th><th>Summary</th><th>Quarantine Reason</th><th>Status</th><th>Action</th></tr></thead><tbody>' +
+      tf.quarantine.map(q => '<tr><td><code>' + esc(q.external_ref) + '</code></td><td>' + esc(q.payload_summary) + '</td><td style="font-size:0.8rem">' + esc(q.reason) + '</td><td><span class="pill ' + (q.status==='QUARANTINED'?'amber':q.status==='RESOLVED_POSTED'?'':'red') + '">' + esc(q.status) + '</span></td><td>' +
+      (q.status === 'QUARANTINED' ? '<button class="btn sm" data-quar-resolve="' + esc(q.quarantine_id) + '">Confirm &amp; Post</button> <button class="btn sm sec" data-quar-reject="' + esc(q.quarantine_id) + '">Reject</button>' : 'Closed') +
+      '</td></tr>').join('') +
+      '</tbody></table></div>';
   }
 
   if (page === 'about') {
@@ -1661,6 +1700,40 @@ document.addEventListener('click', async (e) => {
       const r = await api('/api/enablement/adoption', { metric_id: adpBtn.dataset.adoptInc, delta_proficient: 1 });
       await refreshMeta(); await render();
       const m = document.getElementById('adopt-msg'); if (m) { m.className = 'notice ok'; m.textContent = r.role + ': ' + r.proficient_users + '/' + r.active_users + ' proficient (' + r.current_pct + '% / target ' + r.target_pct + '%)'; }
+    }
+    if (bid === 'btn-tst-save') {
+      try {
+        const r = await api('/api/testing/record-score', {
+          student_id: stuId(),
+          exam_family: document.getElementById('tst-fam').value,
+          subtest: document.getElementById('tst-sub').value,
+          score_value: Number(document.getElementById('tst-val').value),
+          verification_status: document.getElementById('tst-ver').value,
+          post_cpl_credit: Boolean(document.getElementById('tst-cpl').checked),
+        });
+        await refreshMeta(); await render();
+        const m = document.getElementById('tst-msg'); if (m) { m.className = 'notice ok'; m.textContent = 'Recorded ' + r.exam_family + ' ' + r.score_value + ' (' + r.placement_result + ')'; }
+      } catch (ex) {
+        const m = document.getElementById('tst-msg'); if (m) { m.className = 'notice warn'; m.textContent = ex.message || 'Score rejected'; }
+      }
+    }
+    const fSync = e.target.closest('[data-feed-sync]');
+    if (fSync) {
+      const r = await api('/api/feeds/sync', { connector_id: fSync.dataset.feedSync });
+      await refreshMeta(); await render();
+      const m = document.getElementById('feed-msg'); if (m) { m.className = 'notice ok'; m.textContent = 'Synced ' + r.provider_name + ' (total records: ' + r.records_synced + ')'; }
+    }
+    const qRes = e.target.closest('[data-quar-resolve]');
+    if (qRes) {
+      const r = await api('/api/feeds/quarantine-resolve', { quarantine_id: qRes.dataset.quarResolve, action: 'RESOLVED_POSTED' });
+      await refreshMeta(); await render();
+      const m = document.getElementById('quar-msg'); if (m) { m.className = 'notice ok'; m.textContent = 'Quarantine ' + r.quarantine_id + ' -> ' + r.status; }
+    }
+    const qRej = e.target.closest('[data-quar-reject]');
+    if (qRej) {
+      const r = await api('/api/feeds/quarantine-resolve', { quarantine_id: qRej.dataset.quarReject, action: 'REJECTED_INVALID' });
+      await refreshMeta(); await render();
+      const m = document.getElementById('quar-msg'); if (m) { m.className = 'notice warn'; m.textContent = 'Quarantine ' + r.quarantine_id + ' -> ' + r.status; }
     }
   } catch (err) {
     alert(err.message || 'Operation failed');

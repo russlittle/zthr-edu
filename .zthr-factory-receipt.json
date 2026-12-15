@@ -1,9 +1,9 @@
 {
   "foreman": "AutonomousCoordinator",
   "cycle_id": 1,
-  "store_hash": "4c0eb391a51e6dd00fc2c5e599a653d5023c635a07c202282e6b6708f0c1de72",
-  "spec_id": "spec:zthr-edu:wave6-personas-and-product-guide-v1",
+  "store_hash": "8b531d512969896d789da5f2542b0b81dd72050701c4c3f8dd7382f88f829520",
+  "spec_id": "spec:zthr-edu:wave7-testing-and-external-feeds-v1",
   "target_repo": "zthr-edu",
-  "issued_at": "2026-12-15T23:21:23.068Z",
-  "receipt_sha256": "1b11be207f26f95f212afb8fe89871003155ab01686d013ef43074c0c0a3c526"
+  "issued_at": "2026-12-15T23:30:35.759Z",
+  "receipt_sha256": "74083af767e272debf3f6559fba7418941d4bd5fa26cfd0ca5e09bc93007a25b"
 }
