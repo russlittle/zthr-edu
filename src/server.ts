@@ -12,7 +12,7 @@ import { generateAccreditationAndStatutoryPacket } from './pulse.ts';
 import { evaluateAcademicRecord, evaluateTitleIvSap, settleThreeWayMatchInvoice, type CourseAttempt } from './registrar_finaid.ts';
 import { issueLearningPassport } from './rings_2_to_5.ts';
 import { aggregateObservatoryTelemetry, simulatePolicyTwin } from './rings_6_to_8.ts';
-import { ADVISOR_CTX, createSeededNursingCollege, FACULTY_CTX } from './seed.ts';
+import { ADVISOR_CTX, COMMITTEE_CTX, createSeededNursingCollege, FACULTY_CTX } from './seed.ts';
 import { evaluateFacultyUnionLoad } from './union_flac.ts';
 import { createWorkTask, getPortfolioSummary, transitionWorkTask, type WorkStatus } from './work_engine.ts';
 import { getWorkforceSummary } from './workforce.ts';
@@ -76,6 +76,7 @@ export function createEduServer(port = Number(process.env['PORT'] || 3080)) {
     const url = new URL(req.url ?? '/', 'http://localhost');
     const json = (status: number, data: unknown) =>
       res.writeHead(status, { 'content-type': 'application/json; charset=utf-8' }).end(JSON.stringify(data));
+    try {
 
     if (url.pathname === '/' || url.pathname === '/index.html') {
       res.writeHead(200, { 'content-type': 'text/html; charset=utf-8', 'cache-control': 'no-store' }).end(HTML);
@@ -625,6 +626,9 @@ export function createEduServer(port = Number(process.env['PORT'] || 3080)) {
       }
     }
     json(404, { error: 'Not found' });
+    } catch (err) {
+      if (!res.headersSent) json(500, { error: (err as Error).message || 'Internal error' });
+    }
   });
   return srv.listen(port);
 }
