@@ -59,7 +59,9 @@ import {
   logAcademySkillHours,
   logFoiaOrCleryEvent,
   recordAbeNrsAssessment,
+  upsertOrToggleSupportResource,
 } from './specialized_college_ops.ts';
+import { generateAndVerifyComplianceHooks, getComplianceHookStatus } from './ipeds_compliance_hooks.ts';
 import {
   approveSapAppeal,
   computeStopOutRisk,
@@ -214,6 +216,9 @@ export function createEduServer(port = Number(process.env['PORT'] || 3080)) {
     if (req.method === 'GET' && url.pathname === '/api/uncovered/500') {
       const raw = readFileSync(new URL('../intent/UNCOVERED_500_MANIFEST.json', import.meta.url), 'utf8');
       return json(200, JSON.parse(raw));
+    }
+    if (req.method === 'GET' && url.pathname === '/api/compliance/ipeds-hooks') {
+      return json(200, getComplianceHookStatus(core));
     }
 
     if (req.method === 'POST') {
@@ -874,6 +879,26 @@ export function createEduServer(port = Number(process.env['PORT'] || 3080)) {
             category: (String(body['category'] || 'FOIA_REQUEST') as 'FOIA_REQUEST' | 'CLERY_CRIME_LOG' | 'SBDC_IMPACT'),
             title: String(body['title'] || 'FOIA Request Logged'),
             redaction_reason: body['redaction_reason'] ? String(body['redaction_reason']) : undefined,
+          })
+        );
+      }
+      if (url.pathname === '/api/compliance/ipeds-hooks/run') {
+        const ak = body['author_kind'] === 'human' ? 'human' : 'system_hook';
+        return json(200, generateAndVerifyComplianceHooks(core, COMMITTEE_CTX, ak));
+      }
+      if (url.pathname === '/api/resources/admin') {
+        return json(
+          200,
+          upsertOrToggleSupportResource(core, COMMITTEE_CTX, {
+            resource_id: body['resource_id'] ? String(body['resource_id']) : undefined,
+            campus_id: body['campus_id'] ? String(body['campus_id']) : 'ALL',
+            name: body['name'] ? String(body['name']) : undefined,
+            barrier_tags: Array.isArray(body['barrier_tags']) ? body['barrier_tags'].map(String) : ['support'],
+            eligibility_rule: body['eligibility_rule'] ? String(body['eligibility_rule']) : undefined,
+            contact_channel: body['contact_channel'] ? String(body['contact_channel']) : undefined,
+            provider_type: (body['provider_type'] === 'COMMUNITY_PARTNER' ? 'COMMUNITY_PARTNER' : body['provider_type'] === 'COLLEGE_OPERATED' ? 'COLLEGE_OPERATED' : undefined),
+            college_administered: body['college_administered'] !== undefined ? Boolean(body['college_administered']) : undefined,
+            toggle_active: Boolean(body['toggle_active']),
           })
         );
       }

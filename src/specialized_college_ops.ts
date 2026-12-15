@@ -85,6 +85,14 @@ export function initSpecializedCollegeTables(core: ZthrEduCore): void {
       phone TEXT NOT NULL,
       email TEXT NOT NULL
     );
+
+    CREATE TABLE IF NOT EXISTS support_resource_meta (
+      resource_id TEXT PRIMARY KEY,
+      provider_type TEXT NOT NULL,
+      college_administered INTEGER NOT NULL DEFAULT 1,
+      active INTEGER NOT NULL DEFAULT 1,
+      updated_at TEXT NOT NULL
+    );
   `);
 }
 
@@ -355,5 +363,82 @@ export function getSpecializedOpsSnapshot(core: ZthrEduCore) {
     boxOfficeTickets: core.gov.prepare(`SELECT * FROM box_office_ticket ORDER BY rowid DESC LIMIT 50`).all(),
     complianceLogs: core.gov.prepare(`SELECT * FROM foia_clery_log ORDER BY rowid DESC LIMIT 50`).all(),
     directory: core.gov.prepare(`SELECT * FROM campus_directory ORDER BY campus_id, department`).all(),
+    resources: listSupportResourcesWithMeta(core),
   };
+}
+
+export function upsertOrToggleSupportResource(
+  core: ZthrEduCore,
+  ctx: CallerContext,
+  args: {
+    resource_id?: string;
+    campus_id?: string;
+    name?: string;
+    barrier_tags?: readonly string[];
+    eligibility_rule?: string;
+    contact_channel?: string;
+    provider_type?: 'COLLEGE_OPERATED' | 'COMMUNITY_PARTNER';
+    college_administered?: boolean;
+    toggle_active?: boolean;
+  }
+) {
+  initSpecializedCollegeTables(core);
+  const resId = args.resource_id || `sup-${randomUUID().slice(0, 8)}`;
+  const existing = core.gov
+    .prepare(`SELECT resource_id FROM support_resource WHERE resource_id = ?`)
+    .get(resId) as { resource_id: string } | undefined;
+
+  if (!existing && args.name) {
+    core.gov
+      .prepare(
+        `INSERT INTO support_resource (resource_id, campus_id, name, barrier_tags_json, eligibility_rule, contact_channel)
+         VALUES (?, ?, ?, ?, ?, ?)`
+      )
+      .run(
+        resId,
+        args.campus_id ?? 'ALL',
+        args.name,
+        JSON.stringify(args.barrier_tags ?? ['support']),
+        args.eligibility_rule ?? 'Open to enrolled students',
+        args.contact_channel ?? 'Advising & Student Life Desk'
+      );
+  }
+
+  const meta = core.gov
+    .prepare(`SELECT provider_type, college_administered, active FROM support_resource_meta WHERE resource_id = ?`)
+    .get(resId) as { provider_type: string; college_administered: number; active: number } | undefined;
+
+  const nextActive = args.toggle_active ? (meta?.active === 0 ? 1 : 0) : (meta?.active ?? 1);
+  const nextProvider = args.provider_type ?? meta?.provider_type ?? 'COLLEGE_OPERATED';
+  const nextAdmin = args.college_administered !== undefined ? (args.college_administered ? 1 : 0) : (meta?.college_administered ?? 1);
+  const now = new Date().toISOString();
+
+  core.gov
+    .prepare(
+      `INSERT OR REPLACE INTO support_resource_meta (resource_id, provider_type, college_administered, active, updated_at)
+       VALUES (?, ?, ?, ?, ?)`
+    )
+    .run(resId, nextProvider, nextAdmin, nextActive, now);
+
+  core.recordLedger(ctx, 'resources.guide_program_updated', 'OPS', {
+    resource_id: resId,
+    provider_type: nextProvider,
+    college_administered: Boolean(nextAdmin),
+    active: Boolean(nextActive),
+  });
+  return { resource_id: resId, provider_type: nextProvider, college_administered: Boolean(nextAdmin), active: Boolean(nextActive) };
+}
+
+export function listSupportResourcesWithMeta(core: ZthrEduCore) {
+  initSpecializedCollegeTables(core);
+  return core.gov
+    .prepare(
+      `SELECT r.*, COALESCE(m.provider_type, 'COLLEGE_OPERATED') AS provider_type,
+              COALESCE(m.college_administered, 1) AS college_administered,
+              COALESCE(m.active, 1) AS active
+       FROM support_resource r
+       LEFT JOIN support_resource_meta m ON m.resource_id = r.resource_id
+       ORDER BY provider_type, r.name`
+    )
+    .all();
 }

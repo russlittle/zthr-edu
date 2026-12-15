@@ -139,6 +139,7 @@ const APPS = {
     label: 'Operations & Board',
     pages: [
       ['clinical', 'Clinical & Lab Scheduling'],
+      ['ipeds', 'IPEDS, State & Hooked Compliance'],
       ['facilities', 'Facilities CMMS & Rooms'],
       ['campusaux', 'Campus Aux: Bookstore, Print & Library'],
       ['specialized', 'Clinics, Childcare, ABE & Box Office'],
@@ -509,6 +510,31 @@ async function render() {
       '</tbody></table></div>';
   }
 
+  if (app === 'exec' && page === 'ipeds') {
+    const st = await api('/api/compliance/ipeds-hooks');
+    const snap = st.latest_snapshot;
+    const ip = snap.ipeds;
+    el.innerHTML =
+      '<div class="page-head"><div><h1>Automated IPEDS &amp; Multi-Audience Compliance Hooks</h1><p>System-authored from live SQLite tables and automatically verified — zero manual edits allowed</p></div>' +
+      '<div style="display:flex;gap:8px;align-items:center"><span class="pill ' + (st.freshness==='VERIFIED_FRESH'?'':'amber') + '">' + esc(st.freshness) + '</span>' +
+      '<button class="btn primary" id="btn-ipeds-run">Run &amp; Verify All Hooks</button></div></div>' +
+      '<div id="ipeds-msg" style="margin-bottom:10px"></div>' +
+      '<div class="grid2"><div class="card"><h3>IPEDS Federal Survey Feeds (Live Computed)</h3><table><thead><tr><th>Survey</th><th>Metric</th><th>Value</th></tr></thead><tbody>' +
+      '<tr><td>IPEDS EF</td><td>Fall Enrollment Headcount (FT / PT)</td><td><strong>' + ip.ipeds_ef_headcount + '</strong> (' + ip.ipeds_ef_ft_count + ' FT / ' + ip.ipeds_ef_pt_count + ' PT)</td></tr>' +
+      '<tr><td>IPEDS EF Public</td><td>FERPA Small-Cell Guarded Cell</td><td><code>' + esc(ip.ipeds_ef_public_cell) + '</code></td></tr>' +
+      '<tr><td>IPEDS C</td><td>Completions (CIP 51.3801)</td><td>' + ip.ipeds_c_completions_cip_51_3801 + '</td></tr>' +
+      '<tr><td>IPEDS SFA / OM</td><td>Pell Recipients / Total Aid Awarded</td><td>' + ip.ipeds_om_pell_recipients + ' / ' + fmt$(ip.ipeds_sfa_aid_awarded_cents) + '</td></tr>' +
+      '<tr><td>IPEDS F1B</td><td>GASB Double-Entry GL Volume</td><td>' + fmt$(ip.ipeds_f1b_total_gl_volume_cents) + '</td></tr>' +
+      '<tr><td>IPEDS HR</td><td>Active Instructional Staff</td><td>' + ip.ipeds_hr_active_instructors + '</td></tr>' +
+      '</tbody></table></div>' +
+      '<div class="card"><h3>Automated Post-Generation Verification Checks</h3><table><thead><tr><th>Check</th><th>Status</th><th>Detail</th></tr></thead><tbody>' +
+      snap.verification.checks.map(c => '<tr><td><code>' + esc(c.name) + '</code></td><td><span class="pill ' + (c.passed?'':'red') + '">' + (c.passed?'PASS':'FAIL') + '</span></td><td style="font-size:0.79rem">' + esc(c.detail) + '</td></tr>').join('') +
+      '</tbody></table><div style="margin-top:8px;font-size:0.78rem;color:var(--muted)">Snapshot: <code>' + esc(snap.snapshot_id) + '</code> · Digest: <code>' + esc(snap.source_digest.slice(0, 16)) + '…</code></div></div></div>' +
+      '<div class="card"><h3>6-Audience Automated Compliance Packets (Fed, State, Board, Community, Faculty/Staff, Students)</h3><table><thead><tr><th>Audience</th><th>Packet</th><th>Summary</th></tr></thead><tbody>' +
+      snap.audiences.map(a => '<tr><td><span class="pill blue">' + esc(a.audience) + '</span></td><td><strong>' + esc(a.title) + '</strong></td><td style="font-size:0.8rem">' + esc(a.summary) + '</td></tr>').join('') +
+      '</tbody></table></div>';
+  }
+
   if (app === 'exec' && page === 'facilities') {
     const aux = await api('/api/campus-aux/snapshot');
     el.innerHTML =
@@ -578,6 +604,10 @@ async function render() {
       '</tbody></table></div></div>' +
       '<div class="card"><h3>Campus Intranet Directory</h3><table><thead><tr><th>Name</th><th>Title</th><th>Department</th><th>Campus</th><th>Contact</th></tr></thead><tbody>' +
       sp.directory.map(d => '<tr><td><strong>' + esc(d.full_name) + '</strong></td><td>' + esc(d.title) + '</td><td>' + esc(d.department) + '</td><td><span class="pill">' + esc(d.campus_id) + '</span></td><td>' + esc(d.email + ' · ' + d.phone) + '</td></tr>').join('') +
+      '</tbody></table></div>' +
+      '<div class="card"><h3>Guide to Resources — College &amp; Community Program Administration</h3><div class="row"><input id="res-name" value="Evening Childcare Drop-In Fund" style="flex:1"><select id="res-ptype"><option value="COLLEGE_OPERATED">College-Operated</option><option value="COMMUNITY_PARTNER">Community Partner</option></select><button class="btn primary" id="btn-res-add">Add Resource Program</button></div><div id="res-msg" style="margin-top:8px"></div>' +
+      '<table style="margin-top:8px"><thead><tr><th>Program</th><th>Type</th><th>Administered</th><th>Status</th><th>Action</th></tr></thead><tbody>' +
+      (sp.resources || []).map(r => '<tr><td><strong>' + esc(r.name) + '</strong><div style="font-size:0.76rem;color:var(--muted)">' + esc(r.contact_channel) + '</div></td><td><span class="pill ' + (r.provider_type==='COMMUNITY_PARTNER'?'blue':'') + '">' + esc(r.provider_type) + '</span></td><td>' + (r.college_administered ? 'College Admin' : 'External Partner') + '</td><td><span class="pill ' + (r.active?'':'red') + '">' + (r.active?'ACTIVE':'PAUSED') + '</span></td><td><button class="btn" data-res-toggle="' + esc(r.resource_id) + '">' + (r.active?'Pause':'Activate') + '</button></td></tr>').join('') +
       '</tbody></table></div>';
   }
 
@@ -989,6 +1019,22 @@ document.addEventListener('click', async (e) => {
       const r = await api('/api/specialized-ops/compliance', { category: 'FOIA_REQUEST', title: document.getElementById('cmp-ttl').value, redaction_reason: 'FERPA / Trade Secret Review' });
       await refreshMeta(); await render();
       const el = document.getElementById('cmp-msg'); if (el) { el.className = 'notice ok'; el.textContent = 'Logged ' + r.record_id + ' in ' + r.compartment; }
+    }
+    if (e.target.id === 'btn-ipeds-run') {
+      const r = await api('/api/compliance/ipeds-hooks/run', { author_kind: 'system_hook' });
+      await refreshMeta(); await render();
+      const el = document.getElementById('ipeds-msg'); if (el) { el.className = 'notice ok'; el.textContent = 'Generated & verified ' + r.snapshot_id + ' (' + r.verification.checks.length + '/' + r.verification.checks.length + ' checks passed)'; }
+    }
+    if (e.target.id === 'btn-res-add') {
+      const ptype = document.getElementById('res-ptype').value;
+      const r = await api('/api/resources/admin', { name: document.getElementById('res-name').value, provider_type: ptype, college_administered: ptype === 'COLLEGE_OPERATED', barrier_tags: ['support', 'basic_needs'] });
+      await refreshMeta(); await render();
+      const el = document.getElementById('res-msg'); if (el) { el.className = 'notice ok'; el.textContent = 'Added resource ' + r.resource_id + ' (' + r.provider_type + ')'; }
+    }
+    const rtg = e.target.closest('[data-res-toggle]');
+    if (rtg) {
+      await api('/api/resources/admin', { resource_id: rtg.dataset.resToggle, toggle_active: true });
+      await refreshMeta(); await render();
     }
   } catch (err) {
     alert(err.message || 'Operation failed');

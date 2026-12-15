@@ -23,6 +23,7 @@ import {
   logAcademySkillHours,
   logFoiaOrCleryEvent,
   recordAbeNrsAssessment,
+  upsertOrToggleSupportResource,
 } from './specialized_college_ops.ts';
 
 export const COMMITTEE_CTX: CallerContext = { user_id: 'chair:nursing', role: 'canon_committee', campus_id: 'MAIN' };
@@ -368,6 +369,38 @@ export function createSeededNursingCollege(govPath = ':memory:', workPath = ':me
     category: 'FOIA_REQUEST',
     title: 'FOIA #2026-14: Campus Solar RFP Contract & Redacted Vendor Rates',
     redaction_reason: 'ORC 149.43 Trade Secret Pricing',
+  });
+
+  // Seed College-Operated & Community-Partner Programs in the Guide to Resources
+  upsertOrToggleSupportResource(core, COMMITTEE_CTX, {
+    resource_id: 'sup-pantry',
+    campus_id: 'ALL',
+    name: 'Campus Food Pantry & Career-Clothing Closet',
+    barrier_tags: ['food', 'clothing', 'basic_needs'],
+    eligibility_rule: 'Any enrolled credit, CEU, or ABE student',
+    contact_channel: 'Student Life Basic-Needs Hub (Bldg C-102)',
+    provider_type: 'COLLEGE_OPERATED',
+    college_administered: true,
+  });
+  upsertOrToggleSupportResource(core, COMMITTEE_CTX, {
+    resource_id: 'sup-dental-clinic',
+    campus_id: 'MAIN',
+    name: 'College Dental Hygiene Teaching Clinic (Sliding-Scale)',
+    barrier_tags: ['dental', 'health', 'clinic'],
+    eligibility_rule: 'Students & Community Residents',
+    contact_channel: 'Health Sciences Clinic Desk',
+    provider_type: 'COLLEGE_OPERATED',
+    college_administered: true,
+  });
+  upsertOrToggleSupportResource(core, COMMITTEE_CTX, {
+    resource_id: 'sup-transit-211',
+    campus_id: 'ALL',
+    name: 'Regional Transit Authority Bus Pass & County 211 / SNAP Hub',
+    barrier_tags: ['transport', 'bus', 'snap', 'utilities'],
+    eligibility_rule: 'County resident / Pell or low-income attestation',
+    contact_channel: 'Community Partner Portal + Advising Warm Handoff',
+    provider_type: 'COMMUNITY_PARTNER',
+    college_administered: false,
   });
 
   return core;
