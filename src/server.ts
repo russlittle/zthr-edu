@@ -17,6 +17,9 @@ import { evaluateFacultyUnionLoad } from './union_flac.ts';
 import { createWorkTask, getPortfolioSummary, transitionWorkTask, type WorkStatus } from './work_engine.ts';
 import { getWorkforceSummary } from './workforce.ts';
 import { evaluateEmployeeLeave, evaluateStudentLeave, getIntentStudioLockStatus, type EmployeeLeaveType, type StudentLeaveType } from './leave_timeoff.ts';
+import { verifyClinicalRotationPlacement } from './clinicals_scheduling_testing.ts';
+import { calculateTitleIvR2t4 } from './ledger_infra.ts';
+import { measureCollegeHealth } from './measure.ts';
 
 const core = createSeededNursingCollege(
   process.env['ZTHR_EDU_DATA_DIR'] ? `${process.env['ZTHR_EDU_DATA_DIR']}/governing.db` : ':memory:',
@@ -303,15 +306,19 @@ async function renderBursar() {
     '</tbody></table>' +
     '<div class="row" style="margin-top:10px"><select id="pay-src"><option value="tuition_card_ach">Card / ACH</option><option value="pell_title_iv">Pell (SAP-Gated)</option><option value="workforce_sponsor">Workforce Sponsor</option><option value="scholarship_grant">Scholarship</option></select><input id="pay-amt" type="number" value="240" style="width:88px" aria-label="Payment Dollars"><button class="btn" id="btn-pay">Post Payment</button></div><div id="pay-msg" class="msg"></div></div>' +
     '<div class="grid2">' +
-    '<div class="card"><h2>Title IV SAP 3-Check &amp; Pell 600% LEU Oracle</h2><div class="row"><label style="font-size:0.78rem">GPA <input id="sap-gpa" type="number" step="0.1" value="1.85" style="width:72px"></label><label style="font-size:0.78rem">Att <input id="sap-att" type="number" value="24" style="width:68px"></label><label style="font-size:0.78rem">Earn <input id="sap-ear" type="number" value="18" style="width:68px"></label><button class="btn" id="btn-sap">Evaluate SAP</button></div><div id="sap-msg" class="msg"></div></div>' +
+    '<div class="card"><h2>Title IV SAP 3-Check &amp; Pell 600% LEU Oracle</h2><div class="row"><label style="font-size:0.78rem">GPA <input id="sap-gpa" type="number" step="0.1" value="1.85" style="width:72px"></label><label style="font-size:0.78rem">Att <input id="sap-att" type="number" value="24" style="width:68px"></label><label style="font-size:0.78rem">Earn <input id="sap-ear" type="number" value="18" style="width:68px"></label><button class="btn" id="btn-sap">Evaluate SAP</button></div><div id="sap-msg" class="msg"></div>' +
+    '<h3 style="margin-top:12px">Title IV R2T4 Withdrawal Return Oracle</h3><div class="row"><label style="font-size:0.78rem">Days <input id="r2-days" type="number" value="30" style="width:64px"></label><label style="font-size:0.78rem">Term <input id="r2-term" type="number" value="100" style="width:68px"></label><label style="font-size:0.78rem">Aid $ <input id="r2-aid" type="number" value="3000" style="width:80px"></label><button class="btn sec" id="btn-r2t4">Compute R2T4</button></div><div id="r2-msg" class="msg"></div></div>' +
     '<div class="card"><h2>Departmental Purchasing &amp; Three-Way Match (BUD-NUR-FY27)</h2><div style="font-size:0.82rem;color:var(--muted);margin-bottom:8px">Available unencumbered: <strong>' + fmt$(exec.financial_stewardship.available_cents) + '</strong></div><div class="row"><input id="po-ven" value="Laerdal" style="width:120px" aria-label="Vendor"><input id="po-amt" type="number" value="1200" style="width:92px" aria-label="Amount Dollars"><button class="btn" id="btn-po">Encumber PO ($)</button></div><div id="po-msg" class="msg"></div></div></div>';
 }
 
 async function renderOps() {
-  const wf = await fetch('/api/workforce').then(r => r.json());
+  const wf = await api('/api/workforce');
   document.getElementById('panel-ops').innerHTML =
+    '<div class="grid2">' +
     '<div class="card"><h2>Capability-Aware Lab &amp; Clinical Room Solver</h2>' +
     '<div class="row"><input id="ops-cnt" type="number" value="10" style="width:80px" aria-label="Enrolled Count"><button class="btn" id="btn-ops-sched">Assign Qualified Lab / Clinical Bay</button></div><div id="ops-msg" class="msg"></div></div>' +
+    '<div class="card"><h2>Clinical Placement Gate (MOU, CPR &amp; 1:8 State Ratio)</h2>' +
+    '<div class="row"><input id="clin-site" value="Miami Valley Hospital ICU" style="flex:1;min-width:170px"><input id="clin-mou" value="2027-06-30" style="width:110px" aria-label="MOU Expiry"><button class="btn" id="btn-clin-gate">Verify Placement</button></div><div id="clin-msg" class="msg"></div></div></div>' +
     '<div class="card"><h2>Workforce Boards, Apprenticeships &amp; Micro-Credential Stacking</h2>' +
     '<table><thead><tr><th>Track</th><th>Mode</th><th>Credential</th><th>OJT Req</th><th>Bridges To</th><th>Sponsor</th></tr></thead><tbody>' +
     wf.tracks.map(t => '<tr><td><strong>' + esc(t.title) + '</strong></td><td><span class="badge">' + esc(t.sector_mode) + '</span></td><td>' + esc(t.industry_credential) + '</td><td>' + t.required_ojt_hours + 'h</td><td><code>' + esc(t.stackable_canon_course_id) + '</code></td><td>' + esc(t.employer_sponsor) + '</td></tr>').join('') +
@@ -319,14 +326,21 @@ async function renderOps() {
 }
 
 async function renderExec() {
-  const [pkt, twin, comm, org, hook] = await Promise.all([
-    fetch('/api/pulse/packet').then(r => r.json()),
-    fetch('/api/rings/twin').then(r => r.json()),
-    fetch('/api/community/portal').then(r => r.json()),
-    fetch('/api/gov/org').then(r => r.json()),
-    fetch('/api/hooks/verify').then(r => r.json()),
+  const [pkt, twin, comm, org, hook, msr] = await Promise.all([
+    api('/api/pulse/packet'),
+    api('/api/rings/twin'),
+    api('/api/community/portal'),
+    api('/api/gov/org'),
+    api('/api/hooks/verify'),
+    api('/api/measure'),
   ]);
   document.getElementById('panel-exec').innerHTML =
+    '<div class="card"><h2>Live College Metrology &amp; Measurement Scorecard <span class="badge">' + (msr.double_entry_gl.balanced ? 'GL BALANCED' : 'UNBALANCED') + '</span></h2>' +
+    '<div class="kpis" style="margin:0">' +
+    '<div class="kpi"><div class="lbl">Double-Entry GL</div><div class="val">' + fmt$(msr.double_entry_gl.total_debits_cents) + '</div><div class="hint">' + msr.double_entry_gl.journal_count + ' journals · Debits === Credits</div></div>' +
+    '<div class="kpi"><div class="lbl">Hash-Chained Ledger</div><div class="val">' + (msr.ledger.valid ? 'VERIFIED' : 'INVALID') + '</div><div class="hint">' + msr.ledger.count + ' immutable entries</div></div>' +
+    '<div class="kpi"><div class="lbl">Unified Enrollments</div><div class="val">' + msr.enrollments.total + '</div><div class="hint">' + esc(Object.entries(msr.enrollments.by_modality).map(([k,v]) => k + ':' + v).join(' · ')) + '</div></div>' +
+    '<div class="kpi"><div class="lbl">Intent Studio Lock</div><div class="val">' + msr.intent_lock.persona_count + ' / ' + msr.intent_lock.registered_intent_count + '</div><div class="hint">SHA ' + esc(msr.intent_lock.lock_sha256.slice(0,12)) + '…</div></div></div></div>' +
     '<div class="grid2">' +
     '<div class="card"><h2>Pulse Accreditation &amp; Policy Twin</h2><table><tbody>' +
     '<tr><th>ACEN / State Board IRR (α)</th><td><strong>' + pkt.assessment_metrology_irr.alpha + ' (' + pkt.assessment_metrology_irr.calibration_status + ')</strong></td></tr>' +
@@ -471,6 +485,15 @@ document.addEventListener('click', async (e) => {
     document.getElementById('slv-msg').textContent = r.rule_citation + ': ' + r.reason;
     await refreshHeader();
   }
+  if (e.target.id === 'btn-r2t4') {
+    const r = await api('/api/bursar/r2t4', { days_completed: Number(document.getElementById('r2-days').value), total_term_days: Number(document.getElementById('r2-term').value), title_iv_disbursed_cents: Math.round(Number(document.getElementById('r2-aid').value)*100) });
+    document.getElementById('r2-msg').textContent = 'Earned ' + (r.pct_earned*100).toFixed(1) + '% (' + fmt$(r.earned_cents) + ') · Return Required: ' + fmt$(r.return_required_cents);
+  }
+  if (e.target.id === 'btn-clin-gate') {
+    const r = await api('/api/ops/clinical-gate', { site_name: document.getElementById('clin-site').value, mou_expires_iso: document.getElementById('clin-mou').value, student_ids: [stuId()] });
+    document.getElementById('clin-msg').textContent = (r.approved ? 'CLEARED (max ' + r.max_allowed_students + ' students)' : 'BLOCKED: ' + r.reasons.join('; '));
+    await refreshHeader();
+  }
 });
 
 refreshHeader().then(() => renderView('student'));
@@ -491,6 +514,7 @@ export function createEduServer(port = Number(process.env['PORT'] || 3080)) {
     if (url.pathname === '/health') return json(200, { status: 'ok', ledger: core.verifyLedgerIntegrity() });
     if (url.pathname === '/api/personas') return json(200, PERSONAS_DATA);
     if (url.pathname === '/api/intent/lock') return json(200, getIntentStudioLockStatus());
+    if (url.pathname === '/api/measure') return json(200, measureCollegeHealth(core, SAMPLE_IRR_MATRIX));
     if (url.pathname === '/api/work/portfolio') return json(200, getPortfolioSummary(core));
     if (url.pathname === '/api/canon/catalog') return json(200, generateCatalogFromCanon(core));
     if (url.pathname === '/api/evidence/defense') {
@@ -722,6 +746,34 @@ export function createEduServer(port = Number(process.env['PORT'] || 3080)) {
             balances_hours: { sick: 120, vacation: 80, personal: 24, fmla_remaining: 480 },
             has_medical_cert: body['has_medical_cert'] !== false,
           })
+        );
+      }
+      if (url.pathname === '/api/bursar/r2t4') {
+        return json(
+          200,
+          calculateTitleIvR2t4({
+            days_completed: Number(body['days_completed'] ?? 30),
+            total_term_days: Number(body['total_term_days'] ?? 100),
+            title_iv_disbursed_cents: Number(body['title_iv_disbursed_cents'] ?? 300000),
+          })
+        );
+      }
+      if (url.pathname === '/api/ops/clinical-gate') {
+        const sids = Array.isArray(body['student_ids']) ? body['student_ids'].map(String) : ['stu:1001'];
+        return json(
+          200,
+          verifyClinicalRotationPlacement(
+            core,
+            { user_id: 'clin:coord', role: 'clinical_coordinator', campus_id: 'MAIN' },
+            {
+              site_name: String(body['site_name'] || 'Miami Valley Hospital ICU'),
+              mou_expires_iso: String(body['mou_expires_iso'] || '2027-06-30'),
+              term_end_iso: String(body['term_end_iso'] || '2026-12-18'),
+              faculty_count: Number(body['faculty_count'] ?? 1),
+              max_ratio_per_faculty: Number(body['max_ratio_per_faculty'] ?? 8),
+              student_ids: sids,
+            }
+          )
         );
       }
     }
