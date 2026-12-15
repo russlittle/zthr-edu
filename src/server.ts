@@ -3,6 +3,7 @@ import { createServer } from 'node:http';
 import { getPlatformGlassBoxSnapshot, recordAdoptionProgress } from './product_enablement.ts';
 import { PERSONAS_100, PRODUCT_GUIDE, reprocessFactoryLayoutFromPersonas } from './personas_100.ts';
 import { getTestingAndFeedsSnapshot, recordTestScore, resolveQuarantinedFeedRecord, syncExternalFeed, type ExamFamily } from './testing_and_feeds.ts';
+import { getSystemAdminSnapshot, rotateConnectorSecret, updateCutScoreRule, updateInstitutionConfig, updateRolePolicy } from './system_admin.ts';
 import { computeKrippendorffAlpha, evaluateGenericCpl, getThreeCourseVariants, runStudentCompanion } from './bench.ts';
 import { generateCatalogFromCanon, getCanonCourses, validateConstructiveAlignment, type BloomCognitive } from './canon.ts';
 import { getPublicCommunityAndVoterPortal } from './boards_community.ts';
@@ -345,6 +346,9 @@ export function createEduServer(port = Number(process.env['PORT'] || 3080)) {
     }
     if (req.method === 'GET' && url.pathname === '/api/testing-feeds/snapshot') {
       return json(200, getTestingAndFeedsSnapshot(core));
+    }
+    if (req.method === 'GET' && url.pathname === '/api/admin/setup/snapshot') {
+      return json(200, getSystemAdminSnapshot(core));
     }
 
     if (req.method === 'POST') {
@@ -1413,6 +1417,58 @@ export function createEduServer(port = Number(process.env['PORT'] || 3080)) {
             String(body['quarantine_id'] || ''),
             (body['action'] === 'REJECTED_INVALID' ? 'REJECTED_INVALID' : 'RESOLVED_POSTED')
           ));
+        } catch (err) {
+          return json(400, { error: (err as Error).message });
+        }
+      }
+      if (url.pathname === '/api/admin/setup/institution') {
+        try {
+          return json(200, updateInstitutionConfig(core, COMMITTEE_CTX, {
+            institution_name: body['institution_name'] ? String(body['institution_name']) : undefined,
+            active_term: body['active_term'] ? String(body['active_term']) : undefined,
+            census_date: body['census_date'] ? String(body['census_date']) : undefined,
+            in_district_rate_cents: body['in_district_rate_cents'] !== undefined ? Number(body['in_district_rate_cents']) : undefined,
+            out_district_rate_cents: body['out_district_rate_cents'] !== undefined ? Number(body['out_district_rate_cents']) : undefined,
+            incomplete_lapse_days: body['incomplete_lapse_days'] !== undefined ? Number(body['incomplete_lapse_days']) : undefined,
+            room_buffer_minutes: body['room_buffer_minutes'] !== undefined ? Number(body['room_buffer_minutes']) : undefined,
+            auto_ipeds_hooks: body['auto_ipeds_hooks'] !== undefined ? Boolean(body['auto_ipeds_hooks']) : undefined,
+            auto_docs_drift_guard: body['auto_docs_drift_guard'] !== undefined ? Boolean(body['auto_docs_drift_guard']) : undefined,
+          }));
+        } catch (err) {
+          return json(400, { error: (err as Error).message });
+        }
+      }
+      if (url.pathname === '/api/admin/setup/cut-score') {
+        try {
+          return json(200, updateCutScoreRule(core, COMMITTEE_CTX, {
+            exam_family: String(body['exam_family'] || ''),
+            cut_score: Number(body['cut_score']),
+            equivalency_txt: body['equivalency_txt'] ? String(body['equivalency_txt']) : undefined,
+          }));
+        } catch (err) {
+          return json(400, { error: (err as Error).message });
+        }
+      }
+      if (url.pathname === '/api/admin/setup/connector-rotate') {
+        try {
+          return json(200, rotateConnectorSecret(core, COMMITTEE_CTX, {
+            connector_id: String(body['connector_id'] || ''),
+            endpoint_url: body['endpoint_url'] ? String(body['endpoint_url']) : undefined,
+            enabled: body['enabled'] !== undefined ? Boolean(body['enabled']) : undefined,
+          }));
+        } catch (err) {
+          return json(400, { error: (err as Error).message });
+        }
+      }
+      if (url.pathname === '/api/admin/setup/rbac') {
+        try {
+          return json(200, updateRolePolicy(core, COMMITTEE_CTX, {
+            role_id: String(body['role_id'] || ''),
+            hipaa_raw_read: body['hipaa_raw_read'] !== undefined ? Boolean(body['hipaa_raw_read']) : undefined,
+            grade_override: body['grade_override'] !== undefined ? Boolean(body['grade_override']) : undefined,
+            gl_post: body['gl_post'] !== undefined ? Boolean(body['gl_post']) : undefined,
+            active: body['active'] !== undefined ? Boolean(body['active']) : undefined,
+          }));
         } catch (err) {
           return json(400, { error: (err as Error).message });
         }

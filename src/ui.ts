@@ -164,6 +164,7 @@ const APPS = {
     label: 'Governance & Compliance',
     pages: [
       ['workflows', 'College Workflows, Docs & Training'],
+      ['adminsetup', 'System Setup & Admin Controls'],
       ['ipeds', 'IPEDS & Statutory Reporting'],
       ['feeds', 'External APIs & Data Feeds'],
       ['board', 'Executive, Board Agenda & ROI'],
@@ -266,6 +267,35 @@ async function render() {
       '<div class="grid4">' +
       lp.cards.map(c => '<div class="card" style="display:flex;flex-direction:column;justify-content:space-between"><div><span class="pill blue">' + esc(c.badge) + '</span><h3 style="margin:8px 0 4px">' + esc(c.title) + '</h3><p style="font-size:0.8rem;color:var(--muted);margin:0 0 12px">' + esc(c.subtitle) + '</p></div><button class="btn primary" data-go="' + esc(c.go) + '">Open Workspace</button></div>').join('') +
       '</div>';
+  }
+
+  if (page === 'adminsetup') {
+    const adm = await api('/api/admin/setup/snapshot');
+    const inst = adm.institution;
+    el.innerHTML =
+      '<div class="page-head"><div><h1>System Administration, Setup &amp; Configuration</h1><p>Centralized college setup for terms, tuition rates, national test cut-scores, external API secrets, and RBAC policies</p></div></div>' +
+      '<div class="grid2">' +
+      '<div class="card"><h3>Institution Profile, Term Calendar &amp; Tuition Rates</h3>' +
+      '<div class="row">' +
+      '<input id="adm-name" value="' + esc(inst.institution_name) + '" style="flex:1" placeholder="Institution Name">' +
+      '<input id="adm-term" value="' + esc(inst.active_term) + '" style="width:90px" title="Active Term">' +
+      '<input id="adm-census" value="' + esc(inst.census_date) + '" style="width:115px" title="Census Date">' +
+      '<input id="adm-inrate" type="number" value="' + Math.round(inst.in_district_rate_cents / 100) + '" style="width:85px" title="In-District $/Cr">' +
+      '<input id="adm-outrate" type="number" value="' + Math.round(inst.out_district_rate_cents / 100) + '" style="width:85px" title="Out-of-District $/Cr">' +
+      '<input id="adm-buf" type="number" value="' + inst.room_buffer_minutes + '" style="width:75px" title="Room Buffer Min">' +
+      '<button class="btn primary" id="btn-adm-inst">Save Institution Setup</button></div><div id="adm-inst-msg" class="notice"></div></div>' +
+      '<div class="card"><h3>National Test Cut-Scores &amp; Equivalency Rules</h3><div id="adm-cut-msg" class="notice"></div>' +
+      '<table><thead><tr><th>Exam</th><th>Range</th><th>Cut Score</th><th>Equivalency</th><th>Save</th></tr></thead><tbody>' +
+      adm.cutScores.map(c => '<tr><td><strong>' + esc(c.exam_family) + '</strong></td><td>' + c.min_valid + '–' + c.max_valid + '</td><td><input type="number" id="cut-' + esc(c.exam_family) + '" value="' + c.cut_score + '" style="width:75px"></td><td style="font-size:0.8rem">' + esc(c.equivalency_txt) + '</td><td><button class="btn sm" data-cut-save="' + esc(c.exam_family) + '">Update</button></td></tr>').join('') +
+      '</tbody></table></div></div>' +
+      '<div class="card"><h3>External API Endpoints &amp; Credential Rotation</h3><div id="adm-conn-msg" class="notice"></div>' +
+      '<table><thead><tr><th>Provider</th><th>Endpoint URL</th><th>Status</th><th>Last Rotated</th><th>Action</th></tr></thead><tbody>' +
+      adm.connectors.map(c => '<tr><td><strong>' + esc(c.provider_name) + '</strong></td><td><input id="url-' + esc(c.connector_id) + '" value="' + esc(c.endpoint_url) + '" style="width:100%;min-width:180px"></td><td><span class="pill ' + (c.enabled?'':'red') + '">' + (c.enabled?'ENABLED':'PAUSED') + '</span></td><td style="font-size:0.78rem">' + esc(String(c.rotated_at).slice(0, 19)) + '</td><td><button class="btn sm" data-conn-rotate="' + esc(c.connector_id) + '">Save &amp; Rotate Key</button></td></tr>').join('') +
+      '</tbody></table></div>' +
+      '<div class="card"><h3>Role-Based Access Control (RBAC) Policies</h3><div id="adm-rbac-msg" class="notice"></div>' +
+      '<table><thead><tr><th>Role</th><th>FERPA Read</th><th>HIPAA Raw</th><th>Grade Override</th><th>GL Post</th><th>Status</th><th>Action</th></tr></thead><tbody>' +
+      adm.roles.map(r => '<tr><td><strong>' + esc(r.role_label) + '</strong></td><td>' + (r.ferpa_read?'Yes':'No') + '</td><td>' + (r.hipaa_raw_read?'<span class="pill red">Isolated</span>':'Blocked') + '</td><td>' + (r.grade_override?'Yes':'No') + '</td><td>' + (r.gl_post?'Yes':'No') + '</td><td><span class="pill ' + (r.active?'':'red') + '">' + (r.active?'ACTIVE':'DISABLED') + '</span></td><td><button class="btn sm sec" data-rbac-toggle="' + esc(r.role_id) + '" data-rbac-active="' + (r.active?'0':'1') + '">' + (r.active?'Disable':'Enable') + '</button></td></tr>').join('') +
+      '</tbody></table></div>';
   }
 
   if (page === 'testing') {
@@ -1734,6 +1764,50 @@ document.addEventListener('click', async (e) => {
       const r = await api('/api/feeds/quarantine-resolve', { quarantine_id: qRej.dataset.quarReject, action: 'REJECTED_INVALID' });
       await refreshMeta(); await render();
       const m = document.getElementById('quar-msg'); if (m) { m.className = 'notice warn'; m.textContent = 'Quarantine ' + r.quarantine_id + ' -> ' + r.status; }
+    }
+    if (bid === 'btn-adm-inst') {
+      try {
+        const r = await api('/api/admin/setup/institution', {
+          institution_name: document.getElementById('adm-name').value,
+          active_term: document.getElementById('adm-term').value,
+          census_date: document.getElementById('adm-census').value,
+          in_district_rate_cents: Math.round(Number(document.getElementById('adm-inrate').value) * 100),
+          out_district_rate_cents: Math.round(Number(document.getElementById('adm-outrate').value) * 100),
+          room_buffer_minutes: Number(document.getElementById('adm-buf').value),
+        });
+        await refreshMeta(); await render();
+        const m = document.getElementById('adm-inst-msg'); if (m) { m.className = 'notice ok'; m.textContent = 'Saved setup for ' + r.institution_name + ' (' + r.active_term + ', In-District ' + fmt$(r.in_district_rate_cents) + '/cr)'; }
+      } catch (ex) {
+        const m = document.getElementById('adm-inst-msg'); if (m) { m.className = 'notice warn'; m.textContent = ex.message || 'Save failed'; }
+      }
+    }
+    const cutBtn = e.target.closest('[data-cut-save]');
+    if (cutBtn) {
+      try {
+        const fam = cutBtn.dataset.cutSave;
+        const r = await api('/api/admin/setup/cut-score', { exam_family: fam, cut_score: Number(document.getElementById('cut-' + fam).value) });
+        await refreshMeta(); await render();
+        const m = document.getElementById('adm-cut-msg'); if (m) { m.className = 'notice ok'; m.textContent = 'Updated ' + r.exam_family + ' cut score to ' + r.cut_score; }
+      } catch (ex) {
+        const m = document.getElementById('adm-cut-msg'); if (m) { m.className = 'notice warn'; m.textContent = ex.message || 'Cut score rejected'; }
+      }
+    }
+    const rotBtn = e.target.closest('[data-conn-rotate]');
+    if (rotBtn) {
+      const cid = rotBtn.dataset.connRotate;
+      const r = await api('/api/admin/setup/connector-rotate', { connector_id: cid, endpoint_url: document.getElementById('url-' + cid)?.value });
+      await refreshMeta(); await render();
+      const m = document.getElementById('adm-conn-msg'); if (m) { m.className = 'notice ok'; m.textContent = 'Rotated key for ' + r.provider_name + ' (prefix ' + r.key_preview + ', SHA-256 stored)'; }
+    }
+    const rbBtn = e.target.closest('[data-rbac-toggle]');
+    if (rbBtn) {
+      try {
+        const r = await api('/api/admin/setup/rbac', { role_id: rbBtn.dataset.rbacToggle, active: rbBtn.dataset.rbacActive === '1' });
+        await refreshMeta(); await render();
+        const m = document.getElementById('adm-rbac-msg'); if (m) { m.className = 'notice ok'; m.textContent = r.role_label + ' -> ' + (r.active ? 'ACTIVE' : 'DISABLED'); }
+      } catch (ex) {
+        const m = document.getElementById('adm-rbac-msg'); if (m) { m.className = 'notice warn'; m.textContent = ex.message || 'RBAC change blocked'; }
+      }
     }
   } catch (err) {
     alert(err.message || 'Operation failed');

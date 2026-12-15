@@ -111,19 +111,33 @@ export function recordTestScore(
     throw new Error(`INVALID_TEST_SCORE: ${args.exam_family} score must be between ${rule.min} and ${rule.max}`);
   }
 
-  const meetsCut = scoreCheck.value >= rule.cut;
+  let effectiveCut = rule.cut;
+  let effectiveEquiv = rule.defaultEquiv;
+  try {
+    const adminRule = core.gov
+      .prepare(`SELECT cut_score, equivalency_txt FROM admin_cut_score_rule WHERE exam_family = ?`)
+      .get(args.exam_family) as { cut_score: number; equivalency_txt: string } | undefined;
+    if (adminRule) {
+      effectiveCut = adminRule.cut_score;
+      effectiveEquiv = adminRule.equivalency_txt;
+    }
+  } catch {
+    // admin_cut_score_rule may not be initialized yet if called standalone
+  }
+
+  const meetsCut = scoreCheck.value >= effectiveCut;
   if (args.post_cpl_credit) {
     if (args.verification_status !== 'OFFICIAL_FEED') {
       throw new Error('TEST_CREDIT_REQUIRES_OFFICIAL_FEED: Self-reported or provisional scores cannot post transcript exam credit');
     }
     if (!rule.cplEligible || !meetsCut) {
-      throw new Error(`TEST_CREDIT_INELIGIBLE: ${args.exam_family} score ${scoreCheck.value} does not qualify for exam credit (cut=${rule.cut})`);
+      throw new Error(`TEST_CREDIT_INELIGIBLE: ${args.exam_family} score ${scoreCheck.value} does not qualify for exam credit (cut=${effectiveCut})`);
     }
   }
 
   const placementResult = meetsCut
-    ? `${rule.defaultEquiv}${args.verification_status === 'SELF_REPORTED' ? ' (Provisional)' : ''}`
-    : `Developmental / Prerequisite Support Recommended (score ${scoreCheck.value} < ${rule.cut})`;
+    ? `${effectiveEquiv}${args.verification_status === 'SELF_REPORTED' ? ' (Provisional)' : ''}`
+    : `Developmental / Prerequisite Support Recommended (score ${scoreCheck.value} < ${effectiveCut})`;
 
   const scoreId = `tst:${randomUUID().slice(0, 8)}`;
   const now = new Date().toISOString();
