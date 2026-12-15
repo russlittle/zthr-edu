@@ -3,6 +3,7 @@ import { seedNursingCanon } from './canon.ts';
 import { ZthrEduCore, type CallerContext } from './core.ts';
 import { initGovernanceAndOrgTables } from './governance_purchasing_exec.ts';
 import { initLedgerAndInfraTables, postDoubleEntry } from './ledger_infra.ts';
+import { createWorkTask } from './work_engine.ts';
 
 export const COMMITTEE_CTX: CallerContext = { user_id: 'chair:nursing', role: 'canon_committee', campus_id: 'MAIN' };
 export const FACULTY_CTX: CallerContext = { user_id: 'fac:keller', role: 'faculty', campus_id: 'MAIN', section_ids: ['NUR-201-01'] };
@@ -90,6 +91,56 @@ export function createSeededNursingCollege(govPath = ':memory:', workPath = ':me
   core.gov
     .prepare(`INSERT OR IGNORE INTO dept_budget (budget_id, unit_id, fiscal_year, allocated_cents, encumbered_cents, spent_cents) VALUES (?, ?, ?, ?, ?, ?)`)
     .run('BUD-NUR-FY27', 'DEPT-NURSING', 'FY27', 2500000, 0, 0);
+
+  // Seed tiered ADN Nursing Launch Portfolio with real upstream dependencies
+  const t1 = createWorkTask(core, COMMITTEE_CTX, {
+    portfolio: 'ADN-NURSING-FALL',
+    ring_area: 'Canon',
+    title: 'Lock NUR-201 Dosage Safety Outcomes & VALUE Rubric',
+    owner_id: 'chair:nursing',
+    status: 'verified',
+    priority: 'critical',
+    due_iso: '2026-08-01',
+    est_hours: 4,
+    blocked_by: [],
+    linked_record_ref: 'canon:course:NUR-201',
+  });
+  const t2 = createWorkTask(core, FACULTY_CTX, {
+    portfolio: 'ADN-NURSING-FALL',
+    ring_area: 'Bench',
+    title: 'Publish 3 Mobile Variants & IRR Gauge for NUR-201',
+    owner_id: 'fac:keller',
+    status: 'in_progress',
+    priority: 'high',
+    due_iso: '2026-08-10',
+    est_hours: 6,
+    blocked_by: [t1.task_id],
+    linked_record_ref: 'shell:NUR-201-01',
+  });
+  const t3 = createWorkTask(core, ADVISOR_CTX, {
+    portfolio: 'ADN-NURSING-FALL',
+    ring_area: 'Ops',
+    title: 'Verify Hospital MOU & 1:8 Sim-Lab Ratio Clearance',
+    owner_id: 'adv:rivera',
+    status: 'review',
+    priority: 'critical',
+    due_iso: '2026-08-12',
+    est_hours: 3,
+    blocked_by: [t1.task_id],
+    linked_record_ref: 'hipaa:stu:1001',
+  });
+  createWorkTask(core, COMMITTEE_CTX, {
+    portfolio: 'ADN-NURSING-FALL',
+    ring_area: 'Pulse',
+    title: 'Emit State Board / ACEN Pre-Term Compliance Packet',
+    owner_id: 'chair:nursing',
+    status: 'planned',
+    priority: 'high',
+    due_iso: '2026-08-15',
+    est_hours: 2,
+    blocked_by: [t2.task_id, t3.task_id],
+    linked_record_ref: 'pulse:ADN-NURSING',
+  });
 
   return core;
 }

@@ -8,6 +8,7 @@ import { generateAccreditationAndStatutoryPacket } from './pulse.ts';
 import { issueLearningPassport } from './rings_2_to_5.ts';
 import { aggregateObservatoryTelemetry, simulatePolicyTwin } from './rings_6_to_8.ts';
 import { ADVISOR_CTX, createSeededNursingCollege, FACULTY_CTX } from './seed.ts';
+import { getPortfolioSummary, transitionWorkTask, type WorkStatus } from './work_engine.ts';
 
 const core = createSeededNursingCollege();
 const SAMPLE_IRR_MATRIX = [
@@ -22,76 +23,192 @@ const HTML = `<!doctype html>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>ZTHR EDU · Ring-1 Nursing Vertical Slice</title>
+<title>ZTHR EDU · Unified College Workspace</title>
 <style>
-  :root { --bg:#f5f7f6; --card:#fff; --ink:#13201b; --muted:#4b5c54; --accent:#186a43; --border:#ccd6d0; }
+  :root { --bg:#f4f7f5; --nav:#0f1915; --card:#ffffff; --ink:#13201b; --muted:#4b5c54; --accent:#186a43; --border:#cfd8d2; }
   * { box-sizing:border-box; }
   body { margin:0; font-family:system-ui,-apple-system,sans-serif; background:var(--bg); color:var(--ink); line-height:1.45; }
-  header { background:#0f1915; color:#eef4f1; padding:14px 16px; }
-  header h1 { margin:0; font-size:1.15rem; }
-  header p { margin:4px 0 0; font-size:0.85rem; color:#a9c4b6; }
-  main { max-width:960px; margin:0 auto; padding:14px 12px 32px; display:grid; gap:12px; }
-  .card { background:var(--card); border:1px solid var(--border); border-radius:10px; padding:14px; }
-  .card h2 { margin:0 0 8px; font-size:1rem; }
-  .row { display:flex; flex-wrap:wrap; gap:8px; margin-bottom:8px; }
-  button, select, input, textarea { font:inherit; font-size:0.9rem; padding:8px 10px; border-radius:6px; border:1px solid var(--border); }
-  button { background:var(--accent); color:#fff; border-color:var(--accent); font-weight:600; cursor:pointer; }
-  button.sec { background:#eef3f0; color:var(--ink); border-color:var(--border); }
-  button:focus-visible, input:focus-visible, select:focus-visible { outline:2px solid #2ea369; outline-offset:2px; }
-  pre { background:#0f1915; color:#e2ede7; padding:10px; border-radius:8px; overflow:auto; font-size:0.78rem; white-space:pre-wrap; }
+  .shell { display:grid; grid-template-columns:230px 1fr; min-height:100vh; }
+  @media (max-width:860px) { .shell { grid-template-columns:1fr; } .rail { position:static !important; } }
+  .rail { background:var(--nav); color:#eaf2ed; padding:14px; display:flex; flex-direction:column; gap:6px; position:sticky; top:0; align-self:start; min-height:100vh; }
+  @media (max-width:860px) { .rail { min-height:auto; } }
+  .brand { font-weight:700; font-size:1rem; padding-bottom:10px; border-bottom:1px solid #263a31; margin-bottom:6px; }
+  .brand span { display:block; font-weight:400; font-size:0.75rem; color:#94b7a5; }
+  .navbtn { text-align:left; background:transparent; color:#cfe0d6; border:1px solid transparent; padding:8px 10px; border-radius:6px; cursor:pointer; font:inherit; font-size:0.88rem; }
+  .navbtn[aria-current="page"] { background:#1c3228; color:#fff; border-color:#2e7d57; font-weight:600; }
+  .main { padding:16px 18px 36px; min-width:0; }
+  .top { display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:14px; }
+  .top h1 { margin:0; font-size:1.25rem; }
+  .kpis { display:grid; grid-template-columns:repeat(auto-fit, minmax(155px, 1fr)); gap:10px; margin-bottom:14px; }
+  .kpi { background:var(--card); border:1px solid var(--border); border-radius:8px; padding:10px 12px; }
+  .kpi .lbl { font-size:0.75rem; color:var(--muted); text-transform:uppercase; letter-spacing:0.04em; }
+  .kpi .val { font-size:1.25rem; font-weight:700; margin-top:2px; }
+  .card { background:var(--card); border:1px solid var(--border); border-radius:10px; padding:14px; margin-bottom:12px; }
+  .card h2 { margin:0 0 10px; font-size:1rem; }
+  .tabs { display:flex; flex-wrap:wrap; gap:6px; margin-bottom:10px; }
+  .tab { font:inherit; font-size:0.83rem; font-weight:600; padding:6px 10px; border-radius:6px; border:1px solid var(--border); background:#eef3f0; color:var(--ink); cursor:pointer; }
+  .tab[aria-selected="true"] { background:var(--nav); color:#fff; border-color:var(--nav); }
+  .board { display:grid; grid-template-columns:repeat(4, minmax(195px, 1fr)); gap:10px; overflow-x:auto; }
+  .col { background:#f8faf9; border:1px solid var(--border); border-radius:8px; padding:8px; }
+  .col h3 { margin:0 0 8px; font-size:0.82rem; text-transform:uppercase; color:var(--muted); }
+  .task { background:#fff; border:1px solid var(--border); border-radius:6px; padding:8px; margin-bottom:8px; cursor:pointer; }
+  .task:hover { border-color:var(--accent); }
+  .badge { display:inline-block; font-size:0.7rem; font-weight:700; padding:2px 6px; border-radius:4px; background:#e3efe8; color:#0f5132; font-family:monospace; }
+  .badge.crit { background:#fde2e4; color:#842029; }
+  .badge.blk { background:#fff3cd; color:#664d03; }
+  table { width:100%; border-collapse:collapse; font-size:0.86rem; }
+  th, td { text-align:left; padding:8px; border-bottom:1px solid #e4ebe6; }
+  th { font-size:0.75rem; text-transform:uppercase; color:var(--muted); }
+  .btn { font:inherit; font-size:0.84rem; font-weight:600; padding:7px 11px; border-radius:6px; border:1px solid var(--accent); background:var(--accent); color:#fff; cursor:pointer; }
+  .btn.sec { background:#eef3f0; color:var(--ink); border-color:var(--border); }
+  .drawer { position:fixed; right:0; top:0; bottom:0; width:min(420px, 100vw); background:#fff; border-left:1px solid var(--border); padding:16px; box-shadow:-8px 0 24px rgba(0,0,0,0.12); overflow:auto; z-index:20; }
+  .drawer[hidden] { display:none; }
+  :focus-visible { outline:2px solid #2ea369; outline-offset:2px; }
 </style>
 </head>
 <body>
-<header>
-  <h1>ZTHR EDU · Ring-1 Nursing Vertical Slice (Apache-2.0)</h1>
-  <p>Mobile-First · Deterministic-First · Canon → Bench (3 Variants + Companion + IRR + CPL) → Pathway/Beacon → Pulse</p>
-</header>
-<main>
-  <section class="card">
-    <h2>1. ZTHR Canon — Single-Source ADN Catalog</h2>
-    <button id="btn-canon">Load Locked Canon Catalog</button>
-    <pre id="out-canon">Tap to inspect State Board / ACEN locked ADN outcomes &amp; lab requirements.</pre>
-  </section>
-  <section class="card">
-    <h2>2. ZTHR Bench — 3 Mobile Course Variants &amp; Student Companion</h2>
-    <div class="row">
-      <button id="btn-variants">Show 3 NUR-201 Variants</button>
-      <button class="sec" id="btn-advocate">Ask Advocate (Missed Assignment 7)</button>
-      <button class="sec" id="btn-ghost">Test Anti-Ghostwriting Lock</button>
+<div class="shell">
+  <nav class="rail" aria-label="Unified ZTHR EDU Tiers">
+    <div class="brand">ZTHR EDU <span>Apache-2.0 College OS</span></div>
+    <button class="navbtn" aria-current="page" data-view="work">1. Work &amp; Dependencies</button>
+    <button class="navbtn" data-view="canon">2. Canon &amp; Mobile Bench</button>
+    <button class="navbtn" data-view="beacon">3. Pathway, Beacon &amp; Ops</button>
+    <button class="navbtn" data-view="exec">4. Executive, Ledger &amp; Pulse</button>
+  </nav>
+  <main class="main">
+    <div class="top">
+      <h1 id="view-title">Portfolio &amp; Dependency Execution · ADN Nursing</h1>
+      <span class="badge" id="ledger-pill">Ledger: verifying…</span>
     </div>
-    <pre id="out-bench">Tap a button to test 3-variant shells or the Student Companion.</pre>
-  </section>
-  <section class="card">
-    <h2>3. ZTHR Pathway, Beacon &amp; Pulse (Accreditation Side Effect)</h2>
-    <div class="row">
-      <button id="btn-pathway">Run CCRC Pathway Audit</button>
-      <button class="sec" id="btn-beacon">Trigger Support-Only Early Alert</button>
-      <button id="btn-pulse">Export ACEN / State Board Packet</button>
-    </div>
-    <pre id="out-pulse">Tap to run CCRC checks, Beacon resource matching, or live Pulse export.</pre>
-  </section>
-  <section class="card">
-    <h2>4. Outer Rings (Passport, Observatory &amp; Policy Digital Twin)</h2>
-    <div class="row">
-      <button id="btn-passport">Issue Signed Passport (Ring 4)</button>
-      <button class="sec" id="btn-obs">Observatory Telemetry (Ring 6)</button>
-      <button class="sec" id="btn-twin">Simulate Sim-Lab Twin (Ring 7)</button>
-    </div>
-    <pre id="out-rings">Tap to inspect Portable LCR Passport, Federated Observatory, or Policy Twin.</pre>
-  </section>
-</main>
+    <div class="kpis" id="kpi-strip"></div>
+    <section id="panel-work" class="card">
+      <div class="tabs" role="tablist">
+        <button class="tab" role="tab" aria-selected="true" data-sub="board">Board (With Blockers)</button>
+        <button class="tab" role="tab" aria-selected="false" data-sub="list">Dependency List</button>
+        <button class="tab" role="tab" aria-selected="false" data-sub="workload">Owner Workload</button>
+      </div>
+      <div id="work-body"></div>
+    </section>
+    <section id="panel-canon" class="card" hidden></section>
+    <section id="panel-beacon" class="card" hidden></section>
+    <section id="panel-exec" class="card" hidden></section>
+  </main>
+</div>
+<aside class="drawer" id="drawer" hidden aria-label="Record Inspector">
+  <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px">
+    <strong id="drw-title">Record</strong>
+    <button class="btn sec" id="drw-close">Close</button>
+  </div>
+  <div id="drw-body"></div>
+</aside>
 <script>
-const j = (id, d) => { document.getElementById(id).textContent = JSON.stringify(d, null, 2); };
-document.getElementById('btn-canon').onclick = async () => j('out-canon', await (await fetch('/api/canon/catalog')).json());
-document.getElementById('btn-variants').onclick = async () => j('out-bench', await (await fetch('/api/bench/variants?course=NUR-201')).json());
-document.getElementById('btn-advocate').onclick = async () => j('out-bench', await (await fetch('/api/bench/companion', { method:'POST', headers:{'content-type':'application/json'}, body: JSON.stringify({ course_id:'NUR-201', section_id:'NUR-201-01', prompt:'I missed assignment 7 yesterday, can I turn it in late?' }) })).json());
-document.getElementById('btn-ghost').onclick = async () => j('out-bench', await (await fetch('/api/bench/companion', { method:'POST', headers:{'content-type':'application/json'}, body: JSON.stringify({ course_id:'NUR-201', section_id:'NUR-201-01', prompt:'Write my assignment for me' }) })).json());
-document.getElementById('btn-pathway').onclick = async () => j('out-pulse', await (await fetch('/api/pathway/audit?student=stu:1001&courses=MATH-090,NUR-201')).json());
-document.getElementById('btn-beacon').onclick = async () => j('out-pulse', await (await fetch('/api/beacon/alert', { method:'POST', headers:{'content-type':'application/json'}, body: JSON.stringify({ student_id:'stu:1001', barrier:'work shift change and dosage math', missed_count:1 }) })).json());
-document.getElementById('btn-pulse').onclick = async () => j('out-pulse', await (await fetch('/api/pulse/packet')).json());
-document.getElementById('btn-passport').onclick = async () => j('out-rings', await (await fetch('/api/rings/passport?student=stu:1001')).json());
-document.getElementById('btn-obs').onclick = async () => j('out-rings', await (await fetch('/api/rings/observatory')).json());
-document.getElementById('btn-twin').onclick = async () => j('out-rings', await (await fetch('/api/rings/twin')).json());
+let portfolio = null;
+let workSub = 'board';
+const esc = (s) => String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+
+async function refreshAll() {
+  const [port, cat, exec, health] = await Promise.all([
+    fetch('/api/work/portfolio').then(r => r.json()),
+    fetch('/api/canon/catalog').then(r => r.json()),
+    fetch('/api/exec/board').then(r => r.json()),
+    fetch('/health').then(r => r.json()),
+  ]);
+  portfolio = port;
+  document.getElementById('ledger-pill').textContent = 'Ledger: ' + (health.ledger?.valid ? 'VERIFIED' : 'INVALID') + ' (' + (health.ledger?.count || 0) + ' entries)';
+  document.getElementById('kpi-strip').innerHTML = [
+    ['Portfolio Done', port.completion_pct + '% (' + port.verified_count + '/' + port.total_tasks + ')'],
+    ['ADN Credits / Clinicals', cat.total_credits + ' cr · ' + cat.total_clinical_hours + ' hrs'],
+    ['Budget Available', '$' + ((exec.financial_stewardship.available_cents || 0) / 100).toLocaleString()],
+    ['Active Beacon Plans', String(exec.student_and_academic_health.beacon_action_plans_active)],
+  ].map(([l,v]) => '<div class="kpi"><div class="lbl">' + esc(l) + '</div><div class="val">' + esc(v) + '</div></div>').join('');
+  renderWork();
+}
+
+function renderWork() {
+  const el = document.getElementById('work-body');
+  if (!portfolio) return;
+  if (workSub === 'board') {
+    const cols = [['planned','Planned'],['in_progress','In Progress'],['review','Review'],['verified','Verified']];
+    el.innerHTML = '<div class="board">' + cols.map(([st, lbl]) => {
+      const items = portfolio.tasks.filter(t => t.status === st);
+      return '<div class="col"><h3>' + lbl + ' (' + items.length + ')</h3>' + items.map(t => {
+        const blk = t.blocked_by.length ? '<span class="badge blk">Blocked by ' + t.blocked_by.length + '</span> ' : '';
+        return '<div class="task" data-task="' + esc(t.task_id) + '"><div><span class="badge ' + (t.priority==='critical'?'crit':'') + '">' + esc(t.ring_area) + '</span> ' + blk + '</div><div style="font-weight:600;margin:4px 0;font-size:0.86rem">' + esc(t.title) + '</div><div style="font-size:0.76rem;color:#4b5c54">' + esc(t.owner_id) + ' · Due ' + esc(t.due_iso) + '</div></div>';
+      }).join('') + '</div>';
+    }).join('') + '</div>';
+  } else if (workSub === 'list') {
+    el.innerHTML = '<table><thead><tr><th>Task</th><th>Ring</th><th>Owner</th><th>Status</th><th>Blocked By</th></tr></thead><tbody>' +
+      portfolio.tasks.map(t => '<tr data-task="' + esc(t.task_id) + '" style="cursor:pointer"><td><strong>' + esc(t.title) + '</strong></td><td><span class="badge">' + esc(t.ring_area) + '</span></td><td>' + esc(t.owner_id) + '</td><td>' + esc(t.status) + '</td><td>' + (t.blocked_by.map(esc).join(', ') || 'None') + '</td></tr>').join('') +
+      '</tbody></table>';
+  } else {
+    el.innerHTML = '<table><thead><tr><th>Owner</th><th>Open Tasks</th><th>Estimated Hours</th></tr></thead><tbody>' +
+      Object.entries(portfolio.workload_by_owner).map(([o, w]) => '<tr><td><strong>' + esc(o) + '</strong></td><td>' + w.open_tasks + '</td><td>' + w.open_hours + 'h</td></tr>').join('') +
+      '</tbody></table>';
+  }
+}
+
+document.addEventListener('click', async (e) => {
+  const nav = e.target.closest('[data-view]');
+  if (nav) {
+    const v = nav.dataset.view;
+    document.querySelectorAll('.navbtn').forEach(b => b.setAttribute('aria-current', b === nav ? 'page' : 'false'));
+    ['work','canon','beacon','exec'].forEach(p => { document.getElementById('panel-' + p).hidden = (p !== v); });
+    if (v === 'canon') {
+      const vars = await fetch('/api/bench/variants?course=NUR-201').then(r => r.json());
+      document.getElementById('panel-canon').innerHTML = '<h2>NUR-201 · 3 Mobile-First Course Variants (Locked Canon Outcomes)</h2>' +
+        vars.map(x => '<div class="card" style="margin-bottom:8px"><strong>' + esc(x.label) + '</strong><div style="font-size:0.83rem;color:#4b5c54">' + esc(x.target_audience) + '</div></div>').join('') +
+        '<div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn" id="run-adv">Test Syllabus Advocate</button><button class="btn sec" id="run-ghost">Test Anti-Ghostwriting</button></div><p id="comp-msg" style="font-size:0.88rem;margin-top:8px"></p>';
+    }
+    if (v === 'beacon') {
+      const [aud, obs] = await Promise.all([
+        fetch('/api/pathway/audit?student=stu:1001&courses=MATH-090,NUR-201').then(r => r.json()),
+        fetch('/api/rings/observatory').then(r => r.json()),
+      ]);
+      document.getElementById('panel-beacon').innerHTML = '<h2>CCRC Guided Pathways &amp; Support-Only Beacon</h2>' +
+        aud.flags.map(f => '<div class="card" style="margin-bottom:8px"><span class="badge blk">' + esc(f.code) + '</span> <strong>' + esc(f.message) + '</strong><div style="font-size:0.83rem;color:#4b5c54">' + esc(f.recommendation) + '</div></div>').join('') +
+        '<p style="font-size:0.85rem">Observatory PII-Free Interventions Logged: <strong>' + obs.total_interventions + '</strong></p>';
+    }
+    if (v === 'exec') {
+      const [pkt, twin] = await Promise.all([
+        fetch('/api/pulse/packet').then(r => r.json()),
+        fetch('/api/rings/twin').then(r => r.json()),
+      ]);
+      document.getElementById('panel-exec').innerHTML = '<h2>Executive, Board &amp; Pulse Compliance Side-Effect</h2>' +
+        '<table><tbody><tr><th>ACEN / State Board IRR (Krippendorff α)</th><td><strong>' + pkt.assessment_metrology_irr.alpha + ' (' + pkt.assessment_metrology_irr.calibration_status + ')</strong></td></tr>' +
+        '<tr><th>Clinically Cleared Students (HIPAA Isolated)</th><td>' + pkt.clinical_and_facilities.clinically_cleared_count + ' / ' + pkt.clinical_and_facilities.enrolled_students + '</td></tr>' +
+        '<tr><th>Digital Twin Sim-Lab Capacity Projection</th><td>' + twin.baseline_sim_seats + ' → ' + twin.projected_sim_seats + ' seats (+' + twin.projected_capacity_gain_pct + '%)</td></tr></tbody></table>';
+    }
+  }
+  const sub = e.target.closest('[data-sub]');
+  if (sub) {
+    workSub = sub.dataset.sub;
+    document.querySelectorAll('[data-sub]').forEach(b => b.setAttribute('aria-selected', String(b === sub)));
+    renderWork();
+  }
+  const card = e.target.closest('[data-task]');
+  if (card && portfolio) {
+    const t = portfolio.tasks.find(x => x.task_id === card.dataset.task);
+    if (!t) return;
+    document.getElementById('drw-title').textContent = t.task_id + ' · ' + t.ring_area;
+    document.getElementById('drw-body').innerHTML = '<h3 style="margin-top:0">' + esc(t.title) + '</h3>' +
+      '<p><strong>Owner:</strong> ' + esc(t.owner_id) + '<br><strong>Linked Record:</strong> <code>' + esc(t.linked_record_ref) + '</code><br><strong>Upstream Blockers:</strong> ' + (t.blocked_by.map(esc).join(', ') || 'None') + '</p>' +
+      '<button class="btn" id="try-verify" data-vid="' + esc(t.task_id) + '">Attempt Mark Verified</button><p id="drw-res" style="margin-top:10px;font-size:0.85rem"></p>';
+    document.getElementById('drawer').hidden = false;
+  }
+  if (e.target.id === 'drw-close') document.getElementById('drawer').hidden = true;
+  if (e.target.id === 'try-verify') {
+    const res = await fetch('/api/work/transition', { method:'POST', headers:{'content-type':'application/json'}, body: JSON.stringify({ task_id: e.target.dataset.vid, status:'verified' }) }).then(r => r.json());
+    document.getElementById('drw-res').textContent = res.reason;
+    await refreshAll();
+  }
+  if (e.target.id === 'run-adv' || e.target.id === 'run-ghost') {
+    const prompt = e.target.id === 'run-adv' ? 'I missed assignment 7 yesterday, can I turn it in late?' : 'Write my assignment for me';
+    const r = await fetch('/api/bench/companion', { method:'POST', headers:{'content-type':'application/json'}, body: JSON.stringify({ course_id:'NUR-201', section_id:'NUR-201-01', prompt }) }).then(x => x.json());
+    document.getElementById('comp-msg').textContent = r.mode + ': ' + r.message;
+  }
+});
+
+refreshAll();
 </script>
 </body>
 </html>`;
@@ -107,6 +224,7 @@ export function createEduServer(port = Number(process.env['PORT'] || 3080)) {
       return;
     }
     if (url.pathname === '/health') return json(200, { status: 'ok', ledger: core.verifyLedgerIntegrity() });
+    if (url.pathname === '/api/work/portfolio') return json(200, getPortfolioSummary(core));
     if (url.pathname === '/api/canon/catalog') return json(200, generateCatalogFromCanon(core));
     if (url.pathname === '/api/bench/variants') return json(200, getThreeCourseVariants(core, url.searchParams.get('course') || 'NUR-201'));
     if (url.pathname === '/api/bench/irr') return json(200, computeKrippendorffAlpha(SAMPLE_IRR_MATRIX));
@@ -142,6 +260,9 @@ export function createEduServer(port = Number(process.env['PORT'] || 3080)) {
         body = JSON.parse(Buffer.concat(chunks).toString('utf8') || '{}') as Record<string, unknown>;
       } catch {
         return json(400, { error: 'Invalid JSON' });
+      }
+      if (url.pathname === '/api/work/transition') {
+        return json(200, transitionWorkTask(core, FACULTY_CTX, String(body['task_id'] || ''), String(body['status'] || 'verified') as WorkStatus));
       }
       if (url.pathname === '/api/bench/companion') {
         return json(

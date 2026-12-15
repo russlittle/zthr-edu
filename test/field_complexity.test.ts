@@ -9,6 +9,7 @@ import {
 import { submitPurchaseOrder } from '../src/governance_purchasing_exec.ts';
 import { evaluateAcademicRecord, evaluateTitleIvSap, resolveIncompleteGrade, settleThreeWayMatchInvoice } from '../src/registrar_finaid.ts';
 import { ADVISOR_CTX, createSeededNursingCollege, FACULTY_CTX } from '../src/seed.ts';
+import { getPortfolioSummary, transitionWorkTask } from '../src/work_engine.ts';
 
 test('FIELD-01: Registrar GPA, Repeat-Course Forgiveness, Fresh Start Masking & Incomplete Auto-Lapse', () => {
   const rec = evaluateAcademicRecord([
@@ -136,4 +137,23 @@ test('FIELD-05: Time-Slot Turnover Buffer & Cross-Campus Travel Solver + ADA Tim
   const badItem = evaluateExamItemPsychometrics({ item_id: 'Q14', upper_group_correct: 4, upper_group_total: 20, lower_group_correct: 10, lower_group_total: 20 });
   assert.equal(badItem.status, 'REVIEW_ITEM');
   assert.ok(badItem.discrimination_d < 0);
+});
+
+test('WORK-01: Asana-grade dependency gate blocks verifying downstream task until upstream blockers finish & computes workload', () => {
+  const core = createSeededNursingCollege();
+  const summary = getPortfolioSummary(core);
+  assert.equal(summary.total_tasks, 4);
+  assert.equal(summary.verified_count, 1);
+
+  const pulseTask = summary.tasks.find((t) => t.ring_area === 'Pulse')!;
+  const blocked = transitionWorkTask(core, FACULTY_CTX, pulseTask.task_id, 'verified');
+  assert.equal(blocked.ok, false);
+  assert.equal(blocked.blocking_ids.length, 2);
+
+  // Verify both upstream tasks -> now Pulse task can be verified
+  for (const bid of blocked.blocking_ids) {
+    assert.equal(transitionWorkTask(core, FACULTY_CTX, bid, 'verified').ok, true);
+  }
+  assert.equal(transitionWorkTask(core, FACULTY_CTX, pulseTask.task_id, 'verified').ok, true);
+  assert.equal(getPortfolioSummary(core).completion_pct, 100);
 });
